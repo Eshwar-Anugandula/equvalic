@@ -1,0 +1,27 @@
+package {{ package }};
+
+import {{ dto_package }}.{{ dto_class }};
+import org.springframework.jdbc.core.RowMapper;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+/**
+ * Row Mapper for {{ dto_class }}
+ * Maps JDBC ResultSet rows to {{ dto_class }} objects
+ */
+public class {{ mapper_class }} implements RowMapper<{{ dto_class }}> {
+    
+    @Override
+    public {{ dto_class }} mapRow(ResultSet rs, int rowNum) throws SQLException {
+        {{ dto_class }} dto = new {{ dto_class }}();
+        
+{% for mapping in field_mappings %}
+        dto.{{ mapping.setter_method }}(rs.{{ mapping.rs_method }}("{{ mapping.column_name }}"));
+{% endfor %}
+        
+        return dto;
+    }
+}

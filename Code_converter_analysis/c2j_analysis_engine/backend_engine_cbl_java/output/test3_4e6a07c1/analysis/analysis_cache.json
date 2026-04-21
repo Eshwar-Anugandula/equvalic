@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "files": {
+    "ORDVAL": {
+      "hash": "637b1eff48b80a06c0267e429decea61d552ca7428914b4e91fa6a170b9fbba8",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_4e6a07c1\\analysis\\analysis\\batch_ORDVAL\\ir\\IR.json",
+      "ast_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_4e6a07c1\\analysis\\analysis\\batch_ORDVAL\\ast\\ORDVAL_ast.json"
+    },
+    "ORDINV": {
+      "hash": "b61f93a649f154a002259090b0dd7c0758b20c6ead1784b6c496bc3a1ef42df2",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_4e6a07c1\\analysis\\analysis\\batch_ORDINV\\ir\\IR.json",
+      "ast_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_4e6a07c1\\analysis\\analysis\\batch_ORDINV\\ast\\ORDINV_ast.json"
+    }
+  }
+}

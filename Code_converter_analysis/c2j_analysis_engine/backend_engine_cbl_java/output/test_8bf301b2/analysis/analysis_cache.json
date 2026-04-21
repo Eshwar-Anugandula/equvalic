@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "files": {
+    "INVCICS": {
+      "hash": "aa4267b10b4762b9890603e32121e8029995b43a3bc6f103ebad660b6be949b0",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test_8bf301b2\\analysis\\analysis\\batch_INVCICS\\ir\\IR.json",
+      "ast_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test_8bf301b2\\analysis\\analysis\\batch_INVCICS\\ast\\INVCICS_ast.json"
+    }
+  }
+}

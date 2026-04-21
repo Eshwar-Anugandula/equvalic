@@ -1,0 +1,77 @@
+package {{ package }};
+
+{% if use_lombok %}
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+{% endif %}
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.io.Serializable;
+
+/**
+ * {{ class_name }} - Shared Data Transfer Object
+ * 
+ * Mapped from COBOL copybook: {{ mapped_from }}
+ * This class represents the shared data structure used for inter-program communication.
+ * 
+ * COBOL Record: {{ record_name }}
+ * 
+ * Generated from COBOL to Java Conversion Engine
+ */
+{% if use_lombok %}
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+{% endif %}
+public class {{ class_name }} implements Serializable {
+    
+    private static final long serialVersionUID = 1L;
+    
+{% for field in fields %}
+    /**
+     * COBOL: {{ field.cobol_name }}
+     * PIC: {{ field.pic }}
+{% if field.metadata and field.metadata.pic_details %}
+     * Type: {{ field.metadata.pic_details.original }}
+{% endif %}
+     */
+    private {{ field.type }} {{ field.name }};
+    
+{% endfor %}
+{% if not use_lombok %}
+    // Default constructor
+    public {{ class_name }}() {
+    }
+    
+    // Getters and Setters
+{% for field in fields %}
+    public {{ field.type }} get{{ field.name[0]|upper }}{{ field.name[1:] }}() {
+        return this.{{ field.name }};
+    }
+    
+    public void set{{ field.name[0]|upper }}{{ field.name[1:] }}({{ field.type }} {{ field.name }}) {
+        this.{{ field.name }} = {{ field.name }};
+    }
+    
+{% endfor %}
+{% endif %}
+    /**
+     * Initialize all fields to their default values (COBOL INITIALIZE equivalent)
+     */
+    public void initialize() {
+{% for field in fields %}
+{% if field.type == 'String' %}
+        this.{{ field.name }} = "";
+{% elif field.type == 'BigDecimal' or field.type == 'java.math.BigDecimal' %}
+        this.{{ field.name }} = java.math.BigDecimal.ZERO;
+{% elif field.type == 'Integer' %}
+        this.{{ field.name }} = 0;
+{% elif field.type == 'Long' %}
+        this.{{ field.name }} = 0L;
+{% else %}
+        this.{{ field.name }} = null;
+{% endif %}
+{% endfor %}
+    }
+}

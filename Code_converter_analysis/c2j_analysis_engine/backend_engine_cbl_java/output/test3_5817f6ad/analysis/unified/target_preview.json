@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "route_version": "generator_routes_v1",
+    "preview_schema_version": "1.2",
+    "generated_at": "2026-04-17T12:49:44.758890+00:00",
+    "project_name": "test3",
+    "generator_templates": {
+      "cics_transaction_controller": "cics_transaction_controller.java.j2",
+      "rest_controller": "rest_controller.java.j2",
+      "jcl_batch_runner": "jcl_batch_runner.java.j2"
+    },
+    "layout_contract": {
+      "layout_contract_version": 1,
+      "layout_binding": "advisory",
+      "canonical_artifact": "resolved_layout.json",
+      "canonical_producer": "conversion_engine",
+      "note": "folderStructure is an advisory preview from unified_architecture; authoritative layout for a finished run is resolved_layout.json emitted at the Maven repo root."
+    }
+  },
+  "endpoints": [
+    {
+      "id": "BATCH_JOB_ORDVAL",
+      "category": "BATCH",
+      "enabled": false,
+      "controller": null,
+      "legacyLink": {
+        "type": "JCL",
+        "job": "ORDVAL",
+        "program": "ORDVAL"
+      },
+      "requestType": null,
+      "responseType": null,
+      "evidence": [
+        {
+          "artifact": "classification_report.json",
+          "json_path": "control_flow_patterns.batch_jobs",
+          "selector": {
+            "job_name": "ORDVAL",
+            "program": "ORDVAL"
+          },
+          "note": "Batch is documented only \u2014 current generator uses jcl_batch_runner.java.j2 / runner style, not REST"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "BATCH_JOB_ORDINV",
+      "category": "BATCH",
+      "enabled": false,
+      "controller": null,
+      "legacyLink": {
+        "type": "JCL",
+        "job": "ORDINV",
+        "program": "ORDINV"
+      },
+      "requestType": null,
+      "responseType": null,
+      "evidence": [
+        {
+          "artifact": "classification_report.json",
+          "json_path": "control_flow_patterns.batch_jobs",
+          "selector": {
+            "job_name": "ORDINV",
+            "program": "ORDINV"
+          },
+          "note": "Batch is documented only \u2014 current generator uses jcl_batch_runner.java.j2 / runner style, not REST"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "not_projected": [],
+  "folderStructure": {
+    "root": "test3_converted",
+    "modules": [
+      {
+        "name": "shared-module",
+        "type": "SHARED",
+        "paths": {
+          "pom": "shared-module/pom.xml",
+          "srcMainJava": "shared-module/src/main/java/com/company/cobol/shared"
+        },
+        "confidence": "high",
+        "evidence": [
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "modules",
+            "selector": {
+              "name": "shared-module",
+              "type": "SHARED"
+            },
+            "note": "Module list originates from BlueprintGenerator unified architecture"
+          },
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "base_package",
+            "selector": {
+              "base_package": "com.company.cobol"
+            },
+            "note": "Java package segment derived from base_package + module role (shared/util/app)"
+          }
+        ]
+      },
+      {
+        "name": "util-module",
+        "type": "UTILITY",
+        "paths": {
+          "pom": "util-module/pom.xml",
+          "srcMainJava": "util-module/src/main/java/com/company/cobol/util"
+        },
+        "confidence": "high",
+        "evidence": [
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "modules",
+            "selector": {
+              "name": "util-module",
+              "type": "UTILITY"
+            },
+            "note": "Module list originates from BlueprintGenerator unified architecture"
+          },
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "base_package",
+            "selector": {
+              "base_package": "com.company.cobol"
+            },
+            "note": "Java package segment derived from base_package + module role (shared/util/app)"
+          }
+        ]
+      },
+      {
+        "name": "main-module",
+        "type": "MAIN",
+        "paths": {
+          "pom": "main-module/pom.xml",
+          "srcMainJava": "main-module/src/main/java/com/company/cobol/app"
+        },
+        "confidence": "high",
+        "evidence": [
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "modules",
+            "selector": {
+              "name": "main-module",
+              "type": "MAIN"
+            },
+            "note": "Module list originates from BlueprintGenerator unified architecture"
+          },
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "base_package",
+            "selector": {
+              "base_package": "com.company.cobol"
+            },
+            "note": "Java package segment derived from base_package + module role (shared/util/app)"
+          }
+        ]
+      }
+    ]
+  },
+  "javaScaffoldDryRun": {
+    "error": "No module named 'shared.java_scaffold_preview'",
+    "skipped": true
+  },
+  "warnings": [],
+  "_provenance": {
+    "inputs": {
+      "classification_report": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_5817f6ad\\analysis\\classification_report.json",
+      "unified_architecture": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_5817f6ad\\analysis\\unified\\unified_architecture.json",
+      "cics_resources": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_5817f6ad\\analysis\\unified\\cics_resources.json",
+      "bms_maps": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_5817f6ad\\analysis\\unified\\bms_maps.json"
+    }
+  }
+}

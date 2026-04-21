@@ -1,0 +1,29 @@
+{
+  "layout_contract_version": 1,
+  "layout_binding": "canonical",
+  "produced_by": "conversion_engine",
+  "project_name": "cobol-conversion",
+  "base_package": "com.company.cobolconversion",
+  "root": "repo",
+  "modules": [
+    {
+      "name": "ORDINV-module",
+      "type": "PROGRAM",
+      "paths": {
+        "pom": "ORDINV-module/pom.xml",
+        "srcMainJava": "ORDINV-module/src/main/java/com\\company\\cobolconversion\\main"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "artifact": "conversion_engine",
+          "json_path": "FileWriter.files_written",
+          "selector": {
+            "module": "ORDINV-module"
+          },
+          "note": "Inferred from generated relative paths under output_dir"
+        }
+      ]
+    }
+  ]
+}

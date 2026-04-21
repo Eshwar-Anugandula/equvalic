@@ -1,0 +1,21 @@
+{
+  "control_flow": {
+    "paragraphs": [
+      {
+        "name": "CALC-MISSING",
+        "statements": [
+          {
+            "stmt_type": "COMPUTE",
+            "target_var": "WS-RESULT",
+            "_ast_node": null
+          }
+        ]
+      }
+    ]
+  },
+  "data_division": {
+    "working_storage": [
+      {"name": "WS-RESULT", "java_name": "wsResult"}
+    ]
+  }
+}

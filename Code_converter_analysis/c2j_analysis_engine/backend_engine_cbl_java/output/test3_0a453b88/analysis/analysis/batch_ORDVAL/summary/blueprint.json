@@ -1,0 +1,336 @@
+{
+  "artifact_type": "SPRING_BATCH_JOB",
+  "base_package": "com.company.ordval",
+  "packages": {
+    "domain": "com.company.ordval.domain",
+    "batch": "com.company.ordval.batch",
+    "config": "com.company.ordval.config",
+    "service": "com.company.ordval.service",
+    "controller": "com.company.ordval.controller"
+  },
+  "entities": [
+    {
+      "name": "OrdvalOrderRecord",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "ORD-ORDER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-ORDER-ID"
+        },
+        {
+          "name": "ORD-CUSTOMER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-CUSTOMER-ID"
+        },
+        {
+          "name": "ORD-PRODUCT-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-PRODUCT-ID"
+        },
+        {
+          "name": "ORD-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "ORD-QUANTITY"
+        },
+        {
+          "name": "ORD-ORDER-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-ORDER-DATE"
+        },
+        {
+          "name": "FILLER-1",
+          "type": "STRING",
+          "mapped_from_ir_field": "FILLER-1"
+        }
+      ],
+      "mapped_from_record": "ORDER-RECORD"
+    },
+    {
+      "name": "OrdvalValidOrderRecord",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "VALID-ORDER-RECORD",
+          "type": "STRING",
+          "mapped_from_ir_field": "VALID-ORDER-RECORD"
+        }
+      ],
+      "mapped_from_record": "VALID-ORDER-RECORD"
+    },
+    {
+      "name": "OrdvalErrorOrderRecord",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "ERROR-ORDER-RECORD",
+          "type": "STRING",
+          "mapped_from_ir_field": "ERROR-ORDER-RECORD"
+        }
+      ],
+      "mapped_from_record": "ERROR-ORDER-RECORD"
+    },
+    {
+      "name": "OrdvalOrderStructure",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "OS-ORDER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "OS-ORDER-ID"
+        },
+        {
+          "name": "OS-CUSTOMER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "OS-CUSTOMER-ID"
+        },
+        {
+          "name": "OS-PRODUCT-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "OS-PRODUCT-ID"
+        },
+        {
+          "name": "OS-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "OS-QUANTITY"
+        },
+        {
+          "name": "OS-ORDER-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "OS-ORDER-DATE"
+        },
+        {
+          "name": "OS-ORDER-AMOUNT",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "OS-ORDER-AMOUNT"
+        },
+        {
+          "name": "OS-CURRENCY",
+          "type": "STRING",
+          "mapped_from_ir_field": "OS-CURRENCY"
+        },
+        {
+          "name": "FILLER-2",
+          "type": "STRING",
+          "mapped_from_ir_field": "FILLER-2"
+        }
+      ],
+      "mapped_from_record": "ORDER-STRUCTURE"
+    },
+    {
+      "name": "OrdvalInventoryStructure",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "INV-PRODUCT-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "INV-PRODUCT-ID"
+        },
+        {
+          "name": "INV-PRODUCT-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "INV-PRODUCT-NAME"
+        },
+        {
+          "name": "INV-AVAILABLE-QTY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "INV-AVAILABLE-QTY"
+        },
+        {
+          "name": "INV-RESERVED-QTY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "INV-RESERVED-QTY"
+        },
+        {
+          "name": "INV-REORDER-LEVEL",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "INV-REORDER-LEVEL"
+        },
+        {
+          "name": "INV-UNIT-PRICE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "INV-UNIT-PRICE"
+        },
+        {
+          "name": "FILLER-3",
+          "type": "STRING",
+          "mapped_from_ir_field": "FILLER-3"
+        }
+      ],
+      "mapped_from_record": "INVENTORY-STRUCTURE"
+    },
+    {
+      "name": "OrdvalWsFileStatus",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "WS-ORDER-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-ORDER-STATUS"
+        },
+        {
+          "name": "WS-VALID-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-VALID-STATUS"
+        },
+        {
+          "name": "WS-ERROR-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-ERROR-STATUS"
+        }
+      ],
+      "mapped_from_record": "WS-FILE-STATUS"
+    },
+    {
+      "name": "OrdvalWsCounters",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "WS-ORDERS-READ",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ORDERS-READ"
+        },
+        {
+          "name": "WS-ORDERS-VALID",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ORDERS-VALID"
+        },
+        {
+          "name": "WS-ORDERS-ERROR",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ORDERS-ERROR"
+        }
+      ],
+      "mapped_from_record": "WS-COUNTERS"
+    },
+    {
+      "name": "OrdvalWsEofFlag",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "WS-EOF-FLAG",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-EOF-FLAG"
+        }
+      ],
+      "mapped_from_record": "WS-EOF-FLAG"
+    },
+    {
+      "name": "OrdvalWsCustomerFound",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "WS-CUSTOMER-FOUND",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-CUSTOMER-FOUND"
+        }
+      ],
+      "mapped_from_record": "WS-CUSTOMER-FOUND"
+    },
+    {
+      "name": "OrdvalSqlCustomerId",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "SQL-CUSTOMER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "SQL-CUSTOMER-ID"
+        }
+      ],
+      "mapped_from_record": "SQL-CUSTOMER-ID"
+    },
+    {
+      "name": "OrdvalSqlCustomerName",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "SQL-CUSTOMER-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "SQL-CUSTOMER-NAME"
+        }
+      ],
+      "mapped_from_record": "SQL-CUSTOMER-NAME"
+    },
+    {
+      "name": "OrdvalSqlCustomerStatus",
+      "package": "com.company.ordval.domain",
+      "fields": [
+        {
+          "name": "SQL-CUSTOMER-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "SQL-CUSTOMER-STATUS"
+        }
+      ],
+      "mapped_from_record": "SQL-CUSTOMER-STATUS"
+    }
+  ],
+  "services": [
+    {
+      "name": "OrdvalService",
+      "package": "com.company.ordval.service",
+      "methods": [
+        {
+          "name": "0000MainProcess",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "0000-MAIN-PROCESS"
+        },
+        {
+          "name": "1000Initialize",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "1000-INITIALIZE"
+        },
+        {
+          "name": "1100ReadOrder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "1100-READ-ORDER"
+        },
+        {
+          "name": "2000ProcessOrders",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2000-PROCESS-ORDERS"
+        },
+        {
+          "name": "2100ValidateCustomer",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2100-VALIDATE-CUSTOMER"
+        },
+        {
+          "name": "2200WriteValidOrder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2200-WRITE-VALID-ORDER"
+        },
+        {
+          "name": "2300WriteErrorOrder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2300-WRITE-ERROR-ORDER"
+        },
+        {
+          "name": "3000Finalize",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "3000-FINALIZE"
+        }
+      ]
+    }
+  ],
+  "batch_jobs": [
+    {
+      "name": "OrdvalJob",
+      "steps": [
+        "step1_process"
+      ]
+    }
+  ],
+  "rest_endpoints": [],
+  "metadata": {
+    "generated_by": "rule_based_summarizer",
+    "timestamp": "2026-04-21T12:05:52.013187"
+  }
+}

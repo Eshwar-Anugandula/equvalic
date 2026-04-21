@@ -1,0 +1,144 @@
+{
+  "program_name": "DATEDAYS",
+  "purpose": "Calculates and displays the difference in days between a user-input date and the current date by calling an external date calculation program.",
+  "overview": "DATEDAYS is a simple command-line COBOL program structured around a single paragraph, MAIN-LOGIC, which orchestrates the program flow. It defines three main data records: INPUT-DATE to capture the user-entered year, month, and day; CURRENT-DATE-DATA to hold the current system date; and WORK-FIELDS for intermediate calculations including the signed days difference and a display string. The program begins by accepting input from the user, then calls the external DATECALC program to compute the difference in days between the input date and the current date. After receiving the result, it conditionally processes the output to format and display the days difference. The program includes basic conditional branching to handle different scenarios and terminates gracefully. Notably, the signed numeric field for days difference requires careful handling during modernization to preserve sign integrity and avoid data corruption.",
+  "data_structures": {
+    "records": [
+      {
+        "name": "INPUT-DATE",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "INPUT-YEAR",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 4 )"
+          },
+          {
+            "name": "INPUT-MONTH",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          },
+          {
+            "name": "INPUT-DAY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          }
+        ]
+      },
+      {
+        "name": "CURRENT-DATE-DATA",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "CURR-YEAR",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 4 )"
+          },
+          {
+            "name": "CURR-MONTH",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          },
+          {
+            "name": "CURR-DAY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          }
+        ]
+      },
+      {
+        "name": "WORK-FIELDS",
+        "description": "Level 1 data record with 2 field(s)",
+        "fields": [
+          {
+            "name": "DAYS-DIFFERENCE",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 8 )"
+          },
+          {
+            "name": "DISPLAY-DAYS",
+            "type": "STRING",
+            "description": "PIC - ( 7 ) 9"
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "name": "INPUT-DATE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "CURRENT-DATE-DATA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WORK-FIELDS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      }
+    ]
+  },
+  "control_flow": {
+    "entry_point": "MAIN-LOGIC",
+    "paragraphs": [
+      {
+        "name": "MAIN-LOGIC",
+        "description": "Contains 11 statement(s): 2 ACCEPT, 1 CALL, 5 DISPLAY, 1 IF, 1 MOVE, 1 STOP, (3 branches)",
+        "statements": [
+          "DISPLAY",
+          "ACCEPT",
+          "ACCEPT",
+          "CALL",
+          "MOVE",
+          "DISPLAY",
+          "DISPLAY",
+          "DISPLAY",
+          "DISPLAY",
+          "IF",
+          "STOP"
+        ]
+      }
+    ],
+    "flow_description": "Program execution starts at MAIN-LOGIC."
+  },
+  "io_operations": {
+    "files": [],
+    "operations": [
+      "DISPLAY (8x)",
+      "ACCEPT (2x)"
+    ]
+  },
+  "dependencies": {
+    "called_programs": [
+      "DATECALC"
+    ],
+    "file_dependencies": [],
+    "external_dependencies": []
+  },
+  "key_business_logic": [
+    "Conditional/business rule processing (3 branches)",
+    "Subprogram delegation (1 CALL statements)"
+  ],
+  "complexity": {
+    "level": "Low",
+    "factors": [
+      "Simple program structure"
+    ]
+  },
+  "conversion_notes": [
+    "1 signed numeric field(s) need careful sign handling"
+  ],
+  "metadata": {
+    "conversion_id": "batch_DATEDAYS",
+    "generated_at": "2026-04-11T20:08:49.533706",
+    "generator": "rule_based_summarizer",
+    "project_name": "test1",
+    "processing_time": 0.0173,
+    "stage": 3,
+    "timestamp": "2026-04-11T20:08:49.535774",
+    "llm_polished": true
+  }
+}

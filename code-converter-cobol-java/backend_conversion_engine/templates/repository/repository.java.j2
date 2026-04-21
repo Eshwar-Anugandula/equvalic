@@ -1,0 +1,72 @@
+package {{ package }};
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+{% if has_custom_queries %}
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+{% endif %}
+{% if needs_lock_import %}
+import org.springframework.data.jpa.repository.Lock;
+{% endif %}
+{% if needs_lock_mode_import %}
+import jakarta.persistence.LockModeType;
+{% endif %}
+
+import {{ entity_package }}.{{ entity_name }};
+
+{% if custom_queries or sql_derived_methods %}
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
+{% endif %}
+
+/**
+ * Spring Data JPA Repository for {{ entity_name }}
+ * 
+ * COBOL Source: {{ cobol_record }}
+ * 
+ * Provides CRUD operations and custom queries for {{ entity_name }} entity.
+ * Extends JpaRepository for standard data access patterns.
+ * 
+ * Generated from COBOL to Java Conversion Engine V2.2 - Phase 4
+ */
+@Repository
+public interface {{ repository_name }} extends JpaRepository<{{ entity_name }}, {{ pk_type }}> {
+    
+{% if sql_derived_methods %}
+    // SQL-derived query methods from COBOL SQL analysis
+{% for method in sql_derived_methods %}
+
+{% if method.is_locked %}
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+{% endif %}
+    {{ method.return_type }} {{ method.method_name }}({% for param in method.parameters %}{{ param.type }} {{ param.name }}{% if not loop.last %}, {% endif %}{% endfor %});
+{% endfor %}
+{% endif %}
+{% if custom_queries %}
+    // Custom query methods derived from entity fields
+{% for query in custom_queries %}
+    
+    /**
+     * {{ query.description }}
+     * 
+     * @param {{ query.param_name }} the {{ query.param_name }} to search for
+     * @return {% if query.return_type == 'List' %}list of matching entities{% else %}true if exists, false otherwise{% endif %}
+     */
+{% if query.return_type == 'List' %}
+    {{ query.return_type }}<{{ entity_name }}> {{ query.method_name }}({{ query.param_type }} {{ query.param_name }});
+{% else %}
+    {{ query.return_type }} {{ query.method_name }}({{ query.param_type }} {{ query.param_name }});
+{% endif %}
+{% endfor %}
+{% elif not sql_derived_methods %}
+    // Standard CRUD operations inherited from JpaRepository
+    // - save(entity)
+    // - findById(id)
+    // - findAll()
+    // - deleteById(id)
+    // - count()
+    // - existsById(id)
+{% endif %}
+}

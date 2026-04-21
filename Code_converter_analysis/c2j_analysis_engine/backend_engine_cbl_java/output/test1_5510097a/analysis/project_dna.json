@@ -1,0 +1,249 @@
+{
+  "success": true,
+  "project_id": "5510097a-f3a5-46f3-9bd7-cc183ebbccd9",
+  "project_name": "test1",
+  "generated_at": "2026-04-10T00:22:38.132811",
+  "hero_metrics": {
+    "total_programs": 2,
+    "program_breakdown": {
+      "batch": 2,
+      "cics": 0,
+      "mixed": 0
+    },
+    "total_loc": 92,
+    "active_loc_pct": 100.0,
+    "dead_code_pct": 0.0,
+    "complexity_score": 50.0,
+    "complexity_distribution": {
+      "low": 0,
+      "medium": 2,
+      "high": 0
+    },
+    "migration_effort_months": 0.0,
+    "copybook_count": 0,
+    "bms_count": 0,
+    "jcl_count": 0,
+    "total_artifacts": 2
+  },
+  "system_anatomy": {
+    "file_breakdown": {
+      "cbl": 2,
+      "o": 1,
+      "no_extension": 1
+    },
+    "program_breakdown": {
+      "batch": 2,
+      "cics": 0,
+      "ims": 0,
+      "mixed": 0
+    },
+    "complexity_distribution": {
+      "low": 0,
+      "medium": 2,
+      "high": 0
+    },
+    "data_access_patterns": {
+      "sql_heavy": 0,
+      "file_heavy": 0,
+      "mixed": 0,
+      "none": 2
+    }
+  },
+  "dependency_graph": {
+    "nodes": [
+      {
+        "id": "DATEDAYS",
+        "type": "program",
+        "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_5510097a\\analysis\\analysis\\batch_DATEDAYS\\ir\\IR.json",
+        "classification": {
+          "execution_environment": [
+            "Batch"
+          ],
+          "data_access": [],
+          "functional_role": "Main Programs",
+          "programming_model": "Structured COBOL",
+          "hybrid": []
+        }
+      },
+      {
+        "id": "DATECALC",
+        "type": "subroutine",
+        "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_5510097a\\analysis\\analysis\\batch_DATECALC\\ir\\IR.json",
+        "classification": {
+          "execution_environment": [
+            "Batch"
+          ],
+          "data_access": [],
+          "functional_role": "Subprograms",
+          "programming_model": "Structured COBOL",
+          "hybrid": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "DATEDAYS",
+        "target": "DATECALC",
+        "type": "CALL"
+      }
+    ]
+  },
+  "business_impact": {
+    "financial": {
+      "annual_savings": -7783,
+      "mainframe_annual_cost": 16,
+      "cloud_annual_cost": 7800,
+      "migration_cost": 0,
+      "migration_effort_months": 0.0,
+      "cost_per_month": 100000,
+      "roi_percentage": 0,
+      "payback_years": 0,
+      "npv_5year": 0
+    },
+    "modernization_readiness": {
+      "quality_score": 95.0,
+      "risk_level": "LOW",
+      "readiness_status": "READY"
+    },
+    "risk_mitigation": {
+      "dead_code_pct": 0.0,
+      "dead_programs": [],
+      "missing_dependencies": 1,
+      "missing_deps_list": [
+        {
+          "caller": null,
+          "missing_program": null
+        }
+      ],
+      "high_complexity_count": 0,
+      "cics_programs": 0,
+      "empty_files_count": 0,
+      "orphaned_paragraphs_count": 0
+    },
+    "roadmap": {
+      "phase1": {
+        "name": "Low-Hanging Fruit",
+        "duration_months": 0.0,
+        "programs": 0,
+        "effort_pct": 0,
+        "risk": "LOW",
+        "description": "Simple programs with no dependencies. Quick wins for stakeholder confidence."
+      },
+      "phase2": {
+        "name": "Core Business Logic",
+        "duration_months": 0.0,
+        "programs": 2,
+        "effort_pct": 0,
+        "risk": "MEDIUM",
+        "description": "Medium complexity, SQL-heavy programs. Critical business functionality."
+      },
+      "phase3": {
+        "name": "Complex Programs",
+        "duration_months": 0.0,
+        "programs": 0,
+        "effort_pct": 0,
+        "risk": "HIGH",
+        "description": "High complexity, CICS, many dependencies. Requires expert resources."
+      }
+    },
+    "competitive_advantage": {
+      "agility": {
+        "deployment_frequency": "10x faster",
+        "time_to_market": "50% reduction",
+        "developer_productivity": "3x increase"
+      },
+      "scalability": {
+        "cloud_native": true,
+        "auto_scaling": true,
+        "multi_region": true,
+        "cost_model": "Pay-per-use"
+      },
+      "innovation": {
+        "modern_stack": [
+          "Java",
+          "Spring Boot",
+          "Microservices"
+        ],
+        "api_first": true,
+        "devops_ready": true,
+        "ci_cd": "Automated pipelines"
+      }
+    },
+    "complexity_analysis": {
+      "wave_plan": {
+        "wave_1_automated": [
+          {
+            "name": "DATECALC",
+            "equivalic_score": 21.0,
+            "tshirt_size": "AUTOMATED",
+            "loc": 41,
+            "execution_env": "BATCH",
+            "conversion_risk": "LOW",
+            "estimated_effort_weeks": 0.0
+          }
+        ],
+        "wave_2_standard": [
+          {
+            "name": "DATEDAYS",
+            "equivalic_score": 40.4,
+            "tshirt_size": "STANDARD",
+            "loc": 51,
+            "execution_env": "BATCH",
+            "conversion_risk": "MEDIUM",
+            "estimated_effort_weeks": 0.0
+          }
+        ],
+        "wave_3_complex": [],
+        "wave_4_critical_risk": []
+      },
+      "wave_statistics": {
+        "wave_1": {
+          "count": 1,
+          "total_loc": 41,
+          "total_effort_weeks": 0,
+          "automation": "100%"
+        },
+        "wave_2": {
+          "count": 1,
+          "total_loc": 51,
+          "total_effort_weeks": 0,
+          "automation": "80%"
+        },
+        "wave_3": {
+          "count": 0,
+          "total_loc": 0,
+          "total_effort_weeks": 0,
+          "automation": "50%"
+        },
+        "wave_4": {
+          "count": 0,
+          "total_loc": 0,
+          "total_effort_weeks": 0,
+          "automation": "20%"
+        }
+      },
+      "recommended_sequence": [
+        {
+          "wave": 1,
+          "name": "Automated Low-Hanging Fruit",
+          "priority": "CRITICAL",
+          "description": "100% automated, zero human intervention required",
+          "estimated_duration": "1-2 weeks",
+          "team_size": "1 DevOps engineer (monitoring only)",
+          "success_probability": "95%+",
+          "action": "Start immediately - maximum ROI"
+        },
+        {
+          "wave": 2,
+          "name": "Standard Pipeline",
+          "priority": "HIGH",
+          "description": "Standard conversion pipeline with minimal human intervention",
+          "estimated_duration": "3-4 weeks",
+          "team_size": "2-3 standard conversion engineers",
+          "success_probability": "85%",
+          "action": "Run parallel with Wave 1"
+        }
+      ]
+    }
+  }
+}

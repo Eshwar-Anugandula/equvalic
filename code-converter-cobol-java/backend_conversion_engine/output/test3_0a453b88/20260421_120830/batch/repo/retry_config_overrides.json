@@ -1,0 +1,6 @@
+{
+  "gate_d": {
+    "max_iterations": 6,
+    "circuit_breaker_threshold": 5
+  }
+}

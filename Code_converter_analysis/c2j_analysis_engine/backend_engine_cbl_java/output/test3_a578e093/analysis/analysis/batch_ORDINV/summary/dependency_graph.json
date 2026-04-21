@@ -1,0 +1,363 @@
+{
+  "programs": [
+    "ORDINV"
+  ],
+  "calls": {
+    "ORDINV": []
+  },
+  "files": {
+    "ORDINV": [
+      "UPDATED-FILE",
+      "VALID-ORDER-FILE"
+    ]
+  },
+  "call_frequency": {
+    "ORDINV": {}
+  },
+  "file_access_patterns": {
+    "ORDINV": {
+      "VALID-ORDER-FILE": [
+        "OPEN-INPUT",
+        "READ",
+        "CLOSE"
+      ],
+      "UPDATED-FILE": [
+        "OPEN-OUTPUT",
+        "WRITE",
+        "CLOSE"
+      ]
+    }
+  },
+  "copybook_dependencies": {
+    "ORDINV": [
+      "SQLCODES"
+    ]
+  },
+  "data_item_dependencies": {
+    "ORDINV": {}
+  },
+  "paragraph_dependencies": {
+    "ORDINV": {
+      "0000-MAIN-PROCESS": [],
+      "1000-INITIALIZE": [],
+      "2000-PROCESS-ORDERS": [],
+      "2100-CHECK-INVENTORY": [],
+      "1100-READ-ORDER": [],
+      "2200-UPDATE-INVENTORY": [],
+      "2300-INSERT-ORDER-STATUS": [],
+      "2400-INSERT-BACKORDER": [],
+      "2500-WRITE-UPDATED-ORDER": [],
+      "3000-FINALIZE": []
+    }
+  },
+  "granular_calls": {
+    "ORDINV": {}
+  },
+  "orphaned_paragraphs": {
+    "ORDINV": []
+  },
+  "orphaned_variables": {
+    "ORDINV": [
+      "FILLER-1",
+      "FILLER-2",
+      "SQL-AVAILABLE-QTY",
+      "SQL-DEADLOCK",
+      "SQL-DUPLICATE",
+      "SQL-NOT-FOUND",
+      "SQL-RETURN-CODES",
+      "SQL-SUCCESS",
+      "SQL-TIMEOUT",
+      "VALID-ORDER-RECORD",
+      "WS-COUNTERS",
+      "WS-CURR-DAY",
+      "WS-CURR-MONTH",
+      "WS-CURR-YEAR",
+      "WS-CURRENT-DATE",
+      "WS-EOF-FLAG",
+      "WS-FILE-STATUS",
+      "WS-ORDERS-FAILED",
+      "WS-ORDERS-PROC",
+      "WS-ORDERS-SUCCESS",
+      "WS-UPDATE-STATUS",
+      "WS-VALID-STATUS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "ORDINV": {
+      "2100-CHECK-INVENTORY": [
+        "SQL-PRODUCT-ID",
+        "SQL-QUANTITY",
+        "VO-PRODUCT-ID",
+        "VO-QUANTITY"
+      ],
+      "2300-INSERT-ORDER-STATUS": [
+        "SQL-ORDER-ID",
+        "SQL-PROCESS-DATE",
+        "VO-ORDER-ID",
+        "WS-FORMATTED-DATE"
+      ],
+      "2400-INSERT-BACKORDER": [
+        "SQL-ORDER-ID",
+        "SQL-PROCESS-DATE",
+        "VO-ORDER-ID",
+        "WS-FORMATTED-DATE"
+      ],
+      "2500-WRITE-UPDATED-ORDER": [
+        "SQL-ORDER-STATUS",
+        "UPD-CUSTOMER-ID",
+        "UPD-ORDER-DATE",
+        "UPD-ORDER-ID",
+        "UPD-PROCESS-DATE",
+        "UPD-PRODUCT-ID",
+        "UPD-QUANTITY",
+        "UPD-STATUS",
+        "UPDATED-RECORD",
+        "VO-CUSTOMER-ID",
+        "VO-ORDER-DATE",
+        "VO-ORDER-ID",
+        "VO-PRODUCT-ID",
+        "VO-QUANTITY",
+        "WS-FORMATTED-DATE"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "ORDINV": []
+  },
+  "data_dependencies": {
+    "ORDINV": {
+      "VALID-ORDER-RECORD": {
+        "fields": [
+          "VO-ORDER-ID",
+          "VO-CUSTOMER-ID",
+          "VO-PRODUCT-ID",
+          "VO-QUANTITY",
+          "VO-ORDER-DATE",
+          "FILLER-1"
+        ],
+        "used_in_paragraphs": []
+      },
+      "UPDATED-RECORD": {
+        "fields": [
+          "UPD-ORDER-ID",
+          "UPD-CUSTOMER-ID",
+          "UPD-PRODUCT-ID",
+          "UPD-QUANTITY",
+          "UPD-ORDER-DATE",
+          "UPD-STATUS",
+          "UPD-PROCESS-DATE",
+          "FILLER-2"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-RETURN-CODES": {
+        "fields": [
+          "SQL-SUCCESS",
+          "SQL-NOT-FOUND",
+          "SQL-DUPLICATE",
+          "SQL-DEADLOCK",
+          "SQL-TIMEOUT"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-FILE-STATUS": {
+        "fields": [
+          "WS-VALID-STATUS",
+          "WS-UPDATE-STATUS"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-COUNTERS": {
+        "fields": [
+          "WS-ORDERS-PROC",
+          "WS-ORDERS-SUCCESS",
+          "WS-ORDERS-FAILED"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-EOF-FLAG": {
+        "fields": [
+          "WS-EOF-FLAG"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-CURRENT-DATE": {
+        "fields": [
+          "WS-CURR-YEAR",
+          "WS-CURR-MONTH",
+          "WS-CURR-DAY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-FORMATTED-DATE": {
+        "fields": [
+          "WS-FORMATTED-DATE"
+        ],
+        "used_in_paragraphs": [
+          "2300-INSERT-ORDER-STATUS",
+          "2400-INSERT-BACKORDER",
+          "2500-WRITE-UPDATED-ORDER"
+        ]
+      },
+      "SQL-ORDER-ID": {
+        "fields": [
+          "SQL-ORDER-ID"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-PRODUCT-ID": {
+        "fields": [
+          "SQL-PRODUCT-ID"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-QUANTITY": {
+        "fields": [
+          "SQL-QUANTITY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-AVAILABLE-QTY": {
+        "fields": [
+          "SQL-AVAILABLE-QTY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-ORDER-STATUS": {
+        "fields": [
+          "SQL-ORDER-STATUS"
+        ],
+        "used_in_paragraphs": [
+          "2500-WRITE-UPDATED-ORDER"
+        ]
+      },
+      "SQL-PROCESS-DATE": {
+        "fields": [
+          "SQL-PROCESS-DATE"
+        ],
+        "used_in_paragraphs": []
+      }
+    }
+  },
+  "control_flow_dependencies": {
+    "ORDINV": {
+      "entry_point": "0000-MAIN-PROCESS",
+      "paragraphs": {
+        "0000-MAIN-PROCESS": {
+          "calls": [],
+          "statement_count": 4
+        },
+        "1000-INITIALIZE": {
+          "calls": [],
+          "statement_count": 6
+        },
+        "1100-READ-ORDER": {
+          "calls": [],
+          "statement_count": 1
+        },
+        "2000-PROCESS-ORDERS": {
+          "calls": [],
+          "statement_count": 3
+        },
+        "2100-CHECK-INVENTORY": {
+          "calls": [],
+          "statement_count": 5
+        },
+        "2200-UPDATE-INVENTORY": {
+          "calls": [],
+          "statement_count": 5
+        },
+        "2300-INSERT-ORDER-STATUS": {
+          "calls": [],
+          "statement_count": 7
+        },
+        "2400-INSERT-BACKORDER": {
+          "calls": [],
+          "statement_count": 6
+        },
+        "2500-WRITE-UPDATED-ORDER": {
+          "calls": [],
+          "statement_count": 8
+        },
+        "3000-FINALIZE": {
+          "calls": [],
+          "statement_count": 6
+        }
+      }
+    }
+  },
+  "variable_usage": {
+    "ORDINV": {
+      "VO-PRODUCT-ID": [
+        "2100-CHECK-INVENTORY",
+        "2500-WRITE-UPDATED-ORDER"
+      ],
+      "VO-QUANTITY": [
+        "2100-CHECK-INVENTORY",
+        "2500-WRITE-UPDATED-ORDER"
+      ],
+      "VO-ORDER-ID": [
+        "2300-INSERT-ORDER-STATUS",
+        "2400-INSERT-BACKORDER",
+        "2500-WRITE-UPDATED-ORDER"
+      ],
+      "WS-FORMATTED-DATE": [
+        "2300-INSERT-ORDER-STATUS",
+        "2400-INSERT-BACKORDER",
+        "2500-WRITE-UPDATED-ORDER"
+      ],
+      "VO-CUSTOMER-ID": [
+        "2500-WRITE-UPDATED-ORDER"
+      ],
+      "VO-ORDER-DATE": [
+        "2500-WRITE-UPDATED-ORDER"
+      ],
+      "SQL-ORDER-STATUS": [
+        "2500-WRITE-UPDATED-ORDER"
+      ]
+    }
+  },
+  "summary_insights": {
+    "ORDINV": {
+      "called_programs": [],
+      "file_dependencies": [
+        "VALID-ORDER-FILE",
+        "UPDATED-FILE"
+      ],
+      "external_dependencies": [
+        "DB2",
+        "COPYBOOK:SQLCODES"
+      ],
+      "io_operations": [
+        "READ (1x)",
+        "WRITE (1x)",
+        "OPEN (2x)",
+        "CLOSE (2x)",
+        "DISPLAY (5x)",
+        "ACCEPT (1x)"
+      ],
+      "flow_description": "Program execution starts at 0000-MAIN-PROCESS.",
+      "key_business_logic": [
+        "Arithmetic/calculation logic (4 operations)",
+        "Conditional/business rule processing (6 branches)",
+        "File I/O processing (2 operations)",
+        "SQL END",
+        "SQL SELECT",
+        "SQL INCLUDE",
+        "SQL INSERT",
+        "SQL ROLLBACK",
+        "SQL UPDATE",
+        "SQL BEGIN",
+        "SQL COMMIT",
+        "Iterative processing with 10 PERFORM calls",
+        "String manipulation (1 operations)"
+      ]
+    }
+  },
+  "metadata": {
+    "enhanced": true,
+    "enhanced_at": "2026-04-15 09:51:49",
+    "enhancement_source": "IR_and_Summary"
+  }
+}

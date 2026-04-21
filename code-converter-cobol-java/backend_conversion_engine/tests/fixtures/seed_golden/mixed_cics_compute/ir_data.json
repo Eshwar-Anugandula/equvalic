@@ -1,0 +1,47 @@
+{
+  "control_flow": {
+    "paragraphs": [
+      {
+        "name": "PROCESS-ORDER",
+        "statements": [
+          {
+            "stmt_type": "EXEC_CICS",
+            "metadata": {
+              "cics_context": {
+                "command": "READ",
+                "file_name": "ORDFILE",
+                "ridfld": "WS-ORD-ID",
+                "into": "WS-ORD-REC"
+              }
+            }
+          },
+          {
+            "stmt_type": "COMPUTE",
+            "target_var": "WS-LINE-TOTAL",
+            "_ast_node": {
+              "type": "binary_op",
+              "op": "*",
+              "left": {
+                "type": "identifier",
+                "name": "WS-PRICE"
+              },
+              "right": {
+                "type": "identifier",
+                "name": "WS-QTY"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "data_division": {
+    "working_storage": [
+      {"name": "WS-ORD-ID", "java_name": "wsOrdId"},
+      {"name": "WS-ORD-REC", "java_name": "wsOrdRec"},
+      {"name": "WS-LINE-TOTAL", "java_name": "wsLineTotal"},
+      {"name": "WS-PRICE", "java_name": "wsPrice"},
+      {"name": "WS-QTY", "java_name": "wsQty"}
+    ]
+  }
+}

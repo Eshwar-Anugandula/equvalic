@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shiftScripts - Enterprise Code Transformation Platform</title>
+    <link rel="stylesheet" href="/static/styles_new.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Homepage -->
+    <div id="homepage" class="page active">
+        <div class="container">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">shiftScripts</span>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1 class="hero-title">Transform Legacy Code<br>Into Modern Solutions</h1>
+                <p class="hero-subtitle">Enterprise-grade code conversion, optimization, and documentation tools</p>
+                <button class="cta-button" onclick="showProducts()">
+                    <span>Try Me</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- Features Preview -->
+            <section class="features-preview">
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Code Conversion</h3>
+                    <p>Convert COBOL to modern Java with AI-powered accuracy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Code Optimization</h3>
+                    <p>Enhance performance and remove bugs automatically</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Code Wiki</h3>
+                    <p>Comprehensive documentation and knowledge base</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page">
+        <div class="container">
+            <!-- Header with Back Button -->
+            <header class="page-header">
+                <button class="back-button" onclick="showHomepage()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">shiftScripts</span>
+                </div>
+            </header>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <h2 class="section-title">Our Products</h2>
+                <p class="section-subtitle">Choose a product to get started</p>
+
+                <div class="products-grid">
+                    <!-- Code Conversion Card -->
+                    <div class="product-card" onclick="showCodeConversion()">
+                        <div class="product-icon">🔄</div>
+                        <h3>Code Conversion</h3>
+                        <p>Transform your legacy COBOL code into modern Java applications with AI-powered precision</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Single File</span>
+                            <span class="feature-tag">Folder Upload</span>
+                            <span class="feature-tag">Batch Processing</span>
+                        </div>
+                        <div class="product-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Code Optimization Card -->
+                    <div class="product-card" onclick="showCodeOptimization()">
+                        <div class="product-icon">⚡</div>
+                        <h3>Code Optimization</h3>
+                        <p>Automatically detect and fix performance issues, bugs, and code smells</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Bug Detection</span>
+                            <span class="feature-tag">Performance</span>
+                            <span class="feature-tag">Refactoring</span>
+                        </div>
+                        <div class="product-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Code Wiki Card (Coming Soon) -->
+                    <div class="product-card coming-soon">
+                        <div class="product-icon">📚</div>
+                        <h3>Code Wiki</h3>
+                        <p>Comprehensive documentation and knowledge base for your codebase</p>
+                        <div class="coming-soon-badge">Coming Soon</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Code Conversion Page -->
+    <div id="conversion-page" class="page">
+        <div class="container">
+            <!-- Header with Back Button -->
+            <header class="page-header">
+                <button class="back-button" onclick="showProducts()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">shiftScripts</span>
+                </div>
+            </header>
+
+            <!-- Conversion Section -->
+            <section class="conversion-section">
+                <h2 class="section-title">Code Conversion</h2>
+                <p class="section-subtitle">Choose how you want to upload your code</p>
+
+                <div class="upload-options">
+                    <!-- Single File Upload -->
+                    <div class="upload-option-card" onclick="showSingleFileUpload()">
+                        <div class="upload-icon">📄</div>
+                        <h3>Single File Upload</h3>
+                        <p>Upload and convert a single COBOL file</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Folder Upload -->
+                    <div class="upload-option-card" onclick="showFolderUpload()">
+                        <div class="upload-icon">📂</div>
+                        <h3>Folder Upload</h3>
+                        <p>Upload an entire folder for batch conversion</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Single File Upload Page -->
+    <div id="single-file-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showCodeConversion()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">shiftScripts</span>
+                </div>
+            </header>
+
+            <section class="upload-section">
+                <h2 class="section-title">Upload Single File</h2>
+                <p class="section-subtitle">Drag and drop your COBOL file or click to browse</p>
+
+                <div class="upload-area" id="single-file-upload-area">
+                    <input type="file" id="single-file-input" accept=".cob,.cbl,.cobol" style="display: none;" onchange="handleSingleFileSelect(event)">
+                    <div class="upload-content">
+                        <div class="upload-icon-large">📄</div>
+                        <p class="upload-text">Drag and drop your file here</p>
+                        <p class="upload-hint">or</p>
+                        <button class="upload-button" onclick="document.getElementById('single-file-input').click()">
+                            Browse Files
+                        </button>
+                        <p class="upload-info">Supports .cob, .cbl, .cobol files</p>
+                    </div>
+                </div>
+
+                <div id="single-file-info" class="file-info-card" style="display: none;">
+                    <div class="file-info-header">
+                        <div class="file-info-icon">📄</div>
+                        <div class="file-info-details">
+                            <h3 id="single-file-name"></h3>
+                            <p id="single-file-size"></p>
+                        </div>
+                    </div>
+                    <button class="primary-button" onclick="startSingleFileConversion()" id="convert-single-file-btn">
+                        Start Conversion
+                    </button>
+                </div>
+
+                <div id="single-file-progress" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="single-file-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="single-file-progress-text">Processing...</p>
+                </div>
+
+                <div id="single-file-results" class="results-section" style="display: none;">
+                    <h3>Conversion Complete</h3>
+                    <div id="single-file-results-content"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Folder Upload Page -->
+    <div id="folder-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showCodeConversion()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">shiftScripts</span>
+                </div>
+            </header>
+
+            <section class="upload-section">
+                <h2 class="section-title">Upload Folder</h2>
+                <p class="section-subtitle">Upload an entire folder for batch conversion</p>
+
+                <div class="upload-area" id="folder-upload-area">
+                    <input type="file" id="folder-input" webkitdirectory directory multiple style="display: none;" onchange="handleFolderSelect(event)">
+                    <div class="upload-content">
+                        <div class="upload-icon-large">📂</div>
+                        <p class="upload-text">Drag and drop your folder here</p>
+                        <p class="upload-hint">or</p>
+                        <button class="upload-button" onclick="document.getElementById('folder-input').click()">
+                            Browse Folder
+                        </button>
+                        <p class="upload-info">All COBOL files in the folder will be processed</p>
+                    </div>
+                </div>
+
+                <div id="folder-info" class="file-info-card" style="display: none;">
+                    <div class="file-info-header">
+                        <div class="file-info-icon">📂</div>
+                        <div class="file-info-details">
+                            <h3 id="folder-name"></h3>
+                            <p id="folder-file-count"></p>
+                        </div>
+                    </div>
+                    <button class="primary-button" onclick="startFolderConversion()" id="convert-folder-btn">
+                        Start Batch Conversion
+                    </button>
+                </div>
+
+                <div id="folder-progress" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="folder-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="folder-progress-text">Processing...</p>
+                    <div id="folder-progress-details" class="progress-details"></div>
+                </div>
+
+                <div id="folder-results" class="results-section" style="display: none;">
+                    <h3>Batch Conversion Complete</h3>
+                    <div id="folder-results-content"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loading-message">Processing...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/config.js"></script>
+    <script src="/static/api.js"></script>
+    <script src="/static/app_new.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+package com.codeconversion.cobol;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Collections;
+import java.util.List;
+
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.tree.ParseTree;
+import org.antlr.v4.runtime.tree.RuleNode;
+import org.antlr.v4.runtime.tree.TerminalNode;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
+import io.proleap.cobol.CobolLexer;
+import io.proleap.cobol.CobolParser;
+import io.proleap.cobol.CobolParser.StartRuleContext;
+import io.proleap.cobol.asg.params.impl.CobolParserParamsImpl;
+import io.proleap.cobol.asg.runner.ThrowingErrorListener;
+import io.proleap.cobol.preprocessor.CobolPreprocessor;
+import io.proleap.cobol.preprocessor.CobolPreprocessor.CobolSourceFormatEnum;
+import io.proleap.cobol.preprocessor.impl.CobolPreprocessorImpl;
+
+/**
+ * Converts COBOL source files into JSON ASTs by leveraging the ProLeap COBOL parser.
+ */
+public class CobolAstGenerator {
+
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+    private final CobolPreprocessor preprocessor;
+
+    public CobolAstGenerator() {
+        this(new CobolPreprocessorImpl());
+    }
+
+    CobolAstGenerator(final CobolPreprocessor preprocessor) {
+        this.preprocessor = preprocessor;
+    }
+
+    public ObjectNode parseFile(final Path cobolFile, final CobolSourceFormatEnum format) throws IOException {
+        if (!Files.exists(cobolFile)) {
+            throw new IOException("COBOL file does not exist: " + cobolFile);
+        }
+
+        final CobolParserParamsImpl params = new CobolParserParamsImpl();
+        params.setFormat(format);
+        if (cobolFile.getParent() != null) {
+            params.setCopyBookDirectories(List.of(cobolFile.toAbsolutePath().getParent().toFile()));
+        } else {
+            params.setCopyBookDirectories(Collections.emptyList());
+        }
+
+        final String preprocessed = preprocessor.process(cobolFile.toFile(), params);
+
+        return parseSource(preprocessed, cobolFile.getFileName().toString());
+    }
+
+    private ObjectNode parseSource(final String source, final String compilationUnitName) throws IOException {
+        final CobolLexer lexer = new CobolLexer(CharStreams.fromString(source));
+        lexer.removeErrorListeners();
+        lexer.addErrorListener(new ThrowingErrorListener());
+
+        final CommonTokenStream tokens = new CommonTokenStream(lexer);
+        final CobolParser parser = new CobolParser(tokens);
+        parser.removeErrorListeners();
+        parser.addErrorListener(new ThrowingErrorListener());
+
+        final StartRuleContext tree = parser.startRule();
+        final ObjectNode root = buildRuleNode(tree, parser, compilationUnitName);
+        root.put("compilationUnit", compilationUnitName);
+        return root;
+    }
+
+    private ObjectNode buildRuleNode(final RuleNode node, final CobolParser parser, final String compilationUnitName) {
+        final ObjectNode result = MAPPER.createObjectNode();
+        final String ruleName = parser.getRuleNames()[node.getRuleContext().getRuleIndex()];
+        result.put("type", ruleName);
+        result.put("compilationUnit", compilationUnitName);
+
+        final ArrayNode children = MAPPER.createArrayNode();
+        for (int i = 0; i < node.getChildCount(); i++) {
+            final ParseTree child = node.getChild(i);
+            children.add(buildChildNode(child, parser, compilationUnitName));
+        }
+
+        if (!children.isEmpty()) {
+            result.set("children", children);
+        }
+
+        return result;
+    }
+
+    private ObjectNode buildChildNode(final ParseTree child, final CobolParser parser, final String compilationUnitName) {
+        if (child instanceof TerminalNode terminal) {
+            return buildTerminalNode(terminal, compilationUnitName);
+        }
+
+        if (child instanceof RuleNode ruleNode) {
+            return buildRuleNode(ruleNode, parser, compilationUnitName);
+        }
+
+        final ObjectNode unknown = MAPPER.createObjectNode();
+        unknown.put("type", child.getClass().getSimpleName());
+        unknown.put("text", child.getText());
+        return unknown;
+    }
+
+    private ObjectNode buildTerminalNode(final TerminalNode terminal, final String compilationUnitName) {
+        final ObjectNode node = MAPPER.createObjectNode();
+        node.put("type", "terminal");
+        node.put("symbol", terminal.getSymbol().getType());
+        final String symbolName = CobolLexer.VOCABULARY.getSymbolicName(terminal.getSymbol().getType());
+        if (symbolName != null) {
+            node.put("symbolName", symbolName);
+        }
+        node.put("text", sanitizeTokenText(terminal.getText()));
+        node.put("compilationUnit", compilationUnitName);
+
+        final var symbol = terminal.getSymbol();
+        node.put("line", symbol.getLine());
+        node.put("column", symbol.getCharPositionInLine());
+
+        return node;
+    }
+
+    private String sanitizeTokenText(final String text) {
+        if (text == null || text.isBlank()) {
+            return text;
+        }
+
+        final String normalized = text.replace("\r", "\\r").replace("\n", "\\n");
+        return switch (normalized) {
+        case "\t" -> "\\t";
+        default -> normalized;
+        };
+    }
+}
+

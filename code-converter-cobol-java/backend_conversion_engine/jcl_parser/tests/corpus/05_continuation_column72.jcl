@@ -1,0 +1,4 @@
+//COL72JOB JOB (ACCT),'COL72 TEST',CLASS=A                             X
+//         MSGCLASS=X,MSGLEVEL=(1,1)
+//STEP1    EXEC PGM=IEFBR14
+//DD1      DD DSN=MY.DATA,DISP=SHR

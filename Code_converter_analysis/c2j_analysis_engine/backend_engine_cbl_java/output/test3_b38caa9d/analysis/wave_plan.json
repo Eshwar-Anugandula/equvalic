@@ -1,0 +1,595 @@
+{
+  "metadata": {
+    "project_id": "b38caa9d-c944-4d96-8ab1-92cebbd2faf7",
+    "generated_at": "2026-04-13T12:23:35.209041Z",
+    "algorithm_version": "1.0",
+    "total_programs": 10,
+    "convertible_cobol_program_count": 2,
+    "reference_node_count": 8,
+    "total_waves": 2,
+    "operational_grouping_enabled": true,
+    "operational_group_count": 1,
+    "config": {
+      "testing_ratio": 0.4,
+      "cost_per_1k_input_tokens": 0.03,
+      "cost_per_1k_output_tokens": 0.06,
+      "tokens_per_loc": 4
+    }
+  },
+  "waves": [
+    {
+      "wave_id": "wave_1",
+      "wave_index": 0,
+      "label": "Wave 1: Group JCL::EXECUTE (JCL_JOB)",
+      "status": "PENDING",
+      "convertible": true,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "IKJEFT01",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "UTILITY",
+          "node_kind": "EXTERNAL_REFERENCE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "EXECUTE"
+          ],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": false,
+          "conversion_mode": "utility"
+        },
+        {
+          "name": "ORDVAL",
+          "equivalic_score": 54.4,
+          "tshirt_size": "COMPLEX",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "HIGH",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 1,
+          "dependencies": [
+            "ORDSTRUC",
+            "INVSTRUC",
+            "CUSTOMER",
+            "ORDINV"
+          ],
+          "dependents": [
+            "EXECUTE",
+            "ORDINV"
+          ],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir"
+        },
+        {
+          "name": "ORDINV",
+          "equivalic_score": 61.4,
+          "tshirt_size": "COMPLEX",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "HIGH",
+          "estimated_effort_weeks": 0.2,
+          "dependency_layer": 1,
+          "dependencies": [
+            "SQLCODES",
+            "INVENTORY",
+            "ORDER_STATUS",
+            "ORDVAL"
+          ],
+          "dependents": [
+            "EXECUTE",
+            "ORDVAL"
+          ],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir"
+        },
+        {
+          "name": "EXECUTE",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "JCL",
+          "node_kind": "JCL",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 2,
+          "dependencies": [
+            "IKJEFT01",
+            "ORDVAL",
+            "ORDINV"
+          ],
+          "dependents": [],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": false,
+          "conversion_mode": "jcl_dialect"
+        }
+      ],
+      "metrics": {
+        "program_count": 4,
+        "total_loc": 0,
+        "total_effort_weeks": 0.5,
+        "testing_effort_weeks": 0.2,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 28.95,
+        "requires_architect_review": false,
+        "automation_level": "50%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [
+          {
+            "bundle_id": "JCL::EXECUTE",
+            "bundle_type": "JCL_JOB",
+            "atomic": true,
+            "members": [
+              "IKJEFT01",
+              "ORDVAL",
+              "ORDINV",
+              "EXECUTE"
+            ],
+            "direct_members": [
+              "IKJEFT01",
+              "ORDVAL",
+              "ORDINV",
+              "EXECUTE"
+            ],
+            "shared_members": [],
+            "shared_with": {}
+          }
+        ],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "IKJEFT01",
+            "ORDVAL",
+            "ORDINV",
+            "EXECUTE"
+          ],
+          "edges": [
+            {
+              "from": "ORDVAL",
+              "to": "ORDINV"
+            },
+            {
+              "from": "ORDINV",
+              "to": "ORDVAL"
+            },
+            {
+              "from": "EXECUTE",
+              "to": "IKJEFT01"
+            },
+            {
+              "from": "EXECUTE",
+              "to": "ORDVAL"
+            },
+            {
+              "from": "EXECUTE",
+              "to": "ORDINV"
+            }
+          ],
+          "incoming_from_other_waves": [],
+          "outgoing_to_other_waves": [
+            {
+              "from": "ORDINV",
+              "to": "INVENTORY"
+            },
+            {
+              "from": "ORDINV",
+              "to": "ORDER_STATUS"
+            },
+            {
+              "from": "ORDINV",
+              "to": "SQLCODES"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "CUSTOMER"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "INVSTRUC"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "ORDSTRUC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "wave_id": "wave_2",
+      "wave_index": 1,
+      "label": "Wave 2: Non-Convertible References (ungrouped)",
+      "status": "PENDING",
+      "convertible": false,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "CUSTOMER",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "SQL_REFERENCE",
+          "node_kind": "SQL_TABLE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDVAL"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "sql_reference"
+        },
+        {
+          "name": "INVENTORY",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "SQL_REFERENCE",
+          "node_kind": "SQL_TABLE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDINV"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "sql_reference"
+        },
+        {
+          "name": "INVSTRUC",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "COPYBOOK",
+          "node_kind": "COPYBOOK",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDVAL"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "copybook_inline"
+        },
+        {
+          "name": "ORDER_STATUS",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "SQL_REFERENCE",
+          "node_kind": "SQL_TABLE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDINV"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "sql_reference"
+        },
+        {
+          "name": "ORDSTRUC",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "COPYBOOK",
+          "node_kind": "COPYBOOK",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDVAL"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "copybook_inline"
+        },
+        {
+          "name": "SQLCODES",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "COPYBOOK",
+          "node_kind": "COPYBOOK",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDINV"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "copybook_inline"
+        }
+      ],
+      "metrics": {
+        "program_count": 6,
+        "total_loc": 0,
+        "total_effort_weeks": 0.6,
+        "testing_effort_weeks": 0.24,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 0.0,
+        "requires_architect_review": false,
+        "automation_level": "100%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "CUSTOMER",
+            "INVENTORY",
+            "INVSTRUC",
+            "ORDER_STATUS",
+            "ORDSTRUC",
+            "SQLCODES"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [
+            {
+              "from": "ORDINV",
+              "to": "INVENTORY"
+            },
+            {
+              "from": "ORDINV",
+              "to": "ORDER_STATUS"
+            },
+            {
+              "from": "ORDINV",
+              "to": "SQLCODES"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "CUSTOMER"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "INVSTRUC"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "ORDSTRUC"
+            }
+          ],
+          "outgoing_to_other_waves": []
+        }
+      }
+    }
+  ],
+  "operational_groups": {
+    "source": "inferred_from_artifacts",
+    "groups": [
+      {
+        "group_id": "JCL::EXECUTE",
+        "group_type": "JCL_JOB",
+        "must_be_atomic": true,
+        "priority": 100,
+        "members": [
+          "EXECUTE",
+          "IKJEFT01",
+          "ORDINV",
+          "ORDVAL"
+        ]
+      }
+    ]
+  },
+  "program_context_links": {
+    "program_to_groups": {
+      "ORDINV": [
+        "JCL::EXECUTE"
+      ],
+      "ORDVAL": [
+        "JCL::EXECUTE"
+      ],
+      "ORDSTRUC": [],
+      "INVSTRUC": [],
+      "SQLCODES": [],
+      "EXECUTE": [
+        "JCL::EXECUTE"
+      ],
+      "INVENTORY": [],
+      "CUSTOMER": [],
+      "IKJEFT01": [
+        "JCL::EXECUTE"
+      ],
+      "ORDER_STATUS": []
+    },
+    "group_to_programs": {
+      "JCL::EXECUTE": {
+        "group_type": "JCL_JOB",
+        "members": [
+          "EXECUTE",
+          "IKJEFT01",
+          "ORDINV",
+          "ORDVAL"
+        ]
+      }
+    }
+  },
+  "strangler_fig_bridges": [],
+  "conversion_statuses": {
+    "ORDINV": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "ORDVAL": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "ORDSTRUC": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "INVSTRUC": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "SQLCODES": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "EXECUTE": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "INVENTORY": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "CUSTOMER": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "IKJEFT01": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    },
+    "ORDER_STATUS": {
+      "status": "NOT_STARTED",
+      "updated_at": "2026-04-13T12:23:35.206269Z",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-13T12:23:35.206269Z",
+          "action": "initial"
+        }
+      ]
+    }
+  },
+  "edit_history": [],
+  "dashboard_snapshot": {
+    "programs_converted_pct": 0,
+    "loc_converted_pct": 0,
+    "cost_to_date": 0,
+    "projected_total_cost": 0.0,
+    "projected_completion_date": null,
+    "current_wave": null,
+    "weekly_snapshots": []
+  }
+}

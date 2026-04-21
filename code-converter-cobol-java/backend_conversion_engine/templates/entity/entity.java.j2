@@ -1,0 +1,158 @@
+package {{ package }};
+
+{% if use_lombok %}
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+{% endif %}
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+{% if has_decimal_fields %}
+import java.math.BigDecimal;
+{% endif %}
+{% if has_relationships %}
+import java.util.List;
+import java.util.ArrayList;
+{% endif %}
+
+/**
+ * JPA Entity for {{ class_name }}
+ * Original COBOL: {{ mapped_from }}
+ * 
+ * Generated from COBOL copybook/record structure
+ */
+@Entity
+@Table(name = "{{ table_name }}")
+{% if use_lombok %}
+@Data
+@EqualsAndHashCode(of = "{{ primary_key.name if primary_key else 'id' }}")
+{% endif %}
+public class {{ class_name }} {
+    {% if primary_key %}
+    
+    /**
+     * Primary Key
+     * Original COBOL: {{ primary_key.mapped_from }} (PIC {{ primary_key.pic }})
+     */
+    @Id
+    {% if primary_key.type in ['Long', 'Integer'] %}
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    {% endif %}
+    @Column(name = "{{ primary_key.column_name }}"{% if primary_key.required %}, nullable = false{% endif %}{% if primary_key.column_length %}, length = {{ primary_key.column_length }}{% endif %})
+    private {{ primary_key.type }} {{ primary_key.name }};
+    {% endif %}
+    {% for field in fields %}
+    {% if not primary_key or field.name != primary_key.name %}
+    
+    /**
+     * Original COBOL: {{ field.mapped_from }} (PIC {{ field.pic }})
+     */
+    @Column(name = "{{ field.column_name }}"{% if field.required %}, nullable = false{% endif %}{% if field.column_length %}, length = {{ field.column_length }}{% endif %})
+    {% if field.required %}
+    @NotNull
+    {% endif %}
+    private {{ field.type }} {{ field.name }};
+    {% endif %}
+    {% endfor %}
+    {% if has_relationships %}
+    
+    // Relationships
+    {% for rel in relationships %}
+    
+    /**
+     * {{ rel.type }} relationship to {{ rel.target_entity }}
+     */
+    {{ rel.annotation }}(fetch = FetchType.{{ rel.fetch_type }})
+    {% if rel.join_column and rel.type in ['MANY_TO_ONE', 'ONE_TO_ONE'] %}
+    @JoinColumn(name = "{{ rel.join_column }}", referencedColumnName = "{{ rel.referenced_column }}")
+    {% elif rel.mapped_by %}
+    (mappedBy = "{{ rel.mapped_by }}")
+    {% endif %}
+    private {{ rel.field_type }} {{ rel.field_name }};
+    {% endfor %}
+    {% endif %}
+    {% if not use_lombok %}
+    
+    // Constructors
+    public {{ class_name }}() {
+        {% if has_relationships %}
+        // Initialize collections
+        {% for rel in relationships %}
+        {% if 'List<' in rel.field_type %}
+        this.{{ rel.field_name }} = new ArrayList<>();
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+    }
+    
+    // Getters and Setters
+    {% if primary_key %}
+    public {{ primary_key.type }} get{{ primary_key.name | capitalize }}() {
+        return {{ primary_key.name }};
+    }
+    
+    public void set{{ primary_key.name | capitalize }}({{ primary_key.type }} {{ primary_key.name }}) {
+        this.{{ primary_key.name }} = {{ primary_key.name }};
+    }
+    {% endif %}
+    {% for field in fields %}
+    {% if not primary_key or field.name != primary_key.name %}
+    
+    public {{ field.type }} get{{ field.name | capitalize }}() {
+        return {{ field.name }};
+    }
+    
+    public void set{{ field.name | capitalize }}({{ field.type }} {{ field.name }}) {
+        this.{{ field.name }} = {{ field.name }};
+    }
+    {% endif %}
+    {% endfor %}
+    {% if has_relationships %}
+    
+    // Relationship Getters and Setters
+    {% for rel in relationships %}
+    
+    public {{ rel.field_type }} get{{ rel.field_name | capitalize }}() {
+        return {{ rel.field_name }};
+    }
+    
+    public void set{{ rel.field_name | capitalize }}({{ rel.field_type }} {{ rel.field_name }}) {
+        this.{{ rel.field_name }} = {{ rel.field_name }};
+    }
+    {% endfor %}
+    {% endif %}
+    
+    // equals, hashCode, toString
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        {{ class_name }} that = ({{ class_name }}) o;
+        {% if primary_key %}
+        return {{ primary_key.name }} != null && {{ primary_key.name }}.equals(that.{{ primary_key.name }});
+        {% else %}
+        return false;
+        {% endif %}
+    }
+    
+    @Override
+    public int hashCode() {
+        {% if primary_key %}
+        return {{ primary_key.name }} != null ? {{ primary_key.name }}.hashCode() : 0;
+        {% else %}
+        return 0;
+        {% endif %}
+    }
+    
+    @Override
+    public String toString() {
+        return "{{ class_name }}{" +
+                {% if primary_key %}"{{ primary_key.name }}=" + {{ primary_key.name }} +{% endif %}
+                {% for field in fields %}
+                {% if not primary_key or field.name != primary_key.name %}
+                ", {{ field.name }}=" + {{ field.name }} +
+                {% endif %}
+                {% endfor %}
+                '}';
+    }
+    {% endif %}
+}

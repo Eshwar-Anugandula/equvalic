@@ -1,0 +1,70 @@
+====================================================================================================
+[2026-04-10 00:20:33,482] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-10 00:45:53,816] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-10 09:09:32,144] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-10 09:28:16,101] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-10 10:04:55,511] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-10 18:08:09,162] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-10 23:18:49,439] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+

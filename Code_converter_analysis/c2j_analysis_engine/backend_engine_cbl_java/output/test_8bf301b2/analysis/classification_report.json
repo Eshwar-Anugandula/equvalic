@@ -1,0 +1,48 @@
+{
+  "total_programs": 1,
+  "total_jcl_files": 0,
+  "classification_summary": {
+    "execution_environment": {
+      "CICS": 1
+    },
+    "data_access": {
+      "VSAM": 1
+    },
+    "functional_role": {
+      "Main Programs": 1
+    },
+    "programming_model": {
+      "Structured COBOL": 1
+    },
+    "hybrid": {
+      "CICS-VSAM": 1
+    }
+  },
+  "programs_by_type": {
+    "CICS-VSAM": [
+      "INVCICS"
+    ]
+  },
+  "programs_by_environment": {
+    "CICS": [
+      "INVCICS"
+    ]
+  },
+  "programs_by_data_access": {
+    "VSAM": [
+      "INVCICS"
+    ]
+  },
+  "programs_by_role": {
+    "Main Programs": [
+      "INVCICS"
+    ]
+  },
+  "control_flow_patterns": {
+    "batch_loops_by_program": {},
+    "artifact_type_by_program": {},
+    "batch_jobs": []
+  },
+  "classified_programs": 1,
+  "unclassified_programs": 0
+}

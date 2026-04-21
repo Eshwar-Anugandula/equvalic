@@ -1,0 +1,232 @@
+package {{ package }};
+
+import org.springframework.stereotype.Service;
+import {{ exception_package }}.CicsQueueException;
+{% if has_ts_queues %}
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+{% endif %}
+{% if has_td_queues %}
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicLong;
+{% endif %}
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * CICS Queue Service: provides in-memory TS and TD queue operations.
+ * Generated from cics_queue_service.java.j2 template.
+ */
+@Service
+public class CicsQueueService {
+
+    /** Queue names used by this program */
+{% for name in queue_names %}
+    public static final String QUEUE_{{ name }} = "{{ name }}";
+{% endfor %}
+
+{% if has_ts_queues %}
+    /** TS queue storage: queue name -> synchronized list of byte[] items */
+    private final ConcurrentHashMap<String, List<byte[]>> tsQueues = new ConcurrentHashMap<>();
+
+    /** TS queue read cursors: queue name -> current read position (1-based) */
+    private final ConcurrentHashMap<String, AtomicInteger> tsReadPositions = new ConcurrentHashMap<>();
+
+{% endif %}
+{% if has_td_queues %}
+    /** TD queue storage: queue name -> FIFO queue of byte[] records */
+    private final ConcurrentHashMap<String, ConcurrentLinkedQueue<byte[]>> tdQueues = new ConcurrentHashMap<>();
+
+    /** TD queue byte counters: queue name -> total bytes stored */
+    private final ConcurrentHashMap<String, AtomicLong> tdByteCounts = new ConcurrentHashMap<>();
+
+{% endif %}
+    /** Maximum bytes per queue (0 = no limit) */
+    private final int maxBytesPerQueue = {{ max_bytes_per_queue }};
+
+{% if has_ts_queues %}
+    /**
+     * Write a byte[] item to a TS queue. Appends to the end and returns the 1-based item number.
+     *
+     * @param queueName the queue name
+     * @param data the byte[] payload to store
+     * @return the assigned 1-based item number
+     * @throws CicsQueueException with NOSPACE if storage limit exceeded
+     */
+    public int writeTsQueue(String queueName, byte[] data) {
+        List<byte[]> list = tsQueues.computeIfAbsent(queueName,
+                k -> Collections.synchronizedList(new ArrayList<>()));
+        tsReadPositions.computeIfAbsent(queueName, k -> new AtomicInteger(1));
+        synchronized (list) {
+            if (maxBytesPerQueue > 0) {
+                int currentSize = 0;
+                for (byte[] item : list) {
+                    currentSize += item.length;
+                }
+                if (currentSize + data.length > maxBytesPerQueue) {
+                    throw new CicsQueueException("NOSPACE: storage limit exceeded for queue " + queueName, "NOSPACE");
+                }
+            }
+            list.add(data);
+            return list.size();
+        }
+    }
+
+    /**
+     * Rewrite an existing item in a TS queue at the specified 1-based item number.
+     *
+     * @param queueName the queue name
+     * @param itemNumber the 1-based item number to overwrite
+     * @param data the new byte[] payload
+     * @throws CicsQueueException with QIDERR if queue not found, ITEMERR if item out of range,
+     *         NOSPACE if storage limit exceeded
+     */
+    public void rewriteTsQueue(String queueName, int itemNumber, byte[] data) {
+        List<byte[]> list = tsQueues.get(queueName);
+        if (list == null) {
+            throw new CicsQueueException("QIDERR: queue not found: " + queueName, "QIDERR");
+        }
+        synchronized (list) {
+            if (itemNumber < 1 || itemNumber > list.size()) {
+                throw new CicsQueueException("ITEMERR: item number " + itemNumber + " out of range for queue " + queueName, "ITEMERR");
+            }
+            if (maxBytesPerQueue > 0) {
+                int currentSize = 0;
+                for (byte[] item : list) {
+                    currentSize += item.length;
+                }
+                int sizeWithoutOld = currentSize - list.get(itemNumber - 1).length;
+                if (sizeWithoutOld + data.length > maxBytesPerQueue) {
+                    throw new CicsQueueException("NOSPACE: storage limit exceeded for queue " + queueName, "NOSPACE");
+                }
+            }
+            list.set(itemNumber - 1, data);
+        }
+    }
+
+    /**
+     * Read an item from a TS queue by 1-based item number. Non-destructive.
+     *
+     * @param queueName the queue name
+     * @param itemNumber the 1-based item number to read
+     * @return the byte[] payload at the specified position
+     * @throws CicsQueueException with QIDERR if queue not found, ITEMERR if item out of range
+     */
+    public byte[] readTsQueue(String queueName, int itemNumber) {
+        List<byte[]> list = tsQueues.get(queueName);
+        if (list == null) {
+            throw new CicsQueueException("QIDERR: queue not found: " + queueName, "QIDERR");
+        }
+        synchronized (list) {
+            if (itemNumber < 1 || itemNumber > list.size()) {
+                throw new CicsQueueException("ITEMERR: item number " + itemNumber + " out of range for queue " + queueName, "ITEMERR");
+            }
+            return list.get(itemNumber - 1);
+        }
+    }
+
+    /**
+     * Read the next sequential item from a TS queue. Non-destructive.
+     * Cursor starts at item 1 and advances after each read.
+     *
+     * @param queueName the queue name
+     * @return the byte[] payload at the current cursor position
+     * @throws CicsQueueException with QIDERR if queue not found, ITEMERR if cursor past end
+     */
+    public byte[] readNextTsQueue(String queueName) {
+        List<byte[]> list = tsQueues.get(queueName);
+        if (list == null) {
+            throw new CicsQueueException("QIDERR: queue not found: " + queueName, "QIDERR");
+        }
+        AtomicInteger cursor = tsReadPositions.get(queueName);
+        synchronized (list) {
+            int pos = cursor.get();
+            if (pos < 1 || pos > list.size()) {
+                throw new CicsQueueException("ITEMERR: cursor position " + pos + " out of range for queue " + queueName, "ITEMERR");
+            }
+            byte[] data = list.get(pos - 1);
+            cursor.incrementAndGet();
+            return data;
+        }
+    }
+
+    /**
+     * Delete an entire TS queue and reset its read cursor.
+     *
+     * @param queueName the queue name
+     * @throws CicsQueueException with QIDERR if queue not found
+     */
+    public void deleteTsQueue(String queueName) {
+        List<byte[]> list = tsQueues.remove(queueName);
+        if (list == null) {
+            throw new CicsQueueException("QIDERR: queue not found: " + queueName, "QIDERR");
+        }
+        tsReadPositions.remove(queueName);
+    }
+
+{% endif %}
+{% if has_td_queues %}
+    /**
+     * Write a byte[] record to a TD queue. Appends to the tail.
+     *
+     * @param queueName the queue name
+     * @param data the byte[] payload to append
+     * @throws CicsQueueException with NOSPACE if storage limit exceeded
+     */
+    public void writeTdQueue(String queueName, byte[] data) {
+        ConcurrentLinkedQueue<byte[]> queue = tdQueues.computeIfAbsent(queueName,
+                k -> new ConcurrentLinkedQueue<>());
+        AtomicLong byteCount = tdByteCounts.computeIfAbsent(queueName, k -> new AtomicLong(0));
+        if (maxBytesPerQueue > 0) {
+            long currentSize = byteCount.get();
+            if (currentSize + data.length > maxBytesPerQueue) {
+                throw new CicsQueueException("NOSPACE: storage limit exceeded for queue " + queueName, "NOSPACE");
+            }
+        }
+        queue.offer(data);
+        byteCount.addAndGet(data.length);
+    }
+
+    /**
+     * Read and remove the next byte[] record from a TD queue. Destructive (polls from head).
+     *
+     * @param queueName the queue name
+     * @return the byte[] payload from the head of the queue
+     * @throws CicsQueueException with QIDERR if queue not found or empty
+     */
+    public byte[] readTdQueue(String queueName) {
+        ConcurrentLinkedQueue<byte[]> queue = tdQueues.get(queueName);
+        if (queue == null) {
+            throw new CicsQueueException("QIDERR: queue not found: " + queueName, "QIDERR");
+        }
+        byte[] data = queue.poll();
+        if (data == null) {
+            throw new CicsQueueException("QIDERR: queue is empty: " + queueName, "QIDERR");
+        }
+        AtomicLong byteCount = tdByteCounts.get(queueName);
+        if (byteCount != null) {
+            byteCount.addAndGet(-data.length);
+        }
+        return data;
+    }
+
+    /**
+     * Delete an entire TD queue, purging all records.
+     *
+     * @param queueName the queue name
+     * @throws CicsQueueException with QIDERR if queue not found
+     */
+    public void deleteTdQueue(String queueName) {
+        ConcurrentLinkedQueue<byte[]> queue = tdQueues.remove(queueName);
+        if (queue == null) {
+            throw new CicsQueueException("QIDERR: queue not found: " + queueName, "QIDERR");
+        }
+        AtomicLong byteCount = tdByteCounts.remove(queueName);
+        if (byteCount != null) {
+            byteCount.set(0);
+        }
+    }
+
+{% endif %}
+}

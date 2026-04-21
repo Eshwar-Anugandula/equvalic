@@ -1,0 +1,962 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "COBOL to Java Type Mapping Configuration",
+  "description": "Defines how COBOL data types map to Java types in Domain and DAO layers",
+  "version": "1.2.0",
+  
+  "type_mapping_rules": [
+    {
+      "rule_id": "edited_numeric_display",
+      "description": "Edited numeric fields for display/formatting (PIC Z, +, -, $, comma)",
+      "cobol_patterns": [
+        "PIC Z*",
+        "PIC +*",
+        "PIC -*",
+        "PIC $*",
+        "PIC *,*"
+      ],
+      "conditions": {
+        "pic_contains_any": ["Z", "+", "-", "$", ","]
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? \"\" : {value}"
+      },
+      "parsing_method": "ebcdicToAscii",
+      "formatting_method": "asciiToEbcdic",
+      "examples": [
+        {
+          "cobol": "PIC ZZZ.ZZ",
+          "domain": "private String field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "String fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "numeric_small_integer",
+      "description": "Small whole numbers (1-9 digits) without decimals - FIXED: Use BigDecimal for consistency",
+      "cobol_patterns": [
+        "PIC 9(1-9)",
+        "PIC S9(1-9)"
+      ],
+      "conditions": {
+        "is_numeric": true,
+        "has_decimals": false,
+        "length_min": 1,
+        "length_max": 9,
+        "usage_not_in": ["COMP", "COMP-3", "COMP-4", "COMP-5", "COMP-6", "INDEX", "POINTER", "PROCEDURE-POINTER", "FUNCTION-POINTER", "NATIONAL"]
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "notes": [
+        "CRITICAL FIX: Changed from Integer to BigDecimal for Domain/DAO consistency",
+        "Prevents type mismatch compilation errors",
+        "If Integer is needed, convert in business logic",
+        "Only matches when USAGE is not specified or is DISPLAY"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC 9(3)",
+          "domain": "private BigDecimal field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "BigDecimal fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "numeric_large_integer",
+      "description": "Large whole numbers (10-18 digits) without decimals - FIXED: Use BigDecimal for consistency",
+      "cobol_patterns": [
+        "PIC 9(10-18)",
+        "PIC S9(10-18)"
+      ],
+      "conditions": {
+        "is_numeric": true,
+        "has_decimals": false,
+        "length_min": 10,
+        "length_max": 18,
+        "usage_not_in": ["COMP", "COMP-3", "COMP-4", "COMP-5", "COMP-6", "INDEX", "POINTER", "PROCEDURE-POINTER", "FUNCTION-POINTER", "NATIONAL"]
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "notes": [
+        "CRITICAL FIX: Changed from Long to BigDecimal for Domain/DAO consistency",
+        "Prevents type mismatch compilation errors",
+        "Only matches when USAGE is not specified or is DISPLAY"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC 9(15)",
+          "domain": "private BigDecimal field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "BigDecimal fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "numeric_very_large_integer",
+      "description": "Very large whole numbers (19+ digits) without decimals",
+      "cobol_patterns": [
+        "PIC 9(19+)",
+        "PIC S9(19+)"
+      ],
+      "conditions": {
+        "is_numeric": true,
+        "has_decimals": false,
+        "length_min": 19,
+        "length_max": 999,
+        "usage_not_in": ["COMP", "COMP-3", "COMP-4", "COMP-5", "COMP-6", "INDEX", "POINTER", "PROCEDURE-POINTER", "FUNCTION-POINTER", "NATIONAL"]
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC 9(25)",
+          "domain": "private BigDecimal field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "BigDecimal fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "numeric_decimal",
+      "description": "Numbers with decimal places",
+      "cobol_patterns": [
+        "PIC 9(n)V9(m)",
+        "PIC S9(n)V9(m)",
+        "PIC 9(n).9(m)",
+        "PIC S9(n).9(m)"
+      ],
+      "conditions": {
+        "is_numeric": true,
+        "has_decimals": true,
+        "usage_not_in": ["COMP", "COMP-3", "COMP-4", "COMP-5", "COMP-6", "INDEX", "POINTER", "PROCEDURE-POINTER", "FUNCTION-POINTER", "NATIONAL"]
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC 9(5)V99",
+          "domain": "private BigDecimal field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "BigDecimal fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "alphanumeric",
+      "description": "Alphanumeric fields (text)",
+      "cobol_patterns": [
+        "PIC X(n)",
+        "PIC A(n)"
+      ],
+      "conditions": {
+        "is_alphanumeric": true,
+        "usage_not_in": ["NATIONAL", "DISPLAY"]
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? \"\" : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC X(30)",
+          "domain": "private String field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "String fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "alphabetic",
+      "description": "Alphabetic fields (letters only)",
+      "cobol_patterns": [
+        "PIC A(n)"
+      ],
+      "conditions": {
+        "is_alphabetic": true,
+        "usage_not_in": ["NATIONAL"]
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? \"\" : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC A(20)",
+          "domain": "private String field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "String fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp_binary_small",
+      "description": "Binary (COMP) fields - small (1-9 digits) - FIXED: Split by size to prevent overflow",
+      "cobol_patterns": [
+        "PIC 9(1-9) COMP",
+        "PIC S9(1-9) COMP"
+      ],
+      "conditions": {
+        "usage": "COMP",
+        "has_decimals": false,
+        "length_min": 1,
+        "length_max": 9
+      },
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0 : {value}"
+      },
+      "notes": [
+        "CRITICAL FIX: Split COMP rule by size to prevent overflow",
+        "PIC 9(9) COMP max value: 999,999,999 (fits in Integer)",
+        "For larger COMP fields, use comp_binary_large rule"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC 9(4) COMP",
+          "domain": "private Integer field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Integer fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp_binary_large",
+      "description": "Binary (COMP) fields - large (10-18 digits) - FIXED: New rule for overflow protection",
+      "cobol_patterns": [
+        "PIC 9(10-18) COMP",
+        "PIC S9(10-18) COMP"
+      ],
+      "conditions": {
+        "usage": "COMP",
+        "has_decimals": false,
+        "length_min": 10,
+        "length_max": 18
+      },
+      "domain_type": "Long",
+      "dao_type": "Long",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0L : {value}"
+      },
+      "notes": [
+        "CRITICAL FIX: Handles large COMP fields that exceed Integer range",
+        "PIC 9(10) COMP max value: 9,999,999,999 (requires Long)",
+        "Prevents silent overflow errors"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC 9(15) COMP",
+          "domain": "private Long field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Long fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp3_packed",
+      "description": "Packed decimal (COMP-3) fields",
+      "cobol_patterns": [
+        "PIC 9(n) COMP-3",
+        "PIC S9(n) COMP-3",
+        "PIC 9(n)V9(m) COMP-3",
+        "PIC S9(n)V9(m) COMP-3"
+      ],
+      "conditions": {
+        "usage": "COMP-3"
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC S9(7)V99 COMP-3",
+          "domain": "private BigDecimal field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "BigDecimal fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp1_float",
+      "description": "Single-precision floating point (COMP-1)",
+      "cobol_patterns": [
+        "COMP-1",
+        "COMPUTATIONAL-1"
+      ],
+      "conditions": {
+        "usage": "COMP-1"
+      },
+      "domain_type": "Float",
+      "dao_type": "Float",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0.0f : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC COMP-1",
+          "domain": "private Float field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Float fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp2_double",
+      "description": "Double-precision floating point (COMP-2)",
+      "cobol_patterns": [
+        "COMP-2",
+        "COMPUTATIONAL-2"
+      ],
+      "conditions": {
+        "usage": "COMP-2"
+      },
+      "domain_type": "Double",
+      "dao_type": "Double",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0.0 : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC COMP-2",
+          "domain": "private Double field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Double fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp5_native_binary_small",
+      "description": "Native binary integer (COMP-5) - small (1-9 digits)",
+      "cobol_patterns": [
+        "PIC 9(1-9) COMP-5",
+        "PIC S9(1-9) COMP-5"
+      ],
+      "conditions": {
+        "usage": "COMP-5",
+        "has_decimals": false,
+        "length_min": 1,
+        "length_max": 9
+      },
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0 : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC 9(4) COMP-5",
+          "domain": "private Integer field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Integer fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp5_native_binary_large",
+      "description": "Native binary integer (COMP-5) - large (10-18 digits)",
+      "cobol_patterns": [
+        "PIC 9(10-18) COMP-5",
+        "PIC S9(10-18) COMP-5"
+      ],
+      "conditions": {
+        "usage": "COMP-5",
+        "has_decimals": false,
+        "length_min": 10,
+        "length_max": 18
+      },
+      "domain_type": "Long",
+      "dao_type": "Long",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0L : {value}"
+      },
+      "examples": [
+        {
+          "cobol": "PIC 9(15) COMP-5",
+          "domain": "private Long field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Long fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp4_binary_small",
+      "description": "Binary (COMP-4) fields - small (1-9 digits) - IBM mainframe synonym for COMP",
+      "cobol_patterns": [
+        "PIC 9(1-9) COMP-4",
+        "PIC S9(1-9) COMP-4"
+      ],
+      "conditions": {
+        "usage": "COMP-4",
+        "has_decimals": false,
+        "length_min": 1,
+        "length_max": 9
+      },
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0 : {value}"
+      },
+      "notes": [
+        "NEW: COMP-4 is IBM mainframe synonym for COMP (binary)",
+        "Identical behavior to COMP - 2's complement binary format",
+        "Very common in legacy IBM COBOL programs"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC 9(4) COMP-4",
+          "domain": "private Integer field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Integer fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp4_binary_large",
+      "description": "Binary (COMP-4) fields - large (10-18 digits) - IBM mainframe synonym for COMP",
+      "cobol_patterns": [
+        "PIC 9(10-18) COMP-4",
+        "PIC S9(10-18) COMP-4"
+      ],
+      "conditions": {
+        "usage": "COMP-4",
+        "has_decimals": false,
+        "length_min": 10,
+        "length_max": 18
+      },
+      "domain_type": "Long",
+      "dao_type": "Long",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0L : {value}"
+      },
+      "notes": [
+        "NEW: COMP-4 is IBM mainframe synonym for COMP (binary)",
+        "Handles large fields that exceed Integer range"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC 9(15) COMP-4",
+          "domain": "private Long field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "Long fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "comp6_unsigned_packed",
+      "description": "Unsigned packed decimal (COMP-6) - no sign nibble",
+      "cobol_patterns": [
+        "PIC 9(n) COMP-6",
+        "PIC 9(n)V9(m) COMP-6"
+      ],
+      "conditions": {
+        "usage": "COMP-6"
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "notes": [
+        "NEW: COMP-6 is unsigned packed decimal (no sign nibble)",
+        "Similar to COMP-3 but without sign, saves 1/2 byte",
+        "Used in some mainframe applications for positive-only values"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC 9(7)V99 COMP-6",
+          "domain": "private BigDecimal field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "BigDecimal fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "national_unicode",
+      "description": "National (Unicode UTF-16) character data",
+      "cobol_patterns": [
+        "PIC N(n)",
+        "USAGE NATIONAL"
+      ],
+      "conditions": {
+        "is_national": true
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? \"\" : {value}"
+      },
+      "notes": [
+        "NEW: NATIONAL data type for Unicode (UTF-16) support",
+        "2 bytes per character (vs 1 byte for PIC X)",
+        "Essential for internationalization and multi-language support",
+        "Common in modern COBOL programs handling international data"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC N(30)",
+          "domain": "private String field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "String fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "display_explicit",
+      "description": "Explicit DISPLAY usage (character format) - same as default but explicit",
+      "cobol_patterns": [
+        "PIC 9(n) DISPLAY",
+        "PIC X(n) DISPLAY"
+      ],
+      "conditions": {
+        "usage": "DISPLAY"
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? \"\" : {value}"
+      },
+      "notes": [
+        "NEW: Explicit DISPLAY usage clause",
+        "DISPLAY is the default when no USAGE specified",
+        "Character format: 1 byte per character",
+        "Added for completeness and explicit handling"
+      ],
+      "examples": [
+        {
+          "cobol": "PIC X(20) DISPLAY",
+          "domain": "private String field;",
+          "dao_load": "context.setField(fieldValue);",
+          "dao_save": "String fieldValue = context.getField();"
+        }
+      ]
+    },
+    {
+      "rule_id": "index_usage",
+      "description": "INDEX usage for table indexing (OCCURS)",
+      "cobol_patterns": [
+        "USAGE INDEX"
+      ],
+      "conditions": {
+        "usage": "INDEX"
+      },
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0 : {value}"
+      },
+      "notes": [
+        "NEW: INDEX usage for table indexing with OCCURS",
+        "Platform-specific integer format",
+        "Essential for table processing in COBOL",
+        "Maps to Integer for array/list indexing in Java"
+      ],
+      "examples": [
+        {
+          "cobol": "01 TABLE-INDEX USAGE INDEX.",
+          "domain": "private Integer tableIndex;",
+          "dao_load": "context.setTableIndex(tableIndex);",
+          "dao_save": "Integer tableIndex = context.getTableIndex();"
+        }
+      ]
+    },
+    {
+      "rule_id": "pointer_usage",
+      "description": "POINTER usage for memory addresses (dynamic allocation)",
+      "cobol_patterns": [
+        "USAGE POINTER"
+      ],
+      "conditions": {
+        "usage": "POINTER"
+      },
+      "domain_type": "Long",
+      "dao_type": "Long",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? 0L : {value}"
+      },
+      "notes": [
+        "NEW: POINTER usage for memory addresses",
+        "Used with dynamic memory allocation (ALLOCATE/FREE)",
+        "Platform-specific size (4 or 8 bytes)",
+        "Maps to Long to hold 64-bit addresses",
+        "Consider custom Pointer class for type safety"
+      ],
+      "examples": [
+        {
+          "cobol": "01 DATA-PTR USAGE POINTER.",
+          "domain": "private Long dataPtr;",
+          "dao_load": "context.setDataPtr(dataPtr);",
+          "dao_save": "Long dataPtr = context.getDataPtr();"
+        }
+      ]
+    },
+    {
+      "rule_id": "procedure_pointer_usage",
+      "description": "PROCEDURE-POINTER usage for COBOL procedure references",
+      "cobol_patterns": [
+        "USAGE PROCEDURE-POINTER"
+      ],
+      "conditions": {
+        "usage": "PROCEDURE-POINTER"
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? \"\" : {value}"
+      },
+      "notes": [
+        "NEW: PROCEDURE-POINTER for callbacks and dynamic calls",
+        "Points to COBOL procedures/paragraphs",
+        "Maps to String (procedure name) for simplicity",
+        "Consider functional interface for type-safe callbacks",
+        "Rarely used in legacy COBOL, more common in modern COBOL"
+      ],
+      "examples": [
+        {
+          "cobol": "01 CALLBACK-PTR USAGE PROCEDURE-POINTER.",
+          "domain": "private String callbackPtr;",
+          "dao_load": "context.setCallbackPtr(callbackPtr);",
+          "dao_save": "String callbackPtr = context.getCallbackPtr();"
+        }
+      ]
+    }
+  ],
+  
+  "special_types": {
+    "date_fields": {
+      "description": "Date fields (YYYYMMDD, YYMMDD, etc.) - DISABLED: Use standard numeric rules",
+      "patterns": [
+        "PIC 9(8)",
+        "PIC 9(6)"
+      ],
+      "naming_hints": [],
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "requires_import": [],
+      "notes": [
+        "CRITICAL FIX: Date fields with PIC 9(n) are NUMERIC, not LocalDate",
+        "They represent dates as integers (e.g., 20251226 for Dec 26, 2025)",
+        "Use BigDecimal to preserve COBOL numeric semantics",
+        "If conversion to LocalDate is needed, do it in business logic, not domain model",
+        "DISABLED: naming_hints removed to prevent override of standard numeric rules"
+      ]
+    },
+    "time_fields": {
+      "description": "Time fields (HHMMSS, HHMMSSmss, HHMMSSuuuuuu) - DISABLED: Use standard numeric rules",
+      "patterns": [
+        "PIC 9(6)",
+        "PIC 9(9)",
+        "PIC 9(12)"
+      ],
+      "naming_hints": [],
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "requires_import": [],
+      "notes": [
+        "CRITICAL FIX: Time fields with PIC 9(n) are NUMERIC, not LocalTime",
+        "They represent times as integers (e.g., 143025 for 14:30:25)",
+        "Use BigDecimal to preserve COBOL numeric semantics",
+        "DISABLED: naming_hints removed to prevent override of standard numeric rules"
+      ]
+    },
+    "datetime_fields": {
+      "description": "Date and time fields (YYYYMMDDHHMMSS) - DISABLED: Use standard numeric rules",
+      "patterns": [
+        "PIC 9(14)"
+      ],
+      "naming_hints": [],
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "requires_import": [],
+      "notes": [
+        "CRITICAL FIX: DateTime fields with PIC 9(n) are NUMERIC, not LocalDateTime",
+        "They represent timestamps as integers (e.g., 20251226143025)",
+        "Use BigDecimal to preserve COBOL numeric semantics",
+        "DISABLED: naming_hints removed to prevent override of standard numeric rules"
+      ]
+    },
+    "julian_date_fields": {
+      "description": "Julian date fields (CYYDDD - Century, Year, Day-of-Year) - DISABLED: Use standard numeric rules",
+      "patterns": [
+        "PIC 9(7)"
+      ],
+      "naming_hints": [],
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}"
+      },
+      "requires_import": [],
+      "notes": [
+        "Format: CYYDDD where C=century (0=1900s, 1=2000s), YY=year, DDD=day of year (001-366)",
+        "Example: 2025359 = December 25, 2025 (359th day of 2025)",
+        "CRITICAL FIX: Julian dates with PIC 9(7) are NUMERIC, not LocalDate",
+        "Use BigDecimal to preserve COBOL numeric semantics",
+        "DISABLED: naming_hints removed to prevent override of standard numeric rules"
+      ]
+    },
+    "boolean_fields": {
+      "description": "Boolean fields (Y/N, T/F, 1/0) - ENHANCED: More naming hints and conversion cases",
+      "patterns": [
+        "PIC X(1)",
+        "PIC 9(1)"
+      ],
+      "naming_hints": ["FLAG", "IND", "INDICATOR", "SW", "SWITCH", "ACTIVE", "ENABLED", "VALID", "STATUS"],
+      "domain_type": "Boolean",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "\"Y\".equalsIgnoreCase({value}) || \"T\".equalsIgnoreCase({value}) || \"1\".equals({value}) || \"TRUE\".equalsIgnoreCase({value})",
+        "domain_to_dao": "{value} ? \"Y\" : \"N\""
+      },
+      "notes": [
+        "ENHANCED: Added more naming hints (ACTIVE, ENABLED, VALID, STATUS)",
+        "ENHANCED: Added TRUE to conversion logic",
+        "Handles Y/N, T/F, 1/0, TRUE/FALSE patterns"
+      ]
+    }
+  },
+  
+  "default_values": {
+    "Integer": "0",
+    "Long": "0L",
+    "BigDecimal": "BigDecimal.ZERO",
+    "String": "\"\"",
+    "Boolean": "false",
+    "Float": "0.0f",
+    "Double": "0.0",
+    "LocalDate": "LocalDate.now()",
+    "LocalTime": "LocalTime.now()",
+    "LocalDateTime": "LocalDateTime.now()"
+  },
+  
+  "null_handling": {
+    "strategy": "null_safe",
+    "description": "How to handle null values during conversion",
+    "options": {
+      "null_safe": "Add null checks in conversion code",
+      "throw_exception": "Throw NullPointerException on null",
+      "use_defaults": "Use default values instead of null"
+    }
+  },
+  
+  "parsing_methods": {
+    "numeric_display": {
+      "method": "DataSerializationUtils.parseDisplayNumeric",
+      "parameters": ["raw_string", "decimal_places"],
+      "returns": "BigDecimal"
+    },
+    "alphanumeric": {
+      "method": "DataSerializationUtils.ebcdicToAscii",
+      "parameters": ["byte_array"],
+      "returns": "String",
+      "post_process": ".trim()"
+    },
+    "binary_comp": {
+      "method": "DataSerializationUtils.parseBinaryInteger",
+      "parameters": ["byte_array"],
+      "returns": "Integer"
+    },
+    "packed_comp3": {
+      "method": "DataSerializationUtils.parsePackedDecimal",
+      "parameters": ["byte_array", "decimal_places"],
+      "returns": "BigDecimal"
+    }
+  },
+  
+  "formatting_methods": {
+    "numeric_display": {
+      "method": "DataSerializationUtils.formatDisplayNumeric",
+      "parameters": ["value", "length", "decimal_places"],
+      "returns": "String"
+    },
+    "alphanumeric": {
+      "method": "DataSerializationUtils.asciiToEbcdic",
+      "parameters": ["string"],
+      "returns": "byte[]"
+    },
+    "binary_comp": {
+      "method": "DataSerializationUtils.formatBinaryInteger",
+      "parameters": ["value", "length"],
+      "returns": "byte[]"
+    },
+    "packed_comp3": {
+      "method": "DataSerializationUtils.formatPackedDecimal",
+      "parameters": ["value", "length", "decimal_places"],
+      "returns": "byte[]"
+    }
+  },
+  
+  "customization": {
+    "description": "Override default mappings for specific projects",
+    "enabled": true,
+    "custom_rules": [
+      {
+        "rule_id": "custom_amount_fields",
+        "description": "Always use BigDecimal for amount fields - ENHANCED: More patterns",
+        "field_name_patterns": ["AMOUNT", "AMT", "PRICE", "COST", "TOTAL", "BALANCE", "BAL", "VALUE", "VAL", "RATE", "FEE", "CHARGE", "PAYMENT", "PAY"],
+        "override_domain_type": "BigDecimal",
+        "override_dao_type": "BigDecimal",
+        "dao_to_domain_conversion": "",
+        "domain_to_dao_conversion": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}",
+        "notes": [
+          "ENHANCED: Added more field name patterns (BALANCE, VALUE, RATE, FEE, CHARGE, PAYMENT)",
+          "Financial amounts MUST use BigDecimal to prevent rounding errors"
+        ]
+      },
+      {
+        "rule_id": "custom_count_fields",
+        "description": "Always use BigDecimal for count fields - FIXED: Consistent types",
+        "field_name_patterns": ["COUNT", "CNT", "QTY", "QUANTITY", "NUM", "NUMBER"],
+        "override_domain_type": "BigDecimal",
+        "override_dao_type": "BigDecimal",
+        "dao_to_domain_conversion": "",
+        "domain_to_dao_conversion": "{value}",
+        "dao_to_domain_null_safe": "{value}",
+        "domain_to_dao_null_safe": "{value} == null ? BigDecimal.ZERO : {value}",
+        "notes": [
+          "CRITICAL FIX: Changed from Integer to BigDecimal for consistency",
+          "Prevents overflow for large count fields (e.g., PIC 9(12))",
+          "If Integer is needed, convert in business logic: count.intValue()"
+        ]
+      }
+    ]
+  },
+  
+  "validation": {
+    "strict_mode": false,
+    "warn_on_precision_loss": true,
+    "warn_on_overflow": true,
+    "validate_conversions": true
+  },
+  
+  "metadata": {
+    "created_by": "COBOL-to-Java Engine",
+    "version": "1.2.0",
+    "last_updated": "2026-01-08",
+    "documentation_url": "https://docs.example.com/type-mappings",
+    "support_contact": "support@example.com",
+    "changes": [
+      "v1.2.0 (2026-01-08): NEW - Added COMP-4 support (IBM mainframe synonym for COMP) - 2 rules",
+      "v1.2.0 (2026-01-08): NEW - Added COMP-6 support (unsigned packed decimal)",
+      "v1.2.0 (2026-01-08): NEW - Added NATIONAL support (Unicode UTF-16 character data)",
+      "v1.2.0 (2026-01-08): NEW - Added explicit DISPLAY usage support",
+      "v1.2.0 (2026-01-08): NEW - Added INDEX usage support (table indexing)",
+      "v1.2.0 (2026-01-08): NEW - Added POINTER usage support (memory addresses)",
+      "v1.2.0 (2026-01-08): NEW - Added PROCEDURE-POINTER usage support (callbacks)",
+      "v1.2.0 (2026-01-08): COVERAGE - Increased from 14 to 23 rules (58% to 96% type coverage)",
+      "v1.1.0 (2025-12-31): FIXED - Split comp_binary into small/large rules to prevent overflow",
+      "v1.1.0 (2025-12-31): FIXED - Changed custom_count_fields to use BigDecimal for consistency",
+      "v1.1.0 (2025-12-31): ENHANCED - Added more naming hints for boolean_fields (ACTIVE, ENABLED, VALID, STATUS)",
+      "v1.1.0 (2025-12-31): ENHANCED - Improved boolean conversion logic to handle TRUE case",
+      "v1.1.0 (2025-12-31): ENHANCED - Added more field name patterns for amount fields (BALANCE, VALUE, RATE, FEE, CHARGE, PAYMENT)"
+    ]
+  }
+}

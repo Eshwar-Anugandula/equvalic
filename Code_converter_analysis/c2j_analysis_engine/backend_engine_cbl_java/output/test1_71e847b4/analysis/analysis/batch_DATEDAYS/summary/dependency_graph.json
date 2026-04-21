@@ -1,0 +1,141 @@
+{
+  "programs": [
+    "DATEDAYS"
+  ],
+  "calls": {
+    "DATEDAYS": [
+      "DATECALC"
+    ]
+  },
+  "files": {
+    "DATEDAYS": []
+  },
+  "call_frequency": {
+    "DATEDAYS": {
+      "DATECALC": 1
+    }
+  },
+  "file_access_patterns": {
+    "DATEDAYS": {}
+  },
+  "copybook_dependencies": {
+    "DATEDAYS": []
+  },
+  "data_item_dependencies": {
+    "DATEDAYS": {
+      "DATECALC": [
+        "INPUT-DATE",
+        "CURRENT-DATE-DATA",
+        "DAYS-DIFFERENCE"
+      ]
+    }
+  },
+  "paragraph_dependencies": {
+    "DATEDAYS": {
+      "MAIN-LOGIC": []
+    }
+  },
+  "granular_calls": {
+    "DATEDAYS": {
+      "MAIN-LOGIC": [
+        "DATECALC"
+      ]
+    }
+  },
+  "orphaned_paragraphs": {
+    "DATEDAYS": []
+  },
+  "orphaned_variables": {
+    "DATEDAYS": [
+      "CURR-DAY",
+      "CURR-MONTH",
+      "CURR-YEAR",
+      "INPUT-DAY",
+      "INPUT-MONTH",
+      "INPUT-YEAR",
+      "WORK-FIELDS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "DATEDAYS": {
+      "MAIN-LOGIC": [
+        "CURRENT-DATE-DATA",
+        "DAYS-DIFFERENCE",
+        "DISPLAY-DAYS",
+        "INPUT-DATE"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "DATEDAYS": []
+  },
+  "data_dependencies": {
+    "DATEDAYS": {
+      "INPUT-DATE": {
+        "fields": [
+          "INPUT-YEAR",
+          "INPUT-MONTH",
+          "INPUT-DAY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "CURRENT-DATE-DATA": {
+        "fields": [
+          "CURR-YEAR",
+          "CURR-MONTH",
+          "CURR-DAY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WORK-FIELDS": {
+        "fields": [
+          "DAYS-DIFFERENCE",
+          "DISPLAY-DAYS"
+        ],
+        "used_in_paragraphs": []
+      }
+    }
+  },
+  "control_flow_dependencies": {
+    "DATEDAYS": {
+      "entry_point": "MAIN-LOGIC",
+      "paragraphs": {
+        "MAIN-LOGIC": {
+          "calls": [],
+          "statement_count": 11
+        }
+      }
+    }
+  },
+  "variable_usage": {
+    "DATEDAYS": {
+      "DAYS-DIFFERENCE": [
+        "MAIN-LOGIC"
+      ]
+    }
+  },
+  "summary_insights": {
+    "DATEDAYS": {
+      "called_programs": [
+        "DATECALC"
+      ],
+      "file_dependencies": [],
+      "external_dependencies": [],
+      "io_operations": [
+        "DISPLAY (8x)",
+        "ACCEPT (2x)"
+      ],
+      "flow_description": "Program execution starts at MAIN-LOGIC.",
+      "key_business_logic": [
+        "Conditional/business rule processing (3 branches)",
+        "Subprogram delegation (1 CALL statements)"
+      ]
+    }
+  },
+  "metadata": {
+    "enhanced": true,
+    "enhanced_at": "2026-04-10 18:09:52",
+    "enhancement_source": "IR_and_Summary"
+  }
+}

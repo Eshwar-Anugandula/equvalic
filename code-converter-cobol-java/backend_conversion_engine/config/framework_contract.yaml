@@ -1,0 +1,15 @@
+# Framework ctx methods always available regardless of program data model.
+# Edits to this file take effect on the next program generation — no redeployment required.
+# See Requirements R1.5, NFR-5 in the Symbol Resolution Checker spec.
+
+framework_ctx_methods:
+  - getSqlCode
+  - setSqlCode
+  - getCurrentDate
+  - setCurrentDate
+  - getCurrentTime
+  - setCurrentTime
+  - getSqlerrmc
+  - setSqlerrmc
+  - getReturnCode
+  - setReturnCode

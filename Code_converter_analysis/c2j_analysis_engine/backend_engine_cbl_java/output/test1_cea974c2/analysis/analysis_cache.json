@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "files": {
+    "DATEDAYS": {
+      "hash": "64065c7dd201d501d095f554ae4456402924b1f0181393e17796cc5656aee86b",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_cea974c2\\analysis\\analysis\\batch_DATEDAYS\\ir\\IR.json",
+      "ast_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_cea974c2\\analysis\\analysis\\batch_DATEDAYS\\ast\\DATEDAYS_ast.json"
+    },
+    "DATECALC": {
+      "hash": "f660d0ca3fd0afd1b27c8465a69a0a0edc913f3e7500a94016dac7178e2da697",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_cea974c2\\analysis\\analysis\\batch_DATECALC\\ir\\IR.json",
+      "ast_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_cea974c2\\analysis\\analysis\\batch_DATECALC\\ast\\DATECALC_ast.json"
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "artifact_type": "REST_SERVICE",
+  "base_package": "com.company.bankcics",
+  "packages": {
+    "domain": "com.company.bankcics.domain",
+    "batch": "com.company.bankcics.batch",
+    "config": "com.company.bankcics.config",
+    "service": "com.company.bankcics.service",
+    "controller": "com.company.bankcics.controller"
+  },
+  "entities": [
+    {
+      "name": "BankcicsCustomerRecord",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "CUST-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "CUST-ID"
+        },
+        {
+          "name": "CUST-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "CUST-NAME"
+        },
+        {
+          "name": "CUST-ADDRESS",
+          "type": "STRING",
+          "mapped_from_ir_field": "CUST-ADDRESS"
+        },
+        {
+          "name": "CUST-PHONE",
+          "type": "STRING",
+          "mapped_from_ir_field": "CUST-PHONE"
+        },
+        {
+          "name": "CUST-BALANCE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "CUST-BALANCE"
+        },
+        {
+          "name": "CUST-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "CUST-STATUS"
+        },
+        {
+          "name": "CUST-LAST-UPDATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "CUST-LAST-UPDATE"
+        }
+      ],
+      "mapped_from_record": "CUSTOMER-RECORD"
+    },
+    {
+      "name": "BankcicsTransactionRecord",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "TRANS-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "TRANS-ID"
+        },
+        {
+          "name": "TRANS-CUST-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "TRANS-CUST-ID"
+        },
+        {
+          "name": "TRANS-TYPE",
+          "type": "STRING",
+          "mapped_from_ir_field": "TRANS-TYPE"
+        },
+        {
+          "name": "TRANS-AMOUNT",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "TRANS-AMOUNT"
+        },
+        {
+          "name": "TRANS-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "TRANS-DATE"
+        },
+        {
+          "name": "TRANS-TIME",
+          "type": "STRING",
+          "mapped_from_ir_field": "TRANS-TIME"
+        }
+      ],
+      "mapped_from_record": "TRANSACTION-RECORD"
+    },
+    {
+      "name": "BankcicsCustomerMapData",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "MAP-CUST-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "MAP-CUST-ID"
+        },
+        {
+          "name": "MAP-CUST-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "MAP-CUST-NAME"
+        },
+        {
+          "name": "MAP-CUST-BALANCE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "MAP-CUST-BALANCE"
+        },
+        {
+          "name": "MAP-TRANS-AMOUNT",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "MAP-TRANS-AMOUNT"
+        },
+        {
+          "name": "MAP-MESSAGE",
+          "type": "STRING",
+          "mapped_from_ir_field": "MAP-MESSAGE"
+        }
+      ],
+      "mapped_from_record": "CUSTOMER-MAP-DATA"
+    },
+    {
+      "name": "BankcicsWsCommarea",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "COMM-CUST-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "COMM-CUST-ID"
+        },
+        {
+          "name": "COMM-TRANS-TYPE",
+          "type": "STRING",
+          "mapped_from_ir_field": "COMM-TRANS-TYPE"
+        },
+        {
+          "name": "COMM-AMOUNT",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "COMM-AMOUNT"
+        },
+        {
+          "name": "COMM-RESULT-CODE",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "COMM-RESULT-CODE"
+        },
+        {
+          "name": "COMM-ERROR-MSG",
+          "type": "STRING",
+          "mapped_from_ir_field": "COMM-ERROR-MSG"
+        }
+      ],
+      "mapped_from_record": "WS-COMMAREA"
+    },
+    {
+      "name": "BankcicsWsResp",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-RESP",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-RESP"
+        }
+      ],
+      "mapped_from_record": "WS-RESP"
+    },
+    {
+      "name": "BankcicsWsResp2",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-RESP2",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-RESP2"
+        }
+      ],
+      "mapped_from_record": "WS-RESP2"
+    },
+    {
+      "name": "BankcicsWsCustomerId",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-CUSTOMER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-CUSTOMER-ID"
+        }
+      ],
+      "mapped_from_record": "WS-CUSTOMER-ID"
+    },
+    {
+      "name": "BankcicsWsTransactionId",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-TRANSACTION-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-TRANSACTION-ID"
+        }
+      ],
+      "mapped_from_record": "WS-TRANSACTION-ID"
+    },
+    {
+      "name": "BankcicsWsNewBalance",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-NEW-BALANCE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "WS-NEW-BALANCE"
+        }
+      ],
+      "mapped_from_record": "WS-NEW-BALANCE"
+    },
+    {
+      "name": "BankcicsWsOldBalance",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-OLD-BALANCE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "WS-OLD-BALANCE"
+        }
+      ],
+      "mapped_from_record": "WS-OLD-BALANCE"
+    },
+    {
+      "name": "BankcicsWsTransAmount",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-TRANS-AMOUNT",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "WS-TRANS-AMOUNT"
+        }
+      ],
+      "mapped_from_record": "WS-TRANS-AMOUNT"
+    },
+    {
+      "name": "BankcicsWsErrorFlag",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-ERROR-FLAG",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-ERROR-FLAG"
+        }
+      ],
+      "mapped_from_record": "WS-ERROR-FLAG"
+    },
+    {
+      "name": "BankcicsWsRetryCount",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-RETRY-COUNT",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-RETRY-COUNT"
+        }
+      ],
+      "mapped_from_record": "WS-RETRY-COUNT"
+    },
+    {
+      "name": "BankcicsWsMaxRetries",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-MAX-RETRIES",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-MAX-RETRIES"
+        }
+      ],
+      "mapped_from_record": "WS-MAX-RETRIES"
+    },
+    {
+      "name": "BankcicsWsCustomerFile",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-CUSTOMER-FILE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-CUSTOMER-FILE"
+        }
+      ],
+      "mapped_from_record": "WS-CUSTOMER-FILE"
+    },
+    {
+      "name": "BankcicsWsTransFile",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-TRANS-FILE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-TRANS-FILE"
+        }
+      ],
+      "mapped_from_record": "WS-TRANS-FILE"
+    },
+    {
+      "name": "BankcicsWsCreditCheckPgm",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-CREDIT-CHECK-PGM",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-CREDIT-CHECK-PGM"
+        }
+      ],
+      "mapped_from_record": "WS-CREDIT-CHECK-PGM"
+    },
+    {
+      "name": "BankcicsWsAuditLogPgm",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-AUDIT-LOG-PGM",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-AUDIT-LOG-PGM"
+        }
+      ],
+      "mapped_from_record": "WS-AUDIT-LOG-PGM"
+    },
+    {
+      "name": "BankcicsWsCustomerMap",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-CUSTOMER-MAP",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-CUSTOMER-MAP"
+        }
+      ],
+      "mapped_from_record": "WS-CUSTOMER-MAP"
+    },
+    {
+      "name": "BankcicsWsCustomerMapset",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "WS-CUSTOMER-MAPSET",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-CUSTOMER-MAPSET"
+        }
+      ],
+      "mapped_from_record": "WS-CUSTOMER-MAPSET"
+    },
+    {
+      "name": "BankcicsDfhcommarea",
+      "package": "com.company.bankcics.domain",
+      "fields": [
+        {
+          "name": "DFHCOMMAREA",
+          "type": "STRING",
+          "mapped_from_ir_field": "DFHCOMMAREA"
+        }
+      ],
+      "mapped_from_record": "DFHCOMMAREA"
+    }
+  ],
+  "services": [
+    {
+      "name": "BankcicsService",
+      "package": "com.company.bankcics.service",
+      "methods": [
+        {
+          "name": "0000MainProcess",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "0000-MAIN-PROCESS"
+        },
+        {
+          "name": "1000ReceiveCustomerRequest",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "1000-RECEIVE-CUSTOMER-REQUEST"
+        },
+        {
+          "name": "2000ProcessCustomerInquiry",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2000-PROCESS-CUSTOMER-INQUIRY"
+        },
+        {
+          "name": "2100ReadCustomerRecord",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2100-READ-CUSTOMER-RECORD"
+        },
+        {
+          "name": "2200CheckCreditLimit",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2200-CHECK-CREDIT-LIMIT"
+        },
+        {
+          "name": "2300ProcessTransaction",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2300-PROCESS-TRANSACTION"
+        },
+        {
+          "name": "2400UpdateCustomerBalance",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2400-UPDATE-CUSTOMER-BALANCE"
+        },
+        {
+          "name": "2500WriteTransactionRecord",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2500-WRITE-TRANSACTION-RECORD"
+        },
+        {
+          "name": "2600CommitTransaction",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2600-COMMIT-TRANSACTION"
+        },
+        {
+          "name": "2700RollbackTransaction",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2700-ROLLBACK-TRANSACTION"
+        },
+        {
+          "name": "2800LogAuditTrail",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2800-LOG-AUDIT-TRAIL"
+        },
+        {
+          "name": "3000SendCustomerResponse",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "3000-SEND-CUSTOMER-RESPONSE"
+        }
+      ]
+    }
+  ],
+  "batch_jobs": [],
+  "rest_endpoints": [
+    {
+      "controller_name": "BankcicsController",
+      "path": "/api/bankcics",
+      "method": "POST",
+      "handler": "bankcics"
+    }
+  ],
+  "metadata": {
+    "generated_by": "rule_based_summarizer",
+    "timestamp": "2026-04-09T17:23:52.059848"
+  }
+}

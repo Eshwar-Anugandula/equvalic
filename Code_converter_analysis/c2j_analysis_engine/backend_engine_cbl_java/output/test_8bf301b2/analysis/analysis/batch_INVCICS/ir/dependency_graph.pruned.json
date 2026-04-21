@@ -1,0 +1,21 @@
+{
+  "programs": [
+    "INVCICS"
+  ],
+  "calls": {
+    "INVCICS": []
+  },
+  "files": {
+    "INVCICS": []
+  },
+  "metadata": {
+    "pruning": {
+      "enabled": true,
+      "max_hops": 1,
+      "max_programs": 120,
+      "root_program": "INVCICS",
+      "kept_nodes": 1,
+      "total_nodes": 1
+    }
+  }
+}

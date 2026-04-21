@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "pipeline_run_id": "871d9485-42a1-497d-88b5-2aa9e50d6222",
+    "gate_d_path": "deep_agent",
+    "compilation_success": null,
+    "healing_iterations": null,
+    "total_fixes_applied": null,
+    "initial_error_count": null,
+    "final_error_count": null,
+    "error_reduction": null,
+    "deep_agent_success": false,
+    "compilation_report_keys": [
+      "enabled",
+      "phase1",
+      "phase2",
+      "programs"
+    ]
+  },
+  "error_patterns": [
+    {
+      "pattern": "[ERROR] <path> error: cannot find symbol",
+      "count": 20
+    },
+    {
+      "pattern": "[ERROR]   location: variable ctx of type OrdinvProgramContext",
+      "count": 8
+    },
+    {
+      "pattern": "[ERROR]",
+      "count": 3
+    },
+    {
+      "pattern": "[ERROR] <path> error: incompatible types: Instant cannot be converted to String",
+      "count": 2
+    },
+    {
+      "pattern": "[ERROR]   symbol:   class UpdatedRecord",
+      "count": 2
+    },
+    {
+      "pattern": "[ERROR]   location: class OrdinvService",
+      "count": 2
+    },
+    {
+      "pattern": "[ERROR] COMPILATION ERROR :",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:N.N.N:compile (default-compile) on project ORDINV-module: Compilation failure: Compilation failure:",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   symbol:   method setUpdOrderId(String)",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   symbol:   method getVoCustomerId()",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   symbol:   method setUpdProductId(String)",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   symbol:   method setUpdQuantity(Integer)",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   symbol:   method setUpdOrderDate(String)",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   symbol:   method setUpdStatus(String)",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   symbol:   method setUpdProcessDate(Integer)",
+      "count": 1
+    }
+  ],
+  "prompt_text": "Last Gate D path: deep_agent.\nRecurring normalized compiler message patterns to avoid:\n  - (20\u00d7) [ERROR] <path> error: cannot find symbol\n  - (8\u00d7) [ERROR]   location: variable ctx of type OrdinvProgramContext\n  - (3\u00d7) [ERROR]\n  - (2\u00d7) [ERROR] <path> error: incompatible types: Instant cannot be converted to String\n  - (2\u00d7) [ERROR]   symbol:   class UpdatedRecord\n  - (2\u00d7) [ERROR]   location: class OrdinvService\n  - (1\u00d7) [ERROR] COMPILATION ERROR :\n  - (1\u00d7) [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:N.N.N:compile (default-compile) on project ORDINV-module: Compilation failure: Compilation failure:\n  - (1\u00d7) [ERROR]   symbol:   method setUpdOrderId(String)\n  - (1\u00d7) [ERROR]   symbol:   method getVoCustomerId()\n  - (1\u00d7) [ERROR]   symbol:   method setUpdProductId(String)\n  - (1\u00d7) [ERROR]   symbol:   method setUpdQuantity(Integer)"
+}

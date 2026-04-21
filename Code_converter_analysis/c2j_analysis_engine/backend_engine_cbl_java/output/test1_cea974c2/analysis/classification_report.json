@@ -1,0 +1,44 @@
+{
+  "total_programs": 2,
+  "total_jcl_files": 0,
+  "classification_summary": {
+    "execution_environment": {
+      "Batch": 2
+    },
+    "data_access": {},
+    "functional_role": {
+      "Main Programs": 1,
+      "Subprograms": 1
+    },
+    "programming_model": {
+      "Structured COBOL": 2
+    },
+    "hybrid": {}
+  },
+  "programs_by_type": {},
+  "programs_by_environment": {
+    "Batch": [
+      "DATEDAYS",
+      "DATECALC"
+    ]
+  },
+  "programs_by_data_access": {},
+  "programs_by_role": {
+    "Main Programs": [
+      "DATEDAYS"
+    ],
+    "Subprograms": [
+      "DATECALC"
+    ]
+  },
+  "control_flow_patterns": {
+    "batch_loops_by_program": {},
+    "artifact_type_by_program": {
+      "DATEDAYS": "BATCH_SINGLE_RUN",
+      "DATECALC": "BATCH_SINGLE_RUN"
+    },
+    "batch_jobs": []
+  },
+  "classified_programs": 2,
+  "unclassified_programs": 0
+}

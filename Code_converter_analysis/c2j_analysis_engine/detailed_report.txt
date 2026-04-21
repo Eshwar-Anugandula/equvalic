@@ -1,0 +1,1774 @@
+DETAILED ACCURACY REPORT
+Total programs: 42
+Source files: 42
+Output dirs: 42
+
+====================================================================================================
+PROGRAM: AUDPROC
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/common/AUDPROC.cbl
+  Lines: 96
+  Size: 3200 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_AUDPROC
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 4 | IR: 4 | Matched: 4
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS-AUDIT, 3000-TERMINATE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 4
+  Source items: LS-AUDIT-REQUEST, WS-FILE-STATUS, WS-FORMATTED-TIME
+  IR records: AUDIT-RECORD, LS-AUDIT-REQUEST, WS-FILE-STATUS, WS-FORMATTED-TIME
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: AUDITLOG
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: BCHCTL00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/BCHCTL00.cbl
+  Lines: 127
+  Size: 4384 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_BCHCTL00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 6 | IR: 6 | Matched: 6
+  ✓ Matched: 0000-MAIN, 1000-PROCESS-INITIALIZE, 2000-CHECK-PREREQUISITES, 3000-UPDATE-STATUS, 4000-PROCESS-TERMINATE, 9000-ERROR-ROUTINE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 10
+  Source items: LS-CONTROL-REQUEST, WS-FILE-STATUS, WS-WORK-AREAS
+  IR records: BATCH-CONTROL-CONSTANTS, BATCH-CONTROL-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LS-CONTROL-REQUEST, WS-FILE-STATUS, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: ERRPROC
+  IR calls: ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 3 | IR: 0
+  Source: BCHCON, BCHCTL, ERRHAND
+
+🔹 IR STATEMENT TYPES:
+  CALL, EVALUATE, GOBACK, IF, MOVE, PERFORM
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: CKPRST
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/CKPRST.cbl
+  Lines: 57
+  Size: 1482 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_CKPRST
+  Artifacts: PARTIAL
+  ❌ No IR.json found
+
+====================================================================================================
+PROGRAM: CURSMGR
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/CURSMGR.cbl
+  Lines: 91
+  Size: 3314 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_CURSMGR
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 3 | IR: 5 | Matched: 3
+  ✓ Matched: P100-DECLARE-CURSOR, P100-EXIT, P200-OPEN-CURSOR
+  ℹ️  Extra in IR: MAIN, P200-EXIT
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 4
+  Source items: CURSOR-REQUEST-AREA, WS-ARRAY-AREA, WS-CURSOR-STATS, WS-DB2-AREA
+  IR records: CURSOR-REQUEST-AREA, WS-ARRAY-AREA, WS-CURSOR-STATS, WS-DB2-AREA
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 3
+  Source EXEC CICS: 1
+  IR SQL extracted: 3
+  IR SQL types: OPEN, INCLUDE, SQL_STATEMENT
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 0 | IR: 0
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EVALUATE, EXIT, IF, MOVE, SQL
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: DB2CMT
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/common/DB2CMT.cbl
+  Lines: 170
+  Size: 5444 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_DB2CMT
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 10 | Matched: 10
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-COMMIT, 2100-ISSUE-COMMIT, 3000-ROLLBACK, 4000-SAVEPOINT, 5000-RESTORE, 6000-STATISTICS, 9000-ERROR-ROUTINE, 9100-LOG-ERROR
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 11
+  Source items: LS-COMMIT-REQUEST, WS-COMMIT-STATS, WS-CURRENT-TIMESTAMP, WS-SAVEPOINT-ID
+  IR records: DB2-ERROR-HANDLING, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LS-COMMIT-REQUEST, SQL-STATUS-CODES, WS-COMMIT-STATS, WS-CURRENT-TIMESTAMP ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 4
+  Source EXEC CICS: 0
+  IR SQL extracted: 2
+  IR SQL types: BEGIN, END
+
+🔹 CALL TARGETS:
+  Source: 2 | IR: 2 | Matched: 2
+  Source calls: DB2ERR, ERRPROC
+  IR calls: DB2ERR, ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 3 | IR: 0
+  Source: DBPROC, ERRHAND, SQLCA
+
+🔹 IR STATEMENT TYPES:
+  CALL, CONTINUE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: DB2CONN
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/common/DB2CONN.cbl
+  Lines: 154
+  Size: 4948 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_DB2CONN
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 6 | IR: 6 | Matched: 6
+  ✓ Matched: 0000-MAIN, 1000-CONNECT, 1100-HANDLE-CONN-ERROR, 2000-DISCONNECT, 3000-CHECK-STATUS, 9000-ERROR-ROUTINE
+
+🔹 DATA ITEMS (01-level):
+  Source: 6 | IR: 13
+  Source items: LS-DB2-REQUEST, WS-CONNECTION-STATE, WS-DB-NAME, WS-MAX-RETRIES, WS-PLAN-NAME, WS-RETRY-COUNT
+  IR records: DB2-ERROR-HANDLING, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LS-DB2-REQUEST, SQL-STATUS-CODES, WS-CONNECTION-STATE, WS-DB-NAME ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 4
+  Source EXEC CICS: 0
+  IR SQL extracted: 2
+  IR SQL types: BEGIN, END
+
+🔹 CALL TARGETS:
+  Source: 2 | IR: 1 | Matched: 1
+  Source calls: DELAY, ERRPROC
+  IR calls: ERRPROC
+  ⚠️  Missing in IR: DELAY
+
+🔹 COPYBOOKS:
+  Source COPY: 3 | IR: 0
+  Source: DBPROC, ERRHAND, SQLCA
+
+🔹 IR STATEMENT TYPES:
+  CALL, CONTINUE, EVALUATE, GOBACK, IF, MOVE, PERFORM, SET
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: DB2ERR
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/common/DB2ERR.cbl
+  Lines: 200
+  Size: 7144 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_DB2ERR
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 7 | IR: 7 | Matched: 7
+  ✓ Matched: 0000-MAIN, 1000-LOG-ERROR, 1100-SET-SEVERITY, 1200-INSERT-ERROR, 2000-DIAGNOSE-ERROR, 3000-RETRIEVE-ERROR, 9000-ERROR-ROUTINE
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 14
+  Source items: LS-ERROR-REQUEST, WS-CURRENT-TIMESTAMP, WS-ERRLOG-REC, WS-ERROR-CATEGORIES, WS-FORMATTED-SQLCODE
+  IR records: DB2-ERROR-HANDLING, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LS-ERROR-REQUEST, SQL-STATUS-CODES, WS-CURRENT-TIMESTAMP, WS-ERRLOG-REC ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 2
+  Source EXEC CICS: 0
+  IR SQL extracted: 2
+  IR SQL types: BEGIN, END
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: ERRPROC
+  IR calls: ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: DBPROC, DBTBLS, ERRHAND, SQLCA
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CALL, CONTINUE, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, PERFORM, STRING
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: DB2ONLN
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/DB2ONLN.cbl
+  Lines: 120
+  Size: 4201 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_DB2ONLN
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 11 | Matched: 10
+  ✓ Matched: P100-EXIT, P100-PROCESS-CONNECT, P110-ESTABLISH-CONNECTION, P110-EXIT, P120-EXIT, P120-GENERATE-TOKEN, P200-EXIT, P200-PROCESS-DISCONNECT, P300-CHECK-STATUS, P300-EXIT
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 5
+  Source items: DB2-REQUEST-AREA, WS-DB2-AREA, WS-ERROR-AREA, WS-POOL-STATS
+  IR records: DB2-REQUEST-AREA, ERROR-HANDLING, WS-DB2-AREA, WS-ERROR-AREA, WS-POOL-STATS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 4
+  Source EXEC CICS: 1
+  IR SQL extracted: 4
+  IR SQL types: DISCONNECT, INCLUDE, CONNECT, SQL_STATEMENT
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: ERRHND
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EVALUATE, EXIT, IF, MOVE, SQL, STRING
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: DB2RECV
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/DB2RECV.cbl
+  Lines: 145
+  Size: 4966 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_DB2RECV
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 11 | Matched: 10
+  ✓ Matched: P100-EXIT, P100-RECOVER-CONNECTION, P110-ATTEMPT-RECONNECT, P110-EXIT, P120-EXIT, P120-WAIT-INTERVAL, P200-EXIT, P200-RECOVER-TRANSACTION, P300-EXIT, P300-RECOVER-CURSOR
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 7
+  Source items: RECOVERY-REQUEST-AREA, WS-DB2-AREA, WS-DB2-REQUEST, WS-ERROR-AREA, WS-RECOVERY-STATS
+  IR records: DB2-REQUEST-AREA, ERROR-HANDLING, RECOVERY-REQUEST-AREA, WS-DB2-AREA, WS-DB2-REQUEST, WS-ERROR-AREA, WS-RECOVERY-STATS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 2
+  Source EXEC CICS: 4
+  IR SQL extracted: 3
+  IR SQL types: INCLUDE, ROLLBACK, SQL_STATEMENT
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 2 | IR: 0
+  Source: DB2REQ, ERRHND
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EVALUATE, EXIT, IF, MOVE, PERFORM, SET, SQL
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: DB2STAT
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/common/DB2STAT.cbl
+  Lines: 228
+  Size: 8316 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_DB2STAT
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 9 | IR: 9 | Matched: 9
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-CREATE-STATS-TABLE, 1200-INSERT-INITIAL, 2000-UPDATE-STATS, 3000-TERMINATE, 3100-CALC-TIMES, 4000-DISPLAY-STATS, 9000-ERROR-ROUTINE
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 12
+  Source items: LS-STAT-REQUEST, WS-CURRENT-TIMESTAMP, WS-FORMATTED-TIME, WS-START-TIMESTAMP, WS-STATS-RECORD
+  IR records: DB2-ERROR-HANDLING, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LS-STAT-REQUEST, SQL-STATUS-CODES, WS-CURRENT-TIMESTAMP, WS-FORMATTED-TIME ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 5
+  Source EXEC CICS: 0
+  IR SQL extracted: 2
+  IR SQL types: BEGIN, END
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: ERRPROC
+  IR calls: ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 3 | IR: 0
+  Source: DBPROC, ERRHAND, SQLCA
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CALL, COMPUTE, CONTINUE, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, MULTIPLY, PERFORM
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: ERRHNDL
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/ERRHNDL.cbl
+  Lines: 118
+  Size: 3065 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_ERRHNDL
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 0 | IR: 9 | Matched: 0
+  ℹ️  Extra in IR: MAIN, P100-EXIT, P100-INIT-ERROR-HANDLER, P200-EXIT, P200-LOG-ERROR, P300-EXIT, P300-FORMAT-MESSAGE, P400-DETERMINE-ACTION, P400-EXIT
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 6
+  Source items: DFHCOMMAREA, WS-DB2-AREA, WS-ERRLOG-RECORD, WS-ERROR-AREA
+  IR records: DFHCOMMAREA, ERROR-HANDLING, ERROR-HANDLING, WS-DB2-AREA, WS-ERRLOG-RECORD, WS-ERROR-AREA
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 2
+  Source EXEC CICS: 1
+  IR SQL extracted: 4
+  IR SQL types: BEGIN, INCLUDE, SQL_STATEMENT, END
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: ERRHND
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EVALUATE, EXIT, IF, MOVE, PERFORM, STRING
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: ERRPROC
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/common/ERRPROC.cbl
+  Lines: 107
+  Size: 3584 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_ERRPROC
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 6 | IR: 6 | Matched: 6
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS-ERROR, 2100-WRITE-LOG, 2200-DISPLAY-ERROR, 3000-TERMINATE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 8
+  Source items: ERROR-LOG-RECORD, LS-ERROR-REQUEST, WS-WORK-AREAS
+  IR records: ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, ERROR-LOG-RECORD, LS-ERROR-REQUEST, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: ERRHAND
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, DISPLAY, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: HISTLD00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/HISTLD00.cbl
+  Lines: 233
+  Size: 7068 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_HISTLD00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 16 | IR: 16 | Matched: 16
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-CONNECT-DB2, 1300-INIT-CHECKPOINTS, 2000-PROCESS, 2100-READ-HISTORY, 2200-LOAD-TO-DB2, 2300-CHECK-COMMIT, 2310-UPDATE-CHECKPOINT, 3000-TERMINATE, 3100-FINAL-COMMIT, 3200-CLOSE-FILES, 3300-DISCONNECT-DB2, 3400-DISPLAY-STATS, 9000-ERROR-ROUTINE
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 16
+  Source items: WS-COMMIT-THRESHOLD, WS-COUNTERS, WS-FILE-STATUS, WS-SWITCHES
+  IR records: BATCH-CONTROL-CONSTANTS, BATCH-CONTROL-RECORD, DB2-ERROR-HANDLING, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, ERRLOG-RECORD, HISTORY-RECORD ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 4
+  Source EXEC CICS: 0
+  IR SQL extracted: 2
+  IR SQL types: BEGIN, END
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: ERRPROC
+  IR calls: ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 7 | IR: 0
+  Source: BCHCON, BCHCTL, DBPROC, DBTBLS, ERRHAND, HISTREC, SQLCA
+
+🔹 IR STATEMENT TYPES:
+  ADD, CALL, CLOSE, CONTINUE, DISPLAY, GOBACK, IF, INITIALIZE, MOVE, NATIVE_COBOL, OPEN, PERFORM, READ
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: INQHIST
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/INQHIST.cbl
+  Lines: 193
+  Size: 6735 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_INQHIST
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 12 | IR: 13 | Matched: 12
+  ✓ Matched: P100-EXIT, P100-INIT-PROGRAM, P150-DB2-CONNECT, P150-EXIT, P200-EXIT, P200-GET-HISTORY, P250-EXIT, P250-FETCH-HISTORY, P300-EXIT, P300-FORMAT-DISPLAY, P999-ERROR-ROUTINE, P999-EXIT
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 8 | IR: 10
+  Source items: DFHCOMMAREA, WS-COMMAREA, WS-CURSOR-REQUEST, WS-DB2-AREA, WS-DB2-REQUEST, WS-FLAGS, WS-HISTORY-TABLE, WS-RECOVERY-REQUEST
+  IR records: DFHCOMMAREA, INQCOM-AREA, INQCOM-AREA, WS-COMMAREA, WS-CURSOR-REQUEST, WS-DB2-AREA, WS-DB2-REQUEST, WS-FLAGS, WS-HISTORY-TABLE, WS-RECOVERY-REQUEST
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 1
+  Source EXEC CICS: 9
+  IR SQL extracted: 2
+  IR SQL types: INCLUDE, SQL_STATEMENT
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: INQCOM
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EXIT, IF, MOVE, PERFORM, SET
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: INQONLN
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/INQONLN.cbl
+  Lines: 171
+  Size: 5720 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_INQONLN
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 12 | IR: 13 | Matched: 12
+  ✓ Matched: P050-EXIT, P050-SECURITY-CHECK, P100-EXIT, P100-PROCESS-REQUEST, P200-DISPLAY-MENU, P200-EXIT, P300-EXIT, P300-PORTFOLIO-INQUIRY, P400-EXIT, P400-HISTORY-INQUIRY, P900-ERROR-ROUTINE, P900-EXIT
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 8
+  Source items: DFHCOMMAREA, WS-COMMAREA, WS-ERROR-AREA, WS-FLAGS, WS-SECURITY-REQUEST
+  IR records: DFHCOMMAREA, ERROR-HANDLING, INQCOM-AREA, INQCOM-AREA, WS-COMMAREA, WS-ERROR-AREA, WS-FLAGS, WS-SECURITY-REQUEST
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 13
+  IR SQL extracted: 2
+  IR SQL types: SQL_STATEMENT
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 2 | IR: 0
+  Source: ERRHND, INQCOM
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EVALUATE, EXIT, IF, MOVE, PERFORM, SET
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: INQPORT
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/INQPORT.cbl
+  Lines: 110
+  Size: 3682 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_INQPORT
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 11 | Matched: 10
+  ✓ Matched: P100-EXIT, P100-INIT-PROGRAM, P200-EXIT, P200-GET-POSITION, P300-EXIT, P300-FORMAT-DISPLAY, P900-EXIT, P900-NOT-FOUND, P999-ERROR-ROUTINE, P999-EXIT
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 6 | IR: 9
+  Source items: DFHCOMMAREA, WS-COMMAREA, WS-DB2-POSITION, WS-FLAGS, WS-MAP-FIELDS, WS-POSITION-RECORD
+  IR records: DFHCOMMAREA, INQCOM-AREA, INQCOM-AREA, POSITION-RECORD, WS-COMMAREA, WS-DB2-POSITION, WS-FLAGS, WS-MAP-FIELDS, WS-POSITION-RECORD
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 1
+  Source EXEC CICS: 4
+  IR SQL extracted: 2
+  IR SQL types: INCLUDE, SQL_STATEMENT
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 2 | IR: 0
+  Source: INQCOM, POSREC
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EXIT, IF, MOVE, PERFORM
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: PORTADD
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTADD.cbl
+  Lines: 148
+  Size: 5085 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTADD
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 5 | IR: 5 | Matched: 5
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 2100-VALIDATE-AND-ADD, 3000-TERMINATE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 5
+  Source items: WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+  IR records: PORT-RECORD, PORT-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: PORTFLIO
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, READ, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: PORTDEL
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTDEL.cbl
+  Lines: 194
+  Size: 6572 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTDEL
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 7 | IR: 7 | Matched: 7
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 2100-PROCESS-DELETE, 2200-DELETE-RECORD, 2300-WRITE-AUDIT, 3000-TERMINATE
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 6
+  Source items: AUDIT-RECORD, DELETE-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+  IR records: AUDIT-RECORD, DELETE-RECORD, PORT-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: PORTFLIO
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, NATIVE_COBOL, OPEN, PERFORM, READ, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: PORTMSTR
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTMSTR.cbl
+  Lines: 288
+  Size: 10379 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTMSTR
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 11 | IR: 11 | Matched: 11
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-CREATE-PORTFOLIO, 2100-HANDLE-VSAM-ERROR, 2100-LOG-PORTFOLIO-UPDATE, 2100-VALIDATE-PORTFOLIO, 3000-READ-PORTFOLIO, 4000-UPDATE-PORTFOLIO, 5000-DELETE-PORTFOLIO, 6000-TERMINATE, 9000-ERROR
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 5
+  Source items: LS-COMMAND-AREA, PORTFOLIO-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+  IR records: LS-COMMAND-AREA, PORTFOLIO-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 2 | IR: 2 | Matched: 2
+  Source calls: AUDPROC, ERRPROC
+  IR calls: AUDPROC, ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 0 | IR: 0
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CALL, CLOSE, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, NATIVE_COBOL, OPEN, PERFORM, READ, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: PORTREAD
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTREAD.cbl
+  Lines: 111
+  Size: 3893 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTREAD
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 5 | IR: 5 | Matched: 5
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 2100-DISPLAY-RECORD, 3000-TERMINATE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 4
+  Source items: WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+  IR records: PORT-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: PORTFLIO
+
+🔹 IR STATEMENT TYPES:
+  CLOSE, DISPLAY, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, READ
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: PORTTEST
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTTEST.cbl
+  Lines: 119
+  Size: 3742 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTTEST
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 8 | IR: 8 | Matched: 8
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-GENERATE-RECORDS, 2100-GENERATE-KEY, 2200-GENERATE-CLIENT-INFO, 2300-GENERATE-PORTFOLIO-INFO, 2400-GENERATE-FINANCIAL-INFO, 3000-TERMINATE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 9
+  Source items: WS-SUBSCRIPTS, WS-TEST-VALUES, WS-VARIABLES
+  IR records: ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, PORT-RECORD, WS-SUBSCRIPTS, WS-TEST-VALUES, WS-VARIABLES
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 2 | IR: 0
+  Source: ERRHAND, PORTFLIO
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, COMPUTE, DISPLAY, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, STRING, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: PORTTRAN
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTTRAN.cbl
+  Lines: 317
+  Size: 10086 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTTRAN
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 16 | IR: 16 | Matched: 16
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS-TRANSACTIONS, 2100-VALIDATE-TRANSACTION, 2110-CHECK-PORTFOLIO, 2120-CHECK-TRANSACTION-TYPE, 2130-CHECK-AMOUNTS, 2200-UPDATE-POSITIONS, 2210-PROCESS-BUY, 2220-PROCESS-SELL, 2230-PROCESS-TRANSFER, 2240-PROCESS-FEE, 2300-UPDATE-AUDIT-TRAIL, 2310-WRITE-AUDIT-RECORD, 3000-TERMINATE, 9000-ERROR-ROUTINE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 10
+  Source items: WS-COUNTERS, WS-EOF-FLAG, WS-FILE-STATUS
+  IR records: AUDIT-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, TRANSACTION-RECORD, WS-COUNTERS, WS-EOF-FLAG, WS-FILE-STATUS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 2 | IR: 2 | Matched: 2
+  Source calls: AUDPROC, ERRPROC
+  IR calls: AUDPROC, ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: AUDITLOG, ERRHAND, PORTREC, TRNREC
+
+🔹 IR STATEMENT TYPES:
+  ADD, CALL, CLOSE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, NATIVE_COBOL, OPEN, PERFORM, READ, SET, STRING, SUBTRACT
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: PORTUPDT
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTUPDT.cbl
+  Lines: 160
+  Size: 5379 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTUPDT
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 6 | IR: 6 | Matched: 6
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 2100-PROCESS-UPDATE, 2200-APPLY-UPDATE, 3000-TERMINATE
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 5
+  Source items: UPDATE-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+  IR records: PORT-RECORD, UPDATE-RECORD, WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: PORTFLIO
+
+🔹 IR STATEMENT TYPES:
+  CLOSE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, NATIVE_COBOL, OPEN, PERFORM, READ
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: PORTVALD
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/portfolio/PORTVALD.cbl
+  Lines: 120
+  Size: 4428 bytes
+  Category: batch
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PORTVALD
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 5 | IR: 5 | Matched: 5
+  ✓ Matched: 0000-MAIN, 1000-VALIDATE-ID, 2000-VALIDATE-ACCOUNT, 3000-VALIDATE-TYPE, 4000-VALIDATE-AMOUNT
+
+🔹 DATA ITEMS (01-level):
+  Source: 1 | IR: 5
+  Source items: LS-VALIDATION-REQUEST
+  IR records: LS-VALIDATION-REQUEST, VAL-CONSTANTS, VAL-ERROR-MESSAGES, VAL-RETURN-CODES, VAL-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: PORTVAL
+
+🔹 IR STATEMENT TYPES:
+  EVALUATE, GOBACK, IF, INITIALIZE, MOVE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: POSUPDT
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/POSUPDT.cbl
+  Lines: 1
+  Size: 1 bytes
+  Category: batch
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_POSUPDT
+  Artifacts: PARTIAL
+  ❌ No IR.json found
+
+====================================================================================================
+PROGRAM: PRCSEQ00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/PRCSEQ00.cbl
+  Lines: 345
+  Size: 11871 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_PRCSEQ00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 18 | IR: 19 | Matched: 18
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE-SEQUENCE, 1100-OPEN-FILES, 1200-BUILD-SEQUENCE, 1210-ADD-TO-SEQUENCE, 1300-CREATE-CONTROL-RECORDS, 2000-GET-NEXT-PROCESS, 2100-FIND-NEXT-READY, 2200-CHECK-DEPENDENCIES, 2210-CHECK-DEP-STATUS, 2300-UPDATE-PROCESS-STATUS, 3000-CHECK-STATUS, 3100-READ-CONTROL-STATUS, 3200-UPDATE-SEQUENCE-TABLE, 4000-TERMINATE-SEQUENCE, 4100-CHECK-FINAL-STATUS, 4200-CLOSE-FILES, 9000-ERROR-ROUTINE
+  ℹ️  Extra in IR: 3300-CHECK-COMPLETION
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 13
+  Source items: LS-SEQUENCE-REQUEST, WS-FILE-STATUS, WS-PROCESS-TABLE, WS-WORK-AREAS
+  IR records: BATCH-CONTROL-CONSTANTS, BATCH-CONTROL-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LS-SEQUENCE-REQUEST, PROCESS-SEQUENCE-RECORD, STANDARD-SEQUENCES ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: ERRPROC
+  IR calls: ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: BCHCON, BCHCTL, ERRHAND, PRCSEQ
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, ADD, CALL, CLOSE, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, NATIVE_COBOL, OPEN, PERFORM, READ, SET
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: RCVPRC00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/RCVPRC00.cbl
+  Lines: 302
+  Size: 10120 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_RCVPRC00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 18 | IR: 18 | Matched: 18
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE-RECOVERY, 1100-OPEN-FILES, 1200-VALIDATE-REQUEST, 1300-SET-RECOVERY-MODE, 2000-PROCESS-RECOVERY, 2100-RECOVER-PROCESS, 2110-DETERMINE-ACTION, 2120-EXECUTE-RECOVERY, 2121-RESTART-PROCESS, 2122-BYPASS-PROCESS, 2123-TERMINATE-PROCESS, 2200-RECOVER-SEQUENCE, 2300-RECOVER-ALL, 3000-TERMINATE-RECOVERY, 3100-UPDATE-FINAL-STATUS, 3200-CLOSE-FILES, 9000-ERROR-ROUTINE
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 12
+  Source items: LS-RECOVERY-REQUEST, WS-FILE-STATUS, WS-WORK-AREAS
+  IR records: BATCH-CONTROL-CONSTANTS, BATCH-CONTROL-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LS-RECOVERY-REQUEST, PROCESS-SEQUENCE-RECORD, STANDARD-SEQUENCES ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: ERRPROC
+  IR calls: ERRPROC
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: BCHCON, BCHCTL, ERRHAND, PRCSEQ
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, ADD, CALL, CLOSE, EVALUATE, GOBACK, IF, MOVE, NATIVE_COBOL, OPEN, PERFORM, READ
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: RPTAUD00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/RPTAUD00.cbl
+  Lines: 147
+  Size: 5176 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_RPTAUD00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 10 | Matched: 10
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-WRITE-HEADERS, 2000-PROCESS-REPORT, 2100-PROCESS-AUDIT-TRAIL, 2200-PROCESS-ERROR-LOG, 2300-WRITE-SUMMARY, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 12
+  Source items: REPORT-RECORD, WS-AUDIT-DETAIL, WS-ERROR-DETAIL, WS-FILE-STATUS, WS-REPORT-HEADERS
+  IR records: AUDIT-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, REPORT-RECORD, RETURN-CODE-AREA, WS-AUDIT-DETAIL, WS-ERROR-DETAIL ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 3 | IR: 0
+  Source: AUDITLOG, ERRHAND, RTNCODE
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, DISPLAY, GOBACK, IF, MOVE, OPEN, PERFORM, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: RPTPOS00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/RPTPOS00.cbl
+  Lines: 160
+  Size: 5745 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_RPTPOS00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 11 | IR: 11 | Matched: 11
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-WRITE-HEADERS, 2000-PROCESS-REPORT, 2100-READ-POSITIONS, 2110-FORMAT-POSITION, 2200-PROCESS-TRANSACTIONS, 2300-WRITE-SUMMARY, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 12
+  Source items: REPORT-RECORD, WS-FILE-STATUS, WS-POSITION-DETAIL, WS-REPORT-HEADERS
+  IR records: ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, POSITION-RECORD, REPORT-RECORD, RETURN-CODE-AREA, TRANSACTION-RECORD, WS-FILE-STATUS ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: ERRHAND, POSREC, RTNCODE, TRNREC
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, COMPUTE, DISPLAY, GOBACK, IF, MOVE, OPEN, PERFORM, READ, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: RPTSTA00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/RPTSTA00.cbl
+  Lines: 185
+  Size: 6638 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_RPTSTA00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 12 | IR: 12 | Matched: 12
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-WRITE-HEADERS, 1300-INIT-ACCUMULATORS, 2000-PROCESS-REPORT, 2100-PROCESS-DB2-STATS, 2200-PROCESS-BATCH-STATS, 2300-CALCULATE-METRICS, 2400-WRITE-REPORT, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 12
+  Source items: REPORT-RECORD, WS-DETAIL-LINES, WS-FILE-STATUS, WS-PERFORMANCE-METRICS, WS-REPORT-HEADERS
+  IR records: BATCH-CONTROL-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, REPORT-RECORD, RETURN-CODE-AREA, WS-DETAIL-LINES, WS-FILE-STATUS ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: BCHCTL, DB2STAT, ERRHAND, RTNCODE
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, DISPLAY, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, READ, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: RTNANA00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/RTNANA00.cbl
+  Lines: 210
+  Size: 8054 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_RTNANA00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 12 | IR: 13 | Matched: 12
+  ✓ Matched: P100-EXIT, P100-INIT-PROGRAM, P200-EXIT, P200-PROCESS-ANALYSIS, P210-EXIT, P210-WRITE-HEADERS, P220-EXIT, P220-PROCESS-DETAIL, P300-EXIT, P300-GENERATE-REPORT, P900-CLOSE-FILES, P900-EXIT
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 6 | IR: 6
+  Source items: REPORT-RECORD, WS-ANALYSIS-AREA, WS-CURRENT-DATE-DATA, WS-DB2-AREA, WS-FILE-STATUS, WS-REPORT-LINES
+  IR records: REPORT-RECORD, WS-ANALYSIS-AREA, WS-CURRENT-DATE-DATA, WS-DB2-AREA, WS-FILE-STATUS, WS-REPORT-LINES
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 5
+  Source EXEC CICS: 0
+  IR SQL extracted: 3
+  IR SQL types: OPEN, INCLUDE, CLOSE
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 0 | IR: 0
+
+🔹 IR STATEMENT TYPES:
+  CLOSE, CONTINUE, EXIT, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, STRING, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: RTNCDE00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/batch/RTNCDE00.cbl
+  Lines: 141
+  Size: 4664 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_RTNCDE00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 11 | Matched: 10
+  ✓ Matched: P100-EXIT, P100-INIT-RETURN-CODES, P200-EXIT, P200-SET-RETURN-CODE, P300-EXIT, P300-GET-RETURN-CODE, P400-EXIT, P400-LOG-RETURN-CODE, P500-ANALYZE-CODES, P500-EXIT
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 4
+  Source items: RC-REQUEST-AREA, WS-CURRENT-TIME, WS-DB2-AREA
+  IR records: RC-REQUEST-AREA, RETURN-CODE-AREA, WS-CURRENT-TIME, WS-DB2-AREA
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 3
+  Source EXEC CICS: 0
+  IR SQL extracted: 1
+  IR SQL types: INCLUDE
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: RTNCODE
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EVALUATE, EXIT, GOBACK, IF, INITIALIZE, MOVE, SET
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: SECMGR
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/online/SECMGR.cbl
+  Lines: 135
+  Size: 4746 bytes
+  Category: online-cics
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_SECMGR
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 6 | IR: 7 | Matched: 6
+  ✓ Matched: P100-EXIT, P100-VALIDATE-USER, P200-CHECK-AUTH, P200-EXIT, P300-EXIT, P300-LOG-ACCESS
+  ℹ️  Extra in IR: MAIN
+
+🔹 DATA ITEMS (01-level):
+  Source: 4 | IR: 5
+  Source items: SECURITY-REQUEST-AREA, WS-DB2-AREA, WS-ERROR-AREA, WS-SECURITY-AREA
+  IR records: ERROR-HANDLING, SECURITY-REQUEST-AREA, WS-DB2-AREA, WS-ERROR-AREA, WS-SECURITY-AREA
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 3
+  Source EXEC CICS: 3
+  IR SQL extracted: 2
+  IR SQL types: INCLUDE, SQL_STATEMENT
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 1 | IR: 0
+  Source: ERRHND
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, EVALUATE, EXIT, IF, MOVE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: TSTGEN00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/test/TSTGEN00.cbl
+  Lines: 216
+  Size: 7251 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_TSTGEN00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 13 | IR: 13 | Matched: 13
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-INIT-RANDOM, 1300-INIT-COUNTERS, 2000-PROCESS, 2100-GENERATE-TEST-DATA, 2200-GEN-PORTFOLIO, 2300-GEN-TRANSACTION, 2400-GEN-ERROR-DATA, 2500-GEN-VOLUME-DATA, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 11 | IR: 19
+  Source items: CONFIG-RECORD, PORTFOLIO-RECORD, SEED-RECORD, TRANSACTION-RECORD, WS-COUNTERS, WS-FILE-STATUS, WS-PORTFOLIO-DATA, WS-PROCESSING-FLAGS, WS-RANDOM-VALUES, WS-TEST-TYPES ...
+  IR records: CONFIG-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, PORT-RECORD, PORTFOLIO-RECORD, RETURN-CODE-AREA, SEED-RECORD ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: ERRHAND, PORTFLIO, RTNCODE, TRNREC
+
+🔹 IR STATEMENT TYPES:
+  ADD, CLOSE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, READ
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: TSTVAL00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/test/TSTVAL00.cbl
+  Lines: 225
+  Size: 8144 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_TSTVAL00
+  Artifacts: PARTIAL
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 10 | Matched: 10
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-WRITE-HEADERS, 1300-INIT-METRICS, 2000-PROCESS, 2100-EXECUTE-TEST, 2900-WRITE-SUMMARY, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 11 | IR: 17
+  Source items: ACTUAL-RECORD, EXPECTED-RECORD, REPORT-RECORD, TEST-CASE-RECORD, WS-FILE-STATUS, WS-PROCESSING-FLAGS, WS-REPORT-HEADERS, WS-SUMMARY-LINE, WS-TEST-DETAIL, WS-TEST-METRICS ...
+  IR records: ACTUAL-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, EXPECTED-RECORD, REPORT-RECORD, RETURN-CODE-AREA, TEST-CASE-RECORD ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 2 | IR: 0
+  Source: ERRHAND, RTNCODE
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CLOSE, COMPUTE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: UTLMNT00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/utility/UTLMNT00.cbl
+  Lines: 182
+  Size: 6061 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_UTLMNT00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 12 | IR: 12 | Matched: 12
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-INIT-PROCESSING, 2000-PROCESS, 2100-PROCESS-FUNCTION, 2200-ARCHIVE-PROCESS, 2300-CLEANUP-PROCESS, 2400-REORG-PROCESS, 2500-ANALYZE-PROCESS, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 8 | IR: 14
+  Source items: ARCHIVE-RECORD, CONTROL-RECORD, REPORT-RECORD, WS-COUNTERS, WS-FILE-STATUS, WS-FUNCTIONS, WS-PROCESSING-FLAGS, WS-VSAM-CONTROL
+  IR records: ARCHIVE-RECORD, CONTROL-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, REPORT-RECORD, RETURN-CODE-AREA, WS-COUNTERS ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 2 | IR: 0
+  Source: ERRHAND, RTNCODE
+
+🔹 IR STATEMENT TYPES:
+  ADD, CLOSE, DISPLAY, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: UTLMON00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/utility/UTLMON00.cbl
+  Lines: 221
+  Size: 7586 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_UTLMON00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 12 | IR: 12 | Matched: 12
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-INIT-PROCESSING, 1300-READ-CONFIG, 2000-PROCESS, 2100-COLLECT-METRICS, 2200-CHECK-THRESHOLDS, 2300-LOG-STATUS, 2400-GENERATE-ALERTS, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 10 | IR: 16
+  Source items: ALERT-RECORD, CONFIG-RECORD, LOG-RECORD, WS-ALERT-LEVELS, WS-CURRENT-METRICS, WS-FILE-STATUS, WS-PROCESSING-FLAGS, WS-RESOURCE-TYPES, WS-THRESHOLD-TYPES, WS-TIMESTAMP
+  IR records: ALERT-RECORD, CONFIG-RECORD, ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, LOG-RECORD, RETURN-CODE-AREA, WS-ALERT-LEVELS ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: ILBOABN0
+  IR calls: ILBOABN0
+
+🔹 COPYBOOKS:
+  Source COPY: 3 | IR: 0
+  Source: DB2STAT, ERRHAND, RTNCODE
+
+🔹 IR STATEMENT TYPES:
+  ACCEPT, CALL, CLOSE, DISPLAY, GOBACK, IF, MOVE, OPEN, PERFORM
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: UTLVAL00
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/programs/utility/UTLVAL00.cbl
+  Lines: 190
+  Size: 6559 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_UTLVAL00
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 12 | IR: 12 | Matched: 12
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 1100-OPEN-FILES, 1200-INIT-PROCESSING, 2000-PROCESS, 2100-PROCESS-VALIDATION, 2200-CHECK-INTEGRITY, 2300-CHECK-XREF, 2400-CHECK-FORMAT, 2500-CHECK-BALANCE, 3000-CLEANUP, 9999-ERROR-HANDLER
+
+🔹 DATA ITEMS (01-level):
+  Source: 7 | IR: 15
+  Source items: ERROR-RECORD, VALIDATION-RECORD, WS-ERROR-LINE, WS-FILE-STATUS, WS-PROCESSING-FLAGS, WS-VALIDATION-TOTALS, WS-VALIDATION-TYPES
+  IR records: ERR-CATEGORIES, ERR-MESSAGE, ERR-RETURN-CODES, ERR-VSAM-MSGS, ERR-VSAM-STATUSES, ERROR-RECORD, POSITION-RECORD, RETURN-CODE-AREA, TRANSACTION-RECORD, VALIDATION-RECORD ...
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 4 | IR: 0
+  Source: ERRHAND, POSREC, RTNCODE, TRNREC
+
+🔹 IR STATEMENT TYPES:
+  ADD, CLOSE, EVALUATE, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, SET, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: db2-handling
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/templates/database/db2-handling.cbl
+  Lines: 246
+  Size: 9184 bytes
+  Category: batch-db2
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_db2-handling
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 11 | IR: 11 | Matched: 11
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 2100-INSERT-EXAMPLE, 2200-SELECT-EXAMPLE, 2300-CURSOR-EXAMPLE, 2400-UPDATE-EXAMPLE, 2500-DELETE-EXAMPLE, 3000-TERMINATE, 9000-CHECK-SQL-STATUS, 9100-ROLLBACK
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 3
+  Source items: HV-NULL-INDS, HV-PORTFOLIO, WS-DB2-ERROR-MSG
+  IR records: HV-NULL-INDS, HV-PORTFOLIO, WS-DB2-ERROR-MSG
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 14
+  Source EXEC CICS: 0
+  IR SQL extracted: 1
+  IR SQL types: INCLUDE
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 0 | IR: 0
+
+🔹 IR STATEMENT TYPES:
+  CONTINUE, GOBACK, IF, INITIALIZE, MOVE, PERFORM
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: DB2
+  Role: Main Programs
+  Model: Structured COBOL
+  Hybrid: Batch-DB2
+
+====================================================================================================
+PROGRAM: error-handling
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/templates/error/error-handling.cbl
+  Lines: 187
+  Size: 7427 bytes
+  Category: batch
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_error-handling
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 11 | IR: 11 | Matched: 11
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 3000-TERMINATE, 8000-CHECK-FINAL-STATUS, 8010-HANDLE-WARNING, 8020-HANDLE-ERROR, 8030-HANDLE-SEVERE, 8040-HANDLE-ABEND, 8100-LOG-ERROR, 8500-INITIATE-ABEND
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 5
+  Source items: ERROR-MESSAGES, WS-ERROR-COUNTS, WS-ERROR-FLAGS, WS-ERROR-MSG, WS-RETURN-CODES
+  IR records: ERROR-MESSAGES, WS-ERROR-COUNTS, WS-ERROR-FLAGS, WS-ERROR-MSG, WS-RETURN-CODES
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 1 | IR: 1 | Matched: 1
+  Source calls: CEE3ABD
+  IR calls: CEE3ABD
+
+🔹 COPYBOOKS:
+  Source COPY: 0 | IR: 0
+
+🔹 IR STATEMENT TYPES:
+  ADD, CALL, DISPLAY, GOBACK, IF, INITIALIZE, MOVE, PERFORM, SET
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: file-handling
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/templates/program/file-handling.cbl
+  Lines: 189
+  Size: 6945 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_file-handling
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 10 | IR: 10 | Matched: 10
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 2100-READ-VSAM, 2200-WRITE-VSAM, 2300-READ-SEQUENTIAL, 3000-TERMINATE, 9000-CHECK-FILE-STATUS, 9100-VSAM-ERROR, 9200-SEQ-ERROR
+
+🔹 DATA ITEMS (01-level):
+  Source: 5 | IR: 5
+  Source items: INPUT-RECORD, OUTPUT-RECORD, VSAM-RECORD, WS-FILE-STATUS, WS-VSAM-WORK-AREAS
+  IR records: INPUT-RECORD, OUTPUT-RECORD, VSAM-RECORD, WS-FILE-STATUS, WS-VSAM-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 0 | IR: 0
+
+🔹 IR STATEMENT TYPES:
+  CLOSE, DISPLAY, GOBACK, IF, INITIALIZE, MOVE, OPEN, PERFORM, READ, WRITE
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+PROGRAM: standard-program
+====================================================================================================
+
+📄 SOURCE: /Users/raghav/Downloads/COBOL-Legacy-Benchmark-Suite-main 2/src/templates/program/standard-program.cbl
+  Lines: 90
+  Size: 3404 bytes
+  Category: batch-file
+
+📦 OUTPUT: /Users/raghav/Downloads/code_wiki_artifacts_aa53842d-4e4c-46a4-afef-1556323a9c9d/analysis/batch_standard-program
+  Artifacts: FULL (ast+ir+summary+preprocessed)
+
+🔹 PARAGRAPHS:
+  Source: 5 | IR: 5 | Matched: 5
+  ✓ Matched: 0000-MAIN, 1000-INITIALIZE, 2000-PROCESS, 3000-TERMINATE, 9000-HANDLE-ERROR
+
+🔹 DATA ITEMS (01-level):
+  Source: 3 | IR: 3
+  Source items: WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+  IR records: WS-CONSTANTS, WS-SWITCHES, WS-WORK-AREAS
+
+🔹 SQL/CICS:
+  Source EXEC SQL: 0
+  Source EXEC CICS: 0
+  IR SQL extracted: 0
+
+🔹 CALL TARGETS:
+  Source: 0 | IR: 0 | Matched: 0
+
+🔹 COPYBOOKS:
+  Source COPY: 0 | IR: 0
+
+🔹 IR STATEMENT TYPES:
+  GOBACK, INITIALIZE, MOVE, PERFORM, SET
+
+🔹 CLASSIFICATION:
+  Execution: Batch
+  Data access: 
+  Role: Main Programs
+  Model: Structured COBOL
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

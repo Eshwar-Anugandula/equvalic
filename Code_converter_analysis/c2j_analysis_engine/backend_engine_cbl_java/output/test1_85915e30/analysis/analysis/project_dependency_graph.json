@@ -1,0 +1,114 @@
+{
+  "project_id": "test1",
+  "nodes": [
+    {
+      "id": "DATECALC",
+      "type": "subroutine",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_85915e30\\analysis\\analysis\\batch_DATECALC\\ir\\IR.json",
+      "classification": {
+        "execution_environment": [
+          "Batch"
+        ],
+        "data_access": [],
+        "functional_role": "Subprograms",
+        "programming_model": "Structured COBOL",
+        "hybrid": []
+      }
+    },
+    {
+      "id": "DATEDAYS",
+      "type": "program",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test1_85915e30\\analysis\\analysis\\batch_DATEDAYS\\ir\\IR.json",
+      "classification": {
+        "execution_environment": [
+          "Batch"
+        ],
+        "data_access": [],
+        "functional_role": "Main Programs",
+        "programming_model": "Structured COBOL",
+        "hybrid": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "DATEDAYS",
+      "to": "DATECALC",
+      "type": "CALL"
+    }
+  ],
+  "conversion_order": [
+    "DATECALC",
+    "DATEDAYS"
+  ],
+  "circular_dependencies": [],
+  "semantic_validation": {
+    "validation_passed": true,
+    "copybook_consistency": {
+      "status": "PASS",
+      "copybooks_validated": 0,
+      "fields_validated": 0
+    },
+    "call_linkage_matching": {
+      "status": "PASS",
+      "calls_validated": 1,
+      "calls_matched": 1,
+      "details": [
+        {
+          "caller": "DATEDAYS",
+          "callee": "DATECALC",
+          "using": [
+            "INPUT-DATE",
+            "CURRENT-DATE-DATA",
+            "DAYS-DIFFERENCE"
+          ],
+          "passing": [
+            "BY_REFERENCE",
+            "BY_REFERENCE",
+            "BY_REFERENCE"
+          ],
+          "ordering_valid": false,
+          "directionality_valid": true,
+          "directionality": [
+            "IN",
+            "INOUT",
+            "INOUT"
+          ],
+          "matched": true
+        }
+      ]
+    },
+    "errors": [],
+    "warnings": [],
+    "infos": [
+      "DATEDAYS \u2192 DATECALC: Parameter 1 name differs: USING 'INPUT-DATE' vs LINKAGE 'LS-INPUT-DATE' (BY REFERENCE allows this)",
+      "DATEDAYS \u2192 DATECALC: Parameter 2 name differs: USING 'CURRENT-DATE-DATA' vs LINKAGE 'LS-CURRENT-DATE' (BY REFERENCE allows this)",
+      "DATEDAYS \u2192 DATECALC: Parameter 3 name differs: USING 'DAYS-DIFFERENCE' vs LINKAGE 'LS-DAYS-DIFF' (BY REFERENCE allows this)"
+    ]
+  },
+  "copybook_registry": {},
+  "copybook_semantics": {},
+  "call_contract_bindings": {},
+  "negative_validation": {
+    "status": "PASS",
+    "violations": [],
+    "warnings": [],
+    "programs_validated": 1
+  },
+  "copybook_versioning": {},
+  "failed_programs": [],
+  "project_summary": {
+    "execution_environment_types": [
+      "Batch"
+    ],
+    "data_access_types": [],
+    "functional_role_types": [
+      "Main Programs",
+      "Subprograms"
+    ],
+    "programming_model_types": [
+      "Structured COBOL"
+    ],
+    "hybrid_types": []
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-13T21:23:47.077657",
+  "input_counts": {
+    "cobol": 2,
+    "cobol_batch": 2,
+    "cobol_cics": 0,
+    "copybooks": 0,
+    "jcl": 0,
+    "total": 2
+  },
+  "output_counts": {
+    "successful": 1,
+    "partial": 1,
+    "failed": 0,
+    "total": 2,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 1,
+        "partial": 1,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 0,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "DATECALC.cbl",
+      "relative_path": "test1/DATECALC.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "DATEDAYS.cbl",
+      "relative_path": "test1/DATEDAYS.cbl",
+      "type": "cobol",
+      "status": "partial",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "8 error(s), 2 healing attempt(s)",
+          "errors": [
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext",
+            "cannot find symbol (symbol: method setLsAccountNumber(ctx.getWsI[...] null)) (location: variable calleeCtx of type DatecalcProgramContext)",
+            "cannot find symbol (symbol: method getWsInputAccount()) (location: variable ctx of type DatecalcProgramContext)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: IF DAYS-DIFFERENCE > 0"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "8 error(s), 2 healing attempt(s)",
+          "errors": [
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext",
+            "cannot find symbol (symbol: method setLsAccountNumber(ctx.getWsI[...] null)) (location: variable calleeCtx of type DatecalcProgramContext)",
+            "cannot find symbol (symbol: method getWsInputAccount()) (location: variable ctx of type DatecalcProgramContext)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: IF DAYS-DIFFERENCE > 0"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "skipped"
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "skipped"
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "skipped"
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "skipped"
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        }
+      ],
+      "issue": "Compilation failed after healing",
+      "diagnostics": {
+        "gate_failed": null,
+        "compilation_errors": [],
+        "compilation_errors_truncated": false,
+        "semantic_gaps": {
+          "overall_coverage_pct": 90.9090909090909,
+          "missing_operations": [
+            "MAIN-LOGIC: CALL"
+          ],
+          "warning_count": 0
+        },
+        "healing_telemetry": {
+          "iterations_used": 2,
+          "initial_error_count": 2,
+          "final_error_count": 0,
+          "oscillation_detected": false,
+          "error_families": {},
+          "manual_review_methods": []
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "MAIN-LOGIC",
+            "coverage_pct": 90.9090909090909,
+            "matched": 10,
+            "total": 11,
+            "missing_operations": [
+              "CALL"
+            ],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] DATECALC-module                                                    [jar]\n[INFO] DATEDAYS-module                                                    [jar]\n[INFO] \n[INFO] ------------< com"
+        },
+        "quality_score": 27,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-13T15:48:49.531012Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-13T15:50:41.451820+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-13T15:53:34.451866+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "CONVERTED"
+          },
+          {
+            "timestamp": "2026-04-13T15:58:25.557995+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-13T16:00:58.683430+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-13T16:00:58.710186+00:00",
+            "action": "retry",
+            "strategy": "from_gate_b_enhanced",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-13T16:03:26.086898+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-13T16:05:51.191275+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-13T16:05:51.212047+00:00",
+            "action": "retry",
+            "strategy": "method_level",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-13T16:05:51.402062+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          }
+        ],
+        "retry_count": 7
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "needs_review",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "2 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "pass",
+        "detail": "5 LLM call(s), 0 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "pass",
+        "detail": "compile OK"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "91% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "fail",
+        "detail": "3 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": true,
+      "semantic_coverage_pct": 90.9,
+      "tests_passed": false,
+      "total_llm_calls": 5,
+      "total_stubs": 0
+    }
+  }
+}

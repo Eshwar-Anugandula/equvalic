@@ -1,0 +1,15 @@
+{
+  "entities": [
+    {
+      "name": "CustomerRecord",
+      "alternate_keys": ["custId"]
+    }
+  ],
+  "repositories": [
+    {
+      "file_name": "CUSTFILE",
+      "field_name": "customerRepository",
+      "entity_name": "CustomerRecord"
+    }
+  ]
+}

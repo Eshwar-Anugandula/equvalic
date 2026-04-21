@@ -1,0 +1,134 @@
+{
+  "jcl_name": "EXECUTE",
+  "file_name": "EXECUTE.jcl",
+  "file_type": "jcl",
+  "job_name": "EXECUTE",
+  "job_class": "A",
+  "msg_class": "X",
+  "msg_level": "1,1",
+  "notify": "&SYSUID",
+  "job_description": "EXECUTE ORDERS",
+  "programs_called": [
+    {
+      "step": "STEP010",
+      "program": "IKJEFT01",
+      "order": 1
+    },
+    {
+      "step": "STEP020",
+      "program": "IKJEFT01",
+      "order": 2
+    },
+    {
+      "step": "STEP010",
+      "program": "ORDVAL",
+      "order": 3,
+      "source": "TSO_SYSIN"
+    },
+    {
+      "step": "STEP020",
+      "program": "ORDINV",
+      "order": 4,
+      "source": "TSO_SYSIN"
+    }
+  ],
+  "datasets": [
+    {
+      "dd_name": "STEPLIB",
+      "dataset": "PROD.LOADLIB",
+      "disposition": "INPUT"
+    },
+    {
+      "dd_name": "ORDERS",
+      "dataset": "PROD.ORDERS.INPUT",
+      "disposition": "INPUT"
+    },
+    {
+      "dd_name": "VALIDORD",
+      "dataset": "PROD.ORDERS.VALID",
+      "disposition": "OUTPUT"
+    },
+    {
+      "dd_name": "ERRORD",
+      "dataset": "PROD.ORDERS.ERROR",
+      "disposition": "OUTPUT"
+    },
+    {
+      "dd_name": "STEPLIB",
+      "dataset": "PROD.LOADLIB",
+      "disposition": "INPUT"
+    },
+    {
+      "dd_name": "VALIDORD",
+      "dataset": "PROD.ORDERS.VALID",
+      "disposition": "OUTPUT"
+    },
+    {
+      "dd_name": "UPDATED",
+      "dataset": "PROD.ORDERS.PROCESSED",
+      "disposition": "OUTPUT"
+    }
+  ],
+  "procedures": [],
+  "data_flow": [],
+  "step_count": 4,
+  "dataset_count": 7,
+  "inline_dd": [
+    {
+      "dd_name": "SYSTSIN",
+      "type": "inline",
+      "data_lines": 3,
+      "data": [
+        "DSN SYSTEM(DB2P)",
+        "RUN PROGRAM(ORDVAL) PLAN(ORDVAL)",
+        "END"
+      ],
+      "step": "STEP010"
+    },
+    {
+      "dd_name": "SYSTSIN",
+      "type": "inline",
+      "data_lines": 3,
+      "data": [
+        "DSN SYSTEM(DB2P)",
+        "RUN PROGRAM(ORDINV) PLAN(ORDINV)",
+        "END"
+      ],
+      "step": "STEP020"
+    }
+  ],
+  "sysout_dds": [
+    {
+      "dd_name": "SYSOUT",
+      "sysout_class": "*"
+    },
+    {
+      "dd_name": "SYSPRINT",
+      "sysout_class": "*"
+    },
+    {
+      "dd_name": "SYSTSPRT",
+      "sysout_class": "*"
+    },
+    {
+      "dd_name": "SYSUDUMP",
+      "sysout_class": "*"
+    },
+    {
+      "dd_name": "SYSOUT",
+      "sysout_class": "*"
+    },
+    {
+      "dd_name": "SYSPRINT",
+      "sysout_class": "*"
+    },
+    {
+      "dd_name": "SYSTSPRT",
+      "sysout_class": "*"
+    },
+    {
+      "dd_name": "SYSUDUMP",
+      "sysout_class": "*"
+    }
+  ]
+}

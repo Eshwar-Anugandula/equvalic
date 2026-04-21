@@ -1,0 +1,812 @@
+{
+  "entries": [
+    {
+      "program_name": "BANKCICS",
+      "field_name": "CUST-ID",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "CUST-NAME",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-RECORD",
+      "pic": "X ( 30 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "CUST-ADDRESS",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-RECORD",
+      "pic": "X ( 50 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "CUST-PHONE",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-RECORD",
+      "pic": "X ( 15 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "CUST-BALANCE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "CUSTOMER-RECORD",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "CUST-STATUS",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-RECORD",
+      "pic": "X ( 01 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "CUST-LAST-UPDATE",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "TRANS-ID",
+      "java_type": "String",
+      "parent_record": "TRANSACTION-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "TRANS-CUST-ID",
+      "java_type": "String",
+      "parent_record": "TRANSACTION-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "TRANS-TYPE",
+      "java_type": "String",
+      "parent_record": "TRANSACTION-RECORD",
+      "pic": "X ( 01 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "TRANS-AMOUNT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "TRANSACTION-RECORD",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "TRANS-DATE",
+      "java_type": "String",
+      "parent_record": "TRANSACTION-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "TRANS-TIME",
+      "java_type": "String",
+      "parent_record": "TRANSACTION-RECORD",
+      "pic": "X ( 08 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "MAP-CUST-ID",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-MAP-DATA",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "MAP-CUST-NAME",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-MAP-DATA",
+      "pic": "X ( 30 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "MAP-CUST-BALANCE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "CUSTOMER-MAP-DATA",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "MAP-TRANS-AMOUNT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "CUSTOMER-MAP-DATA",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "MAP-MESSAGE",
+      "java_type": "String",
+      "parent_record": "CUSTOMER-MAP-DATA",
+      "pic": "X ( 50 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "COMM-CUST-ID",
+      "java_type": "String",
+      "parent_record": "WS-COMMAREA",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "COMM-TRANS-TYPE",
+      "java_type": "String",
+      "parent_record": "WS-COMMAREA",
+      "pic": "X ( 01 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "COMM-AMOUNT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COMMAREA",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "COMM-RESULT-CODE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COMMAREA",
+      "pic": "9 ( 02 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "COMM-ERROR-MSG",
+      "java_type": "String",
+      "parent_record": "WS-COMMAREA",
+      "pic": "X ( 50 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-RESP",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-RESP",
+      "pic": "S9 ( 8 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-RESP2",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-RESP2",
+      "pic": "S9 ( 8 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-CUSTOMER-ID",
+      "java_type": "String",
+      "parent_record": "WS-CUSTOMER-ID",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-TRANSACTION-ID",
+      "java_type": "String",
+      "parent_record": "WS-TRANSACTION-ID",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-NEW-BALANCE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-NEW-BALANCE",
+      "pic": "9 ( 7 ) V99",
+      "level": 1,
+      "cobol_type": "DECIMAL",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-OLD-BALANCE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-OLD-BALANCE",
+      "pic": "9 ( 7 ) V99",
+      "level": 1,
+      "cobol_type": "DECIMAL",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-TRANS-AMOUNT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-TRANS-AMOUNT",
+      "pic": "9 ( 7 ) V99",
+      "level": 1,
+      "cobol_type": "DECIMAL",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-ERROR-FLAG",
+      "java_type": "String",
+      "parent_record": "WS-ERROR-FLAG",
+      "pic": "X ( 01 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-RETRY-COUNT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-RETRY-COUNT",
+      "pic": "9 ( 02 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-MAX-RETRIES",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-MAX-RETRIES",
+      "pic": "9 ( 02 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-CUSTOMER-FILE",
+      "java_type": "String",
+      "parent_record": "WS-CUSTOMER-FILE",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-TRANS-FILE",
+      "java_type": "String",
+      "parent_record": "WS-TRANS-FILE",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-CREDIT-CHECK-PGM",
+      "java_type": "String",
+      "parent_record": "WS-CREDIT-CHECK-PGM",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-AUDIT-LOG-PGM",
+      "java_type": "String",
+      "parent_record": "WS-AUDIT-LOG-PGM",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-CUSTOMER-MAP",
+      "java_type": "String",
+      "parent_record": "WS-CUSTOMER-MAP",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "WS-CUSTOMER-MAPSET",
+      "java_type": "String",
+      "parent_record": "WS-CUSTOMER-MAPSET",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "BANKCICS",
+      "field_name": "DFHCOMMAREA",
+      "java_type": "String",
+      "parent_record": "DFHCOMMAREA",
+      "pic": "X ( 32768 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    }
+  ],
+  "by_program": {
+    "BANKCICS": [
+      {
+        "program_name": "BANKCICS",
+        "field_name": "CUST-ID",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "CUST-NAME",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-RECORD",
+        "pic": "X ( 30 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "CUST-ADDRESS",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-RECORD",
+        "pic": "X ( 50 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "CUST-PHONE",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-RECORD",
+        "pic": "X ( 15 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "CUST-BALANCE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "CUSTOMER-RECORD",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "CUST-STATUS",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-RECORD",
+        "pic": "X ( 01 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "CUST-LAST-UPDATE",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "TRANS-ID",
+        "java_type": "String",
+        "parent_record": "TRANSACTION-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "TRANS-CUST-ID",
+        "java_type": "String",
+        "parent_record": "TRANSACTION-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "TRANS-TYPE",
+        "java_type": "String",
+        "parent_record": "TRANSACTION-RECORD",
+        "pic": "X ( 01 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "TRANS-AMOUNT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "TRANSACTION-RECORD",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "TRANS-DATE",
+        "java_type": "String",
+        "parent_record": "TRANSACTION-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "TRANS-TIME",
+        "java_type": "String",
+        "parent_record": "TRANSACTION-RECORD",
+        "pic": "X ( 08 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "MAP-CUST-ID",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-MAP-DATA",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "MAP-CUST-NAME",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-MAP-DATA",
+        "pic": "X ( 30 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "MAP-CUST-BALANCE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "CUSTOMER-MAP-DATA",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "MAP-TRANS-AMOUNT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "CUSTOMER-MAP-DATA",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "MAP-MESSAGE",
+        "java_type": "String",
+        "parent_record": "CUSTOMER-MAP-DATA",
+        "pic": "X ( 50 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "COMM-CUST-ID",
+        "java_type": "String",
+        "parent_record": "WS-COMMAREA",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "COMM-TRANS-TYPE",
+        "java_type": "String",
+        "parent_record": "WS-COMMAREA",
+        "pic": "X ( 01 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "COMM-AMOUNT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COMMAREA",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "COMM-RESULT-CODE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COMMAREA",
+        "pic": "9 ( 02 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "COMM-ERROR-MSG",
+        "java_type": "String",
+        "parent_record": "WS-COMMAREA",
+        "pic": "X ( 50 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-RESP",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-RESP",
+        "pic": "S9 ( 8 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-RESP2",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-RESP2",
+        "pic": "S9 ( 8 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-CUSTOMER-ID",
+        "java_type": "String",
+        "parent_record": "WS-CUSTOMER-ID",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-TRANSACTION-ID",
+        "java_type": "String",
+        "parent_record": "WS-TRANSACTION-ID",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-NEW-BALANCE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-NEW-BALANCE",
+        "pic": "9 ( 7 ) V99",
+        "level": 1,
+        "cobol_type": "DECIMAL",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-OLD-BALANCE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-OLD-BALANCE",
+        "pic": "9 ( 7 ) V99",
+        "level": 1,
+        "cobol_type": "DECIMAL",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-TRANS-AMOUNT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-TRANS-AMOUNT",
+        "pic": "9 ( 7 ) V99",
+        "level": 1,
+        "cobol_type": "DECIMAL",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-ERROR-FLAG",
+        "java_type": "String",
+        "parent_record": "WS-ERROR-FLAG",
+        "pic": "X ( 01 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-RETRY-COUNT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-RETRY-COUNT",
+        "pic": "9 ( 02 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-MAX-RETRIES",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-MAX-RETRIES",
+        "pic": "9 ( 02 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-CUSTOMER-FILE",
+        "java_type": "String",
+        "parent_record": "WS-CUSTOMER-FILE",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-TRANS-FILE",
+        "java_type": "String",
+        "parent_record": "WS-TRANS-FILE",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-CREDIT-CHECK-PGM",
+        "java_type": "String",
+        "parent_record": "WS-CREDIT-CHECK-PGM",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-AUDIT-LOG-PGM",
+        "java_type": "String",
+        "parent_record": "WS-AUDIT-LOG-PGM",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-CUSTOMER-MAP",
+        "java_type": "String",
+        "parent_record": "WS-CUSTOMER-MAP",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "WS-CUSTOMER-MAPSET",
+        "java_type": "String",
+        "parent_record": "WS-CUSTOMER-MAPSET",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "BANKCICS",
+        "field_name": "DFHCOMMAREA",
+        "java_type": "String",
+        "parent_record": "DFHCOMMAREA",
+        "pic": "X ( 32768 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      }
+    ]
+  },
+  "summary": {
+    "total_fields": 40,
+    "program_count": 1
+  }
+}

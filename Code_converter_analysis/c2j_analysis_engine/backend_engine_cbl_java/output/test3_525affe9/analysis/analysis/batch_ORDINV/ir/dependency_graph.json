@@ -1,0 +1,136 @@
+{
+  "programs": [
+    "ORDINV"
+  ],
+  "calls": {
+    "ORDINV": []
+  },
+  "files": {
+    "ORDINV": [
+      "VALID-ORDER-FILE",
+      "UPDATED-FILE"
+    ]
+  },
+  "call_frequency": {
+    "ORDINV": {}
+  },
+  "file_access_patterns": {
+    "ORDINV": {
+      "VALID-ORDER-FILE": [
+        "OPEN-INPUT",
+        "READ",
+        "CLOSE"
+      ],
+      "UPDATED-FILE": [
+        "OPEN-OUTPUT",
+        "WRITE",
+        "CLOSE"
+      ]
+    }
+  },
+  "copybook_dependencies": {
+    "ORDINV": [
+      "SQLCODES"
+    ]
+  },
+  "data_item_dependencies": {
+    "ORDINV": {}
+  },
+  "paragraph_dependencies": {
+    "ORDINV": {
+      "0000-MAIN-PROCESS": [
+        "2000-PROCESS-ORDERS",
+        "3000-FINALIZE",
+        "1000-INITIALIZE"
+      ],
+      "1000-INITIALIZE": [
+        "1100-READ-ORDER"
+      ],
+      "2000-PROCESS-ORDERS": [
+        "1100-READ-ORDER",
+        "2100-CHECK-INVENTORY",
+        "2500-WRITE-UPDATED-ORDER"
+      ],
+      "2100-CHECK-INVENTORY": [
+        "2300-INSERT-ORDER-STATUS",
+        "2200-UPDATE-INVENTORY",
+        "2400-INSERT-BACKORDER"
+      ]
+    }
+  },
+  "granular_calls": {
+    "ORDINV": {}
+  },
+  "orphaned_paragraphs": {
+    "ORDINV": []
+  },
+  "orphaned_variables": {
+    "ORDINV": [
+      "FILLER-1",
+      "FILLER-2",
+      "SQL-AVAILABLE-QTY",
+      "SQL-DEADLOCK",
+      "SQL-DUPLICATE",
+      "SQL-NOT-FOUND",
+      "SQL-RETURN-CODES",
+      "SQL-SUCCESS",
+      "SQL-TIMEOUT",
+      "VALID-ORDER-RECORD",
+      "WS-COUNTERS",
+      "WS-CURR-DAY",
+      "WS-CURR-MONTH",
+      "WS-CURR-YEAR",
+      "WS-CURRENT-DATE",
+      "WS-EOF-FLAG",
+      "WS-FILE-STATUS",
+      "WS-ORDERS-FAILED",
+      "WS-ORDERS-PROC",
+      "WS-ORDERS-SUCCESS",
+      "WS-UPDATE-STATUS",
+      "WS-VALID-STATUS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "ORDINV": {
+      "2100-CHECK-INVENTORY": [
+        "SQL-PRODUCT-ID",
+        "SQL-QUANTITY",
+        "VO-PRODUCT-ID",
+        "VO-QUANTITY"
+      ],
+      "2300-INSERT-ORDER-STATUS": [
+        "SQL-ORDER-ID",
+        "SQL-PROCESS-DATE",
+        "VO-ORDER-ID",
+        "WS-FORMATTED-DATE"
+      ],
+      "2400-INSERT-BACKORDER": [
+        "SQL-ORDER-ID",
+        "SQL-PROCESS-DATE",
+        "VO-ORDER-ID",
+        "WS-FORMATTED-DATE"
+      ],
+      "2500-WRITE-UPDATED-ORDER": [
+        "SQL-ORDER-STATUS",
+        "UPD-CUSTOMER-ID",
+        "UPD-ORDER-DATE",
+        "UPD-ORDER-ID",
+        "UPD-PROCESS-DATE",
+        "UPD-PRODUCT-ID",
+        "UPD-QUANTITY",
+        "UPD-STATUS",
+        "UPDATED-RECORD",
+        "VO-CUSTOMER-ID",
+        "VO-ORDER-DATE",
+        "VO-ORDER-ID",
+        "VO-PRODUCT-ID",
+        "VO-QUANTITY",
+        "WS-FORMATTED-DATE"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "ORDINV": []
+  }
+}

@@ -1,0 +1,461 @@
+"""
+Conversion Quality Evaluator Service
+
+Provides automated quality evaluation for COBOL-to-Java conversions.
+Generates comprehensive quality reports with functional accuracy focus.
+"""
+
+import json
+import time
+from pathlib import Path
+from typing import Dict, Any, Optional, List, Union
+import re
+from utils.system_logging import SystemLogger
+
+# Import quality analyzers
+try:
+    from ..core.quality.analyzers import (
+        QualityAnalyzer, 
+        AnalysisContext, 
+        AnalysisResult
+    )
+    from ..core.quality.analyzers.compilability_analyzer import CompilabilityAnalyzer
+    from ..core.quality.analyzers.functional_accuracy_analyzer import FunctionalAccuracyAnalyzer
+    from ..core.quality.analyzers.idiomatic_java_analyzer import IdiomaticJavaAnalyzer
+    from ..core.quality.analyzers.base_analyzer import BaseQualityAnalyzer
+    from ..core.quality.reporting.report_generator import QualityReportGenerator
+    from ..core.quality.metrics.quality_scoring import QualityScorer
+    from ..config.quality_evaluation_config import QUALITY_EVALUATION_CONFIG
+except ImportError as e:
+    # Fallback imports for development
+    import sys
+    sys.path.append(str(Path(__file__).parent.parent))
+    try:
+        from core.quality.analyzers import (
+            QualityAnalyzer, 
+            AnalysisContext, 
+            AnalysisResult
+        )
+        from core.quality.analyzers.compilability_analyzer import CompilabilityAnalyzer
+        from core.quality.analyzers.functional_accuracy_analyzer import FunctionalAccuracyAnalyzer
+        from core.quality.analyzers.idiomatic_java_analyzer import IdiomaticJavaAnalyzer
+        from core.quality.analyzers.base_analyzer import BaseQualityAnalyzer
+        from core.quality.reporting.report_generator import QualityReportGenerator
+        from core.quality.metrics.quality_scoring import QualityScorer
+        from config.quality_evaluation_config import QUALITY_EVALUATION_CONFIG
+    except ImportError:
+        # Minimal fallback if all imports fail
+        from core.quality.analyzers.base_analyzer import BaseQualityAnalyzer
+        AnalysisContext = None
+        AnalysisResult = None
+        QualityReportGenerator = None
+        QualityScorer = None
+        QUALITY_EVALUATION_CONFIG = {
+            "scoring_weights": {
+                "compilability": 0.15,
+                "functional_accuracy": 0.45,
+                "idiomatic_java": 0.15,
+                "readability": 0.12,
+                "maintainability": 0.13
+            },
+            "grade_thresholds": {
+                "A+": 95, "A": 90, "A-": 87, "B+": 83, "B": 80,
+                "B-": 77, "C+": 73, "C": 70, "C-": 67, "D": 60, "F": 0
+            }
+        }
+
+
+# Fallback classes if imports fail
+if AnalysisContext is None:
+    class AnalysisContext:
+        def __init__(self, cobol_source, java_files, refinement_history, analytics_results, project_name=None, project_dir=None):
+            self.cobol_source = cobol_source
+            self.java_files = java_files
+            self.refinement_history = refinement_history
+            self.analytics_results = analytics_results
+            self.project_name = project_name
+            self.project_dir = project_dir
+
+if AnalysisResult is None:
+    class AnalysisResult:
+        def __init__(self, score, details, issues, recommendations):
+            self.score = score
+            self.details = details
+            self.issues = issues
+            self.recommendations = recommendations
+
+if QualityScorer is None:
+    class QualityScorer:
+        def __init__(self, weights):
+            self.weights = weights
+        
+        def calculate_overall_score(self, analysis_results):
+            total_score = 0
+            for analyzer_name, result in analysis_results.items():
+                weight = self.weights.get(analyzer_name, 0)
+                total_score += result.score * weight
+            return total_score
+        
+        def get_grade(self, score):
+            thresholds = QUALITY_EVALUATION_CONFIG.get("grade_thresholds", {})
+            for grade, threshold in sorted(thresholds.items(), key=lambda x: x[1], reverse=True):
+                if score >= threshold:
+                    return grade
+            return "F"
+
+if QualityReportGenerator is None:
+    class QualityReportGenerator:
+        def generate_markdown_report(self, evaluation_results, project_info):
+            return f"""# Quality Evaluation Report
+
+**Project**: {evaluation_results['project_name']}
+**Overall Score**: {evaluation_results['overall_score']:.1f}/100
+**Grade**: {evaluation_results['overall_grade']}
+
+## Summary
+- Critical Issues: {evaluation_results['summary']['critical_issues']}
+- Total Issues: {evaluation_results['summary']['total_issues']}
+- Java Files: {evaluation_results['summary']['java_files_analyzed']}
+
+## Scores
+{chr(10).join(f"- {name.title()}: {score:.1f}/100" for name, score in evaluation_results['scores'].items())}
+
+*Report generated by Kiro Quality Evaluator*
+"""
+        
+        def generate_json_summary(self, evaluation_results):
+            """Generate comprehensive JSON report with detailed analysis results."""
+            # Include complete analysis results
+            analysis_results = evaluation_results.get("analysis_results", {})
+            json_analysis_results = {}
+            for analyzer_name, result in analysis_results.items():
+                json_analysis_results[analyzer_name] = {
+                    "score": result.get("score", 0.0),
+                    "details": result.get("details", {}),
+                    "issues": result.get("issues", []),
+                    "recommendations": result.get("recommendations", [])
+                }
+            
+            # Complete issue information
+            all_issues = evaluation_results.get("all_issues", [])
+            complete_issues = []
+            for issue in all_issues:
+                issue_detail = {
+                    "severity": issue.get("severity", "unknown"),
+                    "problem": issue.get("problem", ""),
+                    "category": issue.get("category", ""),
+                    "analyzer": issue.get("analyzer", "")
+                }
+                if "line" in issue:
+                    issue_detail["line"] = issue["line"]
+                if "lines" in issue:
+                    issue_detail["lines"] = issue["lines"]
+                if "code_snippet" in issue:
+                    issue_detail["code_snippet"] = issue["code_snippet"]
+                if "fix" in issue:
+                    issue_detail["fix"] = issue["fix"]
+                complete_issues.append(issue_detail)
+            
+            # Complete recommendations
+            all_recommendations = evaluation_results.get("all_recommendations", [])
+            complete_recommendations = []
+            for rec in all_recommendations:
+                if isinstance(rec, dict):
+                    complete_recommendations.append({
+                        "analyzer": rec.get("analyzer", ""),
+                        "recommendation": rec.get("recommendation", "")
+                    })
+                else:
+                    complete_recommendations.append({
+                        "analyzer": "unknown",
+                        "recommendation": str(rec)
+                    })
+            
+            return {
+                "project_name": evaluation_results["project_name"],
+                "evaluation_date": evaluation_results.get("evaluation_date", ""),
+                "evaluation_timestamp": evaluation_results.get("evaluation_timestamp", 0),
+                "evaluation_time_seconds": evaluation_results.get("evaluation_time_seconds", 0),
+                "overall_score": evaluation_results["overall_score"],
+                "overall_grade": evaluation_results["overall_grade"],
+                "scores": evaluation_results["scores"],
+                "analysis_results": json_analysis_results,
+                "all_issues": complete_issues,
+                "all_recommendations": complete_recommendations,
+                "summary": evaluation_results["summary"],
+                "file_inventory": evaluation_results.get("file_inventory", {}),
+                "refinement_summary": evaluation_results.get("refinement_summary", {}),
+                "analytics_summary": evaluation_results.get("analytics_summary", {"available": False}),
+                "evaluation_config": evaluation_results.get("evaluation_config", {})
+            }
+
+
+class ConversionQualityEvaluator:
+    """
+    Service for evaluating the quality of COBOL-to-Java conversions.
+    
+    Provides comprehensive analysis across multiple quality dimensions with
+    emphasis on functional accuracy (45% weight).
+    """
+    
+    def __init__(self, analytics_service=None):
+        """Initialize the quality evaluator"""
+        self.logger = SystemLogger("services.conversion_quality_evaluator")
+        self.analytics_service = analytics_service
+        self.config = QUALITY_EVALUATION_CONFIG
+        
+        # Initialize analyzers
+        self.analyzers = self._initialize_analyzers()
+        
+        # Initialize reporting components
+        try:
+            self.report_generator = QualityReportGenerator()
+            self.quality_scorer = QualityScorer(self.config["scoring_weights"])
+        except Exception as e:
+            self.logger.warning(f"Failed to initialize reporting components: {e}")
+            self.report_generator = None
+            self.quality_scorer = None
+        
+        self.logger.info("Conversion Quality Evaluator initialized")
+    
+    def _initialize_analyzers(self) -> Dict[str, Any]:
+        """Initialize all quality analyzers"""
+        analyzers = {}
+        
+        try:
+            # Try to import and initialize specific analyzers
+            analyzers["compilability"] = CompilabilityAnalyzer()
+            analyzers["functional_accuracy"] = FunctionalAccuracyAnalyzer()
+            analyzers["idiomatic_java"] = IdiomaticJavaAnalyzer()
+            
+            # Use base analyzer for not-yet-implemented analyzers
+            analyzers["readability"] = BaseQualityAnalyzer("readability")
+            analyzers["maintainability"] = BaseQualityAnalyzer("maintainability")
+            
+            self.logger.info(f"Initialized {len(analyzers)} quality analyzers")
+            
+        except Exception as e:
+            self.logger.error(f"Failed to initialize analyzers: {e}")
+            # Create fallback minimal analyzers if imports fail
+            for name in ["compilability", "functional_accuracy", "idiomatic_java", "readability", "maintainability"]:
+                analyzers[name] = BaseQualityAnalyzer(name)
+        
+        return analyzers
+    
+    def evaluate_conversion(
+        self,
+        project_name: str,
+        project_dir: str,
+        cobol_source: str,
+        java_files: Dict[str, str],
+        refinement_history: List[Dict],
+        analytics_results: Optional[Dict] = None
+    ) -> Dict[str, Any]:
+        """
+        Generate comprehensive quality evaluation for a conversion.
+        
+        Args:
+            project_name: Name of the project
+            project_dir: Project directory path
+            cobol_source: Original COBOL source code
+            java_files: Dictionary of Java file paths to source code
+            refinement_history: History of refinement iterations
+            analytics_results: Optional analytics results for enhanced context
+            
+        Returns:
+            Dictionary containing evaluation results
+        """
+        start_time = time.time()
+        self.logger.info(f"Starting quality evaluation for project: {project_name}")
+        
+        try:
+            # Create analysis context
+            context = AnalysisContext(
+                cobol_source=cobol_source,
+                java_files=java_files,
+                refinement_history=refinement_history,
+                analytics_results=analytics_results,
+                project_name=project_name,
+                project_dir=project_dir
+            )
+            
+            # Run all quality analyses
+            analysis_results = {}
+            for analyzer_name, analyzer in self.analyzers.items():
+                try:
+                    self.logger.info(f"Running {analyzer_name} analysis...")
+                    result = analyzer.analyze(context)
+                    analysis_results[analyzer_name] = result
+                    self.logger.info(f"{analyzer_name} analysis completed (score: {result.score:.1f})")
+                    
+                except Exception as e:
+                    self.logger.error(f"{analyzer_name} analysis failed: {e}")
+                    # Create fallback result
+                    analysis_results[analyzer_name] = AnalysisResult(
+                        score=0.0,
+                        details={"error": str(e)},
+                        issues=[{"severity": "error", "problem": f"Analysis failed: {e}"}],
+                        recommendations=[f"Fix {analyzer_name} analysis error"]
+                    )
+            
+            # Calculate overall score using weighted scoring
+            overall_score = self.quality_scorer.calculate_overall_score(analysis_results)
+            grade = self.quality_scorer.get_grade(overall_score)
+            
+            # Collect all issues and recommendations
+            all_issues = []
+            all_recommendations = []
+            
+            for analyzer_name, result in analysis_results.items():
+                # Add analyzer context to issues
+                for issue in result.issues:
+                    issue["analyzer"] = analyzer_name
+                    all_issues.append(issue)
+                
+                # Add analyzer context to recommendations
+                for rec in result.recommendations:
+                    all_recommendations.append({
+                        "analyzer": analyzer_name,
+                        "recommendation": rec
+                    })
+            
+            # Categorize issues by severity
+            critical_issues = [i for i in all_issues if i.get("severity") == "error"]
+            warnings = [i for i in all_issues if i.get("severity") == "warning"]
+            
+            # Generate evaluation summary
+            evaluation_time = time.time() - start_time
+            
+            evaluation_results = {
+                "project_name": project_name,
+                "evaluation_timestamp": time.time(),
+                "evaluation_date": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "evaluation_time_seconds": round(evaluation_time, 2),
+                
+                # Overall scoring
+                "overall_score": round(overall_score, 2),
+                "overall_grade": grade,
+                
+                # Individual scores
+                "scores": {
+                    analyzer_name: round(result.score, 2) 
+                    for analyzer_name, result in analysis_results.items()
+                },
+                
+                # Detailed analysis results
+                "analysis_results": {
+                    analyzer_name: {
+                        "score": round(result.score, 2),
+                        "details": result.details,
+                        "issues": result.issues,
+                        "recommendations": result.recommendations
+                    }
+                    for analyzer_name, result in analysis_results.items()
+                },
+                
+                # Summary statistics
+                "summary": {
+                    "total_issues": len(all_issues),
+                    "critical_issues": len(critical_issues),
+                    "warnings": len(warnings),
+                    "total_recommendations": len(all_recommendations),
+                    "java_files_analyzed": len(java_files),
+                    "cobol_source_lines": len(cobol_source.splitlines()) if cobol_source else 0
+                },
+                
+                # All issues and recommendations
+                "all_issues": all_issues,
+                "all_recommendations": all_recommendations,
+                
+                # File inventory
+                "file_inventory": {
+                    file_path: {
+                        "lines": len(code.splitlines()),
+                        "size_bytes": len(code.encode('utf-8'))
+                    }
+                    for file_path, code in java_files.items()
+                },
+                
+                # Refinement summary
+                "refinement_summary": {
+                    "total_iterations": len(refinement_history),
+                    "refinement_applied": len(refinement_history) > 0
+                },
+                
+                # Analytics integration
+                "analytics_summary": analytics_results if analytics_results else None,
+                
+                # Configuration used
+                "evaluation_config": {
+                    "scoring_weights": self.config["scoring_weights"],
+                    "grade_thresholds": self.config["grade_thresholds"]
+                }
+            }
+            
+            self.logger.info(f"Quality evaluation completed for {project_name}")
+            self.logger.info(f"Overall Score: {overall_score:.1f}/100 (Grade: {grade})")
+            self.logger.info(f"Critical Issues: {len(critical_issues)}, Warnings: {len(warnings)}")
+            
+            return evaluation_results
+            
+        except Exception as e:
+            self.logger.error(f"Quality evaluation failed for {project_name}: {e}")
+            raise
+    
+    def generate_report(
+        self,
+        evaluation_results: Dict[str, Any],
+        output_path: str
+    ) -> str:
+        """
+        Generate and save quality evaluation report.
+        
+        Args:
+            evaluation_results: Results from evaluate_conversion()
+            output_path: Path where to save the report
+            
+        Returns:
+            Path to the generated report file
+        """
+        try:
+            self.logger.info(f"Generating quality report: {output_path}")
+            
+            # Generate markdown report
+            markdown_report = self.report_generator.generate_markdown_report(
+                evaluation_results,
+                {
+                    "project_name": evaluation_results["project_name"],
+                    "output_directory": str(Path(output_path).parent)
+                }
+            )
+            
+            # Save report to file
+            report_path = Path(output_path)
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(markdown_report, encoding="utf-8")
+            
+            # Also generate JSON summary
+            json_path = report_path.with_suffix('.json')
+            json_summary = self.report_generator.generate_json_summary(evaluation_results)
+            json_path.write_text(json.dumps(json_summary, indent=2), encoding="utf-8")
+            
+            self.logger.info(f"Quality report generated: {report_path}")
+            self.logger.info(f"JSON summary generated: {json_path}")
+            
+            return str(report_path)
+            
+        except Exception as e:
+            self.logger.error(f"Failed to generate quality report: {e}")
+            raise
+    
+    def get_evaluation_summary(self, evaluation_results: Dict[str, Any]) -> Dict[str, Any]:
+        """Get a concise summary of evaluation results"""
+        return {
+            "project_name": evaluation_results["project_name"],
+            "overall_score": evaluation_results["overall_score"],
+            "overall_grade": evaluation_results["overall_grade"],
+            "critical_issues": evaluation_results["summary"]["critical_issues"],
+            "total_issues": evaluation_results["summary"]["total_issues"],
+            "evaluation_date": evaluation_results["evaluation_date"],
+            "scores": evaluation_results["scores"]
+        }

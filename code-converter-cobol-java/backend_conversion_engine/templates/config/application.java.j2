@@ -1,0 +1,52 @@
+package {{ package }};
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+
+/**
+ * Main Spring Boot Application
+ * Generated from COBOL to Java Conversion Engine V2.2
+ *
+ * scanBasePackages derived from enriched_manifest + group_id when provided;
+ * otherwise default multi-module roots under base_package.
+ */
+@SpringBootApplication(scanBasePackages = {
+{% if scan_base_packages %}
+{% for p in scan_base_packages %}
+    "{{ p }}"{% if not loop.last %},
+{% endif %}
+{% endfor %}
+{% else %}
+    "{{ base_package }}.main",
+    "{{ base_package }}.util.service",
+    "{{ base_package }}.shared"
+{% endif %}
+})
+{% if entity_scan_packages %}
+@EntityScan(basePackages = {
+{% for p in entity_scan_packages %}
+    "{{ p }}"{% if not loop.last %},
+{% endif %}
+{% endfor %}
+})
+{% else %}
+@EntityScan(basePackages = "{{ base_package }}.shared.model")
+{% endif %}
+{% if repository_scan_packages %}
+@EnableJpaRepositories(basePackages = {
+{% for p in repository_scan_packages %}
+    "{{ p }}"{% if not loop.last %},
+{% endif %}
+{% endfor %}
+})
+{% else %}
+@EnableJpaRepositories(basePackages = "{{ base_package }}.shared.repository")
+{% endif %}
+public class {{ class_name }} {
+
+    public static void main(String[] args) {
+        SpringApplication.run({{ class_name }}.class, args);
+    }
+}

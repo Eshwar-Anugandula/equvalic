@@ -1,0 +1,14 @@
+{
+  "repo_summary": "This codebase is a CICS online COBOL application designed for managing inventory and order transactions interactively. Its main focus is on real-time transaction processing, including product inquiries, stock management, order creation, and pricing calculations, all facilitated through CICS commands and terminal interactions. The primary program, INVCICS, orchestrates these operations by handling multiple related data records and implementing complex business logic with conditional branches and iterative processing. Overall, the repository supports comprehensive inventory control and order processing within a CICS environment.",
+  "generated_at": "2026-04-18T13:20:16.264625Z",
+  "strategy_used": "single_pass",
+  "program_count": 1,
+  "token_estimate_input": 284,
+  "error": null,
+  "programs_by_category": {
+    "application": [
+      "INVCICS"
+    ],
+    "template": []
+  }
+}

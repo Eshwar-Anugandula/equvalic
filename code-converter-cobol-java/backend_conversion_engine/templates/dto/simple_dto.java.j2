@@ -1,0 +1,31 @@
+package {{ package }};
+
+import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+/**
+ * {{ class_name }} DTO
+ * Generated from SQL SELECT statement
+ * 
+{% if source_sql %}
+ * Source SQL:
+ * {{ source_sql }}
+{% endif %}
+ */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class {{ class_name }} {
+    
+{% for field in fields %}
+    /**
+     * Column: {{ field.column_name }}
+     */
+    private {{ field.type }} {{ field.name }};
+    
+{% endfor %}
+}

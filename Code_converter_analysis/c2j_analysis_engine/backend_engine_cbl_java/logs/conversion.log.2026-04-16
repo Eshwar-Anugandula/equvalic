@@ -1,0 +1,45 @@
+2026-04-16 17:34:27 - INFO - services.conversion_engine_manager - Conversion engine already running and healthy at http://localhost:8001
+2026-04-16 17:35:16 - INFO - api.services.job_manager - Created job 576d39f4-74f6-4cc5-ad98-2472ce674bb7 for project 4e6a07c1-d3cc-488d-9f1c-7a2be69d4d11
+2026-04-16 17:35:16 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 576d39f4-74f6-4cc5-ad98-2472ce674bb7 for project 4e6a07c1-d3cc-488d-9f1c-7a2be69d4d11
+2026-04-16 17:35:16 - INFO - api.routers.analysis_jobs - [Job 576d39f4-74f6-4cc5-ad98-2472ce674bb7] Starting analysis for project 4e6a07c1-d3cc-488d-9f1c-7a2be69d4d11
+2026-04-16 17:35:16 - INFO - api.services.job_manager - Job 576d39f4-74f6-4cc5-ad98-2472ce674bb7 status updated to RUNNING
+2026-04-16 17:35:43 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-16 17:35:44 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-16 17:35:52 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 1/5. Retrying in 0.5s... [openai/gpt-4.1-mini]
+2026-04-16 17:35:52 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 1/5. Retrying in 0.6s... [openai/gpt-4.1-mini]
+2026-04-16 17:35:54 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 2/5. Retrying in 1.4s... [openai/gpt-4.1-mini]
+2026-04-16 17:35:55 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 2/5. Retrying in 1.1s... [openai/gpt-4.1-mini]
+2026-04-16 17:35:56 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 3/5. Retrying in 1.5s... [openai/gpt-4.1-mini]
+2026-04-16 17:35:58 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 3/5. Retrying in 2.2s... [openai/gpt-4.1-mini]
+2026-04-16 17:35:59 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 4/5. Retrying in 5.9s... [openai/gpt-4.1-mini]
+2026-04-16 17:36:03 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 4/5. Retrying in 2.3s... [openai/gpt-4.1-mini]
+2026-04-16 17:36:09 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-16 17:36:09 - INFO - api.services.job_manager - Job 576d39f4-74f6-4cc5-ad98-2472ce674bb7 result set
+2026-04-16 17:36:09 - INFO - api.services.job_manager - Job 576d39f4-74f6-4cc5-ad98-2472ce674bb7 status updated to COMPLETED
+2026-04-16 17:36:09 - INFO - api.routers.analysis_jobs - [Job 576d39f4-74f6-4cc5-ad98-2472ce674bb7] ✅ Analysis completed successfully in 52.8s
+2026-04-16 17:36:11 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 1/5. Retrying in 0.5s... [openai/gpt-4.1-mini]
+2026-04-16 17:36:13 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 2/5. Retrying in 1.1s... [openai/gpt-4.1-mini]
+2026-04-16 17:36:16 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 3/5. Retrying in 2.0s... [openai/gpt-4.1-mini]
+2026-04-16 17:36:20 - WARNING - llm_config.logging_wrapper - Rate-limited (429) on attempt 4/5. Retrying in 5.7s... [openai/gpt-4.1-mini]
+2026-04-16 17:37:00 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (1/3)
+2026-04-16 17:37:33 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (2/3)
+2026-04-16 17:38:05 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (3/3)
+2026-04-16 17:38:05 - ERROR - services.conversion_engine_manager - Auto-restarting Conversion Engine after 3 consecutive failures
+2026-04-16 17:38:05 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): stopping...
+2026-04-16 17:38:07 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): starting...
+2026-04-16 17:38:10 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-16 17:38:12 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=11652, port=8001)
+2026-04-16 17:38:12 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): successful
+2026-04-16 17:42:07 - INFO - services.conversion_engine_manager - Stopping conversion engine (pid=11652) ...
+2026-04-16 17:42:07 - INFO - services.conversion_engine_manager - Conversion engine stopped gracefully
+2026-04-16 17:42:24 - INFO - services.conversion_engine_manager - Conversion engine already running and healthy at http://localhost:8001
+2026-04-16 17:42:54 - INFO - api.services.job_manager - Created job 9ebd8b39-e4f7-48ad-afb8-90af48ccd8e6 for project 5b59bcc7-1a17-4726-abea-061924c81cc9
+2026-04-16 17:42:54 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 9ebd8b39-e4f7-48ad-afb8-90af48ccd8e6 for project 5b59bcc7-1a17-4726-abea-061924c81cc9
+2026-04-16 17:42:54 - INFO - api.routers.analysis_jobs - [Job 9ebd8b39-e4f7-48ad-afb8-90af48ccd8e6] Starting analysis for project 5b59bcc7-1a17-4726-abea-061924c81cc9
+2026-04-16 17:42:54 - INFO - api.services.job_manager - Job 9ebd8b39-e4f7-48ad-afb8-90af48ccd8e6 status updated to RUNNING
+2026-04-16 17:43:19 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-16 17:43:21 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-16 17:43:35 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-16 17:43:35 - INFO - api.services.job_manager - Job 9ebd8b39-e4f7-48ad-afb8-90af48ccd8e6 result set
+2026-04-16 17:43:35 - INFO - api.services.job_manager - Job 9ebd8b39-e4f7-48ad-afb8-90af48ccd8e6 status updated to COMPLETED
+2026-04-16 17:43:35 - INFO - api.routers.analysis_jobs - [Job 9ebd8b39-e4f7-48ad-afb8-90af48ccd8e6] ✅ Analysis completed successfully in 41.6s

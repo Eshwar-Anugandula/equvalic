@@ -1,0 +1,48 @@
+# Realistic compiler message shapes for Gate B classification regression tests.
+# Extend when CI surfaces new javac/Maven/ECJ phrasing.
+version: 1
+cases:
+  - id: maven_bracket_uninit
+    message: "[ERROR] /project/util-module/src/main/java/com/acme/FooService.java:[42,11] variable total might not have been initialized"
+    context_line: "        return total;"
+    expected: UNINIT_VARIABLE
+
+  - id: javac_style_uninit_windows_path
+    message: "C:\\work\\Foo.java:10: error: variable x might not have been initialized"
+    context_line: ""
+    expected: UNINIT_VARIABLE
+
+  - id: ecj_may_not_initialized
+    message: "The local variable name may not have been initialized"
+    context_line: ""
+    expected: UNINIT_VARIABLE
+
+  - id: duplicate_local_ecj
+    message: "Duplicate local variable rowCount"
+    context_line: "        int rowCount = 1;"
+    expected: DUPLICATE_VARIABLE
+
+  - id: duplicate_in_method_javac
+    message: "variable idx is already defined in method processCustomer(io.Customer c)"
+    context_line: ""
+    expected: DUPLICATE_VARIABLE
+
+  - id: maven_unreported_exception
+    message: "[ERROR] unreported exception java.io.IOException must be caught or declared to be thrown"
+    context_line: "        Files.readString(p);"
+    expected: UNCHECKED_EXCEPTION
+
+  - id: cannot_find_symbol_missing_import
+    message: "cannot find symbol: class NonexistentDto"
+    context_line: "        NonexistentDto x = null;"
+    expected: MISSING_IMPORT
+
+  - id: type_mismatch_maven_noise
+    message: "[ERROR] [javac] incompatible types: java.lang.String cannot be converted to java.math.BigDecimal"
+    context_line: ""
+    expected: TYPE_MISMATCH
+
+  - id: not_syntax_duplicate_hint
+    message: "duplicate local variable foo"
+    context_line: ""
+    expected: DUPLICATE_VARIABLE

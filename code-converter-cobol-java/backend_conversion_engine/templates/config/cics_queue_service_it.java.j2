@@ -1,0 +1,396 @@
+package {{ package }};
+
+import {{ exception_package }}.CicsQueueException;
+import {{ util_package }}.QueueDataSerializer;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+
+import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Integration tests for CicsQueueService covering runtime properties 6-15 and 20.
+ * Generated from cics_queue_service_it.java.j2 template.
+ *
+ * Feature: cics-ts-td-queue-support
+ */
+public class CicsQueueServiceIT {
+
+    private CicsQueueService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new CicsQueueService();
+    }
+
+    /**
+     * Helper: create a CicsQueueService with a custom maxBytesPerQueue via reflection.
+     */
+    private CicsQueueService createServiceWithLimit(int maxBytes) throws Exception {
+        CicsQueueService svc = new CicsQueueService();
+        Field field = CicsQueueService.class.getDeclaredField("maxBytesPerQueue");
+        field.setAccessible(true);
+        field.setInt(svc, maxBytes);
+        return svc;
+    }
+
+    // ========================================================================
+    // Property 6: TS write-read round-trip
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 6: TS write-read round-trip - items numbered 1..N, non-destructive")
+    void testTsWriteReadRoundTrip() {
+        String queueName = "TSQ_PROP6";
+        String[] values = {"Hello", "World", "CICS", "Queue", "Test"};
+
+        // Write N items and verify item numbers are 1..N
+        for (int i = 0; i < values.length; i++) {
+            int itemNum = service.writeTsQueue(queueName, QueueDataSerializer.toBytes(values[i]));
+            assertEquals(i + 1, itemNum, "Item number should be " + (i + 1));
+        }
+
+        // Read back each item by number and verify data matches
+        for (int i = 0; i < values.length; i++) {
+            byte[] data = service.readTsQueue(queueName, i + 1);
+            assertEquals(values[i], QueueDataSerializer.fromBytes(data),
+                    "Item " + (i + 1) + " should match written value");
+        }
+
+        // Non-destructive: read same item again
+        byte[] firstItem = service.readTsQueue(queueName, 1);
+        assertEquals("Hello", QueueDataSerializer.fromBytes(firstItem),
+                "Re-reading item 1 should still return original value");
+    }
+
+    // ========================================================================
+    // Property 7: TS rewrite replaces item data
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 7: TS rewrite replaces item data at index, others unchanged")
+    void testTsRewriteReplacesItemData() {
+        String queueName = "TSQ_PROP7";
+        service.writeTsQueue(queueName, QueueDataSerializer.toBytes("Item1"));
+        service.writeTsQueue(queueName, QueueDataSerializer.toBytes("Item2"));
+        service.writeTsQueue(queueName, QueueDataSerializer.toBytes("Item3"));
+
+        // Rewrite item 2
+        service.rewriteTsQueue(queueName, 2, QueueDataSerializer.toBytes("REPLACED"));
+
+        // Verify item 2 is replaced
+        assertEquals("REPLACED", QueueDataSerializer.fromBytes(service.readTsQueue(queueName, 2)));
+
+        // Verify items 1 and 3 are unchanged
+        assertEquals("Item1", QueueDataSerializer.fromBytes(service.readTsQueue(queueName, 1)));
+        assertEquals("Item3", QueueDataSerializer.fromBytes(service.readTsQueue(queueName, 3)));
+    }
+
+    // ========================================================================
+    // Property 8: TS sequential read cursor
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 8: readNextTsQueue returns items in write order, non-destructive")
+    void testTsSequentialCursor() {
+        String queueName = "TSQ_PROP8";
+        String[] values = {"First", "Second", "Third"};
+
+        for (String v : values) {
+            service.writeTsQueue(queueName, QueueDataSerializer.toBytes(v));
+        }
+
+        // Sequential reads should return items in order
+        for (String expected : values) {
+            byte[] data = service.readNextTsQueue(queueName);
+            assertEquals(expected, QueueDataSerializer.fromBytes(data));
+        }
+
+        // Non-destructive: items still readable by item number
+        assertEquals("First", QueueDataSerializer.fromBytes(service.readTsQueue(queueName, 1)));
+        assertEquals("Third", QueueDataSerializer.fromBytes(service.readTsQueue(queueName, 3)));
+    }
+
+    // ========================================================================
+    // Property 9: TS delete then QIDERR
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 9: deleteTsQueue removes all items, subsequent read throws QIDERR")
+    void testTsDeleteThenQiderr() {
+        String queueName = "TSQ_PROP9";
+        service.writeTsQueue(queueName, QueueDataSerializer.toBytes("data"));
+
+        service.deleteTsQueue(queueName);
+
+        // readTsQueue should throw QIDERR
+        CicsQueueException ex = assertThrows(CicsQueueException.class,
+                () -> service.readTsQueue(queueName, 1));
+        assertEquals("QIDERR", ex.getResponseCode());
+
+        // readNextTsQueue should also throw QIDERR
+        CicsQueueException ex2 = assertThrows(CicsQueueException.class,
+                () -> service.readNextTsQueue(queueName));
+        assertEquals("QIDERR", ex2.getResponseCode());
+    }
+
+    // ========================================================================
+    // Property 10: TD FIFO with destructive read
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 10: TD writeTdQueue/readTdQueue FIFO order, destructive read")
+    void testTdFifoDestructiveRead() {
+        String queueName = "TDQ_PROP10";
+        String[] values = {"Alpha", "Beta", "Gamma"};
+
+        for (String v : values) {
+            service.writeTdQueue(queueName, QueueDataSerializer.toBytes(v));
+        }
+
+        // Reads should return FIFO order and remove items
+        for (String expected : values) {
+            byte[] data = service.readTdQueue(queueName);
+            assertEquals(expected, QueueDataSerializer.fromBytes(data));
+        }
+
+        // Queue is now empty - next read should throw QIDERR
+        CicsQueueException ex = assertThrows(CicsQueueException.class,
+                () -> service.readTdQueue(queueName));
+        assertEquals("QIDERR", ex.getResponseCode());
+    }
+
+    // ========================================================================
+    // Property 11: TD delete purges all records
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 11: deleteTdQueue purges all, subsequent read throws QIDERR")
+    void testTdDeletePurges() {
+        String queueName = "TDQ_PROP11";
+        service.writeTdQueue(queueName, QueueDataSerializer.toBytes("record1"));
+        service.writeTdQueue(queueName, QueueDataSerializer.toBytes("record2"));
+
+        service.deleteTdQueue(queueName);
+
+        CicsQueueException ex = assertThrows(CicsQueueException.class,
+                () -> service.readTdQueue(queueName));
+        assertEquals("QIDERR", ex.getResponseCode());
+    }
+
+    // ========================================================================
+    // Property 12: QIDERR on non-existent queue
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 12: QIDERR on read/delete of never-written queue")
+    void testQiderrOnNonExistentQueue() {
+        String queueName = "NEVER_WRITTEN";
+
+        // TS operations
+        CicsQueueException ex1 = assertThrows(CicsQueueException.class,
+                () -> service.readTsQueue(queueName, 1));
+        assertEquals("QIDERR", ex1.getResponseCode());
+
+        CicsQueueException ex2 = assertThrows(CicsQueueException.class,
+                () -> service.readNextTsQueue(queueName));
+        assertEquals("QIDERR", ex2.getResponseCode());
+
+        CicsQueueException ex3 = assertThrows(CicsQueueException.class,
+                () -> service.deleteTsQueue(queueName));
+        assertEquals("QIDERR", ex3.getResponseCode());
+
+        // TD operations
+        CicsQueueException ex4 = assertThrows(CicsQueueException.class,
+                () -> service.readTdQueue(queueName));
+        assertEquals("QIDERR", ex4.getResponseCode());
+
+        CicsQueueException ex5 = assertThrows(CicsQueueException.class,
+                () -> service.deleteTdQueue(queueName));
+        assertEquals("QIDERR", ex5.getResponseCode());
+    }
+
+    // ========================================================================
+    // Property 13: ITEMERR on out-of-range TS item number
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 13: ITEMERR on item number < 1 or > N")
+    void testItemerrOnOutOfRange() {
+        String queueName = "TSQ_PROP13";
+        service.writeTsQueue(queueName, QueueDataSerializer.toBytes("only_item"));
+
+        // Item 0 (below range)
+        CicsQueueException ex1 = assertThrows(CicsQueueException.class,
+                () -> service.readTsQueue(queueName, 0));
+        assertEquals("ITEMERR", ex1.getResponseCode());
+
+        // Item -1 (negative)
+        CicsQueueException ex2 = assertThrows(CicsQueueException.class,
+                () -> service.readTsQueue(queueName, -1));
+        assertEquals("ITEMERR", ex2.getResponseCode());
+
+        // Item 2 (above range, only 1 item exists)
+        CicsQueueException ex3 = assertThrows(CicsQueueException.class,
+                () -> service.readTsQueue(queueName, 2));
+        assertEquals("ITEMERR", ex3.getResponseCode());
+    }
+
+    // ========================================================================
+    // Property 14: NOSPACE on storage limit exceeded
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 14: NOSPACE when TS write exceeds maxBytesPerQueue")
+    void testNospaceOnTsStorageLimit() throws Exception {
+        CicsQueueService limitedService = createServiceWithLimit(50);
+        String queueName = "TSQ_PROP14";
+
+        // Write 40 bytes - should succeed
+        limitedService.writeTsQueue(queueName, new byte[40]);
+
+        // Write 20 more bytes - total 60 > 50 limit - should throw NOSPACE
+        CicsQueueException ex = assertThrows(CicsQueueException.class,
+                () -> limitedService.writeTsQueue(queueName, new byte[20]));
+        assertEquals("NOSPACE", ex.getResponseCode());
+    }
+
+    @Test
+    @DisplayName("Property 14: NOSPACE when TD write exceeds maxBytesPerQueue")
+    void testNospaceOnTdStorageLimit() throws Exception {
+        CicsQueueService limitedService = createServiceWithLimit(50);
+        String queueName = "TDQ_PROP14";
+
+        // Write 40 bytes - should succeed
+        limitedService.writeTdQueue(queueName, new byte[40]);
+
+        // Write 20 more bytes - total 60 > 50 limit - should throw NOSPACE
+        CicsQueueException ex = assertThrows(CicsQueueException.class,
+                () -> limitedService.writeTdQueue(queueName, new byte[20]));
+        assertEquals("NOSPACE", ex.getResponseCode());
+    }
+
+    @Test
+    @DisplayName("Property 14: No limit when maxBytesPerQueue is 0")
+    void testNoLimitWhenZero() {
+        // Default service has maxBytesPerQueue = 0 (no limit)
+        String queueName = "TSQ_NOLIMIT";
+
+        // Write a large payload - should succeed with no limit
+        byte[] largePayload = new byte[10000];
+        assertDoesNotThrow(() -> service.writeTsQueue(queueName, largePayload));
+    }
+
+    // ========================================================================
+    // Property 15: QueueDataSerializer round-trip
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 15: QueueDataSerializer toBytes/fromBytes round-trip")
+    void testQueueDataSerializerRoundTrip() {
+        String[] testValues = {
+            "",
+            "Hello World",
+            "Special chars: \u00e0\u00e9\u00ee\u00f5\u00fc \u00f1 \u00df",
+            "Numbers: 12345.67890",
+            "COBOL-STYLE-DATA-AREA-VALUE",
+            "   padded   ",
+        };
+
+        for (String original : testValues) {
+            byte[] bytes = QueueDataSerializer.toBytes(original);
+            String restored = QueueDataSerializer.fromBytes(bytes);
+            assertEquals(original, restored,
+                    "Round-trip failed for: '" + original + "'");
+        }
+    }
+
+    @Test
+    @DisplayName("Property 15: QueueDataSerializer null handling")
+    void testQueueDataSerializerNullHandling() {
+        byte[] result = QueueDataSerializer.toBytes(null);
+        assertNotNull(result);
+        assertEquals(0, result.length);
+
+        String str = QueueDataSerializer.fromBytes(null);
+        assertNotNull(str);
+        assertEquals("", str);
+    }
+
+    @Test
+    @DisplayName("Property 15: QueueDataSerializer uses UTF-8")
+    void testQueueDataSerializerUsesUtf8() {
+        String value = "Test";
+        byte[] bytes = QueueDataSerializer.toBytes(value);
+        byte[] expected = value.getBytes(StandardCharsets.UTF_8);
+        assertArrayEquals(expected, bytes, "toBytes should use UTF-8 encoding");
+    }
+
+    // ========================================================================
+    // Property 20: Concurrent TS queue writes preserve item count
+    // ========================================================================
+
+    @Test
+    @DisplayName("Property 20: N concurrent writeTsQueue calls produce N items with unique numbers")
+    void testConcurrentTsWrites() throws Exception {
+        String queueName = "TSQ_PROP20";
+        int numThreads = 20;
+        ExecutorService executor = Executors.newFixedThreadPool(numThreads);
+        CountDownLatch startLatch = new CountDownLatch(1);
+        CountDownLatch doneLatch = new CountDownLatch(numThreads);
+        List<Integer> itemNumbers = new CopyOnWriteArrayList<>();
+
+        for (int i = 0; i < numThreads; i++) {
+            final int threadId = i;
+            executor.submit(() -> {
+                try {
+                    startLatch.await();
+                    byte[] data = QueueDataSerializer.toBytes("Thread-" + threadId);
+                    int itemNum = service.writeTsQueue(queueName, data);
+                    itemNumbers.add(itemNum);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                } finally {
+                    doneLatch.countDown();
+                }
+            });
+        }
+
+        startLatch.countDown();
+        doneLatch.await();
+        executor.shutdown();
+
+        // Verify N items written
+        assertEquals(numThreads, itemNumbers.size(),
+                "Should have " + numThreads + " item numbers");
+
+        // Verify all item numbers are unique and in range [1, N]
+        Set<Integer> uniqueNumbers = new HashSet<>(itemNumbers);
+        assertEquals(numThreads, uniqueNumbers.size(),
+                "All item numbers should be unique");
+
+        for (int num : uniqueNumbers) {
+            assertTrue(num >= 1 && num <= numThreads,
+                    "Item number " + num + " should be in range [1, " + numThreads + "]");
+        }
+
+        // Verify each item is readable
+        for (int i = 1; i <= numThreads; i++) {
+            byte[] data = service.readTsQueue(queueName, i);
+            assertNotNull(data, "Item " + i + " should be readable");
+            String value = QueueDataSerializer.fromBytes(data);
+            assertTrue(value.startsWith("Thread-"),
+                    "Item " + i + " should contain thread data");
+        }
+    }
+}

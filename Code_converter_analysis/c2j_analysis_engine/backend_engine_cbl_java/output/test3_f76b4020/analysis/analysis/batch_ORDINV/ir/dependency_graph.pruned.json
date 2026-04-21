@@ -1,0 +1,24 @@
+{
+  "programs": [
+    "ORDINV"
+  ],
+  "calls": {
+    "ORDINV": []
+  },
+  "files": {
+    "ORDINV": [
+      "VALID-ORDER-FILE",
+      "UPDATED-FILE"
+    ]
+  },
+  "metadata": {
+    "pruning": {
+      "enabled": true,
+      "max_hops": 1,
+      "max_programs": 120,
+      "root_program": "ORDINV",
+      "kept_nodes": 1,
+      "total_nodes": 1
+    }
+  }
+}

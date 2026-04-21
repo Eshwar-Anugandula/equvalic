@@ -1,0 +1,63 @@
+{
+  "program_id": "HELLO",
+  "program_name": "HELLO",
+  "data_division": {
+    "working_storage": [
+      {
+        "level": 1,
+        "name": "WS-GREETING",
+        "pic": "X(30)",
+        "value": "HELLO WORLD"
+      },
+      {
+        "level": 1,
+        "name": "WS-COUNTER",
+        "pic": "9(4)",
+        "value": "0"
+      },
+      {
+        "level": 1,
+        "name": "WS-RESULT",
+        "pic": "9(8)",
+        "value": "0"
+      }
+    ]
+  },
+  "procedure_division": {
+    "paragraphs": [
+      {
+        "name": "MAIN-PARAGRAPH",
+        "statements": [
+          {"type": "DISPLAY", "args": ["WS-GREETING"]},
+          {"type": "PERFORM", "target": "COUNTING-LOOP"},
+          {"type": "DISPLAY", "args": ["FINAL COUNTER: ", "WS-COUNTER"]},
+          {"type": "DISPLAY", "args": ["RESULT: ", "WS-RESULT"]},
+          {"type": "STOP_RUN"}
+        ]
+      },
+      {
+        "name": "COUNTING-LOOP",
+        "statements": [
+          {
+            "type": "PERFORM_VARYING",
+            "variable": "WS-COUNTER",
+            "from": 1,
+            "by": 1,
+            "until": "WS-COUNTER > 5",
+            "body": [
+              {"type": "ADD", "source": "WS-COUNTER", "target": "WS-RESULT"}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "identification_division": {
+    "program_id": "HELLO",
+    "author": "TEST-FIXTURE"
+  },
+  "environment_division": {
+    "source_computer": "IBM-370",
+    "object_computer": "IBM-370"
+  }
+}

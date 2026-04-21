@@ -1,0 +1,35 @@
+{
+  "note": "NFR-1/NFR-2 verified against synthetic programs; goal ≥5/≥10 real programs — flagged for post-deployment expansion. ORDINV is the only real program with a known failure signature; the remaining 4 are synthetic examples modeled after common LLM hallucination patterns observed during development.",
+  "programs": [
+    {
+      "name": "ORDINV",
+      "failure_signature": "inventoryRepository unresolved at Gate D",
+      "expected_catch": true,
+      "description": "LLM hallucinates orderRepository instead of inventoryRepository"
+    },
+    {
+      "name": "CUSTMNT",
+      "failure_signature": "customerMasterRepository unresolved — hallucinated field name",
+      "expected_catch": true,
+      "description": "Synthetic: LLM invents customerMasterRepository when only customerRepository is declared"
+    },
+    {
+      "name": "ACCTUPD",
+      "failure_signature": "ctx.getAccountBalance() unresolved — hallucinated ctx method",
+      "expected_catch": true,
+      "description": "Synthetic: LLM hallucinates a ctx getter that does not exist in the GroundTruthRegistry"
+    },
+    {
+      "name": "TXNPROC",
+      "failure_signature": "BigDecimal.roundHalfUp() unresolved — hallucinated static member",
+      "expected_catch": true,
+      "description": "Synthetic: LLM invents a static method on BigDecimal that does not exist"
+    },
+    {
+      "name": "RPTGEN",
+      "failure_signature": "reportService unresolved — hallucinated callee service field",
+      "expected_catch": true,
+      "description": "Synthetic: LLM references a service field not declared in the blueprint"
+    }
+  ]
+}

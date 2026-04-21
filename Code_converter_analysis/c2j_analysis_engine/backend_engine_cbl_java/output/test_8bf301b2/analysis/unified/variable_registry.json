@@ -1,0 +1,1212 @@
+{
+  "entries": [
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-CODE",
+      "java_type": "String",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-NAME",
+      "java_type": "String",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "X ( 40 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-CATEGORY",
+      "java_type": "String",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "X ( 02 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-UNIT-PRICE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "9 ( 5 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-QTY-ON-HAND",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-REORDER-LEVEL",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-STATUS",
+      "java_type": "String",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "X ( 01 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-LAST-UPDATED",
+      "java_type": "String",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PROD-SUPPLIER-ID",
+      "java_type": "String",
+      "parent_record": "PRODUCT-RECORD",
+      "pic": "X ( 08 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-NUMBER",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 12 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-PROD-CODE",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "ORDER-RECORD",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-UNIT-PRICE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "ORDER-RECORD",
+      "pic": "9 ( 5 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-TOTAL-AMOUNT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "ORDER-RECORD",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-STATUS",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 01 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-DATE",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "ORD-CUSTOMER-ID",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "SUPP-ID",
+      "java_type": "String",
+      "parent_record": "SUPPLIER-RECORD",
+      "pic": "X ( 08 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "SUPP-NAME",
+      "java_type": "String",
+      "parent_record": "SUPPLIER-RECORD",
+      "pic": "X ( 30 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "SUPP-LEAD-DAYS",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "SUPPLIER-RECORD",
+      "pic": "9 ( 03 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "SUPP-RATING",
+      "java_type": "String",
+      "parent_record": "SUPPLIER-RECORD",
+      "pic": "X ( 01 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "MAP-PROD-CODE",
+      "java_type": "String",
+      "parent_record": "INVENTORY-MAP-DATA",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "MAP-PROD-NAME",
+      "java_type": "String",
+      "parent_record": "INVENTORY-MAP-DATA",
+      "pic": "X ( 40 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "MAP-PROD-PRICE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INVENTORY-MAP-DATA",
+      "pic": "9 ( 5 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "MAP-PROD-QTY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INVENTORY-MAP-DATA",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "MAP-ORD-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INVENTORY-MAP-DATA",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "MAP-ACTION",
+      "java_type": "String",
+      "parent_record": "INVENTORY-MAP-DATA",
+      "pic": "X ( 01 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "MAP-MESSAGE",
+      "java_type": "String",
+      "parent_record": "INVENTORY-MAP-DATA",
+      "pic": "X ( 60 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PRICE-PROD-CODE",
+      "java_type": "String",
+      "parent_record": "WS-PRICE-COMMAREA",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PRICE-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-PRICE-COMMAREA",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PRICE-UNIT-COST",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-PRICE-COMMAREA",
+      "pic": "9 ( 5 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PRICE-DISCOUNT-PCT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-PRICE-COMMAREA",
+      "pic": "9 ( 3 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PRICE-TOTAL",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-PRICE-COMMAREA",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "PRICE-RESULT-CODE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-PRICE-COMMAREA",
+      "pic": "9 ( 02 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "REORDER-PROD-CODE",
+      "java_type": "String",
+      "parent_record": "WS-REORDER-COMMAREA",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "REORDER-SUPPLIER-ID",
+      "java_type": "String",
+      "parent_record": "WS-REORDER-COMMAREA",
+      "pic": "X ( 08 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "REORDER-QTY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-REORDER-COMMAREA",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "REORDER-RESULT-CODE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-REORDER-COMMAREA",
+      "pic": "9 ( 02 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "REORDER-MSG",
+      "java_type": "String",
+      "parent_record": "WS-REORDER-COMMAREA",
+      "pic": "X ( 40 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-RESP",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-RESP",
+      "pic": "S9 ( 8 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-RESP2",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-RESP2",
+      "pic": "S9 ( 8 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-PRODUCT-CODE",
+      "java_type": "String",
+      "parent_record": "WS-PRODUCT-CODE",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-ORDER-NUMBER",
+      "java_type": "String",
+      "parent_record": "WS-ORDER-NUMBER",
+      "pic": "X ( 12 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-ADJUSTED-QTY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-ADJUSTED-QTY",
+      "pic": "9 ( 5 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-TOTAL-COST",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-TOTAL-COST",
+      "pic": "9 ( 7 ) V99",
+      "level": 1,
+      "cobol_type": "DECIMAL",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-ERROR-FLAG",
+      "java_type": "String",
+      "parent_record": "WS-ERROR-FLAG",
+      "pic": "X ( 01 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-BROWSE-COMPLETE",
+      "java_type": "String",
+      "parent_record": "WS-BROWSE-COMPLETE",
+      "pic": "X ( 01 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-ITEMS-FOUND",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-ITEMS-FOUND",
+      "pic": "9 ( 03 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-QUEUE-NAME",
+      "java_type": "String",
+      "parent_record": "WS-QUEUE-NAME",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-QUEUE-ITEM",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-QUEUE-ITEM",
+      "pic": "9 ( 04 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-CURRENT-DATE",
+      "java_type": "String",
+      "parent_record": "WS-CURRENT-DATE",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-PRODUCT-FILE",
+      "java_type": "String",
+      "parent_record": "WS-PRODUCT-FILE",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-ORDER-FILE",
+      "java_type": "String",
+      "parent_record": "WS-ORDER-FILE",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-SUPPLIER-FILE",
+      "java_type": "String",
+      "parent_record": "WS-SUPPLIER-FILE",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-PRICING-PGM",
+      "java_type": "String",
+      "parent_record": "WS-PRICING-PGM",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-REORDER-PGM",
+      "java_type": "String",
+      "parent_record": "WS-REORDER-PGM",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-INV-MAP",
+      "java_type": "String",
+      "parent_record": "WS-INV-MAP",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-INV-MAPSET",
+      "java_type": "String",
+      "parent_record": "WS-INV-MAPSET",
+      "pic": "X ( 08 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "WS-NEXT-TRANSID",
+      "java_type": "String",
+      "parent_record": "WS-NEXT-TRANSID",
+      "pic": "X ( 04 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "INVCICS",
+      "field_name": "DFHCOMMAREA",
+      "java_type": "String",
+      "parent_record": "DFHCOMMAREA",
+      "pic": "X ( 32768 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    }
+  ],
+  "by_program": {
+    "INVCICS": [
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-CODE",
+        "java_type": "String",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-NAME",
+        "java_type": "String",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "X ( 40 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-CATEGORY",
+        "java_type": "String",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "X ( 02 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-UNIT-PRICE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "9 ( 5 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-QTY-ON-HAND",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-REORDER-LEVEL",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-STATUS",
+        "java_type": "String",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "X ( 01 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-LAST-UPDATED",
+        "java_type": "String",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PROD-SUPPLIER-ID",
+        "java_type": "String",
+        "parent_record": "PRODUCT-RECORD",
+        "pic": "X ( 08 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-NUMBER",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 12 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-PROD-CODE",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "ORDER-RECORD",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-UNIT-PRICE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "ORDER-RECORD",
+        "pic": "9 ( 5 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-TOTAL-AMOUNT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "ORDER-RECORD",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-STATUS",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 01 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-DATE",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "ORD-CUSTOMER-ID",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "SUPP-ID",
+        "java_type": "String",
+        "parent_record": "SUPPLIER-RECORD",
+        "pic": "X ( 08 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "SUPP-NAME",
+        "java_type": "String",
+        "parent_record": "SUPPLIER-RECORD",
+        "pic": "X ( 30 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "SUPP-LEAD-DAYS",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "SUPPLIER-RECORD",
+        "pic": "9 ( 03 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "SUPP-RATING",
+        "java_type": "String",
+        "parent_record": "SUPPLIER-RECORD",
+        "pic": "X ( 01 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "MAP-PROD-CODE",
+        "java_type": "String",
+        "parent_record": "INVENTORY-MAP-DATA",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "MAP-PROD-NAME",
+        "java_type": "String",
+        "parent_record": "INVENTORY-MAP-DATA",
+        "pic": "X ( 40 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "MAP-PROD-PRICE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INVENTORY-MAP-DATA",
+        "pic": "9 ( 5 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "MAP-PROD-QTY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INVENTORY-MAP-DATA",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "MAP-ORD-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INVENTORY-MAP-DATA",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "MAP-ACTION",
+        "java_type": "String",
+        "parent_record": "INVENTORY-MAP-DATA",
+        "pic": "X ( 01 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "MAP-MESSAGE",
+        "java_type": "String",
+        "parent_record": "INVENTORY-MAP-DATA",
+        "pic": "X ( 60 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PRICE-PROD-CODE",
+        "java_type": "String",
+        "parent_record": "WS-PRICE-COMMAREA",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PRICE-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-PRICE-COMMAREA",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PRICE-UNIT-COST",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-PRICE-COMMAREA",
+        "pic": "9 ( 5 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PRICE-DISCOUNT-PCT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-PRICE-COMMAREA",
+        "pic": "9 ( 3 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PRICE-TOTAL",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-PRICE-COMMAREA",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "PRICE-RESULT-CODE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-PRICE-COMMAREA",
+        "pic": "9 ( 02 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "REORDER-PROD-CODE",
+        "java_type": "String",
+        "parent_record": "WS-REORDER-COMMAREA",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "REORDER-SUPPLIER-ID",
+        "java_type": "String",
+        "parent_record": "WS-REORDER-COMMAREA",
+        "pic": "X ( 08 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "REORDER-QTY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-REORDER-COMMAREA",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "REORDER-RESULT-CODE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-REORDER-COMMAREA",
+        "pic": "9 ( 02 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "REORDER-MSG",
+        "java_type": "String",
+        "parent_record": "WS-REORDER-COMMAREA",
+        "pic": "X ( 40 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-RESP",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-RESP",
+        "pic": "S9 ( 8 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-RESP2",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-RESP2",
+        "pic": "S9 ( 8 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-PRODUCT-CODE",
+        "java_type": "String",
+        "parent_record": "WS-PRODUCT-CODE",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-ORDER-NUMBER",
+        "java_type": "String",
+        "parent_record": "WS-ORDER-NUMBER",
+        "pic": "X ( 12 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-ADJUSTED-QTY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-ADJUSTED-QTY",
+        "pic": "9 ( 5 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-TOTAL-COST",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-TOTAL-COST",
+        "pic": "9 ( 7 ) V99",
+        "level": 1,
+        "cobol_type": "DECIMAL",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-ERROR-FLAG",
+        "java_type": "String",
+        "parent_record": "WS-ERROR-FLAG",
+        "pic": "X ( 01 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-BROWSE-COMPLETE",
+        "java_type": "String",
+        "parent_record": "WS-BROWSE-COMPLETE",
+        "pic": "X ( 01 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-ITEMS-FOUND",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-ITEMS-FOUND",
+        "pic": "9 ( 03 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-QUEUE-NAME",
+        "java_type": "String",
+        "parent_record": "WS-QUEUE-NAME",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-QUEUE-ITEM",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-QUEUE-ITEM",
+        "pic": "9 ( 04 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-CURRENT-DATE",
+        "java_type": "String",
+        "parent_record": "WS-CURRENT-DATE",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-PRODUCT-FILE",
+        "java_type": "String",
+        "parent_record": "WS-PRODUCT-FILE",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-ORDER-FILE",
+        "java_type": "String",
+        "parent_record": "WS-ORDER-FILE",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-SUPPLIER-FILE",
+        "java_type": "String",
+        "parent_record": "WS-SUPPLIER-FILE",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-PRICING-PGM",
+        "java_type": "String",
+        "parent_record": "WS-PRICING-PGM",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-REORDER-PGM",
+        "java_type": "String",
+        "parent_record": "WS-REORDER-PGM",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-INV-MAP",
+        "java_type": "String",
+        "parent_record": "WS-INV-MAP",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-INV-MAPSET",
+        "java_type": "String",
+        "parent_record": "WS-INV-MAPSET",
+        "pic": "X ( 08 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "WS-NEXT-TRANSID",
+        "java_type": "String",
+        "parent_record": "WS-NEXT-TRANSID",
+        "pic": "X ( 04 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "INVCICS",
+        "field_name": "DFHCOMMAREA",
+        "java_type": "String",
+        "parent_record": "DFHCOMMAREA",
+        "pic": "X ( 32768 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      }
+    ]
+  },
+  "summary": {
+    "total_fields": 60,
+    "program_count": 1
+  }
+}

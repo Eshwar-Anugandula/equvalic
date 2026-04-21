@@ -1,0 +1,35 @@
+{
+  "classes": [
+    {
+      "name": "HelloService",
+      "type": "service",
+      "module": "hello",
+      "package": "com.example.hello",
+      "mapped_from": "HELLO",
+      "source_type": "COBOL",
+      "method_count": 1,
+      "dependencies": [],
+      "source_category": "batch"
+    }
+  ],
+  "programs": [
+    {
+      "name": "HELLO",
+      "type": "batch",
+      "entry_point": true,
+      "has_linkage_section": false,
+      "has_using_clause": false,
+      "using_parameters": [],
+      "termination_type": "STOP RUN",
+      "description": "Simple hello world COBOL program"
+    }
+  ],
+  "metadata": {
+    "total_classes": 1,
+    "domain_classes": 0,
+    "service_classes": 1,
+    "generated_by": "analysis_engine",
+    "generator_version": "1.0.0",
+    "timestamp": "2026-01-01T00:00:00Z"
+  }
+}

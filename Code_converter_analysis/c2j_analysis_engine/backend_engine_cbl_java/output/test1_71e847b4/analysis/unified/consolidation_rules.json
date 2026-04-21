@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "stage": "6.8",
+    "generated_at": "2026-04-10T12:40:03.776326+00:00",
+    "min_programs": 3,
+    "min_field_occurrences": 8,
+    "description": "Emergent patterns from cross-program IR aggregation; merged into IR semantic_tags in conversion engine when present.",
+    "project_name": "test1",
+    "ir_files_scanned": 2,
+    "pic_buckets": 5
+  },
+  "emergent_patterns": [],
+  "semantic_tag_overrides": []
+}

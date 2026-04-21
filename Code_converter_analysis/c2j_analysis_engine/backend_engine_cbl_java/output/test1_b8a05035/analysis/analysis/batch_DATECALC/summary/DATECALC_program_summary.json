@@ -1,0 +1,147 @@
+{
+  "program_name": "DATECALC",
+  "purpose": "Calculates the difference in days between an input date and the current date.",
+  "overview": "DATECALC is a simple command-line COBOL program structured around a single paragraph, CALC-DAYS, which performs the core calculation. It defines four main data records to hold the input date, current date, and the resulting days difference, each broken down into year, month, and day integer fields. The program begins execution at CALC-DAYS, where it performs three arithmetic COMPUTE operations to calculate the difference in days between the input and current dates, then terminates with a GOBACK statement. There are no input/output operations or external dependencies, indicating that the program likely relies on pre-populated data fields or is intended for integration within a larger system. The business logic is straightforward, focusing solely on date arithmetic without any complex branching or error handling. Conversion to modern environments should be straightforward as no special considerations or external calls are involved.",
+  "data_structures": {
+    "records": [
+      {
+        "name": "WORK-FIELDS",
+        "description": "Level 1 data record with 2 field(s)",
+        "fields": [
+          {
+            "name": "INPUT-DATE-INT",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 8 )"
+          },
+          {
+            "name": "CURRENT-DATE-INT",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 8 )"
+          }
+        ]
+      },
+      {
+        "name": "LS-INPUT-DATE",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "LS-INPUT-YEAR",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 4 )"
+          },
+          {
+            "name": "LS-INPUT-MONTH",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          },
+          {
+            "name": "LS-INPUT-DAY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          }
+        ]
+      },
+      {
+        "name": "LS-CURRENT-DATE",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "LS-CURR-YEAR",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 4 )"
+          },
+          {
+            "name": "LS-CURR-MONTH",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          },
+          {
+            "name": "LS-CURR-DAY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          }
+        ]
+      },
+      {
+        "name": "LS-DAYS-DIFF",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "LS-DAYS-DIFF",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 8 )"
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "name": "WORK-FIELDS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "LS-INPUT-DATE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "LS-CURRENT-DATE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "LS-DAYS-DIFF",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      }
+    ]
+  },
+  "control_flow": {
+    "entry_point": "CALC-DAYS",
+    "paragraphs": [
+      {
+        "name": "CALC-DAYS",
+        "description": "Contains 4 statement(s): 3 COMPUTE, 1 GOBACK",
+        "statements": [
+          "COMPUTE",
+          "COMPUTE",
+          "COMPUTE",
+          "GOBACK"
+        ]
+      }
+    ],
+    "flow_description": "Program execution starts at CALC-DAYS."
+  },
+  "io_operations": {
+    "files": [],
+    "operations": []
+  },
+  "dependencies": {
+    "called_programs": [],
+    "file_dependencies": [],
+    "external_dependencies": []
+  },
+  "key_business_logic": [
+    "Arithmetic/calculation logic (3 operations)"
+  ],
+  "complexity": {
+    "level": "Low",
+    "factors": [
+      "Simple program structure"
+    ]
+  },
+  "conversion_notes": [
+    "No special conversion considerations identified"
+  ],
+  "metadata": {
+    "conversion_id": "batch_DATECALC",
+    "generated_at": "2026-04-13T21:18:45.732587",
+    "generator": "rule_based_summarizer",
+    "project_name": "test1",
+    "processing_time": 0.0162,
+    "stage": 3,
+    "timestamp": "2026-04-13T21:18:45.736267",
+    "llm_polished": true
+  }
+}

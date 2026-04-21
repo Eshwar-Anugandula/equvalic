@@ -1,0 +1,241 @@
+"""
+Java IR Conversion
+
+Main entry point for parsing Java source files into Java IR and dependency graph.
+Uses Docker Java parser for accurate AST parsing.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Dict, Any, List, Optional, Tuple
+from pathlib import Path
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from core.java_parser_service import JavaParserService
+from core.java_ast_to_ir import convert_ast_files_to_ir
+from core.java_ir_builder import (
+    save_java_ir_and_dependency_graph,
+    JavaParseError
+)
+from core.java_ir_models import JavaIRProgram, JavaDependencyGraph
+
+
+def parse_java_to_ir(
+    java_files_dir: Path,
+    conversion_id: str,
+    output_dir: Optional[Path] = None
+) -> Dict[str, Any]:
+    """
+    Parse Java source files into Java IR and dependency graph.
+    
+    Args:
+        java_files_dir: Directory containing Java source files
+        conversion_id: Conversion ID for traceability
+        output_dir: Optional output directory (defaults to java_files_dir)
+        
+    Returns:
+        Dictionary with success status, IR paths, and error information
+    """
+    from utils.stage_execution import stage_execution, StageStatus
+    
+    if output_dir is None:
+        output_dir = java_files_dir
+    
+    # Use observability for stage execution
+    with stage_execution(
+        stage_name="parse_java_to_ir",
+        output_dir=output_dir,
+        conversion_id=conversion_id,
+        input_artifacts=[str(java_files_dir)],
+        metadata={}
+    ) as obs:
+    
+        # Check for Java files
+        java_file_paths = list(java_files_dir.rglob("*.java"))
+        
+        if not java_file_paths:
+            obs.log_stage_end(
+                "parse_java_to_ir",
+                StageStatus.FAILED,
+                error=f"No Java files found in {java_files_dir}"
+            )
+            return {
+                "success": False,
+                "error": f"No Java files found in {java_files_dir}",
+                "conversion_id": conversion_id,
+                "stage": "java_ir_parsing"
+            }
+        
+        # Use Docker Java parser
+        try:
+            # Create temporary directory for AST output
+            ast_output_dir = Path(tempfile.mkdtemp(prefix=f"java_ast_{conversion_id}_"))
+            
+            # Initialize Java parser service
+            parser_service = JavaParserService(docker_image="java-parser")
+            
+            # Check Docker availability
+            docker_check = parser_service._check_docker_available()
+            if not docker_check.get("available", False):
+                obs.log_stage_end(
+                    "parse_java_to_ir",
+                    StageStatus.FAILED,
+                    error=f"Docker not available: {docker_check.get('error', 'Unknown error')}"
+                )
+                return {
+                    "success": False,
+                    "error": f"Docker not available: {docker_check.get('error', 'Unknown error')}",
+                    "conversion_id": conversion_id,
+                    "stage": "java_ir_parsing"
+                }
+            
+            if not docker_check.get("image_exists", False):
+                obs.log_stage_end(
+                    "parse_java_to_ir",
+                    StageStatus.FAILED,
+                    error=f"Docker image 'java-parser' not found. Please build it first."
+                )
+                return {
+                    "success": False,
+                    "error": f"Docker image 'java-parser' not found. Please build it first: docker build -t java-parser -f Flow_charts/Dockerfile.java_parser Flow_charts/",
+                    "conversion_id": conversion_id,
+                    "stage": "java_ir_parsing"
+                }
+            
+            # Parse Java files using Docker
+            parse_result = parser_service.parse_java_files(
+                java_files_dir=java_files_dir,
+                output_dir=ast_output_dir
+            )
+            
+            if not parse_result.get("success", False):
+                obs.log_stage_end(
+                    "parse_java_to_ir",
+                    StageStatus.FAILED,
+                    error=parse_result.get("error", "Java parser Docker failed")
+                )
+                return {
+                    "success": False,
+                    "error": parse_result.get("error", "Java parser Docker failed"),
+                    "conversion_id": conversion_id,
+                    "stage": "java_ir_parsing",
+                    "docker_output": parse_result
+                }
+            
+            # Get AST JSON files
+            ast_files = [Path(f) for f in parse_result.get("ast_files", [])]
+            
+            if not ast_files:
+                obs.log_stage_end(
+                    "parse_java_to_ir",
+                    StageStatus.FAILED,
+                    error="No AST JSON files generated by Docker parser"
+                )
+                return {
+                    "success": False,
+                    "error": "No AST JSON files generated by Docker parser",
+                    "conversion_id": conversion_id,
+                    "stage": "java_ir_parsing"
+                }
+            
+            # Convert AST JSON files to Java IR
+            ir_program, dep_graph, parse_errors = convert_ast_files_to_ir(
+                ast_files=ast_files,
+                conversion_id=conversion_id
+            )
+            
+            # Save IR and dependency graph using conversion_id-based paths
+            java_ir_path = obs.get_artifact_path("java_ir.json")
+            java_dep_path = obs.get_artifact_path("java_dependency_graph.json")
+            
+            file_paths = save_java_ir_and_dependency_graph(
+                ir_program,
+                dep_graph,
+                java_ir_path.parent,
+                conversion_id=conversion_id
+            )
+            
+            # Update paths to use conversion_id
+            file_paths["java_ir"] = str(java_ir_path)
+            file_paths["java_dependency_graph"] = str(java_dep_path)
+            
+            # Check if there were parse errors
+            has_errors = len(parse_errors) > 0
+            if has_errors:
+                # Log errors but don't fail if we got some structure
+                error_summary = {
+                    "total_errors": len(parse_errors),
+                    "errors": parse_errors[:10]  # Limit to first 10
+                }
+            else:
+                error_summary = None
+            
+            # Calculate statistics
+            classes_list = ir_program.data_model.get("classes", [])
+            classes_found = len(classes_list) if isinstance(classes_list, list) else 0
+            methods_found = len(ir_program.control_flow.methods) if ir_program.control_flow else 0
+            java_files_count = len(ast_files)
+            
+            # Log successful completion
+            obs.log_stage_end(
+                "parse_java_to_ir",
+                StageStatus.COMPLETED,
+                output_artifacts=[str(java_ir_path), str(java_dep_path)],
+                metadata={
+                    "java_files_parsed": java_files_count,
+                    "classes_found": classes_found,
+                    "methods_found": methods_found,
+                    "parse_error_count": len(parse_errors),
+                    "parser": "docker_java_parser"
+                }
+            )
+            
+            return {
+                "success": True,
+                "conversion_id": conversion_id,
+                "java_ir_path": file_paths["java_ir"],
+                "java_dependency_graph_path": file_paths["java_dependency_graph"],
+                "parse_errors": error_summary,
+                "statistics": {
+                    "java_files_parsed": java_files_count,
+                    "classes_found": classes_found,
+                    "methods_found": methods_found,
+                    "parse_error_count": len(parse_errors),
+                    "parser": "docker_java_parser"
+                }
+            }
+            
+        except JavaParseError as e:
+            # Critical parse error - stage failed
+            obs.log_stage_end(
+                "parse_java_to_ir",
+                StageStatus.FAILED,
+                error=e.message,
+                metadata={"parse_error": e.to_dict()}
+            )
+            return {
+                "success": False,
+                "error": e.message,
+                "conversion_id": conversion_id,
+                "stage": "java_ir_parsing",
+                "parse_error": e.to_dict(),
+                "file_path": e.file_path,
+                "line_number": e.line_number,
+                "snippet": e.snippet
+            }
+        except Exception as e:
+            obs.log_stage_end(
+                "parse_java_to_ir",
+                StageStatus.FAILED,
+                error=f"Java IR parsing failed: {str(e)}"
+            )
+            return {
+                "success": False,
+                "error": f"Java IR parsing failed: {str(e)}",
+                "conversion_id": conversion_id,
+                "stage": "java_ir_parsing"
+            }
+

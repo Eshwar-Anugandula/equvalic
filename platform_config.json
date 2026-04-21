@@ -1,0 +1,25 @@
+{
+  "conversion_engine": {
+    "port": 8001,
+    "base_url": "http://localhost:8001",
+    "auto_start": true,
+    "startup_timeout_seconds": 30,
+    "health_check_interval_seconds": 30,
+    "health_check_max_failures": 3
+  },
+  "file_lock": {
+    "timeout_seconds": 10,
+    "max_retries": 3
+  },
+  "retry": {
+    "max_attempts": 2,
+    "base_delay_seconds": 1.0
+  },
+  "pipeline": {
+    "auto_validate_artifacts": true
+  },
+  "sse": {
+    "fallback_poll_interval_seconds": 5
+  },
+  "schemas_dir": "shared/schemas"
+}

@@ -1,0 +1,450 @@
+{
+  "program_name": "ORDVAL",
+  "purpose": "ORDVAL processes batch order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.",
+  "overview": "ORDVAL is a batch COBOL program structured around eight paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, validates customer data through embedded DB2 SQL SELECT statements, and writes validated orders to a valid order file or erroneous orders to an error file. The program uses multiple data structures including ORDER-RECORD for input, ORDER-STRUCTURE and INVENTORY-STRUCTURE for processing, and separate records for valid and error outputs. Control flow involves initialization, iterative reading and processing of orders, customer validation, and finalization with resource cleanup. Key business logic includes conditional branching based on customer validation results and simple arithmetic operations for order processing. External dependencies include DB2 for SQL operations and copybooks for inventory and order structures. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA mappings and to map COBOL level-88 condition names to boolean methods or enums in modern environments.",
+  "data_structures": {
+    "records": [
+      {
+        "name": "ORDER-RECORD",
+        "description": "Level 1 data record with 6 field(s)",
+        "fields": [
+          {
+            "name": "ORD-ORDER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "ORD-CUSTOMER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "ORD-PRODUCT-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "ORD-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "ORD-ORDER-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "FILLER-1",
+            "type": "STRING",
+            "description": "PIC X ( 155 )"
+          }
+        ]
+      },
+      {
+        "name": "VALID-ORDER-RECORD",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "VALID-ORDER-RECORD",
+            "type": "STRING",
+            "description": "PIC X ( 200 )"
+          }
+        ]
+      },
+      {
+        "name": "ERROR-ORDER-RECORD",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "ERROR-ORDER-RECORD",
+            "type": "STRING",
+            "description": "PIC X ( 200 )"
+          }
+        ]
+      },
+      {
+        "name": "ORDER-STRUCTURE",
+        "description": "Level 1 data record with 8 field(s)",
+        "fields": [
+          {
+            "name": "OS-ORDER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "OS-CUSTOMER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "OS-PRODUCT-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "OS-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "OS-ORDER-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "OS-ORDER-AMOUNT",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "OS-CURRENCY",
+            "type": "STRING",
+            "description": "PIC X ( 3 )"
+          },
+          {
+            "name": "FILLER-2",
+            "type": "STRING",
+            "description": "PIC X ( 143 )"
+          }
+        ]
+      },
+      {
+        "name": "INVENTORY-STRUCTURE",
+        "description": "Level 1 data record with 7 field(s)",
+        "fields": [
+          {
+            "name": "INV-PRODUCT-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "INV-PRODUCT-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 50 )"
+          },
+          {
+            "name": "INV-AVAILABLE-QTY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          },
+          {
+            "name": "INV-RESERVED-QTY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          },
+          {
+            "name": "INV-REORDER-LEVEL",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "INV-UNIT-PRICE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "FILLER-3",
+            "type": "STRING",
+            "description": "PIC X ( 108 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-FILE-STATUS",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "WS-ORDER-STATUS",
+            "type": "STRING",
+            "description": "PIC XX"
+          },
+          {
+            "name": "WS-VALID-STATUS",
+            "type": "STRING",
+            "description": "PIC XX"
+          },
+          {
+            "name": "WS-ERROR-STATUS",
+            "type": "STRING",
+            "description": "PIC XX"
+          }
+        ]
+      },
+      {
+        "name": "WS-COUNTERS",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "WS-ORDERS-READ",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          },
+          {
+            "name": "WS-ORDERS-VALID",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          },
+          {
+            "name": "WS-ORDERS-ERROR",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-EOF-FLAG",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-EOF-FLAG",
+            "type": "STRING",
+            "description": "PIC X"
+          }
+        ]
+      },
+      {
+        "name": "WS-CUSTOMER-FOUND",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-CUSTOMER-FOUND",
+            "type": "STRING",
+            "description": "PIC X"
+          }
+        ]
+      },
+      {
+        "name": "SQL-CUSTOMER-ID",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-CUSTOMER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-CUSTOMER-NAME",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-CUSTOMER-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 50 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-CUSTOMER-STATUS",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-CUSTOMER-STATUS",
+            "type": "STRING",
+            "description": "PIC X ( 1 )"
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "name": "ORDER-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "VALID-ORDER-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "ERROR-ORDER-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "ORDER-STRUCTURE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "INVENTORY-STRUCTURE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-FILE-STATUS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-COUNTERS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-EOF-FLAG",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CUSTOMER-FOUND",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-CUSTOMER-ID",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-CUSTOMER-NAME",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-CUSTOMER-STATUS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      }
+    ]
+  },
+  "control_flow": {
+    "entry_point": "0000-MAIN-PROCESS",
+    "paragraphs": [
+      {
+        "name": "0000-MAIN-PROCESS",
+        "description": "Contains 4 statement(s): 3 PERFORM, 1 STOP",
+        "statements": [
+          "PERFORM",
+          "PERFORM",
+          "PERFORM",
+          "STOP"
+        ]
+      },
+      {
+        "name": "1000-INITIALIZE",
+        "description": "Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM",
+        "statements": [
+          "OPEN",
+          "OPEN",
+          "OPEN",
+          "DISPLAY",
+          "PERFORM"
+        ]
+      },
+      {
+        "name": "1100-READ-ORDER",
+        "description": "Contains 1 statement(s): 1 READ",
+        "statements": [
+          "READ"
+        ]
+      },
+      {
+        "name": "2000-PROCESS-ORDERS",
+        "description": "Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches)",
+        "statements": [
+          "PERFORM",
+          "IF",
+          "PERFORM"
+        ]
+      },
+      {
+        "name": "2100-VALIDATE-CUSTOMER",
+        "description": "Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "SQL",
+          "IF"
+        ]
+      },
+      {
+        "name": "2200-WRITE-VALID-ORDER",
+        "description": "Contains 2 statement(s): 1 ADD, 1 WRITE",
+        "statements": [
+          "WRITE",
+          "ADD"
+        ]
+      },
+      {
+        "name": "2300-WRITE-ERROR-ORDER",
+        "description": "Contains 2 statement(s): 1 ADD, 1 WRITE",
+        "statements": [
+          "WRITE",
+          "ADD"
+        ]
+      },
+      {
+        "name": "3000-FINALIZE",
+        "description": "Contains 7 statement(s): 3 CLOSE, 4 DISPLAY",
+        "statements": [
+          "CLOSE",
+          "CLOSE",
+          "CLOSE",
+          "DISPLAY",
+          "DISPLAY",
+          "DISPLAY",
+          "DISPLAY"
+        ]
+      }
+    ],
+    "flow_description": "Program execution starts at 0000-MAIN-PROCESS."
+  },
+  "io_operations": {
+    "files": [],
+    "operations": [
+      "READ (1x)",
+      "WRITE (2x)",
+      "OPEN (3x)",
+      "CLOSE (3x)",
+      "DISPLAY (5x)"
+    ]
+  },
+  "dependencies": {
+    "called_programs": [],
+    "file_dependencies": [
+      "ORDER-FILE",
+      "VALID-ORDER-FILE",
+      "ERROR-ORDER-FILE"
+    ],
+    "external_dependencies": [
+      "DB2",
+      "COPYBOOK:INVSTRUC",
+      "COPYBOOK:ORDSTRUC"
+    ]
+  },
+  "key_business_logic": [
+    "Arithmetic/calculation logic (2 operations)",
+    "Conditional/business rule processing (3 branches)",
+    "File I/O processing (3 operations)",
+    "SQL BEGIN",
+    "SQL INCLUDE",
+    "SQL SELECT",
+    "SQL END",
+    "Iterative processing with 8 PERFORM calls"
+  ],
+  "complexity": {
+    "level": "Low",
+    "factors": [
+      "34 data fields (moderate)",
+      "4 SQL statements"
+    ]
+  },
+  "conversion_notes": [
+    "Embedded SQL requires Spring JDBC or JPA mapping",
+    "2 level-88 condition name(s) - map to boolean methods or enum"
+  ],
+  "metadata": {
+    "conversion_id": "batch_ORDVAL",
+    "generated_at": "2026-04-19T11:48:54.550720",
+    "generator": "rule_based_summarizer",
+    "project_name": "test3",
+    "processing_time": 0.0513,
+    "stage": 3,
+    "timestamp": "2026-04-19T11:48:54.551975",
+    "llm_polished": true
+  }
+}

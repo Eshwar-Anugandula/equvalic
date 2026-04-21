@@ -1,0 +1,20 @@
+{
+  "name": "deeptree-labs-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for DeepTree Labs COBOL to Java Conversion Platform",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "fast-check": "^3.15.0",
+    "@testing-library/dom": "^9.3.4"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.1",
+    "prismjs": "^1.29.0"
+  }
+}

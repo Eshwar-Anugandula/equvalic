@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AST Tree Viewer Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .demo-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+        }
+        .demo-header h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+        }
+        .demo-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .demo-content {
+            padding: 24px;
+        }
+        .demo-section {
+            margin-bottom: 32px;
+        }
+        .demo-section h2 {
+            font-size: 20px;
+            margin: 0 0 16px 0;
+            color: #212529;
+        }
+        .tree-container {
+            height: 600px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .demo-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .demo-button.primary {
+            background: #0d6efd;
+            color: white;
+        }
+        .demo-button.primary:hover {
+            background: #0b5ed7;
+        }
+        .demo-button.secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .demo-button.secondary:hover {
+            background: #5c636a;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #0d6efd;
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+        .info-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #0d6efd;
+        }
+        .info-box p {
+            margin: 0;
+            font-size: 14px;
+            color: #495057;
+            line-height: 1.6;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+        .feature-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #212529;
+        }
+        .feature-card p {
+            margin: 0;
+            font-size: 13px;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🌳 AST Tree Viewer Demo</h1>
+            <p>Interactive visualization of Abstract Syntax Trees, IR, and Dependency Graphs</p>
+        </div>
+
+        <div class="demo-content">
+            <div class="info-box">
+                <h3>✅ Already Implemented!</h3>
+                <p>
+                    Your application already has a fully functional TreeViewer component that automatically 
+                    displays AST, IR, and other artifacts as interactive, collapsible trees. This demo shows 
+                    how it works with sample data.
+                </p>
+            </div>
+
+            <div class="demo-section">
+                <h2>Try It Out</h2>
+                <div class="button-group">
+                    <button class="demo-button primary" onclick="loadSampleAST()">
+                        Load Sample AST
+                    </button>
+                    <button class="demo-button primary" onclick="loadSampleIR()">
+                        Load Sample IR
+                    </button>
+                    <button class="demo-button primary" onclick="loadSampleDepGraph()">
+                        Load Dependency Graph
+                    </button>
+                    <button class="demo-button secondary" onclick="clearTree()">
+                        Clear
+                    </button>
+                </div>
+                <div id="tree-container" class="tree-container"></div>
+            </div>
+
+            <div class="demo-section">
+                <h2>Features</h2>
+                <div class="feature-list">
+                    <div class="feature-card">
+                        <h4>🔍 Search & Filter</h4>
+                        <p>Type in the search box to filter nodes by name, type, or content in real-time.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎨 Color-Coded Nodes</h4>
+                        <p>Different colors for control flow (red), data structures (blue), and statements (cyan).</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📊 Node Details</h4>
+                        <p>Click any node to see full JSON details in the bottom panel.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⬇️ Export</h4>
+                        <p>Download the entire tree as a JSON file for offline analysis.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔄 Expand/Collapse</h4>
+                        <p>Click nodes to expand/collapse, or use "Expand All" to see the full structure.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⚡ Performance</h4>
+                        <p>Optimized for large ASTs with smart depth limiting and lazy rendering.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-section">
+                <h2>How to Use in Your App</h2>
+                <div class="info-box" style="background: #fff3cd; border-color: #ffc107;">
+                    <h3>📝 Quick Start</h3>
+                    <p>
+                        <strong>1.</strong> Upload a COBOL file or select an existing project<br>
+                        <strong>2.</strong> Run conversion (AST is generated automatically)<br>
+                        <strong>3.</strong> Click on any artifact (AST, IR, etc.) in the pipeline view<br>
+                        <strong>4.</strong> The tree viewer will automatically render it!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load TreeViewer component -->
+    <script src="components/pipeline/TreeViewer.js"></script>
+
+    <script>
+        // Sample AST data
+        const sampleAST = {
+            type: "program",
+            name: "CUSTOMER-REPORT",
+            children: [
+                {
+                    type: "identificationDivision",
+                    children: [
+                        { type: "programName", value: "CUSTOMER-REPORT" }
+                    ]
+                },
+                {
+                    type: "dataDivision",
+                    children: [
+                        {
+                            type: "workingStorageSection",
+                            children: [
+                                {
+                                    type: "dataDescriptionEntry",
+                                    level: "01",
+                                    name: "WS-CUSTOMER-REC",
+                                    children: [
+                                        {
+                                            type: "dataDescriptionEntry",
+                                            level: "05",
+                                            name: "CUST-ID",
+                                            picture: "9(10)"
+                                        },
+                                        {
+                                            type: "dataDescriptionEntry",
+                                            level: "05",
+                                            name: "CUST-NAME",
+                                            picture: "X(50)"
+                                        },
+                                        {
+                                            type: "dataDescriptionEntry",
+                                            level: "05",
+                                            name: "CUST-BALANCE",
+                                            picture: "9(8)V99"
+                                        }
+                                    ]
+                                },
+                                {
+                                    type: "dataDescriptionEntry",
+                                    level: "01",
+                                    name: "WS-COUNTERS",
+                                    children: [
+                                        {
+                                            type: "dataDescriptionEntry",
+                                            level: "05",
+                                            name: "WS-RECORD-COUNT",
+                                            picture: "9(5)",
+                                            value: "0"
+                                        },
+                                        {
+                                            type: "dataDescriptionEntry",
+                                            level: "05",
+                                            name: "WS-ERROR-COUNT",
+                                            picture: "9(5)",
+                                            value: "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            type: "fileSection",
+                            children: [
+                                {
+                                    type: "fileDescription",
+                                    name: "CUSTOMER-FILE",
+                                    children: [
+                                        {
+                                            type: "dataDescriptionEntry",
+                                            level: "01",
+                                            name: "CUSTOMER-RECORD",
+                                            picture: "X(100)"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    type: "procedureDivision",
+                    children: [
+                        {
+                            type: "paragraphDefinition",
+                            name: "MAIN-PROCESS",
+                            children: [
+                                {
+                                    type: "moveStatement",
+                                    from: "0",
+                                    to: "WS-RECORD-COUNT"
+                                },
+                                {
+                                    type: "performStatement",
+                                    target: "READ-CUSTOMER-FILE"
+                                },
+                                {
+                                    type: "ifStatement",
+                                    condition: "WS-RECORD-COUNT > 0",
+                                    children: [
+                                        {
+                                            type: "displayStatement",
+                                            value: "Processing complete"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            type: "paragraphDefinition",
+                            name: "READ-CUSTOMER-FILE",
+                            children: [
+                                {
+                                    type: "readStatement",
+                                    file: "CUSTOMER-FILE"
+                                },
+                                {
+                                    type: "addStatement",
+                                    value: "1",
+                                    to: "WS-RECORD-COUNT"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Sample IR data
+        const sampleIR = {
+            program_name: "CUSTOMER-REPORT",
+            data_division: {
+                working_storage: [
+                    {
+                        name: "WS-CUSTOMER-REC",
+                        level: "01",
+                        fields: [
+                            { name: "CUST-ID", type: "numeric", size: 10 },
+                            { name: "CUST-NAME", type: "string", size: 50 },
+                            { name: "CUST-BALANCE", type: "decimal", size: 10, decimals: 2 }
+                        ]
+                    }
+                ]
+            },
+            procedure_division: {
+                paragraphs: [
+                    {
+                        name: "MAIN-PROCESS",
+                        statements: [
+                            { stype: "MOVE", from: "0", to: "WS-RECORD-COUNT" },
+                            { stype: "PERFORM", target: "READ-CUSTOMER-FILE" },
+                            { stype: "IF", condition: "WS-RECORD-COUNT > 0" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Sample Dependency Graph
+        const sampleDepGraph = {
+            programs: ["CUSTOMER-REPORT", "UTIL-MODULE", "DB-ACCESS"],
+            dependencies: [
+                {
+                    program_name: "CUSTOMER-REPORT",
+                    calls: ["UTIL-MODULE", "DB-ACCESS"],
+                    called_by: []
+                },
+                {
+                    program_name: "UTIL-MODULE",
+                    calls: [],
+                    called_by: ["CUSTOMER-REPORT"]
+                },
+                {
+                    program_name: "DB-ACCESS",
+                    calls: [],
+                    called_by: ["CUSTOMER-REPORT"]
+                }
+            ]
+        };
+
+        let treeViewer = null;
+
+        function loadSampleAST() {
+            const container = document.getElementById('tree-container');
+            if (!treeViewer) {
+                treeViewer = new TreeViewer(container);
+            }
+            treeViewer.loadTree(sampleAST, 'ast');
+            console.log('✅ Sample AST loaded');
+        }
+
+        function loadSampleIR() {
+            const container = document.getElementById('tree-container');
+            if (!treeViewer) {
+                treeViewer = new TreeViewer(container);
+            }
+            treeViewer.loadTree(sampleIR, 'ir');
+            console.log('✅ Sample IR loaded');
+        }
+
+        function loadSampleDepGraph() {
+            const container = document.getElementById('tree-container');
+            if (!treeViewer) {
+                treeViewer = new TreeViewer(container);
+            }
+            treeViewer.loadTree(sampleDepGraph, 'dependency_graph');
+            console.log('✅ Sample Dependency Graph loaded');
+        }
+
+        function clearTree() {
+            if (treeViewer) {
+                treeViewer.clear();
+            }
+            console.log('✅ Tree cleared');
+        }
+
+        // Load sample AST on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSampleAST();
+        });
+    </script>
+</body>
+</html>

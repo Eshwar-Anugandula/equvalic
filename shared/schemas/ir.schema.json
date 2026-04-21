@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IntermediateRepresentation",
+  "type": "object",
+  "required": ["program_name"],
+  "anyOf": [
+    { "required": ["data_division"] },
+    { "required": ["data_model"] }
+  ],
+  "properties": {
+    "program_id": { "type": "string", "minLength": 1 },
+    "program_name": { "type": "string", "minLength": 1 },
+    "data_division": { "type": "object" },
+    "data_model": { "type": "object" },
+    "procedure_division": { "type": "object" },
+    "control_flow": { "type": "object" },
+    "identification_division": { "type": "object" },
+    "environment_division": { "type": "object" }
+  }
+}

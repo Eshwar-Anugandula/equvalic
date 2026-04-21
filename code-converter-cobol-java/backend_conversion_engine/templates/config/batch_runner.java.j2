@@ -1,0 +1,42 @@
+package {{ package }};
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import {{ service_package }}.{{ service_class }};
+import {{ context_package }}.{{ context_class }};
+
+/**
+ * Batch runner for {{ program_name }}
+ * Executes the service when the application starts
+ * 
+ * Generated from COBOL program: {{ program_name }}
+ *
+ * <p>Not registered when the {@code test} profile is active, so {@code @SpringBootTest}
+ * does not execute a full batch loop on every context startup.
+ */
+@Component
+@Profile("!test")
+public class {{ program_name | pascal_case }}Runner implements CommandLineRunner {
+    
+    @Autowired
+    private {{ service_class }} {{ service_variable }};
+    
+    @Override
+    public void run(String... args) throws Exception {
+        System.out.println("==========================================");
+        System.out.println("Starting {{ program_name }} batch execution");
+        System.out.println("==========================================");
+        
+        // Initialize context
+        {{ context_class }} ctx = new {{ context_class }}();
+        
+        // Execute service
+        {{ service_variable }}.execute(ctx);
+        
+        System.out.println("==========================================");
+        System.out.println("{{ program_name }} execution completed successfully");
+        System.out.println("==========================================");
+    }
+}

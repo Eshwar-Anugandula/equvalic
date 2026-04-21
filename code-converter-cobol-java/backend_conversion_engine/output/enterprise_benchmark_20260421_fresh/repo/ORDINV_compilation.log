@@ -1,0 +1,59 @@
+warning: [options] location of system modules is not set in conjunction with -source 17
+  not setting the location of system modules may lead to class files that cannot run on JDK 17
+    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:196: error: incompatible types: Instant cannot be converted to String
+            inventory.setLastUpdate(java.time.Instant.now());
+                                                         ^
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:273: error: cannot find symbol
+    ctx.setUpdOrderId(ctx.getSqlOrderId());
+       ^
+  symbol:   method setUpdOrderId(String)
+  location: variable ctx of type OrdinvProgramContext
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:274: error: cannot find symbol
+    ctx.setUpdCustomerId(ctx.getVoCustomerId());
+                            ^
+  symbol:   method getVoCustomerId()
+  location: variable ctx of type OrdinvProgramContext
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:275: error: cannot find symbol
+    ctx.setUpdProductId(ctx.getSqlProductId());
+       ^
+  symbol:   method setUpdProductId(String)
+  location: variable ctx of type OrdinvProgramContext
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:276: error: cannot find symbol
+    ctx.setUpdQuantity(ctx.getSqlQuantity());
+       ^
+  symbol:   method setUpdQuantity(Integer)
+  location: variable ctx of type OrdinvProgramContext
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:277: error: cannot find symbol
+    ctx.setUpdOrderDate(ctx.getSqlOrderId());
+       ^
+  symbol:   method setUpdOrderDate(String)
+  location: variable ctx of type OrdinvProgramContext
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:278: error: cannot find symbol
+    ctx.setUpdStatus(ctx.getSqlOrderStatus());
+       ^
+  symbol:   method setUpdStatus(String)
+  location: variable ctx of type OrdinvProgramContext
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:279: error: cannot find symbol
+    ctx.setUpdProcessDate(ctx.getWsFormattedDate());
+       ^
+  symbol:   method setUpdProcessDate(Integer)
+  location: variable ctx of type OrdinvProgramContext
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:282: error: cannot find symbol
+    UpdatedRecord updatedRecord = new UpdatedRecord();
+    ^
+  symbol:   class UpdatedRecord
+  location: class OrdinvService
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:282: error: cannot find symbol
+    UpdatedRecord updatedRecord = new UpdatedRecord();
+                                      ^
+  symbol:   class UpdatedRecord
+  location: class OrdinvService
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:284: error: cannot find symbol
+    updatedRecord.setUpdCustomerId(ctx.getUpdCustomerId());
+                                      ^
+  symbol:   method getUpdCustomerId()
+  location: variable ctx of type OrdinvProgramContext
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+11 errors
+1 warning

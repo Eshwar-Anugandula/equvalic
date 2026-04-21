@@ -1,0 +1,20 @@
+{
+  "project_id": "HELLO_TEST",
+  "created_at": "2026-01-01T00:00:00Z",
+  "dependency_graph": {},
+  "waves": [
+    {
+      "wave_id": "wave_1",
+      "programs": [
+        {
+          "program_name": "HELLO",
+          "status": "NOT_STARTED",
+          "updated_at": null,
+          "sequence": 0,
+          "retry_count": 0,
+          "error_message": null
+        }
+      ]
+    }
+  ]
+}

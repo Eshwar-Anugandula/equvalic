@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+
+
+# Testing
+.pytest_cache/
+.hypothesis/
+
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+

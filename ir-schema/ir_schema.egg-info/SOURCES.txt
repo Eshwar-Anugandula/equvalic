@@ -1,0 +1,12 @@
+pyproject.toml
+ir_schema/__init__.py
+ir_schema/models.py
+ir_schema/validators.py
+ir_schema/version.py
+ir_schema.egg-info/PKG-INFO
+ir_schema.egg-info/SOURCES.txt
+ir_schema.egg-info/dependency_links.txt
+ir_schema.egg-info/top_level.txt
+tests/test_ir_error_handling_properties.py
+tests/test_type_resolution_properties.py
+tests/test_validators.py

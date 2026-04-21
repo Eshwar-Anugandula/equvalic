@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Loading Diagnostic Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+        .log {
+            margin: 5px 0;
+            padding: 5px 10px;
+            border-left: 3px solid #0078d4;
+            background: #2d2d2d;
+        }
+        .error {
+            border-left-color: #f14c4c;
+            background: #3d2020;
+        }
+        .success {
+            border-left-color: #4ec9b0;
+            background: #203d30;
+        }
+        .warning {
+            border-left-color: #cca700;
+            background: #3d3520;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 API Loading Diagnostic Test</h1>
+    <p>This page tests if api.js loads correctly in isolation.</p>
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message, type = 'log') {
+            console.log(message);
+            const div = document.createElement('div');
+            div.className = `log ${type}`;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+
+        log('✅ Test HTML loaded', 'success');
+        log('⏳ About to load config.js...', 'log');
+    </script>
+
+    <!-- Load config.js first -->
+    <script src="/static/config.js?v=3"></script>
+    
+    <script>
+        log('✅ config.js loaded', 'success');
+        log('   window.APP_CONFIG: ' + (window.APP_CONFIG ? 'EXISTS' : 'MISSING'), window.APP_CONFIG ? 'success' : 'error');
+        if (window.APP_CONFIG) {
+            log('   APP_CONFIG.API_BASE_URL: ' + window.APP_CONFIG.API_BASE_URL, 'log');
+        }
+        log('⏳ About to load api.js...', 'log');
+    </script>
+
+    <!-- Load api.js -->
+    <script src="/static/api.js?v=3"></script>
+
+    <script>
+        // Check if api.js loaded successfully
+        setTimeout(() => {
+            log('📊 Checking api.js initialization...', 'log');
+            
+            if (typeof APIClient !== 'undefined') {
+                log('✅ APIClient class is defined (global)', 'success');
+            } else {
+                log('❌ APIClient class is NOT defined (global)', 'error');
+            }
+            
+            if (window.APIClient) {
+                log('✅ window.APIClient exists', 'success');
+            } else {
+                log('❌ window.APIClient does NOT exist', 'error');
+            }
+            
+            if (typeof apiClient !== 'undefined') {
+                log('✅ apiClient instance is defined (global)', 'success');
+            } else {
+                log('❌ apiClient instance is NOT defined (global)', 'error');
+            }
+            
+            if (window.apiClient) {
+                log('✅ window.apiClient exists', 'success');
+                log('   apiClient.baseURL: ' + window.apiClient.baseURL, 'log');
+            } else {
+                log('❌ window.apiClient does NOT exist', 'error');
+            }
+            
+            // Check console for api.js logs
+            log('', 'log');
+            log('🔍 Please check browser console (F12) for detailed api.js initialization logs', 'warning');
+            log('   You should see logs starting with [API] if api.js executed', 'warning');
+            
+        }, 100);
+    </script>
+</body>
+</html>
+

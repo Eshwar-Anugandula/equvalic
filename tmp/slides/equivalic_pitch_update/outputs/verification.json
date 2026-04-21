@@ -1,0 +1,219 @@
+{
+  "inputPath": "C:\\Users\\esdep\\Downloads\\equivalic_pitch.pptx",
+  "outPath": "C:\\c2j_new_platform_rajesh-main6\\tmp\\slides\\equivalic_pitch_update\\outputs\\equivalic_pitch_updated.pptx",
+  "appliedCount": 42,
+  "missingCount": 0,
+  "applied": [
+    {
+      "slide": 1,
+      "from": "A platform for converting mainframe COBOL to production-grade Java —\nwith engineering discipline, not prompt-and-pray.",
+      "to": "A platform for converting mainframe COBOL to production-grade Java —\nwith deterministic guardrails, benchmark-backed proof, and validated coverage across JCL, CICS, and SQL-driven flows."
+    },
+    {
+      "slide": 3,
+      "from": "Five engines. One pipeline. One audit trail from legacy line to production service.",
+      "to": "Five engines. One pipeline. Proven conversion today — and a roadmap to full-lifecycle modernization."
+    },
+    {
+      "slide": 3,
+      "from": "Property-based tests, semantic equivalence validation, regression harness across releases.",
+      "to": "JUnit smoke generation, semantic equivalence validation, and benchmark-backed Maven test execution."
+    },
+    {
+      "slide": 3,
+      "from": "ROADMAP",
+      "to": "LIVE"
+    },
+    {
+      "slide": 3,
+      "from": "ROADMAP",
+      "to": "IN BUILD"
+    },
+    {
+      "slide": 3,
+      "from": "ROADMAP",
+      "to": "IN BUILD"
+    },
+    {
+      "slide": 3,
+      "from": "Most vendors sell you the conversion step alone. Your team still owns testing, refactoring, and traceability. We don't.",
+      "to": "Most vendors stop at code generation. We're proving conversion first, then layering testing, refactoring, and traceability into one governed platform."
+    },
+    {
+      "slide": 4,
+      "from": "Three layers of engineering that competitors don't have — and can't bolt on.",
+      "to": "Engineering depth plus real execution proof across code, job control, and data access."
+    },
+    {
+      "slide": 4,
+      "from": "Type coercion matrix",
+      "to": "SQL-driven JPA mappings"
+    },
+    {
+      "slide": 4,
+      "from": "12-way deterministic type conversion (Integer ↔ String ↔ Long ↔ BigDecimal) wraps every LLM output.",
+      "to": "PK-aware repository derivation, nullable handling, pessimistic locking, and bulk-update telemetry make embedded SQL conversion deterministic instead of heuristic."
+    },
+    {
+      "slide": 4,
+      "from": "Symbol-resolution gate",
+      "to": "JCL parser with resilient + grammar paths"
+    },
+    {
+      "slide": 4,
+      "from": "Every method, field, and variable in generated Java is validated against the catalog. Hallucinated setters are neutralized at post-processing.",
+      "to": "Regex recovery plus Lark-based parsing support symbolic resolution, PROC expansion, and real-world JCL structure instead of brittle text scraping."
+    },
+    {
+      "slide": 4,
+      "from": "Intra-run learning cache",
+      "to": "CICS TS/TD queue support"
+    },
+    {
+      "slide": 4,
+      "from": "Failure fingerprints from paragraph N inform paragraph N+1 — within the same run.",
+      "to": "Six queue command types modeled in IR, generated to CicsQueueService, fixed in Gate C, and covered by end-to-end tests."
+    },
+    {
+      "slide": 4,
+      "from": "Cross-run feedback persistence",
+      "to": "Benchmark-backed proof"
+    },
+    {
+      "slide": 4,
+      "from": "Gate D compile errors from last run become Gate B prompt hints in the next run. The platform gets smarter on every customer.",
+      "to": "Short smoke packs, cross-module packs, SQL/JPA slices, and a representative multi-program benchmark now run compile + test green."
+    },
+    {
+      "slide": 6,
+      "from": "Where we sit in the market",
+      "to": "Where we sit in the market today"
+    },
+    {
+      "slide": 6,
+      "from": "Four categories of modernization vendor. Each with different strengths — and gaps.",
+      "to": "Enterprise-grade conversion engine for validated COBOL, JCL, CICS, and SQL/JPA scope — with a clear path to full-lifecycle leadership."
+    },
+    {
+      "slide": 6,
+      "from": "Five-engine lifecycle platform",
+      "to": "Enterprise-grade challenger"
+    },
+    {
+      "slide": 6,
+      "from": "Five-gate pipeline\nDeterministic guardrails\nSelf-learning loop\nCompile-clean first pass\nFull audit trail",
+      "to": "Five-gate pipeline\nDeterministic guardrails\nJCL, CICS, and SQL/JPA coverage\nBenchmark-backed compile + test proof\nTesting engine live"
+    },
+    {
+      "slide": 6,
+      "from": "Narrow coverage, weak on CICS/JCL, no testing/refactoring story",
+      "to": "Narrow coverage, shallow JCL/CICS depth, limited SQL/JPA fidelity, no testing/refactoring story"
+    },
+    {
+      "slide": 6,
+      "from": "We're not trying to out-scale IBM or out-staff Accenture. We win on engineering discipline and lifecycle coverage.",
+      "to": "We don't have to out-scale IBM or out-staff Accenture. We win on engineering discipline, validated execution, and broad modernization coverage."
+    },
+    {
+      "slide": 7,
+      "from": "Every LLM call is wrapped in a deterministic validator. Five quality gates, each enforcing specific invariants.",
+      "to": "Every LLM call is wrapped in deterministic validators. Five gates now backed by green smoke packs, cross-module tests, JCL/CICS/SQL slices, and a representative benchmark."
+    },
+    {
+      "slide": 7,
+      "from": "Test scaffolding + semantic equivalence checks",
+      "to": "JUnit smoke tests + semantic equivalence + Maven test execution"
+    },
+    {
+      "slide": 7,
+      "from": "Repository method overload correctness (findById vs findByBusinessKey)",
+      "to": "SQL-driven repository derivation, PK-aware lookups, and @Lock inference"
+    },
+    {
+      "slide": 7,
+      "from": "This is why output compiles on the first pass — and why the same pattern carries to Testing, Refactoring, and Observability.",
+      "to": "This is why output compiles, tests, and scales from plain COBOL flows into enterprise JCL, CICS, and SQL-heavy programs."
+    },
+    {
+      "slide": 8,
+      "from": "What this delivers for your program",
+      "to": "What this now delivers"
+    },
+    {
+      "slide": 8,
+      "from": "No hero percentages. Architectural outcomes you can verify on your own codebase.",
+      "to": "No hero percentages. Evidence-backed outcomes validated on code, tests, and representative benchmark runs."
+    },
+    {
+      "slide": 8,
+      "from": "Compile-clean first pass",
+      "to": "Benchmark-backed compile + test success"
+    },
+    {
+      "slide": 8,
+      "from": "Not \"mostly compiles after fixups.\" Deterministic fixers plus LLM healing guarantee compilation before your reviewers start reading.",
+      "to": "Representative multi-program benchmark completed with Maven compile green and generated tests passing."
+    },
+    {
+      "slide": 8,
+      "from": "Idiomatic Spring Boot, not Java-shaped COBOL",
+      "to": "Spring Boot + SQL modernization, not Java-shaped COBOL"
+    },
+    {
+      "slide": 8,
+      "from": "JPA entities from DDL. Proper DTOs. @Transactional service layer. Modern patterns your team actually wants to own and extend.",
+      "to": "SQL-driven JPA mappings, composite-PK-aware derivation, @Lock inference, DTOs, and @Transactional service layers produce code teams can own."
+    },
+    {
+      "slide": 8,
+      "from": "Full audit trail, conversion to compliance",
+      "to": "Governed path to auditability"
+    },
+    {
+      "slide": 8,
+      "from": "Every Java line traces back to its COBOL line. Every conversion decision is logged. Ready for SOX, HIPAA, PCI reviewers.",
+      "to": "Traceability is still being completed, but conversion decisions, compile/heal outcomes, validation evidence, and SQL complexity inventory are already captured."
+    },
+    {
+      "slide": 9,
+      "from": "The window for engineered modernization is now.",
+      "to": "The window for engineered modernization is now â€” and we now have proof, not just architecture."
+    },
+    {
+      "slide": 9,
+      "from": "LLMs are capable enough to automate, but not trustworthy enough unassisted.",
+      "to": "LLMs are capable enough to automate, but only trustworthy when wrapped in deterministic control systems."
+    },
+    {
+      "slide": 9,
+      "from": "Our deterministic-guardrail architecture is what makes them trustworthy in production.",
+      "to": "That is what turns conversion from a demo into an enterprise-grade engine."
+    },
+    {
+      "slide": 9,
+      "from": "You're not buying a conversion tool — you're buying a lifecycle platform.",
+      "to": "You're not buying a prompt wrapper â€” you're buying a governed COBOL, JCL, CICS, and SQL modernization platform."
+    },
+    {
+      "slide": 9,
+      "from": "Analyze. Convert. Test. Refactor. Observe. One pipeline. One audit trail.",
+      "to": "Analyze. Convert. Test. Refactor. Trace. One pipeline. One control plane."
+    },
+    {
+      "slide": 9,
+      "from": "The platform gets smarter on every program it converts.",
+      "to": "The platform gets stronger with every benchmark, corpus, and defect pattern it absorbs."
+    },
+    {
+      "slide": 9,
+      "from": "Intra-run learning + cross-run feedback mean your second program converts better than your first.",
+      "to": "Intra-run learning, cross-run feedback, JCL parsing, and CICS-aware fixers mean later programs convert cleaner than earlier ones."
+    },
+    {
+      "slide": 9,
+      "from": "See compile-clean Java output inside one week.",
+      "to": "See benchmark-backed compile + test output on a representative COBOL/JCL flow inside one week."
+    }
+  ],
+  "missing": []
+}

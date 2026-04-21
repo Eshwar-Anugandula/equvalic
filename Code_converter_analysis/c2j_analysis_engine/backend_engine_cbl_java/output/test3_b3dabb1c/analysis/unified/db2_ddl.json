@@ -1,0 +1,96 @@
+{
+  "tables": [
+    {
+      "name": "CUSTOMER",
+      "source": "inferred",
+      "source_file": null,
+      "columns": [
+        {
+          "name": "CUSTOMER_NAME",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "inferred": true
+        },
+        {
+          "name": "STATUS",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "inferred": true
+        },
+        {
+          "name": "CUSTOMER_ID",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "inferred": true,
+          "from_where": true
+        }
+      ],
+      "programs": [
+        "ORDVAL"
+      ]
+    },
+    {
+      "name": "INVENTORY",
+      "source": "inferred",
+      "source_file": null,
+      "columns": [
+        {
+          "name": "AVAILABLE_QTY",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "inferred": true
+        },
+        {
+          "name": "PRODUCT_ID",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "inferred": true,
+          "from_where": true
+        },
+        {
+          "name": "LAST_UPDATE",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "inferred": true
+        }
+      ],
+      "programs": [
+        "ORDINV"
+      ]
+    },
+    {
+      "name": "ORDER_STATUS",
+      "source": "inferred",
+      "source_file": null,
+      "columns": [
+        {
+          "name": "ORDER_ID",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "inferred": true
+        },
+        {
+          "name": "STATUS",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "inferred": true
+        },
+        {
+          "name": "PROCESS_DATE",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "inferred": true
+        },
+        {
+          "name": "QUANTITY",
+          "type": "NUMERIC(5)",
+          "nullable": true,
+          "inferred": true
+        }
+      ],
+      "programs": [
+        "ORDINV"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1394 @@
+{
+  "entries": [
+    {
+      "program_name": "ORDINV",
+      "field_name": "VO-ORDER-ID",
+      "java_type": "String",
+      "parent_record": "VALID-ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "VO-CUSTOMER-ID",
+      "java_type": "String",
+      "parent_record": "VALID-ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "VO-PRODUCT-ID",
+      "java_type": "String",
+      "parent_record": "VALID-ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "VO-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "VALID-ORDER-RECORD",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "VO-ORDER-DATE",
+      "java_type": "String",
+      "parent_record": "VALID-ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "FILLER-1",
+      "java_type": "String",
+      "parent_record": "VALID-ORDER-RECORD",
+      "pic": "X ( 155 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "UPD-ORDER-ID",
+      "java_type": "String",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "UPD-CUSTOMER-ID",
+      "java_type": "String",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "UPD-PRODUCT-ID",
+      "java_type": "String",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "UPD-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "UPD-ORDER-DATE",
+      "java_type": "String",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "UPD-STATUS",
+      "java_type": "String",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "UPD-PROCESS-DATE",
+      "java_type": "String",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "FILLER-2",
+      "java_type": "String",
+      "parent_record": "UPDATED-RECORD",
+      "pic": "X ( 195 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-SUCCESS",
+      "java_type": "Integer",
+      "parent_record": "SQL-RETURN-CODES",
+      "pic": "S9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "COMP"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-NOT-FOUND",
+      "java_type": "Integer",
+      "parent_record": "SQL-RETURN-CODES",
+      "pic": "S9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "COMP"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-DUPLICATE",
+      "java_type": "Integer",
+      "parent_record": "SQL-RETURN-CODES",
+      "pic": "S9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "COMP"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-DEADLOCK",
+      "java_type": "Integer",
+      "parent_record": "SQL-RETURN-CODES",
+      "pic": "S9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "COMP"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-TIMEOUT",
+      "java_type": "Integer",
+      "parent_record": "SQL-RETURN-CODES",
+      "pic": "S9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "COMP"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-VALID-STATUS",
+      "java_type": "String",
+      "parent_record": "WS-FILE-STATUS",
+      "pic": "XX",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-UPDATE-STATUS",
+      "java_type": "String",
+      "parent_record": "WS-FILE-STATUS",
+      "pic": "XX",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-ORDERS-PROC",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COUNTERS",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-ORDERS-SUCCESS",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COUNTERS",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-ORDERS-FAILED",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COUNTERS",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-EOF-FLAG",
+      "java_type": "String",
+      "parent_record": "WS-EOF-FLAG",
+      "pic": "X",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-CURR-YEAR",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-CURRENT-DATE",
+      "pic": "9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-CURR-MONTH",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-CURRENT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-CURR-DAY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-CURRENT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "WS-FORMATTED-DATE",
+      "java_type": "String",
+      "parent_record": "WS-FORMATTED-DATE",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-ORDER-ID",
+      "java_type": "String",
+      "parent_record": "SQL-ORDER-ID",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-PRODUCT-ID",
+      "java_type": "String",
+      "parent_record": "SQL-PRODUCT-ID",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "SQL-QUANTITY",
+      "pic": "S9 ( 5 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-AVAILABLE-QTY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "SQL-AVAILABLE-QTY",
+      "pic": "S9 ( 5 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-ORDER-STATUS",
+      "java_type": "String",
+      "parent_record": "SQL-ORDER-STATUS",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDINV",
+      "field_name": "SQL-PROCESS-DATE",
+      "java_type": "String",
+      "parent_record": "SQL-PROCESS-DATE",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "ORD-ORDER-ID",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "ORD-CUSTOMER-ID",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "ORD-PRODUCT-ID",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "ORD-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "ORDER-RECORD",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "ORD-ORDER-DATE",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "FILLER-1",
+      "java_type": "String",
+      "parent_record": "ORDER-RECORD",
+      "pic": "X ( 155 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "VALID-ORDER-RECORD",
+      "java_type": "String",
+      "parent_record": "VALID-ORDER-RECORD",
+      "pic": "X ( 200 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "ERROR-ORDER-RECORD",
+      "java_type": "String",
+      "parent_record": "ERROR-ORDER-RECORD",
+      "pic": "X ( 200 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "OS-ORDER-ID",
+      "java_type": "String",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "OS-CUSTOMER-ID",
+      "java_type": "String",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "OS-PRODUCT-ID",
+      "java_type": "String",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "OS-QUANTITY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "OS-ORDER-DATE",
+      "java_type": "String",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "OS-ORDER-AMOUNT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "OS-CURRENCY",
+      "java_type": "String",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "X ( 3 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "FILLER-2",
+      "java_type": "String",
+      "parent_record": "ORDER-STRUCTURE",
+      "pic": "X ( 143 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "INV-PRODUCT-ID",
+      "java_type": "String",
+      "parent_record": "INVENTORY-STRUCTURE",
+      "pic": "X ( 10 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "INV-PRODUCT-NAME",
+      "java_type": "String",
+      "parent_record": "INVENTORY-STRUCTURE",
+      "pic": "X ( 50 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "INV-AVAILABLE-QTY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INVENTORY-STRUCTURE",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "INV-RESERVED-QTY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INVENTORY-STRUCTURE",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "INV-REORDER-LEVEL",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INVENTORY-STRUCTURE",
+      "pic": "9 ( 5 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "INV-UNIT-PRICE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INVENTORY-STRUCTURE",
+      "pic": "9 ( 7 ) V99",
+      "level": 5,
+      "cobol_type": "DECIMAL",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "FILLER-3",
+      "java_type": "String",
+      "parent_record": "INVENTORY-STRUCTURE",
+      "pic": "X ( 108 )",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-ORDER-STATUS",
+      "java_type": "String",
+      "parent_record": "WS-FILE-STATUS",
+      "pic": "XX",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-VALID-STATUS",
+      "java_type": "String",
+      "parent_record": "WS-FILE-STATUS",
+      "pic": "XX",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-ERROR-STATUS",
+      "java_type": "String",
+      "parent_record": "WS-FILE-STATUS",
+      "pic": "XX",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-ORDERS-READ",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COUNTERS",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-ORDERS-VALID",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COUNTERS",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-ORDERS-ERROR",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WS-COUNTERS",
+      "pic": "9 ( 7 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-EOF-FLAG",
+      "java_type": "String",
+      "parent_record": "WS-EOF-FLAG",
+      "pic": "X",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "WS-CUSTOMER-FOUND",
+      "java_type": "String",
+      "parent_record": "WS-CUSTOMER-FOUND",
+      "pic": "X",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "SQL-CUSTOMER-ID",
+      "java_type": "String",
+      "parent_record": "SQL-CUSTOMER-ID",
+      "pic": "X ( 10 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "SQL-CUSTOMER-NAME",
+      "java_type": "String",
+      "parent_record": "SQL-CUSTOMER-NAME",
+      "pic": "X ( 50 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    },
+    {
+      "program_name": "ORDVAL",
+      "field_name": "SQL-CUSTOMER-STATUS",
+      "java_type": "String",
+      "parent_record": "SQL-CUSTOMER-STATUS",
+      "pic": "X ( 1 )",
+      "level": 1,
+      "cobol_type": "STRING",
+      "usage": null
+    }
+  ],
+  "by_program": {
+    "ORDINV": [
+      {
+        "program_name": "ORDINV",
+        "field_name": "VO-ORDER-ID",
+        "java_type": "String",
+        "parent_record": "VALID-ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "VO-CUSTOMER-ID",
+        "java_type": "String",
+        "parent_record": "VALID-ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "VO-PRODUCT-ID",
+        "java_type": "String",
+        "parent_record": "VALID-ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "VO-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "VALID-ORDER-RECORD",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "VO-ORDER-DATE",
+        "java_type": "String",
+        "parent_record": "VALID-ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "FILLER-1",
+        "java_type": "String",
+        "parent_record": "VALID-ORDER-RECORD",
+        "pic": "X ( 155 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "UPD-ORDER-ID",
+        "java_type": "String",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "UPD-CUSTOMER-ID",
+        "java_type": "String",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "UPD-PRODUCT-ID",
+        "java_type": "String",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "UPD-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "UPD-ORDER-DATE",
+        "java_type": "String",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "UPD-STATUS",
+        "java_type": "String",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "UPD-PROCESS-DATE",
+        "java_type": "String",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "FILLER-2",
+        "java_type": "String",
+        "parent_record": "UPDATED-RECORD",
+        "pic": "X ( 195 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-SUCCESS",
+        "java_type": "Integer",
+        "parent_record": "SQL-RETURN-CODES",
+        "pic": "S9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "COMP"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-NOT-FOUND",
+        "java_type": "Integer",
+        "parent_record": "SQL-RETURN-CODES",
+        "pic": "S9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "COMP"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-DUPLICATE",
+        "java_type": "Integer",
+        "parent_record": "SQL-RETURN-CODES",
+        "pic": "S9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "COMP"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-DEADLOCK",
+        "java_type": "Integer",
+        "parent_record": "SQL-RETURN-CODES",
+        "pic": "S9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "COMP"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-TIMEOUT",
+        "java_type": "Integer",
+        "parent_record": "SQL-RETURN-CODES",
+        "pic": "S9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "COMP"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-VALID-STATUS",
+        "java_type": "String",
+        "parent_record": "WS-FILE-STATUS",
+        "pic": "XX",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-UPDATE-STATUS",
+        "java_type": "String",
+        "parent_record": "WS-FILE-STATUS",
+        "pic": "XX",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-ORDERS-PROC",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COUNTERS",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-ORDERS-SUCCESS",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COUNTERS",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-ORDERS-FAILED",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COUNTERS",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-EOF-FLAG",
+        "java_type": "String",
+        "parent_record": "WS-EOF-FLAG",
+        "pic": "X",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-CURR-YEAR",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-CURRENT-DATE",
+        "pic": "9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-CURR-MONTH",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-CURRENT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-CURR-DAY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-CURRENT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "WS-FORMATTED-DATE",
+        "java_type": "String",
+        "parent_record": "WS-FORMATTED-DATE",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-ORDER-ID",
+        "java_type": "String",
+        "parent_record": "SQL-ORDER-ID",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-PRODUCT-ID",
+        "java_type": "String",
+        "parent_record": "SQL-PRODUCT-ID",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "SQL-QUANTITY",
+        "pic": "S9 ( 5 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-AVAILABLE-QTY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "SQL-AVAILABLE-QTY",
+        "pic": "S9 ( 5 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-ORDER-STATUS",
+        "java_type": "String",
+        "parent_record": "SQL-ORDER-STATUS",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDINV",
+        "field_name": "SQL-PROCESS-DATE",
+        "java_type": "String",
+        "parent_record": "SQL-PROCESS-DATE",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      }
+    ],
+    "ORDVAL": [
+      {
+        "program_name": "ORDVAL",
+        "field_name": "ORD-ORDER-ID",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "ORD-CUSTOMER-ID",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "ORD-PRODUCT-ID",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "ORD-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "ORDER-RECORD",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "ORD-ORDER-DATE",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "FILLER-1",
+        "java_type": "String",
+        "parent_record": "ORDER-RECORD",
+        "pic": "X ( 155 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "VALID-ORDER-RECORD",
+        "java_type": "String",
+        "parent_record": "VALID-ORDER-RECORD",
+        "pic": "X ( 200 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "ERROR-ORDER-RECORD",
+        "java_type": "String",
+        "parent_record": "ERROR-ORDER-RECORD",
+        "pic": "X ( 200 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "OS-ORDER-ID",
+        "java_type": "String",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "OS-CUSTOMER-ID",
+        "java_type": "String",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "OS-PRODUCT-ID",
+        "java_type": "String",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "OS-QUANTITY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "OS-ORDER-DATE",
+        "java_type": "String",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "OS-ORDER-AMOUNT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "OS-CURRENCY",
+        "java_type": "String",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "X ( 3 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "FILLER-2",
+        "java_type": "String",
+        "parent_record": "ORDER-STRUCTURE",
+        "pic": "X ( 143 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "INV-PRODUCT-ID",
+        "java_type": "String",
+        "parent_record": "INVENTORY-STRUCTURE",
+        "pic": "X ( 10 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "INV-PRODUCT-NAME",
+        "java_type": "String",
+        "parent_record": "INVENTORY-STRUCTURE",
+        "pic": "X ( 50 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "INV-AVAILABLE-QTY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INVENTORY-STRUCTURE",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "INV-RESERVED-QTY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INVENTORY-STRUCTURE",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "INV-REORDER-LEVEL",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INVENTORY-STRUCTURE",
+        "pic": "9 ( 5 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "INV-UNIT-PRICE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INVENTORY-STRUCTURE",
+        "pic": "9 ( 7 ) V99",
+        "level": 5,
+        "cobol_type": "DECIMAL",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "FILLER-3",
+        "java_type": "String",
+        "parent_record": "INVENTORY-STRUCTURE",
+        "pic": "X ( 108 )",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-ORDER-STATUS",
+        "java_type": "String",
+        "parent_record": "WS-FILE-STATUS",
+        "pic": "XX",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-VALID-STATUS",
+        "java_type": "String",
+        "parent_record": "WS-FILE-STATUS",
+        "pic": "XX",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-ERROR-STATUS",
+        "java_type": "String",
+        "parent_record": "WS-FILE-STATUS",
+        "pic": "XX",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-ORDERS-READ",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COUNTERS",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-ORDERS-VALID",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COUNTERS",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-ORDERS-ERROR",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WS-COUNTERS",
+        "pic": "9 ( 7 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-EOF-FLAG",
+        "java_type": "String",
+        "parent_record": "WS-EOF-FLAG",
+        "pic": "X",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "WS-CUSTOMER-FOUND",
+        "java_type": "String",
+        "parent_record": "WS-CUSTOMER-FOUND",
+        "pic": "X",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "SQL-CUSTOMER-ID",
+        "java_type": "String",
+        "parent_record": "SQL-CUSTOMER-ID",
+        "pic": "X ( 10 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "SQL-CUSTOMER-NAME",
+        "java_type": "String",
+        "parent_record": "SQL-CUSTOMER-NAME",
+        "pic": "X ( 50 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      },
+      {
+        "program_name": "ORDVAL",
+        "field_name": "SQL-CUSTOMER-STATUS",
+        "java_type": "String",
+        "parent_record": "SQL-CUSTOMER-STATUS",
+        "pic": "X ( 1 )",
+        "level": 1,
+        "cobol_type": "STRING",
+        "usage": null
+      }
+    ]
+  },
+  "summary": {
+    "total_fields": 69,
+    "program_count": 2
+  }
+}

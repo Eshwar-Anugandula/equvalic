@@ -1,0 +1,307 @@
+{
+  "programs": [
+    "ORDVAL"
+  ],
+  "calls": {
+    "ORDVAL": []
+  },
+  "files": {
+    "ORDVAL": [
+      "ERROR-ORDER-FILE",
+      "ORDER-FILE",
+      "VALID-ORDER-FILE"
+    ]
+  },
+  "call_frequency": {
+    "ORDVAL": {}
+  },
+  "file_access_patterns": {
+    "ORDVAL": {
+      "ORDER-FILE": [
+        "OPEN-INPUT",
+        "READ",
+        "CLOSE"
+      ],
+      "VALID-ORDER-FILE": [
+        "OPEN-OUTPUT",
+        "WRITE",
+        "CLOSE"
+      ],
+      "ERROR-ORDER-FILE": [
+        "OPEN-OUTPUT",
+        "WRITE",
+        "CLOSE"
+      ]
+    }
+  },
+  "copybook_dependencies": {
+    "ORDVAL": [
+      "ORDSTRUC",
+      "INVSTRUC"
+    ]
+  },
+  "data_item_dependencies": {
+    "ORDVAL": {}
+  },
+  "paragraph_dependencies": {
+    "ORDVAL": {
+      "0000-MAIN-PROCESS": [],
+      "1000-INITIALIZE": [],
+      "2000-PROCESS-ORDERS": [],
+      "1100-READ-ORDER": [],
+      "2100-VALIDATE-CUSTOMER": [],
+      "2200-WRITE-VALID-ORDER": [],
+      "2300-WRITE-ERROR-ORDER": [],
+      "3000-FINALIZE": []
+    }
+  },
+  "granular_calls": {
+    "ORDVAL": {}
+  },
+  "orphaned_paragraphs": {
+    "ORDVAL": []
+  },
+  "orphaned_variables": {
+    "ORDVAL": [
+      "FILLER-1",
+      "FILLER-2",
+      "FILLER-3",
+      "INV-AVAILABLE-QTY",
+      "INV-PRODUCT-ID",
+      "INV-PRODUCT-NAME",
+      "INV-REORDER-LEVEL",
+      "INV-RESERVED-QTY",
+      "INV-UNIT-PRICE",
+      "INVENTORY-STRUCTURE",
+      "ORD-ORDER-DATE",
+      "ORD-ORDER-ID",
+      "ORD-PRODUCT-ID",
+      "ORD-QUANTITY",
+      "ORDER-STRUCTURE",
+      "OS-CURRENCY",
+      "OS-CUSTOMER-ID",
+      "OS-ORDER-AMOUNT",
+      "OS-ORDER-DATE",
+      "OS-ORDER-ID",
+      "OS-PRODUCT-ID",
+      "OS-QUANTITY",
+      "SQL-CUSTOMER-NAME",
+      "SQL-CUSTOMER-STATUS",
+      "WS-COUNTERS",
+      "WS-CUSTOMER-FOUND",
+      "WS-EOF-FLAG",
+      "WS-ERROR-STATUS",
+      "WS-FILE-STATUS",
+      "WS-ORDER-STATUS",
+      "WS-ORDERS-ERROR",
+      "WS-ORDERS-READ",
+      "WS-ORDERS-VALID",
+      "WS-VALID-STATUS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "ORDVAL": {
+      "2100-VALIDATE-CUSTOMER": [
+        "ORD-CUSTOMER-ID",
+        "SQL-CUSTOMER-ID"
+      ],
+      "2200-WRITE-VALID-ORDER": [
+        "ORDER-RECORD",
+        "VALID-ORDER-RECORD"
+      ],
+      "2300-WRITE-ERROR-ORDER": [
+        "ERROR-ORDER-RECORD",
+        "ORDER-RECORD"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "ORDVAL": []
+  },
+  "data_dependencies": {
+    "ORDVAL": {
+      "ORDER-RECORD": {
+        "fields": [
+          "ORD-ORDER-ID",
+          "ORD-CUSTOMER-ID",
+          "ORD-PRODUCT-ID",
+          "ORD-QUANTITY",
+          "ORD-ORDER-DATE",
+          "FILLER-1"
+        ],
+        "used_in_paragraphs": []
+      },
+      "VALID-ORDER-RECORD": {
+        "fields": [
+          "VALID-ORDER-RECORD"
+        ],
+        "used_in_paragraphs": []
+      },
+      "ERROR-ORDER-RECORD": {
+        "fields": [
+          "ERROR-ORDER-RECORD"
+        ],
+        "used_in_paragraphs": []
+      },
+      "ORDER-STRUCTURE": {
+        "fields": [
+          "OS-ORDER-ID",
+          "OS-CUSTOMER-ID",
+          "OS-PRODUCT-ID",
+          "OS-QUANTITY",
+          "OS-ORDER-DATE",
+          "OS-ORDER-AMOUNT",
+          "OS-CURRENCY",
+          "FILLER-2"
+        ],
+        "used_in_paragraphs": []
+      },
+      "INVENTORY-STRUCTURE": {
+        "fields": [
+          "INV-PRODUCT-ID",
+          "INV-PRODUCT-NAME",
+          "INV-AVAILABLE-QTY",
+          "INV-RESERVED-QTY",
+          "INV-REORDER-LEVEL",
+          "INV-UNIT-PRICE",
+          "FILLER-3"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-FILE-STATUS": {
+        "fields": [
+          "WS-ORDER-STATUS",
+          "WS-VALID-STATUS",
+          "WS-ERROR-STATUS"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-COUNTERS": {
+        "fields": [
+          "WS-ORDERS-READ",
+          "WS-ORDERS-VALID",
+          "WS-ORDERS-ERROR"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-EOF-FLAG": {
+        "fields": [
+          "WS-EOF-FLAG"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-CUSTOMER-FOUND": {
+        "fields": [
+          "WS-CUSTOMER-FOUND"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-CUSTOMER-ID": {
+        "fields": [
+          "SQL-CUSTOMER-ID"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-CUSTOMER-NAME": {
+        "fields": [
+          "SQL-CUSTOMER-NAME"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SQL-CUSTOMER-STATUS": {
+        "fields": [
+          "SQL-CUSTOMER-STATUS"
+        ],
+        "used_in_paragraphs": []
+      }
+    }
+  },
+  "control_flow_dependencies": {
+    "ORDVAL": {
+      "entry_point": "0000-MAIN-PROCESS",
+      "paragraphs": {
+        "0000-MAIN-PROCESS": {
+          "calls": [],
+          "statement_count": 4
+        },
+        "1000-INITIALIZE": {
+          "calls": [],
+          "statement_count": 5
+        },
+        "1100-READ-ORDER": {
+          "calls": [],
+          "statement_count": 1
+        },
+        "2000-PROCESS-ORDERS": {
+          "calls": [],
+          "statement_count": 3
+        },
+        "2100-VALIDATE-CUSTOMER": {
+          "calls": [],
+          "statement_count": 5
+        },
+        "2200-WRITE-VALID-ORDER": {
+          "calls": [],
+          "statement_count": 2
+        },
+        "2300-WRITE-ERROR-ORDER": {
+          "calls": [],
+          "statement_count": 2
+        },
+        "3000-FINALIZE": {
+          "calls": [],
+          "statement_count": 7
+        }
+      }
+    }
+  },
+  "variable_usage": {
+    "ORDVAL": {
+      "N": [
+        "2100-VALIDATE-CUSTOMER"
+      ],
+      "ORD-CUSTOMER-ID": [
+        "2100-VALIDATE-CUSTOMER"
+      ]
+    }
+  },
+  "summary_insights": {
+    "ORDVAL": {
+      "called_programs": [],
+      "file_dependencies": [
+        "ORDER-FILE",
+        "VALID-ORDER-FILE",
+        "ERROR-ORDER-FILE"
+      ],
+      "external_dependencies": [
+        "DB2",
+        "COPYBOOK:ORDSTRUC",
+        "COPYBOOK:INVSTRUC"
+      ],
+      "io_operations": [
+        "READ (1x)",
+        "WRITE (2x)",
+        "OPEN (3x)",
+        "CLOSE (3x)",
+        "DISPLAY (5x)"
+      ],
+      "flow_description": "Program execution starts at 0000-MAIN-PROCESS.",
+      "key_business_logic": [
+        "Arithmetic/calculation logic (2 operations)",
+        "Conditional/business rule processing (3 branches)",
+        "File I/O processing (3 operations)",
+        "SQL BEGIN",
+        "SQL SELECT",
+        "SQL INCLUDE",
+        "SQL END",
+        "Iterative processing with 8 PERFORM calls"
+      ]
+    }
+  },
+  "metadata": {
+    "enhanced": true,
+    "enhanced_at": "2026-04-18 18:26:06",
+    "enhancement_source": "IR_and_Summary"
+  }
+}

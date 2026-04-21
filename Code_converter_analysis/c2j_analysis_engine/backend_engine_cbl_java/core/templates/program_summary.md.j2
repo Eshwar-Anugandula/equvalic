@@ -1,0 +1,143 @@
+# {{ program_name }} — Program Summary
+
+> Generated: {{ metadata.generated_at }}  
+> Generator: {{ metadata.generator }}  
+> Project: {{ metadata.project_name }}  
+> Processing Time: {{ metadata.processing_time }}s
+
+---
+
+## Purpose
+
+{{ purpose }}
+
+## Overview
+
+{{ overview }}
+
+---
+
+## Data Structures
+
+{% if data_structures.records %}
+### Records ({{ data_structures.records | length }})
+
+{% for rec in data_structures.records %}
+#### {{ rec.name }}
+
+{{ rec.description }}
+
+| Field | Type | Description |
+|-------|------|-------------|
+{% for f in rec.fields %}| {{ f.name }} | {{ f.type }} | {{ f.description | default('-') }} |
+{% endfor %}
+{% endfor %}
+{% else %}
+_No data records found._
+{% endif %}
+
+{% if data_structures.variables %}
+### Key Variables ({{ data_structures.variables | length }})
+
+{% for v in data_structures.variables %}
+- **{{ v.name }}** — {{ v.type }} — {{ v.description | default('') }}
+{% endfor %}
+{% endif %}
+
+---
+
+## Control Flow
+
+**Entry Point:** {{ control_flow.entry_point | default('N/A') }}
+
+{{ control_flow.flow_description | default('No flow description available.') }}
+
+{% if control_flow.paragraphs %}
+### Paragraphs ({{ control_flow.paragraphs | length }})
+
+| Paragraph | Statements | Details |
+|-----------|------------|---------|
+{% for p in control_flow.paragraphs %}| {{ p.name }} | {{ p.statements | length }} | {{ p.description }} |
+{% endfor %}
+{% endif %}
+
+---
+
+## I/O Operations
+
+{% if io_operations.files %}
+### Files ({{ io_operations.files | length }})
+
+| File | Role | Description |
+|------|------|-------------|
+{% for f in io_operations.files %}| {{ f.name }} | {{ f.role }} | {{ f.description | default('-') }} |
+{% endfor %}
+{% endif %}
+
+{% if io_operations.operations %}
+### Operations
+
+{% for op in io_operations.operations %}
+- {{ op }}
+{% endfor %}
+{% endif %}
+
+{% if not io_operations.files and not io_operations.operations %}
+_No I/O operations detected._
+{% endif %}
+
+---
+
+## Dependencies
+
+{% if dependencies.called_programs %}
+### Called Programs
+{% for p in dependencies.called_programs %}
+- {{ p }}
+{% endfor %}
+{% endif %}
+
+{% if dependencies.file_dependencies %}
+### File Dependencies
+{% for f in dependencies.file_dependencies %}
+- {{ f }}
+{% endfor %}
+{% endif %}
+
+{% if dependencies.external_dependencies %}
+### External Dependencies
+{% for d in dependencies.external_dependencies %}
+- {{ d }}
+{% endfor %}
+{% endif %}
+
+{% if not dependencies.called_programs and not dependencies.file_dependencies and not dependencies.external_dependencies %}
+_No external dependencies detected._
+{% endif %}
+
+---
+
+## Business Logic
+
+{% for item in key_business_logic %}
+- {{ item }}
+{% endfor %}
+
+---
+
+## Complexity Assessment
+
+**Level:** {{ complexity.level }}
+
+**Factors:**
+{% for f in complexity.factors %}
+- {{ f }}
+{% endfor %}
+
+---
+
+## Conversion Notes
+
+{% for note in conversion_notes %}
+- {{ note }}
+{% endfor %}

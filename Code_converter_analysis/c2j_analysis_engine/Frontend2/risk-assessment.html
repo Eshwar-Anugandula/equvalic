@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Assessment - Migration Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="risk-assessment.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Code Wiki</div>
+        <div class="nav-links">
+            <a href="/static/index.html">Code Wiki</a>
+            <a href="/static/conversion-status.html">Conversion Status</a>
+            <a href="/static/project-dna.html">Project DNA</a>
+            <a href="/static/risk-assessment.html" class="active">Risk Assessment</a>
+            <a href="/static/plan-conversion.html">Plan Conversion</a>
+            <a href="#" onclick="handleLogoutFromRiskAssessment(event)">Logout</a>
+        </div>
+    </nav>
+    <script>
+        function handleLogoutFromRiskAssessment(e) {
+            e.preventDefault();
+            if (confirm('The process will be stopped. Do you want to close the analysis and logout?')) {
+                try { localStorage.removeItem('shiftscripts_session_id'); } catch (err) {}
+                window.location.href = '/?logout=1';
+            }
+        }
+    </script>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="loading-container">
+        <div class="spinner"></div>
+        <p>Loading risk assessment data...</p>
+    </div>
+
+    <!-- Error Container -->
+    <div id="error-container" class="error-container" style="display: none;">
+        <div class="error-message">
+            <span class="error-icon">⚠️</span>
+            <p id="error-text">An error occurred while loading data.</p>
+            <button id="retry-button" class="primary-button" onclick="loadRiskAssessment()">Retry</button>
+        </div>
+    </div>
+
+    <!-- Risk Overview Section -->
+    <section id="risk-overview" class="dashboard-section">
+        <h2>Risk Overview</h2>
+        <div class="overview-top-row">
+            <div class="quality-score-card" id="quality-score-gauge">
+                <div class="score-value" id="quality-score-value">--</div>
+                <div class="score-label">Quality Score</div>
+            </div>
+            <div class="badge-card" id="risk-level-badge">
+                <span class="badge-label">Risk Level</span>
+                <span class="badge-value" id="risk-level-value">--</span>
+            </div>
+            <div class="badge-card" id="readiness-status-badge">
+                <span class="badge-label">Readiness Status</span>
+                <span class="badge-value" id="readiness-status-value">--</span>
+            </div>
+        </div>
+        <div class="metric-cards-grid">
+            <div class="metric-card clickable-card" id="dead-code-card" onclick="drillDown('dead_code')" title="Click to filter program table">
+                <div class="metric-icon">💀</div>
+                <div class="metric-value" id="dead-code-pct">--</div>
+                <div class="metric-label">Dead Code %</div>
+                <div class="metric-detail" id="dead-code-detail"></div>
+            </div>
+            <div class="metric-card clickable-card" id="missing-deps-card" onclick="drillDown('missing_deps')" title="Click to filter program table">
+                <div class="metric-icon">🔗</div>
+                <div class="metric-value" id="missing-deps-count">--</div>
+                <div class="metric-label">Missing Dependencies</div>
+                <div class="metric-detail" id="missing-deps-detail"></div>
+            </div>
+            <div class="metric-card clickable-card" id="high-complexity-card" onclick="drillDown('high_complexity')" title="Click to filter program table">
+                <div class="metric-icon">🔥</div>
+                <div class="metric-value" id="high-complexity-count">--</div>
+                <div class="metric-label">High Complexity</div>
+            </div>
+            <div class="metric-card clickable-card" id="cics-programs-card" onclick="drillDown('cics')" title="Click to filter program table">
+                <div class="metric-icon">🖥️</div>
+                <div class="metric-value" id="cics-programs-count">--</div>
+                <div class="metric-label">CICS Programs</div>
+            </div>
+            <div class="metric-card" id="empty-files-card">
+                <div class="metric-icon">📄</div>
+                <div class="metric-value" id="empty-files-count">--</div>
+                <div class="metric-label">Empty Files</div>
+            </div>
+            <div class="metric-card" id="orphaned-paragraphs-card">
+                <div class="metric-icon">📎</div>
+                <div class="metric-value" id="orphaned-paragraphs-count">--</div>
+                <div class="metric-label">Orphaned Paragraphs</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Trending Section -->
+    <section id="trending-section" class="dashboard-section">
+        <h2>Assessment Trending</h2>
+        <div class="trending-content">
+            <div class="chart-container trending-chart-container">
+                <canvas id="trending-chart"></canvas>
+            </div>
+            <div class="trending-comparison" id="trending-comparison">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Complexity Distribution Section -->
+    <section id="complexity-dist" class="dashboard-section">
+        <h2>Complexity Distribution</h2>
+        <div class="complexity-content">
+            <div class="chart-container">
+                <canvas id="complexity-bar-chart"></canvas>
+            </div>
+            <div class="wave-statistics-container">
+                <h3>Wave Statistics</h3>
+                <table class="wave-stats-table" id="wave-stats-table">
+                    <thead>
+                        <tr>
+                            <th>Wave</th>
+                            <th>Programs</th>
+                            <th>Total LOC</th>
+                            <th>Effort (Weeks)</th>
+                            <th>Automation</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wave-stats-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Migration Roadmap Section -->
+    <section id="migration-roadmap" class="dashboard-section">
+        <h2>Migration Roadmap</h2>
+        <div class="roadmap-phases">
+            <div class="phase-card" id="phase1-card">
+                <div class="phase-header">
+                    <h3 id="phase1-name">Phase 1</h3>
+                    <span class="phase-risk-badge" id="phase1-risk">--</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-stat"><span class="phase-stat-label">Duration:</span> <span id="phase1-duration">--</span></div>
+                    <div class="phase-stat"><span class="phase-stat-label">Programs:</span> <span id="phase1-programs">--</span></div>
+                    <div class="phase-stat"><span class="phase-stat-label">Effort:</span> <span id="phase1-effort">--</span></div>
+                    <p class="phase-description" id="phase1-description"></p>
+                </div>
+            </div>
+            <div class="phase-card" id="phase2-card">
+                <div class="phase-header">
+                    <h3 id="phase2-name">Phase 2</h3>
+                    <span class="phase-risk-badge" id="phase2-risk">--</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-stat"><span class="phase-stat-label">Duration:</span> <span id="phase2-duration">--</span></div>
+                    <div class="phase-stat"><span class="phase-stat-label">Programs:</span> <span id="phase2-programs">--</span></div>
+                    <div class="phase-stat"><span class="phase-stat-label">Effort:</span> <span id="phase2-effort">--</span></div>
+                    <p class="phase-description" id="phase2-description"></p>
+                </div>
+            </div>
+            <div class="phase-card" id="phase3-card">
+                <div class="phase-header">
+                    <h3 id="phase3-name">Phase 3</h3>
+                    <span class="phase-risk-badge" id="phase3-risk">--</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-stat"><span class="phase-stat-label">Duration:</span> <span id="phase3-duration">--</span></div>
+                    <div class="phase-stat"><span class="phase-stat-label">Programs:</span> <span id="phase3-programs">--</span></div>
+                    <div class="phase-stat"><span class="phase-stat-label">Effort:</span> <span id="phase3-effort">--</span></div>
+                    <p class="phase-description" id="phase3-description"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classification Summary Section -->
+    <section id="classification" class="dashboard-section">
+        <h2>Classification Summary</h2>
+        <div class="classification-charts">
+            <div class="chart-card">
+                <h3>Execution Environment</h3>
+                <canvas id="exec-env-chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Data Access</h3>
+                <canvas id="data-access-chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Functional Role</h3>
+                <canvas id="functional-role-chart"></canvas>
+            </div>
+        </div>
+        <div class="classification-tables">
+            <div class="table-container" id="hybrid-patterns-container" style="display: none;">
+                <h3>Hybrid Patterns</h3>
+                <table id="hybrid-patterns-table">
+                    <thead>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>Count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hybrid-patterns-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-container" id="programming-model-container" style="display: none;">
+                <h3>Programming Model</h3>
+                <table id="programming-model-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="programming-model-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dependency Health Section -->
+    <section id="dependency-health" class="dashboard-section">
+        <h2>Dependency Health</h2>
+        <div class="dep-health-stats">
+            <div class="stat-card" id="node-count-card">
+                <div class="stat-value" id="node-count">--</div>
+                <div class="stat-label">Nodes</div>
+            </div>
+            <div class="stat-card" id="edge-count-card">
+                <div class="stat-value" id="edge-count">--</div>
+                <div class="stat-label">Edges</div>
+            </div>
+            <div class="stat-card" id="circular-deps-count-card">
+                <div class="stat-value" id="circular-deps-count">--</div>
+                <div class="stat-label">Circular Dependencies</div>
+            </div>
+        </div>
+        <div class="circular-deps-container" id="circular-deps-container">
+            <h3>Circular Dependencies</h3>
+            <ul id="circular-deps-list">
+                <!-- Populated by JavaScript -->
+            </ul>
+        </div>
+        <div class="semantic-validation-container" id="semantic-validation-container">
+            <h3>Semantic Validation</h3>
+            <div id="semantic-validation-content">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Per-Program Metrics Table Section -->
+    <section id="program-table" class="dashboard-section">
+        <h2>Per-Program Metrics</h2>
+        <div class="table-toolbar">
+            <div class="filter-indicator" id="filter-indicator" style="display: none;">
+                <span id="filter-label">Filtered</span>
+                <button class="clear-filter-btn" onclick="clearDrillDown()">✕ Clear Filter</button>
+            </div>
+            <div class="export-buttons">
+                <button class="export-btn" onclick="exportTableCSV()" title="Export program metrics to CSV">📥 Export CSV</button>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table class="program-metrics-table" id="program-metrics-table">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-column="program_name" data-sort="none">Program Name <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="lines_of_code" data-sort="none">LOC <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="cyclomatic_complexity" data-sort="none">CC <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="equivalic_score" data-sort="none">Equivalic <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="tshirt_size" data-sort="none">T-Shirt <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="complexity" data-sort="none">Complexity <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="execution_environment" data-sort="none">Execution Env <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="data_access_pattern" data-sort="none">Data Access <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="sql_statement_count" data-sort="none">SQL Count <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="file_operation_count" data-sort="none">File Ops <span class="sort-indicator">⇅</span></th>
+                        <th class="sortable" data-column="dependency_count" data-sort="none">Dep Count <span class="sort-indicator">⇅</span></th>
+                    </tr>
+                </thead>
+                <tbody id="program-metrics-body">
+                    <!-- Populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-controls" id="pagination-controls">
+            <button id="prev-page-btn" class="pagination-btn" disabled>← Prev</button>
+            <span id="page-indicator">Page 1 of 1</span>
+            <button id="next-page-btn" class="pagination-btn" disabled>Next →</button>
+        </div>
+    </section>
+
+    <!-- Wave Plan Section -->
+    <section id="wave-plan" class="dashboard-section">
+        <h2>Wave Plan</h2>
+        <div class="wave-accordion">
+            <div class="wave-panel" id="wave-1-panel">
+                <div class="wave-panel-header" onclick="toggleWavePanel('wave-1')">
+                    <h3>Wave 1: Automated</h3>
+                    <div class="wave-summary" id="wave-1-summary">
+                        <span class="wave-stat" id="wave-1-count">0 programs</span>
+                        <span class="wave-stat" id="wave-1-loc">0 LOC</span>
+                        <span class="wave-stat" id="wave-1-effort">0 weeks</span>
+                        <span class="wave-stat" id="wave-1-automation">0%</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="wave-panel-body" id="wave-1-body" style="display: none;">
+                    <table class="wave-programs-table">
+                        <thead>
+                            <tr>
+                                <th>Program</th>
+                                <th>Equivalic Score</th>
+                                <th>T-Shirt Size</th>
+                                <th>LOC</th>
+                                <th>Exec Env</th>
+                                <th>Risk</th>
+                                <th>Effort (Weeks)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wave-1-programs">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="wave-panel" id="wave-2-panel">
+                <div class="wave-panel-header" onclick="toggleWavePanel('wave-2')">
+                    <h3>Wave 2: Standard</h3>
+                    <div class="wave-summary" id="wave-2-summary">
+                        <span class="wave-stat" id="wave-2-count">0 programs</span>
+                        <span class="wave-stat" id="wave-2-loc">0 LOC</span>
+                        <span class="wave-stat" id="wave-2-effort">0 weeks</span>
+                        <span class="wave-stat" id="wave-2-automation">0%</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="wave-panel-body" id="wave-2-body" style="display: none;">
+                    <table class="wave-programs-table">
+                        <thead>
+                            <tr>
+                                <th>Program</th>
+                                <th>Equivalic Score</th>
+                                <th>T-Shirt Size</th>
+                                <th>LOC</th>
+                                <th>Exec Env</th>
+                                <th>Risk</th>
+                                <th>Effort (Weeks)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wave-2-programs">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="wave-panel" id="wave-3-panel">
+                <div class="wave-panel-header" onclick="toggleWavePanel('wave-3')">
+                    <h3>Wave 3: Complex</h3>
+                    <div class="wave-summary" id="wave-3-summary">
+                        <span class="wave-stat" id="wave-3-count">0 programs</span>
+                        <span class="wave-stat" id="wave-3-loc">0 LOC</span>
+                        <span class="wave-stat" id="wave-3-effort">0 weeks</span>
+                        <span class="wave-stat" id="wave-3-automation">0%</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="wave-panel-body" id="wave-3-body" style="display: none;">
+                    <table class="wave-programs-table">
+                        <thead>
+                            <tr>
+                                <th>Program</th>
+                                <th>Equivalic Score</th>
+                                <th>T-Shirt Size</th>
+                                <th>LOC</th>
+                                <th>Exec Env</th>
+                                <th>Risk</th>
+                                <th>Effort (Weeks)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wave-3-programs">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="wave-panel" id="wave-4-panel">
+                <div class="wave-panel-header" onclick="toggleWavePanel('wave-4')">
+                    <h3>Wave 4: Critical Risk</h3>
+                    <div class="wave-summary" id="wave-4-summary">
+                        <span class="wave-stat" id="wave-4-count">0 programs</span>
+                        <span class="wave-stat" id="wave-4-loc">0 LOC</span>
+                        <span class="wave-stat" id="wave-4-effort">0 weeks</span>
+                        <span class="wave-stat" id="wave-4-automation">0%</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="wave-panel-body" id="wave-4-body" style="display: none;">
+                    <table class="wave-programs-table">
+                        <thead>
+                            <tr>
+                                <th>Program</th>
+                                <th>Equivalic Score</th>
+                                <th>T-Shirt Size</th>
+                                <th>LOC</th>
+                                <th>Exec Env</th>
+                                <th>Risk</th>
+                                <th>Effort (Weeks)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wave-4-programs">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="recommended-sequence" id="recommended-sequence">
+            <!-- Populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Equivalic Validation Framework Section -->
+    <section id="validation-framework" class="dashboard-section">
+        <h2>Equivalic Validation Framework</h2>
+        <div class="vf-layout">
+            <!-- Current Weights -->
+            <div class="vf-card">
+                <h3>Current Production Weights</h3>
+                <div class="weights-grid" id="current-weights">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+            <!-- A/B Test Variants -->
+            <div class="vf-card">
+                <h3>A/B Test Variants</h3>
+                <div class="variants-container" id="ab-variants">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        <!-- Score Breakdown Table -->
+        <div class="vf-card vf-full-width">
+            <div class="vf-card-header">
+                <h3>Per-Program Score Breakdown</h3>
+                <button class="export-btn" onclick="exportScoreBreakdownCSV()" title="Export score breakdown to CSV">📥 Export CSV</button>
+            </div>
+            <div class="table-wrapper">
+                <table class="program-metrics-table" id="score-breakdown-table">
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Equivalic</th>
+                            <th>T-Shirt</th>
+                            <th>Cyclomatic (norm)</th>
+                            <th>Halstead (norm)</th>
+                            <th>Heuristic (norm)</th>
+                            <th>Anti-Pattern</th>
+                            <th>MI</th>
+                            <th>Hybrid</th>
+                        </tr>
+                    </thead>
+                    <tbody id="score-breakdown-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Conversion CTA -->
+    <section id="plan-conversion-cta" class="dashboard-section plan-conversion-section">
+        <button class="plan-conversion-btn" onclick="navigateToPlanConversion()">
+            🚀 Plan Conversion
+        </button>
+    </section>
+
+    <script src="risk-assessment.js"></script>
+</body>
+</html>

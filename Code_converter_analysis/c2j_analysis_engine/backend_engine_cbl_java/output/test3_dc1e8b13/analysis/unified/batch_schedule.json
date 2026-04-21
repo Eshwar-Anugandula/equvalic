@@ -1,0 +1,18 @@
+{
+  "sequence": [
+    "ORDVAL",
+    "ORDINV"
+  ],
+  "source": "jcl",
+  "source_file": "EXECUTE.jcl",
+  "steps": [
+    {
+      "program": "ORDVAL",
+      "order": 1
+    },
+    {
+      "program": "ORDINV",
+      "order": 2
+    }
+  ]
+}

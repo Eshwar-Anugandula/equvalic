@@ -1,0 +1,789 @@
+{
+  "metadata": {
+    "project_id": "525affe9-434e-408d-bc38-ecddda77c735",
+    "generated_at": "2026-04-17T18:39:46.537200Z",
+    "algorithm_version": "1.0",
+    "total_programs": 10,
+    "convertible_cobol_program_count": 2,
+    "reference_node_count": 8,
+    "total_waves": 2,
+    "operational_grouping_enabled": true,
+    "operational_group_count": 1,
+    "config": {
+      "testing_ratio": 0.4,
+      "cost_per_1k_input_tokens": 0.03,
+      "cost_per_1k_output_tokens": 0.06,
+      "tokens_per_loc": 4
+    }
+  },
+  "waves": [
+    {
+      "wave_id": "wave_1",
+      "wave_index": 0,
+      "label": "Wave 1: Group JCL::EXECUTE (JCL_JOB)",
+      "status": "PENDING",
+      "convertible": true,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "IKJEFT01",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "UTILITY",
+          "node_kind": "EXTERNAL_REFERENCE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "EXECUTE"
+          ],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": false,
+          "conversion_mode": "utility",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:40:21.959289+00:00",
+          "sequence": 1,
+          "error_message": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136."
+        },
+        {
+          "name": "ORDVAL",
+          "equivalic_score": 54.4,
+          "tshirt_size": "COMPLEX",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "HIGH",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 1,
+          "dependencies": [
+            "ORDSTRUC",
+            "INVSTRUC",
+            "CUSTOMER",
+            "ORDINV"
+          ],
+          "dependents": [
+            "EXECUTE",
+            "ORDINV"
+          ],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir",
+          "status": "CONVERTED",
+          "updated_at": "2026-04-17T18:42:11.698787+00:00",
+          "sequence": 5,
+          "error_message": null
+        },
+        {
+          "name": "ORDINV",
+          "equivalic_score": 61.4,
+          "tshirt_size": "COMPLEX",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "HIGH",
+          "estimated_effort_weeks": 0.2,
+          "dependency_layer": 1,
+          "dependencies": [
+            "SQLCODES",
+            "INVENTORY",
+            "ORDER_STATUS",
+            "ORDVAL"
+          ],
+          "dependents": [
+            "EXECUTE",
+            "ORDVAL"
+          ],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir",
+          "status": "CONVERTED",
+          "updated_at": "2026-04-17T18:47:19.030870+00:00",
+          "sequence": 6,
+          "error_message": null,
+          "compilation_status": "FAIL",
+          "compilation_errors": 5,
+          "healing_attempts": 2,
+          "phase1_pass": false,
+          "phase2_pass": false,
+          "errors": [
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+              "line": 200,
+              "column": 0,
+              "message": "incompatible types: String cannot be converted to Long",
+              "type": "type_mismatch",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:200: error: incompatible types: String cannot be converted to Long"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+              "line": 206,
+              "column": 0,
+              "message": "incompatible types: Integer cannot be converted to String",
+              "type": "type_mismatch",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:206: error: incompatible types: Integer cannot be converted to String"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+              "line": 207,
+              "column": 0,
+              "message": "incompatible types: Instant cannot be converted to String",
+              "type": "type_mismatch",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:207: error: incompatible types: Instant cannot be converted to String"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+              "line": 279,
+              "column": 0,
+              "message": "incompatible types: Integer cannot be converted to String",
+              "type": "type_mismatch",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:279: error: incompatible types: Integer cannot be converted to String"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+              "line": 280,
+              "column": 0,
+              "message": "incompatible types: Integer cannot be converted to BigDecimal",
+              "type": "type_mismatch",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:280: error: incompatible types: Integer cannot be converted to BigDecimal"
+            }
+          ]
+        },
+        {
+          "name": "EXECUTE",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "JCL",
+          "node_kind": "JCL",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 2,
+          "dependencies": [
+            "IKJEFT01",
+            "ORDVAL",
+            "ORDINV"
+          ],
+          "dependents": [],
+          "execution_contexts": [
+            "JCL::EXECUTE"
+          ],
+          "shared_across_groups": false,
+          "operational_group_id": "JCL::EXECUTE",
+          "operational_group_type": "JCL_JOB",
+          "operational_group_atomic": true,
+          "requires_ir": false,
+          "conversion_mode": "jcl_dialect",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:40:21.962868+00:00",
+          "sequence": 4,
+          "error_message": "No standalone COBOL IR wave path (execution_env=JCL, conversion_mode='jcl_dialect'); see conversion-engine-hld.md \u00a74\u20136."
+        }
+      ],
+      "metrics": {
+        "program_count": 4,
+        "total_loc": 0,
+        "total_effort_weeks": 0.5,
+        "testing_effort_weeks": 0.2,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 28.95,
+        "requires_architect_review": false,
+        "automation_level": "50%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [
+          {
+            "bundle_id": "JCL::EXECUTE",
+            "bundle_type": "JCL_JOB",
+            "atomic": true,
+            "members": [
+              "IKJEFT01",
+              "ORDVAL",
+              "ORDINV",
+              "EXECUTE"
+            ],
+            "direct_members": [
+              "IKJEFT01",
+              "ORDVAL",
+              "ORDINV",
+              "EXECUTE"
+            ],
+            "shared_members": [],
+            "shared_with": {}
+          }
+        ],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "IKJEFT01",
+            "ORDVAL",
+            "ORDINV",
+            "EXECUTE"
+          ],
+          "edges": [
+            {
+              "from": "ORDVAL",
+              "to": "ORDINV"
+            },
+            {
+              "from": "ORDINV",
+              "to": "ORDVAL"
+            },
+            {
+              "from": "EXECUTE",
+              "to": "IKJEFT01"
+            },
+            {
+              "from": "EXECUTE",
+              "to": "ORDVAL"
+            },
+            {
+              "from": "EXECUTE",
+              "to": "ORDINV"
+            }
+          ],
+          "incoming_from_other_waves": [],
+          "outgoing_to_other_waves": [
+            {
+              "from": "ORDINV",
+              "to": "INVENTORY"
+            },
+            {
+              "from": "ORDINV",
+              "to": "ORDER_STATUS"
+            },
+            {
+              "from": "ORDINV",
+              "to": "SQLCODES"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "CUSTOMER"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "INVSTRUC"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "ORDSTRUC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "wave_id": "wave_2",
+      "wave_index": 1,
+      "label": "Wave 2: Non-Convertible References (ungrouped)",
+      "status": "PENDING",
+      "convertible": false,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "CUSTOMER",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "SQL_REFERENCE",
+          "node_kind": "SQL_TABLE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDVAL"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "sql_reference",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:47:33.819223+00:00",
+          "sequence": 7,
+          "error_message": "No standalone COBOL IR wave path (execution_env=SQL_REFERENCE, conversion_mode='sql_reference'); see conversion-engine-hld.md \u00a74\u20136."
+        },
+        {
+          "name": "INVENTORY",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "SQL_REFERENCE",
+          "node_kind": "SQL_TABLE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDINV"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "sql_reference",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:47:33.820509+00:00",
+          "sequence": 8,
+          "error_message": "No standalone COBOL IR wave path (execution_env=SQL_REFERENCE, conversion_mode='sql_reference'); see conversion-engine-hld.md \u00a74\u20136."
+        },
+        {
+          "name": "INVSTRUC",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "COPYBOOK",
+          "node_kind": "COPYBOOK",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDVAL"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "copybook_inline",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:47:33.820509+00:00",
+          "sequence": 9,
+          "error_message": "No standalone COBOL IR wave path (execution_env=COPYBOOK, conversion_mode='copybook_inline'); see conversion-engine-hld.md \u00a74\u20136."
+        },
+        {
+          "name": "ORDER_STATUS",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "SQL_REFERENCE",
+          "node_kind": "SQL_TABLE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDINV"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "sql_reference",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:47:33.822629+00:00",
+          "sequence": 10,
+          "error_message": "No standalone COBOL IR wave path (execution_env=SQL_REFERENCE, conversion_mode='sql_reference'); see conversion-engine-hld.md \u00a74\u20136."
+        },
+        {
+          "name": "ORDSTRUC",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "COPYBOOK",
+          "node_kind": "COPYBOOK",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDVAL"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "copybook_inline",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:47:33.822629+00:00",
+          "sequence": 11,
+          "error_message": "No standalone COBOL IR wave path (execution_env=COPYBOOK, conversion_mode='copybook_inline'); see conversion-engine-hld.md \u00a74\u20136."
+        },
+        {
+          "name": "SQLCODES",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "COPYBOOK",
+          "node_kind": "COPYBOOK",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "ORDINV"
+          ],
+          "execution_contexts": [],
+          "shared_across_groups": false,
+          "requires_ir": false,
+          "conversion_mode": "copybook_inline",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-17T18:47:33.822629+00:00",
+          "sequence": 12,
+          "error_message": "No standalone COBOL IR wave path (execution_env=COPYBOOK, conversion_mode='copybook_inline'); see conversion-engine-hld.md \u00a74\u20136."
+        }
+      ],
+      "metrics": {
+        "program_count": 6,
+        "total_loc": 0,
+        "total_effort_weeks": 0.6,
+        "testing_effort_weeks": 0.24,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 0.0,
+        "requires_architect_review": false,
+        "automation_level": "100%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "CUSTOMER",
+            "INVENTORY",
+            "INVSTRUC",
+            "ORDER_STATUS",
+            "ORDSTRUC",
+            "SQLCODES"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [
+            {
+              "from": "ORDINV",
+              "to": "INVENTORY"
+            },
+            {
+              "from": "ORDINV",
+              "to": "ORDER_STATUS"
+            },
+            {
+              "from": "ORDINV",
+              "to": "SQLCODES"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "CUSTOMER"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "INVSTRUC"
+            },
+            {
+              "from": "ORDVAL",
+              "to": "ORDSTRUC"
+            }
+          ],
+          "outgoing_to_other_waves": []
+        }
+      }
+    }
+  ],
+  "operational_groups": {
+    "source": "inferred_from_artifacts",
+    "groups": [
+      {
+        "group_id": "JCL::EXECUTE",
+        "group_type": "JCL_JOB",
+        "must_be_atomic": true,
+        "priority": 100,
+        "members": [
+          "EXECUTE",
+          "IKJEFT01",
+          "ORDINV",
+          "ORDVAL"
+        ]
+      }
+    ]
+  },
+  "program_context_links": {
+    "program_to_groups": {
+      "ORDINV": [
+        "JCL::EXECUTE"
+      ],
+      "ORDVAL": [
+        "JCL::EXECUTE"
+      ],
+      "SQLCODES": [],
+      "ORDSTRUC": [],
+      "INVSTRUC": [],
+      "EXECUTE": [
+        "JCL::EXECUTE"
+      ],
+      "CUSTOMER": [],
+      "INVENTORY": [],
+      "ORDER_STATUS": [],
+      "IKJEFT01": [
+        "JCL::EXECUTE"
+      ]
+    },
+    "group_to_programs": {
+      "JCL::EXECUTE": {
+        "group_type": "JCL_JOB",
+        "members": [
+          "EXECUTE",
+          "IKJEFT01",
+          "ORDINV",
+          "ORDVAL"
+        ]
+      }
+    }
+  },
+  "strangler_fig_bridges": [],
+  "conversion_statuses": {
+    "ORDINV": {
+      "status": "CONVERTED",
+      "updated_at": "2026-04-17T18:47:19.030870+00:00",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-17T18:40:21.959289+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "CONVERTED",
+          "timestamp": "2026-04-17T18:47:19.030870+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ],
+      "compilation_status": "FAIL",
+      "compilation_errors": 5,
+      "healing_attempts": 2,
+      "phase1_pass": false,
+      "phase2_pass": false,
+      "errors": [
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+          "line": 200,
+          "column": 0,
+          "message": "incompatible types: String cannot be converted to Long",
+          "type": "type_mismatch",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:200: error: incompatible types: String cannot be converted to Long"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+          "line": 206,
+          "column": 0,
+          "message": "incompatible types: Integer cannot be converted to String",
+          "type": "type_mismatch",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:206: error: incompatible types: Integer cannot be converted to String"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+          "line": 207,
+          "column": 0,
+          "message": "incompatible types: Instant cannot be converted to String",
+          "type": "type_mismatch",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:207: error: incompatible types: Instant cannot be converted to String"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+          "line": 279,
+          "column": 0,
+          "message": "incompatible types: Integer cannot be converted to String",
+          "type": "type_mismatch",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:279: error: incompatible types: Integer cannot be converted to String"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test3_525affe9/20260418_001021/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+          "line": 280,
+          "column": 0,
+          "message": "incompatible types: Integer cannot be converted to BigDecimal",
+          "type": "type_mismatch",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test3_525affe9\\20260418_001021\\batch\\repo\\ORDINV-module\\src\\main\\java\\com\\company\\main\\service\\OrdinvService.java:280: error: incompatible types: Integer cannot be converted to BigDecimal"
+        }
+      ]
+    },
+    "ORDVAL": {
+      "status": "CONVERTED",
+      "updated_at": "2026-04-17T18:42:11.698787+00:00",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-17T18:40:21.959289+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "CONVERTED",
+          "timestamp": "2026-04-17T18:42:11.698787+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "SQLCODES": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:47:33.822629+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=COPYBOOK, conversion_mode='copybook_inline'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:47:33.822629+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "ORDSTRUC": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:47:33.822629+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=COPYBOOK, conversion_mode='copybook_inline'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:47:33.822629+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "INVSTRUC": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:47:33.820509+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=COPYBOOK, conversion_mode='copybook_inline'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:47:33.820509+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "EXECUTE": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:40:21.962868+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=JCL, conversion_mode='jcl_dialect'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:40:21.962868+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "CUSTOMER": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:47:33.819223+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=SQL_REFERENCE, conversion_mode='sql_reference'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:47:33.819223+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "INVENTORY": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:47:33.820509+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=SQL_REFERENCE, conversion_mode='sql_reference'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:47:33.820509+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "ORDER_STATUS": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:47:33.822629+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=SQL_REFERENCE, conversion_mode='sql_reference'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:47:33.822629+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "IKJEFT01": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-17T18:40:21.959289+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-17T18:39:46.537200Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-17T18:40:21.959289+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    }
+  },
+  "edit_history": [],
+  "dashboard_snapshot": {
+    "programs_converted_pct": 0,
+    "loc_converted_pct": 0,
+    "cost_to_date": 0,
+    "projected_total_cost": 0.0,
+    "projected_completion_date": null,
+    "current_wave": null,
+    "weekly_snapshots": []
+  }
+}

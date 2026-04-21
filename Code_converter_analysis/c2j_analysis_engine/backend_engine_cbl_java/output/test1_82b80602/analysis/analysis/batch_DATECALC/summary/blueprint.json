@@ -1,0 +1,106 @@
+{
+  "artifact_type": "CLI_APP",
+  "base_package": "com.company.datecalc",
+  "packages": {
+    "domain": "com.company.datecalc.domain",
+    "batch": "com.company.datecalc.batch",
+    "config": "com.company.datecalc.config",
+    "service": "com.company.datecalc.service",
+    "controller": "com.company.datecalc.controller"
+  },
+  "entities": [
+    {
+      "name": "DatecalcWorkFields",
+      "package": "com.company.datecalc.domain",
+      "fields": [
+        {
+          "name": "INPUT-DATE-INT",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "INPUT-DATE-INT"
+        },
+        {
+          "name": "CURRENT-DATE-INT",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "CURRENT-DATE-INT"
+        }
+      ],
+      "mapped_from_record": "WORK-FIELDS"
+    },
+    {
+      "name": "DatecalcLsInputDate",
+      "package": "com.company.datecalc.domain",
+      "fields": [
+        {
+          "name": "LS-INPUT-YEAR",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "LS-INPUT-YEAR"
+        },
+        {
+          "name": "LS-INPUT-MONTH",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "LS-INPUT-MONTH"
+        },
+        {
+          "name": "LS-INPUT-DAY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "LS-INPUT-DAY"
+        }
+      ],
+      "mapped_from_record": "LS-INPUT-DATE"
+    },
+    {
+      "name": "DatecalcLsCurrentDate",
+      "package": "com.company.datecalc.domain",
+      "fields": [
+        {
+          "name": "LS-CURR-YEAR",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "LS-CURR-YEAR"
+        },
+        {
+          "name": "LS-CURR-MONTH",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "LS-CURR-MONTH"
+        },
+        {
+          "name": "LS-CURR-DAY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "LS-CURR-DAY"
+        }
+      ],
+      "mapped_from_record": "LS-CURRENT-DATE"
+    },
+    {
+      "name": "DatecalcLsDaysDiff",
+      "package": "com.company.datecalc.domain",
+      "fields": [
+        {
+          "name": "LS-DAYS-DIFF",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "LS-DAYS-DIFF"
+        }
+      ],
+      "mapped_from_record": "LS-DAYS-DIFF"
+    }
+  ],
+  "services": [
+    {
+      "name": "DatecalcService",
+      "package": "com.company.datecalc.service",
+      "methods": [
+        {
+          "name": "calcDays",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "CALC-DAYS"
+        }
+      ]
+    }
+  ],
+  "batch_jobs": [],
+  "rest_endpoints": [],
+  "metadata": {
+    "generated_by": "rule_based_summarizer",
+    "timestamp": "2026-04-11T23:24:48.213497"
+  }
+}

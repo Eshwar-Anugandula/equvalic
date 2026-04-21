@@ -1,0 +1,4 @@
+2026-04-18 18:49:11.922 | INFO | 8bf301b2-5dbb-4c81-92a3-babca1a14562 | test | PROJECT_CREATED | Project created successfully | metadata={"description":"Code Wiki Analysis for test","project_dir":"C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test_8bf301b2"}
+2026-04-18 18:49:11.954 | INFO | 8bf301b2-5dbb-4c81-92a3-babca1a14562 | test | DIRECTORY_UPLOAD_RECEIVED | Received directory upload request with 1 files | metadata={"file_count":1}
+2026-04-18 18:49:11.959 | INFO | 8bf301b2-5dbb-4c81-92a3-babca1a14562 | test | FILE_UPLOADED_TO_DIRECTORY | Uploaded file: Test/INVCICS.cbl | metadata={"file_id":"8db295f0-38dd-443a-94e5-dae5af1bcf5a","filename":"Test/INVCICS.cbl","file_size":20607}
+2026-04-18 18:49:11.961 | INFO | 8bf301b2-5dbb-4c81-92a3-babca1a14562 | test | DIRECTORY_UPLOAD_COMPLETED | Directory upload completed: 1 files | metadata={"total_files":1,"status":"directory_uploaded"}

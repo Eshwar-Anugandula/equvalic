@@ -1,0 +1,22 @@
+{
+  "entities": [
+    {
+      "name": "AccountRecord",
+      "alternate_keys": ["acctId"]
+    }
+  ],
+  "repositories": [
+    {
+      "file_name": "ACCTFILE",
+      "field_name": "accountRepository",
+      "entity_name": "AccountRecord"
+    }
+  ],
+  "services": [
+    {
+      "methods": [
+        {"name": "processAccount", "cobol_paragraph_name": "PROCESS-ACCOUNT"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+Make scripts executable (one time):
+
+chmod +x ./start_server.sh
+
+
+(Optional but recommended) Create & activate a Python virtualenv:
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+
+Install Python requirements (if there is a requirements file):
+
+# run in the project root where requirements.txt lives
+pip install -r requirements.txt
+
+
+Start the server (if you need it running first):
+
+# run from the folder that contains start_server.sh
+./start_server.sh
+
+
+If start_server.sh starts a background service, check logs or terminal output to confirm it started.
+
+Run the analyser on a sample file (your command):
+
+python backend_engine_cbl_java/quick_test_folder.py /Users/raghav/Desktop/out/code_converter/samples_for_testing/Discount akhila1
+
+
+This will analyze the Discount sample and write artifacts into a folder (check the script output for exact path).
+
+Run the conversion engine (your command):
+
+python backend_conversion_engine/main.py --artifacts-dir /Users/raghav/Desktop/out/code_converter/backend_engine_cbl_java/output/akhila1/analysis --output-dir output/java_project_akhila1 2>&1
+
+
+--artifacts-dir should point to the analysis output from step 5.
+
+--output-dir is where the converted Java project will be created.
+
+Go into the generated Java project:
+
+cd output/java_project_akhila1
+
+
+Build & run with Maven (check output for errors):
+
+mvn clean
+mvn compile
+mvn spring-boot:run
+
+
+If you prefer one-liners: mvn -q clean compile spring-boot:run

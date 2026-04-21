@@ -1,0 +1,34 @@
+{
+  "transactions": [
+    {
+      "name": "WS-NEXT-TRANSID",
+      "program": "INVCICS",
+      "inferred": true
+    }
+  ],
+  "programs": [
+    {
+      "name": "WS-REORDER-PGM",
+      "inferred": true
+    },
+    {
+      "name": "WS-PRICING-PGM",
+      "inferred": true
+    }
+  ],
+  "mapsets": [
+    "WS-INV-MAP",
+    "WS-INV-MAPSET"
+  ],
+  "files": [
+    {
+      "name": "WS-PRODUCT-FILE",
+      "inferred": true
+    },
+    {
+      "name": "WS-ORDER-FILE",
+      "inferred": true
+    }
+  ],
+  "db2_entries": []
+}

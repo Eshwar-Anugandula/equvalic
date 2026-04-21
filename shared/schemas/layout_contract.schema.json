@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://c2j.platform/schemas/layout_contract.schema.json",
+  "title": "Layout contract — modules and paths",
+  "description": "Module entries align target_preview (advisory) and resolved_layout.json (canonical). Version 1.",
+  "type": "object",
+  "properties": {
+    "layout_contract_version": { "type": "integer", "minimum": 1 },
+    "layout_binding": {
+      "type": "string",
+      "description": "advisory = analysis preview; canonical = conversion output",
+      "enum": ["advisory", "canonical"]
+    },
+    "produced_by": { "type": "string" },
+    "project_name": { "type": "string" },
+    "base_package": { "type": "string" },
+    "root": { "type": "string" },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "paths"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "paths": {
+            "type": "object",
+            "required": ["pom", "srcMainJava"],
+            "properties": {
+              "pom": { "type": "string" },
+              "srcMainJava": { "type": "string" }
+            }
+          },
+          "confidence": { "type": "string" },
+          "evidence": { "type": "array" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShiftScripts - COBOL to Java Conversion</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Homepage -->
+    <div id="homepage" class="page active">
+        <div class="container">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                    <span class="logo-tagline">COBOL to Java Conversion</span>
+                </div>
+                <nav class="header-nav">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#conversion" class="nav-link" onclick="showProducts(); return false;">Start Converting</a>
+                </nav>
+            </header>
+
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-badge">
+                    <span class="badge-icon">⚡</span>
+                    <span>Enterprise Code Transformation Platform</span>
+                </div>
+                <h1 class="hero-title">Transform Your Legacy COBOL<br>Into Modern Java</h1>
+                <p class="hero-subtitle">ShiftScripts empowers enterprises to convert legacy COBOL systems to modern Java
+                    applications with AI-powered precision, preserving business logic while modernizing your technology stack.</p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10x</div>
+                        <div class="stat-label">Faster</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Zero</div>
+                        <div class="stat-label">Downtime</div>
+                    </div>
+                </div>
+
+                <button class="cta-button" onclick="showProducts()">
+                    <span>Start Converting</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </section>
+
+            <!-- Value Proposition Section -->
+            <section class="value-proposition">
+                <div class="quote-card">
+                    <div class="quote-icon">💼</div>
+                    <blockquote class="quote-text">
+                        "The future of enterprise code transformation is here. ShiftScripts combines AI-powered
+                        precision with enterprise-grade reliability, making legacy modernization faster, safer, and more
+                        predictable than ever before."
+                    </blockquote>
+                    <div class="quote-author">
+                        <div class="author-name">Built for Enterprise</div>
+                        <div class="author-title">Trusted by technology leaders worldwide</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What We Do Section -->
+            <section class="what-we-do">
+                <div class="section-header">
+                    <h2 class="section-title-large">What We Do</h2>
+                    <p class="section-description">Enterprise-grade COBOL to Java conversion solution</p>
+                </div>
+
+                <div class="features-preview">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Code Conversion</h3>
+                        <p>AI-powered COBOL to Java conversion with 99.9% accuracy. Preserve business logic while
+                            modernizing your stack.</p>
+                        <ul class="feature-benefits">
+                            <li>Zero-downtime migration</li>
+                            <li>Automated testing</li>
+                            <li>Full codebase support</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h3>Flexible Upload</h3>
+                        <p>Upload your COBOL artifacts as a folder or ZIP archive. We handle the complexity of your legacy structure.</p>
+                        <ul class="feature-benefits">
+                            <li>Folder upload support</li>
+                            <li>ZIP archive processing</li>
+                            <li>Batch conversion</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">☕</div>
+                        <h3>Modern Java Output</h3>
+                        <p>Get production-ready Java code with Spring Boot integration, Maven build support, and modern best practices.</p>
+                        <ul class="feature-benefits">
+                            <li>Spring Boot ready</li>
+                            <li>Maven project structure</li>
+                            <li>Clean architecture</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust Indicators -->
+            <section class="trust-section">
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <div class="trust-icon">🔒</div>
+                        <div class="trust-text">Enterprise Security</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">✅</div>
+                        <div class="trust-text">Production Ready</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">⚡</div>
+                        <div class="trust-text">High Performance</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">🏆</div>
+                        <div class="trust-text">Industry Leader</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showHomepage()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <section class="products-section">
+                <h2 class="section-title">Our Product Suite</h2>
+                <p class="section-subtitle">Choose a module to get started</p>
+
+                <div class="products-grid">
+                    <!-- Code Wiki Card (LIVE) -->
+                    <div class="product-card" onclick="showToast('Code Wiki feature coming soon! This will provide system maps, dependency analysis, and AI-generated insights.', 'info')">
+                        <div class="product-icon">📚</div>
+                        <h3>Code Wiki</h3>
+                        <p class="product-subtitle">(Analysis)</p>
+                        <div class="coming-soon-badge">Coming Soon</div>
+                        <p>System Map, Dependency Traceability, AI-Generated Insights</p>
+                        <div class="product-features">
+                            <span class="feature-tag">System Map</span>
+                            <span class="feature-tag">Dependency</span>
+                            <span class="feature-tag">Traceability</span>
+                        </div>
+                        <div class="product-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Code Conversion Card (LIVE) -->
+                    <div class="product-card" onclick="showConversionOptions()">
+                        <div class="product-icon">🔄</div>
+                        <h3>Code Conversion</h3>
+                        <p class="product-subtitle">(COBOL to Java)</p>
+                        <div class="live-badge">LIVE</div>
+                        <p>Transform your legacy COBOL code into modern Java applications</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Folder Upload</span>
+                            <span class="feature-tag">ZIP Archive</span>
+                            <span class="feature-tag">Batch Convert</span>
+                        </div>
+                        <div class="product-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Testing & Fix Card (Coming Soon) -->
+                    <div class="product-card coming-soon">
+                        <div class="product-icon">🧪</div>
+                        <h3>Testing & Fix</h3>
+                        <p>Automatically detect and fix bugs, generate unit tests</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Unit Tests</span>
+                            <span class="feature-tag">Bug Detect</span>
+                            <span class="feature-tag">Auto-Patch</span>
+                        </div>
+                        <div class="coming-soon-badge">Coming Soon</div>
+                    </div>
+
+                    <!-- Code Optimization Card (Coming Soon) -->
+                    <div class="product-card coming-soon">
+                        <div class="product-icon">⚡</div>
+                        <h3>Code Optimization</h3>
+                        <p>Intelligent refactoring and performance enhancement</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Dead Code</span>
+                            <span class="feature-tag">Performance</span>
+                            <span class="feature-tag">Refactoring</span>
+                        </div>
+                        <div class="coming-soon-badge">Coming Soon</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Conversion Options Page (Choose Method) -->
+    <div id="conversion-options-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showProducts()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <section class="products-section">
+                <h2 class="section-title">Step 1: Choose Conversion Method</h2>
+                <p class="section-subtitle">Select how you want to upload your COBOL artifacts</p>
+
+                <div class="upload-options">
+                    <!-- Artifacts Folder Upload -->
+                    <div class="upload-option-card" onclick="showFolderUpload()">
+                        <div class="upload-icon">📂</div>
+                        <h3>Artifacts Folder</h3>
+                        <p>Upload a folder containing COBOL files and artifacts</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Artifacts Archive (ZIP) -->
+                    <div class="upload-option-card" onclick="showZipUpload()">
+                        <div class="upload-icon">📦</div>
+                        <h3>Artifacts Archive (ZIP)</h3>
+                        <p>Upload a ZIP file containing your COBOL artifacts</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Folder Upload Page -->
+    <div id="folder-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showConversionOptions()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <section class="upload-section">
+                <h2 class="section-title" id="folder-step-title">Step 2: Upload Artifacts</h2>
+                <p class="section-subtitle" id="folder-step-subtitle">Select your COBOL artifacts folder</p>
+
+                <div class="upload-area" id="folder-upload-area">
+                    <input type="file" id="folder-input" webkitdirectory directory multiple style="display: none;"
+                        onchange="handleFolderSelect(event)">
+                    <div class="upload-content">
+                        <div class="upload-icon-large">📂</div>
+                        <p class="upload-text">Drag and drop your folder here</p>
+                        <p class="upload-hint">or</p>
+                        <button class="upload-button" onclick="document.getElementById('folder-input').click()">
+                            Browse Folder
+                        </button>
+                        <p class="upload-info">All COBOL files in the folder will be processed</p>
+                    </div>
+                </div>
+
+                <div id="folder-info" class="file-info-card" style="display: none;">
+                    <div class="file-info-header">
+                        <div class="file-info-icon">📂</div>
+                        <div class="file-info-details">
+                            <h3 id="folder-name"></h3>
+                            <p id="folder-file-count"></p>
+                        </div>
+                    </div>
+
+                    <div class="project-name-input-group">
+                        <label for="folder-output-name" class="input-label">Output Folder Name</label>
+                        <input type="text" id="folder-output-name" class="project-name-input"
+                            placeholder="Enter output folder name (e.g., converted-java-project)" value="" />
+                        <p class="input-hint">This name will be used for the output directory</p>
+                    </div>
+
+                    <button class="primary-button" onclick="uploadFolderAndShowReview()" id="upload-folder-btn">
+                        Continue to Review
+                    </button>
+                </div>
+
+                <!-- File Review Section (Step 3) -->
+                <div id="folder-review" class="file-summary-card" style="display: none;">
+                    <h3 class="summary-title">Files Ready for Conversion</h3>
+                    <div id="file-review-content" class="file-review-content"></div>
+                    <div class="summary-actions">
+                        <button class="secondary-button" onclick="goBackToFolderUpload()">Back</button>
+                        <button class="primary-button" onclick="startFolderConversion()" id="start-folder-conversion-btn">
+                            Start Conversion
+                        </button>
+                    </div>
+                </div>
+
+                <div id="folder-progress" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="folder-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="folder-progress-text">Processing...</p>
+                    <div id="folder-progress-details" class="progress-details"></div>
+                </div>
+
+                <div id="folder-results" class="results-section" style="display: none;">
+                    <h3>Conversion Complete</h3>
+                    <div id="folder-results-content"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ZIP Upload Page -->
+    <div id="zip-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showConversionOptions()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <section class="upload-section">
+                <h2 class="section-title" id="zip-step-title">Step 2: Upload Artifacts</h2>
+                <p class="section-subtitle" id="zip-step-subtitle">Upload a ZIP file containing your COBOL artifacts</p>
+
+                <div class="upload-area" id="zip-upload-area">
+                    <input type="file" id="zip-input" accept=".zip" style="display: none;"
+                        onchange="handleZipSelect(event)">
+                    <div class="upload-content">
+                        <div class="upload-icon-large">📦</div>
+                        <p class="upload-text">Drag and drop your ZIP file here</p>
+                        <p class="upload-hint">or</p>
+                        <button class="upload-button" onclick="document.getElementById('zip-input').click()">
+                            Browse Files
+                        </button>
+                        <p class="upload-info">Supports .zip files only</p>
+                    </div>
+                </div>
+
+                <div id="zip-info" class="file-info-card" style="display: none;">
+                    <div class="file-info-header">
+                        <div class="file-info-icon">📦</div>
+                        <div class="file-info-details">
+                            <h3 id="zip-name"></h3>
+                            <p id="zip-size"></p>
+                        </div>
+                    </div>
+
+                    <div class="project-name-input-group">
+                        <label for="zip-output-name" class="input-label">Output Folder Name</label>
+                        <input type="text" id="zip-output-name" class="project-name-input"
+                            placeholder="Enter output folder name (e.g., converted-java-project)" value="" />
+                        <p class="input-hint">This name will be used for the output directory</p>
+                    </div>
+
+                    <button class="primary-button" onclick="uploadZipAndShowReview()" id="upload-zip-btn">
+                        Continue to Review
+                    </button>
+                </div>
+
+                <!-- File Review Section (Step 3) -->
+                <div id="zip-review" class="file-summary-card" style="display: none;">
+                    <h3 class="summary-title">Files Ready for Conversion</h3>
+                    <div id="zip-review-content" class="file-review-content"></div>
+                    <div class="summary-actions">
+                        <button class="secondary-button" onclick="goBackToZipUpload()">Back</button>
+                        <button class="primary-button" onclick="startZipConversion()" id="start-zip-conversion-btn">
+                            Start Conversion
+                        </button>
+                    </div>
+                </div>
+
+                <div id="zip-progress" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="zip-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="zip-progress-text">Processing...</p>
+                    <div id="zip-progress-details" class="progress-details"></div>
+                </div>
+
+                <div id="zip-results" class="results-section" style="display: none;">
+                    <h3>Conversion Complete</h3>
+                    <div id="zip-results-content"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loading-message">Processing...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

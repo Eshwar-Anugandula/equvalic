@@ -1,0 +1,13 @@
+Program: AUDPROC
+Preprocessed File: /Users/raghav/Downloads/code_wiki_artifacts_16ce7c7d-e32f-4655-a2c2-6bdcda86115a/analysis/batch_AUDPROC/preprocessed/AUDPROC_preprocessed.cbl
+Error Type: AttributeError
+Error Message:
+'AntlrProleapParserWrapper' object has no attribute 'parse_file'
+
+================================================================================
+Full Traceback:
+Traceback (most recent call last):
+  File "/Users/raghav/Desktop/shiftscripts/c2j_analysis_engine/test_all_failed_programs.py", line 84, in <module>
+    ast = parser.parse_file(str(preprocessed_path))
+          ^^^^^^^^^^^^^^^^^
+AttributeError: 'AntlrProleapParserWrapper' object has no attribute 'parse_file'

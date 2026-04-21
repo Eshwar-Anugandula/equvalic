@@ -1,0 +1,128 @@
+{
+  "programs": [
+    "ORDVAL"
+  ],
+  "calls": {
+    "ORDVAL": []
+  },
+  "files": {
+    "ORDVAL": [
+      "ORDER-FILE",
+      "VALID-ORDER-FILE",
+      "ERROR-ORDER-FILE"
+    ]
+  },
+  "call_frequency": {
+    "ORDVAL": {}
+  },
+  "file_access_patterns": {
+    "ORDVAL": {
+      "ORDER-FILE": [
+        "OPEN-INPUT",
+        "READ",
+        "CLOSE"
+      ],
+      "VALID-ORDER-FILE": [
+        "OPEN-OUTPUT",
+        "WRITE",
+        "CLOSE"
+      ],
+      "ERROR-ORDER-FILE": [
+        "OPEN-OUTPUT",
+        "WRITE",
+        "CLOSE"
+      ]
+    }
+  },
+  "copybook_dependencies": {
+    "ORDVAL": [
+      "INVSTRUC",
+      "ORDSTRUC"
+    ]
+  },
+  "data_item_dependencies": {
+    "ORDVAL": {}
+  },
+  "paragraph_dependencies": {
+    "ORDVAL": {
+      "0000-MAIN-PROCESS": [
+        "2000-PROCESS-ORDERS",
+        "3000-FINALIZE",
+        "1000-INITIALIZE"
+      ],
+      "1000-INITIALIZE": [
+        "1100-READ-ORDER"
+      ],
+      "2000-PROCESS-ORDERS": [
+        "2300-WRITE-ERROR-ORDER",
+        "1100-READ-ORDER",
+        "2100-VALIDATE-CUSTOMER",
+        "2200-WRITE-VALID-ORDER"
+      ]
+    }
+  },
+  "granular_calls": {
+    "ORDVAL": {}
+  },
+  "orphaned_paragraphs": {
+    "ORDVAL": []
+  },
+  "orphaned_variables": {
+    "ORDVAL": [
+      "FILLER-1",
+      "FILLER-2",
+      "FILLER-3",
+      "INV-AVAILABLE-QTY",
+      "INV-PRODUCT-ID",
+      "INV-PRODUCT-NAME",
+      "INV-REORDER-LEVEL",
+      "INV-RESERVED-QTY",
+      "INV-UNIT-PRICE",
+      "INVENTORY-STRUCTURE",
+      "ORD-ORDER-DATE",
+      "ORD-ORDER-ID",
+      "ORD-PRODUCT-ID",
+      "ORD-QUANTITY",
+      "ORDER-STRUCTURE",
+      "OS-CURRENCY",
+      "OS-CUSTOMER-ID",
+      "OS-ORDER-AMOUNT",
+      "OS-ORDER-DATE",
+      "OS-ORDER-ID",
+      "OS-PRODUCT-ID",
+      "OS-QUANTITY",
+      "SQL-CUSTOMER-NAME",
+      "SQL-CUSTOMER-STATUS",
+      "WS-COUNTERS",
+      "WS-CUSTOMER-FOUND",
+      "WS-EOF-FLAG",
+      "WS-ERROR-STATUS",
+      "WS-FILE-STATUS",
+      "WS-ORDER-STATUS",
+      "WS-ORDERS-ERROR",
+      "WS-ORDERS-READ",
+      "WS-ORDERS-VALID",
+      "WS-VALID-STATUS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "ORDVAL": {
+      "2100-VALIDATE-CUSTOMER": [
+        "ORD-CUSTOMER-ID",
+        "SQL-CUSTOMER-ID"
+      ],
+      "2200-WRITE-VALID-ORDER": [
+        "ORDER-RECORD",
+        "VALID-ORDER-RECORD"
+      ],
+      "2300-WRITE-ERROR-ORDER": [
+        "ERROR-ORDER-RECORD",
+        "ORDER-RECORD"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "ORDVAL": []
+  }
+}

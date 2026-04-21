@@ -1,0 +1,42 @@
+{
+  "control_flow": {
+    "paragraphs": [
+      {
+        "name": "CALC-TOTAL",
+        "statements": [
+          {
+            "stmt_type": "COMPUTE",
+            "target_var": "WS-TOTAL",
+            "_ast_node": {
+              "type": "binary_op",
+              "op": "+",
+              "left": {
+                "type": "identifier",
+                "name": "WS-AMOUNT"
+              },
+              "right": {
+                "type": "binary_op",
+                "op": "*",
+                "left": {
+                  "type": "identifier",
+                  "name": "WS-QTY"
+                },
+                "right": {
+                  "type": "literal",
+                  "value": "100"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "data_division": {
+    "working_storage": [
+      {"name": "WS-TOTAL", "java_name": "wsTotal", "java_scale": 2, "rounding_mode": "HALF_UP"},
+      {"name": "WS-AMOUNT", "java_name": "wsAmount"},
+      {"name": "WS-QTY", "java_name": "wsQty"}
+    ]
+  }
+}

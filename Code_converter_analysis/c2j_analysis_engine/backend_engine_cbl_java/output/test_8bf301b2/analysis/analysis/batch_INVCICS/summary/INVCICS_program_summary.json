@@ -1,0 +1,816 @@
+{
+  "program_name": "INVCICS",
+  "purpose": "INVCICS is a CICS online COBOL program that processes inventory and order transactions through interactive terminal commands.",
+  "overview": "INVCICS is structured into 14 paragraphs, beginning execution at 0000-MAIN-PROCESS, and handles online transaction processing using 19 CICS commands. It manages multiple data records including product, order, supplier, and inventory mapping, facilitating operations such as product inquiries, stock browsing, order creation, pricing calculations, stock updates, and reorder checks. The program performs conditional business logic with 26 branches and iterative processing through 13 PERFORM calls, integrating arithmetic calculations and string manipulations to support transaction workflows. External dependencies are primarily on CICS for communication and data handling, with key data passed via DFHCOMMAREA and other working storage areas. Conversion considerations include mapping CICS commands to modern RESTful services or microservices, and translating level-88 condition names into boolean methods or enums to improve maintainability and readability in modern environments.",
+  "data_structures": {
+    "records": [
+      {
+        "name": "PRODUCT-RECORD",
+        "description": "Level 1 data record with 9 field(s)",
+        "fields": [
+          {
+            "name": "PROD-CODE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "PROD-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 40 )"
+          },
+          {
+            "name": "PROD-CATEGORY",
+            "type": "STRING",
+            "description": "PIC X ( 02 )"
+          },
+          {
+            "name": "PROD-UNIT-PRICE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 5 ) V99"
+          },
+          {
+            "name": "PROD-QTY-ON-HAND",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "PROD-REORDER-LEVEL",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "PROD-STATUS",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          },
+          {
+            "name": "PROD-LAST-UPDATED",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "PROD-SUPPLIER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "ORDER-RECORD",
+        "description": "Level 1 data record with 8 field(s)",
+        "fields": [
+          {
+            "name": "ORD-NUMBER",
+            "type": "STRING",
+            "description": "PIC X ( 12 )"
+          },
+          {
+            "name": "ORD-PROD-CODE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "ORD-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "ORD-UNIT-PRICE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 5 ) V99"
+          },
+          {
+            "name": "ORD-TOTAL-AMOUNT",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "ORD-STATUS",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          },
+          {
+            "name": "ORD-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "ORD-CUSTOMER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "SUPPLIER-RECORD",
+        "description": "Level 1 data record with 4 field(s)",
+        "fields": [
+          {
+            "name": "SUPP-ID",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          },
+          {
+            "name": "SUPP-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 30 )"
+          },
+          {
+            "name": "SUPP-LEAD-DAYS",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 03 )"
+          },
+          {
+            "name": "SUPP-RATING",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          }
+        ]
+      },
+      {
+        "name": "INVENTORY-MAP-DATA",
+        "description": "Level 1 data record with 7 field(s)",
+        "fields": [
+          {
+            "name": "MAP-PROD-CODE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "MAP-PROD-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 40 )"
+          },
+          {
+            "name": "MAP-PROD-PRICE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 5 ) V99"
+          },
+          {
+            "name": "MAP-PROD-QTY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "MAP-ORD-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "MAP-ACTION",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          },
+          {
+            "name": "MAP-MESSAGE",
+            "type": "STRING",
+            "description": "PIC X ( 60 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-PRICE-COMMAREA",
+        "description": "Level 1 data record with 6 field(s)",
+        "fields": [
+          {
+            "name": "PRICE-PROD-CODE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "PRICE-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "PRICE-UNIT-COST",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 5 ) V99"
+          },
+          {
+            "name": "PRICE-DISCOUNT-PCT",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 3 ) V99"
+          },
+          {
+            "name": "PRICE-TOTAL",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "PRICE-RESULT-CODE",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 02 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-REORDER-COMMAREA",
+        "description": "Level 1 data record with 5 field(s)",
+        "fields": [
+          {
+            "name": "REORDER-PROD-CODE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "REORDER-SUPPLIER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          },
+          {
+            "name": "REORDER-QTY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "REORDER-RESULT-CODE",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 02 )"
+          },
+          {
+            "name": "REORDER-MSG",
+            "type": "STRING",
+            "description": "PIC X ( 40 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-RESP",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-RESP",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 8 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-RESP2",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-RESP2",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 8 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-PRODUCT-CODE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-PRODUCT-CODE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-ORDER-NUMBER",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-ORDER-NUMBER",
+            "type": "STRING",
+            "description": "PIC X ( 12 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-ADJUSTED-QTY",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-ADJUSTED-QTY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-TOTAL-COST",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-TOTAL-COST",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          }
+        ]
+      },
+      {
+        "name": "WS-ERROR-FLAG",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-ERROR-FLAG",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-BROWSE-COMPLETE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-BROWSE-COMPLETE",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-ITEMS-FOUND",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-ITEMS-FOUND",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 03 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-QUEUE-NAME",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-QUEUE-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-QUEUE-ITEM",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-QUEUE-ITEM",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 04 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-CURRENT-DATE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-CURRENT-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-PRODUCT-FILE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-PRODUCT-FILE",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-ORDER-FILE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-ORDER-FILE",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-SUPPLIER-FILE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-SUPPLIER-FILE",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-PRICING-PGM",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-PRICING-PGM",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-REORDER-PGM",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-REORDER-PGM",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-INV-MAP",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-INV-MAP",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-INV-MAPSET",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-INV-MAPSET",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-NEXT-TRANSID",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-NEXT-TRANSID",
+            "type": "STRING",
+            "description": "PIC X ( 04 )"
+          }
+        ]
+      },
+      {
+        "name": "DFHCOMMAREA",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "DFHCOMMAREA",
+            "type": "STRING",
+            "description": "PIC X ( 32768 )"
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "name": "PRODUCT-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "ORDER-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SUPPLIER-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "INVENTORY-MAP-DATA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-PRICE-COMMAREA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-REORDER-COMMAREA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-RESP",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-RESP2",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-PRODUCT-CODE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-ORDER-NUMBER",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-ADJUSTED-QTY",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-TOTAL-COST",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-ERROR-FLAG",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-BROWSE-COMPLETE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-ITEMS-FOUND",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-QUEUE-NAME",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-QUEUE-ITEM",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CURRENT-DATE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-PRODUCT-FILE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-ORDER-FILE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-SUPPLIER-FILE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-PRICING-PGM",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-REORDER-PGM",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-INV-MAP",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-INV-MAPSET",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-NEXT-TRANSID",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "DFHCOMMAREA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      }
+    ]
+  },
+  "control_flow": {
+    "entry_point": "0000-MAIN-PROCESS",
+    "paragraphs": [
+      {
+        "name": "0000-MAIN-PROCESS",
+        "description": "Contains 6 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 2 PERFORM, 1 STOP",
+        "statements": [
+          "PERFORM",
+          "IF",
+          "PERFORM",
+          "CONTINUE",
+          "STOP",
+          "CICS"
+        ]
+      },
+      {
+        "name": "1000-RECEIVE-REQUEST",
+        "description": "Contains 3 statement(s): 1 CICS, 1 CONTINUE, 1 IF, (2 branches)",
+        "statements": [
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2000-PROCESS-INQUIRY",
+        "description": "Contains 2 statement(s): 1 IF, 1 PERFORM",
+        "statements": [
+          "PERFORM",
+          "IF"
+        ]
+      },
+      {
+        "name": "2100-READ-PRODUCT",
+        "description": "Contains 3 statement(s): 1 CICS, 1 CONTINUE, 1 EVALUATE",
+        "statements": [
+          "CONTINUE",
+          "EVALUATE",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2200-BROWSE-LOW-STOCK",
+        "description": "Contains 8 statement(s): 2 CICS, 2 CONTINUE, 1 IF, 2 MOVE, 1 PERFORM",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "PERFORM",
+          "CICS",
+          "CONTINUE",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2210-WRITE-TO-QUEUE",
+        "description": "Contains 4 statement(s): 1 ADD, 1 CICS, 1 CONTINUE, 1 IF",
+        "statements": [
+          "ADD",
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2300-CHECK-REORDER",
+        "description": "Contains 2 statement(s): 1 CICS, 1 IF",
+        "statements": [
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "3000-PROCESS-ADJUSTMENT",
+        "description": "Contains 5 statement(s): 3 CICS, 1 IF, 1 PERFORM",
+        "statements": [
+          "PERFORM",
+          "IF",
+          "CICS",
+          "CICS",
+          "CICS"
+        ]
+      },
+      {
+        "name": "4000-PROCESS-ORDER",
+        "description": "Contains 2 statement(s): 1 IF, 1 PERFORM",
+        "statements": [
+          "PERFORM",
+          "IF"
+        ]
+      },
+      {
+        "name": "4100-CALCULATE-PRICING",
+        "description": "Contains 9 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 6 MOVE, (3 branches)",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "4200-CREATE-ORDER",
+        "description": "Contains 12 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 8 MOVE, 1 STRING, (2 branches)",
+        "statements": [
+          "MOVE",
+          "STRING",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "4300-UPDATE-STOCK",
+        "description": "Contains 7 statement(s): 3 CICS, 1 COMPUTE, 1 CONTINUE, 1 IF, 1 MOVE, (2 branches)",
+        "statements": [
+          "COMPUTE",
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "CICS",
+          "CICS",
+          "CICS"
+        ]
+      },
+      {
+        "name": "5000-PROCESS-DELETE",
+        "description": "Contains 4 statement(s): 2 CICS, 1 IF, 1 PERFORM",
+        "statements": [
+          "PERFORM",
+          "IF",
+          "CICS",
+          "CICS"
+        ]
+      },
+      {
+        "name": "6000-SEND-RESPONSE",
+        "description": "Contains 4 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 1 MOVE",
+        "statements": [
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      }
+    ],
+    "flow_description": "Program execution starts at 0000-MAIN-PROCESS."
+  },
+  "io_operations": {
+    "files": [],
+    "operations": [
+      "CICS READ (1x)",
+      "CICS RECEIVE (1x)",
+      "CICS SEND (1x)",
+      "CICS WRITE (1x)"
+    ]
+  },
+  "dependencies": {
+    "called_programs": [],
+    "file_dependencies": [],
+    "external_dependencies": [
+      "CICS"
+    ]
+  },
+  "key_business_logic": [
+    "Arithmetic/calculation logic (5 operations)",
+    "Conditional/business rule processing (26 branches)",
+    "CICS online transaction processing (19 commands)",
+    "Iterative processing with 13 PERFORM calls",
+    "String manipulation (1 operations)"
+  ],
+  "complexity": {
+    "level": "High",
+    "factors": [
+      "14 paragraphs (moderate)",
+      "176 total statements (moderate)",
+      "60 data fields (moderate)",
+      "26 conditional branches (high)",
+      "19 CICS commands"
+    ]
+  },
+  "conversion_notes": [
+    "CICS online program - map to Spring REST controller or service",
+    "18 level-88 condition name(s) - map to boolean methods or enum"
+  ],
+  "metadata": {
+    "conversion_id": "batch_INVCICS",
+    "generated_at": "2026-04-18T18:50:09.407229",
+    "generator": "rule_based_summarizer",
+    "project_name": "test",
+    "processing_time": 0.0638,
+    "stage": 3,
+    "timestamp": "2026-04-18T18:50:09.419736",
+    "llm_polished": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "repo_summary": "This codebase is designed for real-time online banking transaction processing within a CICS environment. It focuses on handling customer inquiries, credit checks, and transaction updates through interactive COBOL programs using CICS commands for data input/output. The main program, BANKCICS, orchestrates complex business logic by managing customer and transaction records, performing credit limit validations, and updating account balances, enabling seamless integration with external credit checking and audit systems. Overall, the repository emphasizes CICS-based online transaction processing with a structured approach to data management and business rule enforcement.",
+  "generated_at": "2026-04-18T13:13:27.536588Z",
+  "strategy_used": "single_pass",
+  "program_count": 1,
+  "token_estimate_input": 306,
+  "error": null,
+  "programs_by_category": {
+    "application": [
+      "BANKCICS"
+    ],
+    "template": []
+  }
+}

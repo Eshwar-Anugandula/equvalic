@@ -1,0 +1,14 @@
+{
+  "repo_summary": "This codebase is designed for online banking transaction processing within a CICS environment. Its main focus is handling customer inquiries, credit checks, and transaction updates through CICS commands, managing detailed customer and transaction data. The primary program, BANKCICS, orchestrates these operations by reading and updating records, enforcing business rules, and controlling transaction flow, serving as the core component for real-time banking interactions.",
+  "generated_at": "2026-04-09T11:54:00.012650Z",
+  "strategy_used": "single_pass",
+  "program_count": 1,
+  "token_estimate_input": 314,
+  "error": null,
+  "programs_by_category": {
+    "application": [
+      "BANKCICS"
+    ],
+    "template": []
+  }
+}

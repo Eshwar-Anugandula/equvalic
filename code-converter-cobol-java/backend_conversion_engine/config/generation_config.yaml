@@ -1,0 +1,525 @@
+project:
+  name: "cobol-conversion"
+  group_id: "com.company.cobolconversion"
+  version: "1.0.0-SNAPSHOT"
+  schema_version: "1.0"
+
+java:
+  version: 17
+
+spring_boot:
+  version: "3.5.0"
+
+# Lombok drives @Data / @Slf4j in generated code. JDK 23+ may print sun.misc.Unsafe warnings from
+# Lombok's annotation processor (lombok.permit.Permit) — not from generated application sources.
+# Generated parent POM includes profile ``jdk23plus-lombok-unsafe-quiet`` (JDK [23,)) that forks
+# javac with -J--sun-misc-unsafe-memory-access=allow per JEP 471. Docker JDK 17 builds typically see no warning.
+lombok:
+  version: "1.18.44"
+
+# Package naming configuration - DYNAMIC, centralized
+packages:
+  # Base packages for different modules
+  base_package: "com.company.cobolconversion"
+  shared_package: "com.company.cobolconversion.shared"
+  
+  # Entity/Model packages
+  entity_package: "${shared_package}.model"
+  dto_package: "${shared_package}.dto"
+  
+  # Repository packages
+  repository_package: "${shared_package}.repository"
+  
+  # Service packages (per module)
+  main_service_package: "${base_package}.main.service"
+  util_service_package: "${base_package}.util.service"
+  
+  # Exception package
+  exception_package: "${shared_package}.exception"
+
+# Module configuration
+modules:
+  main_module: "main-module"
+  shared_module: "shared-module"
+  util_module: "util-module"
+
+# Pattern configuration for intelligent field detection
+patterns:
+  # Patterns to identify primary key fields
+  primary_key_patterns:
+    - "id"
+    - "number"
+    - "key"
+    - "code"
+    - "no"
+    - "num"
+  
+  # Patterns to identify searchable/queryable fields
+  searchable_patterns:
+    - "name"
+    - "number"
+    - "code"
+    - "status"
+    - "type"
+    - "account"
+    - "customer"
+  
+  # Patterns to identify monetary/amount fields (force BigDecimal)
+  amount_patterns:
+    - "amount"
+    - "balance"
+    - "total"
+    - "price"
+    - "cost"
+    - "fee"
+    - "interest"
+    - "payment"
+  
+  # Patterns to identify date fields
+  date_patterns:
+    - "date"
+    - "dt"
+    - "dob"
+    - "opened"
+    - "closed"
+    - "created"
+    - "updated"
+  
+  # Patterns to identify time fields
+  time_patterns:
+    - "time"
+    - "tm"
+    - "timestamp"
+  
+  # Patterns to identify boolean/flag fields
+  flag_patterns:
+    - "flag"
+    - "ind"
+    - "sw"
+    - "indicator"
+    - "switch"
+    - "is_"
+    - "has_"
+
+# SQL reserved words (fields with these names need escaping)
+sql_reserved_words:
+  - "order"
+  - "user"
+  - "date"
+  - "table"
+  - "index"
+  - "key"
+  - "value"
+  - "group"
+  - "level"
+  - "option"
+  - "type"
+  - "status"
+  - "comment"
+  - "select"
+  - "from"
+  - "where"
+  - "and"
+  - "or"
+  - "not"
+  - "null"
+  - "true"
+  - "false"
+  - "constraint"
+  - "primary"
+  - "foreign"
+  - "references"
+
+generation:
+  generate_tests: true
+  generate_controllers: false
+  generate_documentation: true
+  use_lombok: true
+
+  # Symbol resolution checker — AST-based scope analysis for LLM-generated Java methods.
+  # See Requirements R11.3 and Design Section "Configuration Schema".
+  symbol_resolution:
+    enabled: true              # Master kill switch — set false to disable all symbol resolution checks (Task 5.1.a)
+    severity: "warn"           # "warn" = log only | "soft_fail" = enforce fields/ctx/repo | "hard_fail" = enforce all
+
+  # Gate 0 — IR structural checks after artifact load (before Phase 1 Maven).
+  gate_0:
+    ir_validation: true
+
+  # Persist aggregated Gate D compiler patterns to ``gate_d_feedback.json`` for the next run
+  # (loaded into Gate B.1 system prompt + Gate B.2 correction prompts).
+  gate_d_feedback:
+    enabled: true
+
+  # Gate A — optional Maven early check, Spring component-scan audit, etc.
+  # Gate B — Phase 5 service generation (LLM + post steps)
+  gate_b:
+    # Include entity field types + callee blueprint signatures in Gate B.1 prompts
+    phase5_prompt_enrichment: true
+
+  gate_a:
+    # Phase 1: ``mvn dependency:resolve`` at reactor root after POM generation (same Maven backend as Gate D).
+    phase1_dependency_resolve:
+      enabled: false
+      fail_on_error: false
+      timeout_seconds: 180
+    # Phase 7: warn when @Service/@Repository/@Component sit outside derived scanBasePackages.
+    phase7_component_scan_audit:
+      enabled: true
+
+  # Run id per ``generate_all`` + optional single-line JSON pipeline events in logs.
+  # Correlates with ``conversion_report.json`` ``pipeline_run_id`` and ConversionResult.conversion_run_id.
+  pipeline_envelope:
+    emit_structured_pipeline_logs: true
+
+  # Runtime policy: single place for allow/deny (env + YAML + env vars).
+  # Env overrides: RUNTIME_POLICY_ALLOW_LLM, RUNTIME_POLICY_ALLOW_DEP_HTTP,
+  # RUNTIME_POLICY_BLOCK_FALLBACK_IR (true/false).
+  # Optional ``ci:`` nested keys merge when detect_runtime_environment() == "ci".
+  runtime_policy:
+    allow_llm: true
+    allow_external_dependency_discovery_http: true
+    block_conversion_on_fallback_ir: false
+
+  # Phase 0: IR deduplication (multi-program / repo-level)
+  ir_deduplication:
+    enabled: false
+    min_programs: 2
+
+  # Missing batch_<PROGRAM>/ recovery: load project_dependency_graph.json locally,
+  # optionally fetch from Analysis Engine when analysis_engine_base_url is set.
+  dependency_discovery:
+    enabled: true
+    analysis_engine_base_url: ""
+
+  # Phase 8 — light pass: regex-style fixes on emitted Java (not the full compile loop).
+  # See also ``gate_c`` for the AutomaticTypeConsistencyEngine.
+  type_consistency_phase:
+    enabled: true
+    max_iterations: 5
+    oscillation_check: true
+
+  # Gate C — full compile-driven engine (``core/gate_c/``, ``ensure_compilation_success``).
+  # Default pipeline: light Phase 8 only; full engine runs inside GateDIntegration.
+  # ``maven_preference``: omit or null to inherit ``compilation.maven_preference`` (aligns with Gate D).
+  # JDK: fast javac uses PATH; authoritative compile uses Maven/POM — use JAVA_HOME or Docker
+  # when host JDK must match ``java.version`` (e.g. 17).
+  gate_c:
+    full_engine_in_phase8: false
+    max_fix_iterations: 5
+    # PIC/IR-derived java field types → align JPA entity fields before Gate C compile loop
+    apply_ir_truth_entity_fix: true
+    # Warn when a *Service call does not match a public method on the injected type
+    cross_service_audit: true
+    # maven_preference: null
+
+  # Phase 2: Business Logic Validation
+  enable_business_logic_validation: true
+
+  # Exception handling taxonomy and detection
+  exception_handling:
+    exception_hierarchy_enabled: true
+    exception_detection:
+      disabled_patterns: []
+  max_generation_retries: 2
+  validation_score_threshold: 70.0
+  
+  llm:
+    prompt_tier: "auto"
+    temperature: 0.1
+    model: "gpt-5.2-2025-12-11"
+  
+  validation:
+    semantic_checks: true
+    strict_mode: false
+
+  # Gate B.8: Guaranteed post-LLM validation (5 critical sanitizers, always run)
+  gate_b8:
+    enabled: true
+    sanitizers:
+      - unclosed_block_comments
+      - bigdecimal_constructors
+      - duplicate_cics_repository_blocks
+      - undeclared_cics_repository_vars
+      - undeclared_logic_variables
+      - intra_class_method_calls
+      - optional_variable_scoping
+      - placeholder_conditions
+      - broken_ternary_expressions
+      - broken_multiline_setter
+      - string_relational_operators
+
+  reviewer_agent:
+    enabled: true
+    enable_correction_cycles: true
+    max_concurrent_validations: 4
+    validation_timeout_seconds: 30
+    max_correction_iterations: 5
+    correction_timeout_seconds: 120
+
+  type_consistency:
+    enabled: true
+    max_modifications: 200
+
+  # NEW ARCHITECTURE: Ground Truth Registry & Two-Phase Generation
+  architecture:
+    # Enable Ground Truth Registry validation
+    enable_ground_truth: true
+    # Enable Type Contract enforcement
+    enable_type_contract: true
+    # Enable Two-Phase LLM Generation (Generate → Verify → Fix)
+    enable_two_phase_generation: true
+    # Maximum iterations for self-correction in Phase 2
+    max_two_phase_iterations: 3
+    # Confidence threshold for auto-approval (0.0 - 1.0)
+    confidence_threshold: 0.6
+    # Enable semantic equivalence validation
+    enable_semantic_validation: true
+    # Minimum coverage percentage for semantic validation
+    min_coverage_percentage: 80.0
+    # Generate architecture reports (Ground Truth, Confidence, Coverage)
+    generate_reports: true
+
+  # Planning phase — after Gate A (analysis) artifacts load, before Gate B services.
+  # LLM writes conversion intent as Markdown + optional JSON appendix under output_dir.
+  planning_phase:
+    enabled: false
+    temperature: 0.2
+    max_tokens: 4096
+    subdir: planning
+    markdown_filename: planning_phase.md
+    json_filename: planning_phase.json
+    write_empty_json: true
+    fail_on_error: false
+    # Copy the structured plan JSON into the analysis artifacts directory (ConversionEngine.artifacts_dir).
+    mirror_json_to_artifacts_dir: true
+    # Path relative to artifacts_dir; keeps analysis bundle self-contained next to enriched_manifest etc.
+    mirror_json_relative_path: unified/conversion_planning.json
+
+  # --- Gate B pipeline (Phase 5 services, per program) ---
+  # Order: B.1 LLM generation → B.1.5 optional IR↔Java drift (Spec-Checker) →
+  # B.2 compiler-feedback (Deep Agent or Reviewer) → B.3 regex sanitization →
+  # B.7 CobolMath arity probe → B.8 guaranteed post-LLM validators.
+  # B.1.5 and B.2 both edit code but address different failures; see ConversionResult.gate_b_trace.
+
+  # Gate B.1.5 — Spec-Checker: IR vs Java semantic drift (SemanticEquivalenceValidator)
+  # + LLM repair before Gate B.2. Disabled by default; enable when LLM is available.
+  gate_b_spec_checker:
+    enabled: true
+    min_coverage_percentage: 80.0
+    max_missing_statements: 2
+    max_repair_iterations: 2
+
+  # B.1: inject peer method contracts into each paragraph LLM prompt (completed signatures
+  # from earlier paragraphs + canonical signatures for callees not yet generated).
+  cross_method_context:
+    enabled: true
+    # pending: only PERFORM targets not yet generated | all paragraphs after current in file order
+    pending_scope: perform_only
+    max_pending_signatures: 32
+
+  # Gate B Deep Agent: compile -> classify -> correct -> recompile loop
+  gate_b_agent:
+    enabled: true
+    standard_max_iterations: 3
+    complex_max_iterations: 3
+    stub_budget: 3
+    # Max tokens for LLM responses in Gate B correction prompts (default 2000)
+    llm_max_tokens: 4096
+    # Group cascading javac errors (same root symbol) like Gate D ErrorCollapser
+    use_error_collapser: true
+    # After each failed mvn compile, write compilation_errors.json at project root
+    write_compilation_errors_json: true
+    # With generator-supplied project_root + service_rel_path, use Maven for real javac feedback
+    use_maven_compile: true
+    # If true: abort Gate B.2 when Maven/Docker is unavailable (no validator fallback). For CI.
+    require_maven_compile: false
+    # Full reactor compile via Docker/local Maven; 90s is often too short (deps + javac).
+    maven_compile_timeout_ms: 600000
+    maven_clean_first: true
+    # B.2: include actual sibling method signatures from Java source in correction prompts;
+    # add explicit hint to avoid changing other methods' signatures unnecessarily.
+    peer_signatures_in_correction: true
+    preserve_sibling_signatures_hint: true
+
+  # Gate D Deep Agent: observe -> plan -> act (IR-grounded LLM regeneration)
+  gate_d_agent:
+    enabled: true
+    max_iterations: 20
+    spring_boot_version: "3"
+    java_version: "17"
+
+  # Phase 0 EVR: optional alignment with ProgramContext contract + strict empty check
+  evr:
+    supplement_from_contract: true
+    # When true, fail Phase 0 if IR has WS/LINKAGE fields but registry is empty
+    strict_non_empty: false
+
+  # Pre–Gate D: classify static compile errors; skip full Gate D on ctx/ProgramContext storms
+  pre_gate_d:
+    enabled: true
+    min_contract_mismatch_errors: 5
+    min_contract_mismatch_ratio: 0.35
+    skip_downstream_phases_when_skipped: true
+
+  compilation:
+    enabled: true
+    # Maven backend for Gate D + basic healing: auto | local | docker | docker_first
+    # - auto: host mvn first, then Docker (maven:3.9.6-eclipse-temurin-17)
+    # - docker: require Docker (JDK 17 in image matches POM compiler release)
+    # - docker_first: Docker before host (when host JDK != POM but Docker is correct)
+    # - local: host mvn only (set GATE_D_SKIP_DOCKER_MAVEN=1 for same effect)
+    maven_preference: auto
+    # Gate D Docker/local compile; align with cold dependency download + multi-module build.
+    maven_compile_timeout_seconds: 600
+    max_healing_attempts: 20
+    healing_circuit_breaker_failures: 3
+    post_healing_cleanup: true
+    use_tree_sitter_cleanup: false
+    # Phase 1: compile only the current program's Java unit with javac before repo-level Maven.
+    file_level:
+      enabled: true
+      max_healing_attempts_per_file: 5
+      circuit_breaker_failures: 3
+      parallel_within_wave: false
+      javac_options: ["-Xlint:all"]
+      log_per_file: true
+    # Phase 2: existing Maven compile/heal loop for repo-wide integration validation.
+    repo_level:
+      enabled: true
+      max_healing_attempts: 20
+      circuit_breaker_failures: 3
+
+  # Final verification after Gate D/E (optional strict mode for CI / wave honesty)
+  quality_gates:
+    strict: false
+    # When strict is true and testing.enabled: require mvn test success as well
+    strict_require_tests: true
+    # Spring scan vs @Service package coverage (warn always; fails strict when violations)
+    architecture_lint: true
+    # Phase A: conversion_report.json at repo root (written in generate_all finally)
+    write_conversion_report: true
+    # Strict compile check uses parent mvn clean compile (see core/reactor_compile_probe.py)
+    require_reactor_clean_compile: true
+    # If true, run reactor probe for the report even when strict is false (extra compile cost)
+    reactor_probe_for_report: false
+
+  # Phase 6: DB2/SQL host variable type hints (COBOL suffix → Java type)
+  sql_host_variable_types:
+    "-AMT": "java.math.BigDecimal"
+    "-BAL": "java.math.BigDecimal"
+    "-RATE": "java.math.BigDecimal"
+    "-PRICE": "java.math.BigDecimal"
+    "-CNT": "java.lang.Long"
+    "-NUM": "java.lang.Long"
+    "-NBR": "java.lang.Long"
+    "-ID": "java.lang.Long"
+    "-CODE": "java.lang.Long"
+    "-DATE": "java.time.LocalDate"
+    "-DT": "java.time.LocalDate"
+    "-TIME": "java.time.LocalDateTime"
+    "-TM": "java.time.LocalDateTime"
+    "-TIMESTAMP": "java.time.LocalDateTime"
+
+  # Phase 2: COBOL-specific generator configuration
+  alter_statement_handling:
+    enabled: true
+    default_strategy: "auto"  # auto, state_machine, flag_based, strategy_pattern
+
+  redefines_handling:
+    enabled: true
+    validation_strategy: "runtime_check"  # none, runtime_check, discriminator, bounds_check
+
+  cics_generation:
+    enabled: true
+    generate_exception_hierarchy: true
+    generate_message_service: true
+    generate_queue_service: true
+    queue_max_bytes_per_queue: 0
+
+  jpa_enhancement:
+    enabled: true
+    generate_validation_annotations: true
+    generate_relationship_annotations: true
+
+  semantic_healing:
+    enabled: true
+    compute_healing: true
+
+  method_naming:
+    enforce_camel_case: true
+    enforce_boolean_prefix: true
+
+  # Gate D.5: Structural completeness validation (REQ-12)
+  # Runs after Gate D Pass 1 (Maven exit 0), before IdiomaticAgent.
+  # Checks service files for missing branches, loops, SQL calls, etc.
+  gate_d5:
+    enabled: true
+    # When false, structural defects are logged only (no LLM repair in-pipeline)
+    auto_correct: true
+    compute_ratio: 0.8
+    if_ratio: 0.9
+    max_correction_rounds: 5
+    skip_on_parse_failure: true
+
+  # Phase 3: Full Gate D pipeline configuration
+  gate_d:
+    enabled: true
+    # When true, never run GateDDeepAgent (use legacy GateDIntegration only). For debug/CI.
+    force_legacy: false
+    # Legacy integration healing loop + LLM Governor (single source; was hardcoded 20/300/25)
+    max_iterations: 5
+    max_healing_time_seconds: 300
+    max_llm_attempts_per_error: 4
+    llm_governor:
+      enabled: true
+      deterministic_iterations: 2
+      selective_llm_iterations: 2
+      final_refactoring_iteration: 5
+      persistent_storage: true
+      storage_path: "logs/gate_d_governor.json"
+    field_discovery:
+      enabled: true
+    error_resolver:
+      enabled: true
+      trigger_after_iteration: 2
+    transactional_writes:
+      enabled: true
+
+  testing:
+    enabled: true
+    include_math_validation: true
+    timeout_seconds: 300
+
+  # Gate E — post-healing test generation + program-summary alignment assertions
+  gate_e:
+    # Re-scan output_dir for *Service.java under src/main/java (union with writer list)
+    post_healing_disk_scan: true
+    # Emit a second @Test when summary terms match public method names (see gate_e_assertion_builder)
+    summary_assertions: true
+    summary_assertion_max_terms: 8
+
+  # Self-learning pattern recognition system
+  self_learning:
+    enabled: false  # Enable when you want to start learning from conversions
+    storage_path: null  # null = default (.pattern_library/patterns.db)
+    min_pattern_occurrences: 3  # Minimum examples before creating a pattern
+    pattern_use_threshold: 0.6  # Minimum cosine similarity to use a learned pattern
+    run_maintenance_on_startup: false
+
+  controller_generation:
+    enabled: false
+    mode: "manual"
+
+  # Phase 5: Batch & wave-aware conversion
+  batch_conversion:
+    enabled: true
+    max_workers: 4
+    skip_on_error: true
+    run_tests: true
+    build_system_graph: true
+    timeout_per_program_seconds: 600
+
+  wave_plan:
+    enabled: true
+    stop_on_wave_failure: true

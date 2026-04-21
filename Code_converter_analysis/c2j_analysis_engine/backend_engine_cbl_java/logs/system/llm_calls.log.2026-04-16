@@ -1,0 +1,4044 @@
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:35:52.092
+CALL_ID: unknown_20260416_173549_568339
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.523 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.489139  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0167s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL INSERT
+  - SQL ROLLBACK
+  - SQL UPDATE
+  - SQL COMMIT
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:35:52.598
+CALL_ID: unknown_20260416_173549_577307
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 3.021 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.343375  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0726s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - SQL SELECT
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:35:54.130
+CALL_ID: unknown_20260416_173552_647730
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.483 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.489139  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0167s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL INSERT
+  - SQL ROLLBACK
+  - SQL UPDATE
+  - SQL COMMIT
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:35:55.647
+CALL_ID: unknown_20260416_173553_203400
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.444 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.343375  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0726s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - SQL SELECT
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:35:56.752
+CALL_ID: unknown_20260416_173555_501345
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.251 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.489139  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0167s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL INSERT
+  - SQL ROLLBACK
+  - SQL UPDATE
+  - SQL COMMIT
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:35:58.847
+CALL_ID: unknown_20260416_173556_733953
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.113 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.343375  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0726s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - SQL SELECT
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:35:59.461
+CALL_ID: unknown_20260416_173558_264819
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.197 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.489139  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0167s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL INSERT
+  - SQL ROLLBACK
+  - SQL UPDATE
+  - SQL COMMIT
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:03.044
+CALL_ID: unknown_20260416_173601_058530
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.986 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.343375  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0726s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - SQL SELECT
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:07.344
+CALL_ID: unknown_20260416_173605_321751
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.023 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.343375  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0726s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - SQL SELECT
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:07.349
+CALL_ID: unknown_20260416_173605_337971
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.011 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-16T17:35:45.489139  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0167s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL INSERT
+  - SQL ROLLBACK
+  - SQL UPDATE
+  - SQL COMMIT
+  - SQL INCLUDE
+  - SQL END
+  - SQL BEGIN
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:11.236
+CALL_ID: unknown_20260416_173609_410343
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.826 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV: Batch processing with 11 SQL statement(s)
+  Overview: ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ## ORDVAL
+  Purpose: ORDVAL: Batch processing with 4 SQL statement(s)
+  Overview: ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:13.585
+CALL_ID: unknown_20260416_173611_786069
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.800 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV: Batch processing with 11 SQL statement(s)
+  Overview: ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ## ORDVAL
+  Purpose: ORDVAL: Batch processing with 4 SQL statement(s)
+  Overview: ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:16.764
+CALL_ID: unknown_20260416_173614_710310
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.054 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV: Batch processing with 11 SQL statement(s)
+  Overview: ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ## ORDVAL
+  Purpose: ORDVAL: Batch processing with 4 SQL statement(s)
+  Overview: ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:20.656
+CALL_ID: unknown_20260416_173618_780128
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.876 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV: Batch processing with 11 SQL statement(s)
+  Overview: ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ## ORDVAL
+  Purpose: ORDVAL: Batch processing with 4 SQL statement(s)
+  Overview: ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:36:27.797
+CALL_ID: unknown_20260416_173626_371179
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: error
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.426 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV: Batch processing with 11 SQL statement(s)
+  Overview: ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, ROLLBACK, UPDATE, COMMIT, INCLUDE, END, BEGIN.
+  
+  ## ORDVAL
+  Purpose: ORDVAL: Batch processing with 4 SQL statement(s)
+  Overview: ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, END, BEGIN, SELECT.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+ERROR:
+  Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+------------------------------------------------------------------------------------------------------------------------
+STACK TRACE:
+Traceback (most recent call last):
+  File "C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\llm_config\logging_wrapper.py", line 77, in invoke
+    response = self._client.invoke(messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1299, in _generate
+    raise e
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 1294, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1156, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esdep\AppData\Local\Programs\Python\Python311\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:43:33.118
+CALL_ID: unknown_20260416_174326_837495
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 6.273 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-16T17:43:22.871821  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0538s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: END, SELECT, INCLUDE, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL END
+  - SQL SELECT
+  - SQL INCLUDE
+  - SQL BEGIN
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate output files.","overview":"The ORDVAL program begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with key fields such as order ID, customer ID, product ID, quantity, and order date. The program performs embedded SQL operations against a DB2 database to validate customer information, using four SQL statements including SELECT and END. Valid orders are written to a valid order file, while erroneous orders are directed to an error file, with counters tracking the number of processed, valid, and error records. External dependencies include DB2 and copybooks defining order and inventory structures, which must be carefully mapped during modernization. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA and to translate COBOL level-88 condition names into boolean methods or enums for improved maintainability."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:43:33.304
+CALL_ID: unknown_20260416_174326_825432
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 6.478 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-16T17:43:23.001061  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0265s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, UPDATE, COMMIT, INCLUDE, INSERT, END, ROLLBACK, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL UPDATE
+  - SQL COMMIT
+  - SQL INCLUDE
+  - SQL INSERT
+  - SQL END
+  - SQL ROLLBACK
+  - SQL BEGIN
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders through embedded SQL operations.","overview":"The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and is structured into 10 paragraphs that handle initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses, managing backorders, writing updated orders, and finalizing the batch process. It operates on 14 data records with 35 fields, including key records for valid orders, updated orders, SQL return codes, and various working storage flags and counters. The program performs iterative processing with multiple PERFORM calls, executing 11 embedded SQL statements such as SELECT, UPDATE, INSERT, COMMIT, ROLLBACK, and BEGIN to interact with a DB2 database. Business logic includes conditional checks for inventory availability, arithmetic calculations for quantities, and string manipulations for date formatting. External dependencies include DB2 and a COPYBOOK for SQL return codes, requiring careful handling of signed numeric fields and embedded SQL conversion to modern frameworks like Spring JDBC or JPA. The program reads from a valid order file and writes to an updated order file, maintaining counters for processed, successful, and failed orders, and concludes with resource cleanup and status displays."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-16 17:43:38.728
+CALL_ID: unknown_20260416_174335_636849
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 3.092 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders through embedded SQL operations.
+  Overview: The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and is structured into 10 paragraphs that handle initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses, managing backorders, writing updated orders, and finalizing the batch process. It operates on 14 data records with 35 fields, including key records for valid orders, updated orders, SQL return codes, and various working storage flags and counters. The program performs iterative processing with multiple PERFORM calls, executing 11 embedded SQL statements such as SELECT, UPDATE, INSERT, COMMIT, ROLLBACK, and BEGIN to interact with a DB2 database. Business logic includes conditional checks for inventory availability, arithmetic calculations for quantities, and string manipulations for date formatting. External dependencies include DB2 and a COPYBOOK for SQL return codes, requiring careful handling of signed numeric fields and embedded SQL conversion to modern frameworks like Spring JDBC or JPA. The program reads from a valid order file and writes to an updated order file, maintaining counters for processed, successful, and failed orders, and concludes with resource cleanup and status displays.
+  
+  ## ORDVAL
+  Purpose: ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate output files.
+  Overview: The ORDVAL program begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with key fields such as order ID, customer ID, product ID, quantity, and order date. The program performs embedded SQL operations against a DB2 database to validate customer information, using four SQL statements including SELECT and END. Valid orders are written to a valid order file, while erroneous orders are directed to an error file, with counters tracking the number of processed, valid, and error records. External dependencies include DB2 and copybooks defining order and inventory structures, which must be carefully mapped during modernization. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA and to translate COBOL level-88 condition names into boolean methods or enums for improved maintainability.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This codebase consists of batch COBOL programs designed for processing and validating order records with embedded SQL operations against a DB2 database. The main themes include order validation (ORDVAL) by checking customer information and order processing (ORDINV) involving inventory validation, status updates, and backorder management. ORDVAL produces segregated valid and error order files that serve as input for ORDINV, which further processes these orders by updating inventory and order statuses, demonstrating a sequential relationship between validation and processing stages.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+

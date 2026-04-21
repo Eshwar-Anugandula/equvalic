@@ -1,0 +1,704 @@
+========================================================================================================================
+TIMESTAMP: 2026-04-12 00:29:55.616
+CALL_ID: unknown_20260412_002951_322079
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 4.294 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # DATEDAYS — Program Summary
+  
+  > Generated: 2026-04-12T00:29:46.364323  
+  > Generator: rule_based_summarizer  
+  > Project: test1  
+  > Processing Time: 0.0362s
+  
+  ---
+  
+  ## Purpose
+  
+  DATEDAYS: Interactive/utility calling 1 external program(s)
+  
+  ## Overview
+  
+  DATEDAYS is a cli COBOL program with 1 paragraph(s), 3 data record(s) (8 field(s)), and 18 statement(s). Execution begins at paragraph MAIN-LOGIC. Calls external programs: DATECALC.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (3)
+  
+  #### INPUT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INPUT-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | INPUT-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | INPUT-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### CURRENT-DATE-DATA
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WORK-FIELDS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | DAYS-DIFFERENCE | INTEGER | PIC S9 ( 8 ) |
+  | DISPLAY-DAYS | STRING | PIC - ( 7 ) 9 |
+  
+  ### Key Variables (3)
+  
+  - **INPUT-DATE** — GROUP — Level 1 record
+  - **CURRENT-DATE-DATA** — GROUP — Level 1 record
+  - **WORK-FIELDS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** MAIN-LOGIC
+  
+  Program execution starts at MAIN-LOGIC.
+  
+  ### Paragraphs (1)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | MAIN-LOGIC | 11 | Contains 11 statement(s): 2 ACCEPT, 1 CALL, 5 DISPLAY, 1 IF, 1 MOVE, 1 STOP, (3 branches) |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - DISPLAY (8x)
+  - ACCEPT (2x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  ### Called Programs
+  - DATECALC
+  
+  
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Conditional/business rule processing (3 branches)
+  - Subprogram delegation (1 CALL statements)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - Simple program structure
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 1 signed numeric field(s) need careful sign handling
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose": "Calculates and displays the difference in days between a user-input date and the current date by calling an external date calculation program.", "overview": "DATEDAYS is a simple command-line COBOL program structured around a single paragraph, MAIN-LOGIC, which orchestrates the program flow. It accepts user input for a date (year, month, day) and retrieves the current date, storing both in structured data records. The program then calls an external subprogram, DATECALC, to compute the difference in days between the two dates. The result, stored in a signed numeric field, is conditionally processed and displayed to the user. The program includes basic control flow with conditional branching to handle different scenarios based on the calculation outcome. Input and output operations are limited to ACCEPT and DISPLAY statements, emphasizing its interactive utility nature. Special attention is required during modernization to correctly handle the signed numeric field representing the day difference to preserve data integrity."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-12 00:29:55.685
+CALL_ID: unknown_20260412_002951_313738
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 4.371 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # DATECALC — Program Summary
+  
+  > Generated: 2026-04-12T00:29:46.380393  
+  > Generator: rule_based_summarizer  
+  > Project: test1  
+  > Processing Time: 0.0101s
+  
+  ---
+  
+  ## Purpose
+  
+  DATECALC: Interactive/utility
+  
+  ## Overview
+  
+  DATECALC is a cli COBOL program with 1 paragraph(s), 4 data record(s) (9 field(s)), and 4 statement(s). Execution begins at paragraph CALC-DAYS.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (4)
+  
+  #### WORK-FIELDS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INPUT-DATE-INT | INTEGER | PIC 9 ( 8 ) |
+  | CURRENT-DATE-INT | INTEGER | PIC 9 ( 8 ) |
+  #### LS-INPUT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | LS-INPUT-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | LS-INPUT-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | LS-INPUT-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### LS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | LS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | LS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | LS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### LS-DAYS-DIFF
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | LS-DAYS-DIFF | INTEGER | PIC S9 ( 8 ) |
+  
+  ### Key Variables (4)
+  
+  - **WORK-FIELDS** — GROUP — Level 1 record
+  - **LS-INPUT-DATE** — GROUP — Level 1 record
+  - **LS-CURRENT-DATE** — GROUP — Level 1 record
+  - **LS-DAYS-DIFF** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** CALC-DAYS
+  
+  Program execution starts at CALC-DAYS.
+  
+  ### Paragraphs (1)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | CALC-DAYS | 4 | Contains 4 statement(s): 3 COMPUTE, 1 GOBACK |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  
+  _No I/O operations detected._
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  
+  
+  _No external dependencies detected._
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (3 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - Simple program structure
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - No special conversion considerations identified
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose": "Calculates the difference in days between an input date and the current date.", "overview": "DATECALC is a simple command-line COBOL program structured around a single paragraph, CALC-DAYS, which performs the core calculation. It uses four main data records to represent the input date, current date, and the computed difference in days, each broken down into year, month, and day components or integer representations. The program begins execution at CALC-DAYS, where it performs three arithmetic COMPUTE operations to calculate the days difference, followed by a GOBACK statement to terminate. There are no input/output operations or external dependencies, indicating that the program likely relies on pre-initialized data or is intended to be integrated into a larger system. The business logic is straightforward, focusing solely on date arithmetic without any complex branching or error handling. From a modernization perspective, the lack of I/O and external calls simplifies conversion, and the program's low complexity suggests it can be easily refactored or integrated into modern environments without special considerations."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-12 00:29:59.984
+CALL_ID: unknown_20260412_002956_882917
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 3.101 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## DATECALC
+  Purpose: Calculates the difference in days between an input date and the current date.
+  Overview: DATECALC is a simple command-line COBOL program structured around a single paragraph, CALC-DAYS, which performs the core calculation. It uses four main data records to represent the input date, current date, and the computed difference in days, each broken down into year, month, and day components or integer representations. The program begins execution at CALC-DAYS, where it performs three arithmetic COMPUTE operations to calculate the days difference, followed by a GOBACK statement to terminate. There are no input/output operations or external dependencies, indicating that the program likely relies on pre-initialized data or is intended to be integrated into a larger system. The business logic is straightforward, focusing solely on date arithmetic without any complex branching or error handling. From a modernization perspective, the lack of I/O and external calls simplifies conversion, and the program's low complexity suggests it can be easily refactored or integrated into modern environments without special considerations.
+  
+  ## DATEDAYS
+  Purpose: Calculates and displays the difference in days between a user-input date and the current date by calling an external date calculation program.
+  Overview: DATEDAYS is a simple command-line COBOL program structured around a single paragraph, MAIN-LOGIC, which orchestrates the program flow. It accepts user input for a date (year, month, day) and retrieves the current date, storing both in structured data records. The program then calls an external subprogram, DATECALC, to compute the difference in days between the two dates. The result, stored in a signed numeric field, is conditionally processed and displayed to the user. The program includes basic control flow with conditional branching to handle different scenarios based on the calculation outcome. Input and output operations are limited to ACCEPT and DISPLAY statements, emphasizing its interactive utility nature. Special attention is required during modernization to correctly handle the signed numeric field representing the day difference to preserve data integrity.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This COBOL codebase provides utilities for calculating the difference in days between dates. It includes a core calculation program (DATECALC) that performs date arithmetic without I/O, and a user-interactive program (DATEDAYS) that gathers input, retrieves the current date, calls DATECALC as a subprogram, and displays the result. The main theme centers on date difference computation, with a clear separation between calculation logic and user interaction.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-12 00:56:57.213
+CALL_ID: unknown_20260412_005653_030533
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 4.176 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # DATECALC — Program Summary
+  
+  > Generated: 2026-04-12T00:56:51.642215  
+  > Generator: rule_based_summarizer  
+  > Project: test1  
+  > Processing Time: 0.0043s
+  
+  ---
+  
+  ## Purpose
+  
+  DATECALC: Interactive/utility
+  
+  ## Overview
+  
+  DATECALC is a cli COBOL program with 1 paragraph(s), 4 data record(s) (9 field(s)), and 4 statement(s). Execution begins at paragraph CALC-DAYS.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (4)
+  
+  #### WORK-FIELDS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INPUT-DATE-INT | INTEGER | PIC 9 ( 8 ) |
+  | CURRENT-DATE-INT | INTEGER | PIC 9 ( 8 ) |
+  #### LS-INPUT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | LS-INPUT-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | LS-INPUT-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | LS-INPUT-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### LS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | LS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | LS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | LS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### LS-DAYS-DIFF
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | LS-DAYS-DIFF | INTEGER | PIC S9 ( 8 ) |
+  
+  ### Key Variables (4)
+  
+  - **WORK-FIELDS** — GROUP — Level 1 record
+  - **LS-INPUT-DATE** — GROUP — Level 1 record
+  - **LS-CURRENT-DATE** — GROUP — Level 1 record
+  - **LS-DAYS-DIFF** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** CALC-DAYS
+  
+  Program execution starts at CALC-DAYS.
+  
+  ### Paragraphs (1)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | CALC-DAYS | 4 | Contains 4 statement(s): 3 COMPUTE, 1 GOBACK |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  
+  _No I/O operations detected._
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  
+  
+  _No external dependencies detected._
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (3 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - Simple program structure
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - No special conversion considerations identified
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose": "Calculates the difference in days between an input date and the current date.", "overview": "DATECALC is a simple command-line COBOL program structured around a single paragraph, CALC-DAYS, which performs the core calculation. It uses four main data records to represent the input date, current date, and the computed difference in days, each broken down into integer fields for year, month, and day components. The program begins execution at CALC-DAYS, where it performs three arithmetic COMPUTE operations to calculate the day difference, followed by a GOBACK statement to terminate. There are no input/output operations or external dependencies, indicating that the program likely relies on pre-initialized data or is intended to be integrated into a larger system. The business logic is straightforward, focusing solely on date arithmetic without any complex branching or error handling. From a modernization perspective, the lack of I/O and external calls simplifies conversion, and the program's low complexity suggests it can be easily refactored or integrated into modern environments without special considerations."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-12 00:56:57.398
+CALL_ID: unknown_20260412_005653_022051
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 4.376 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # DATEDAYS — Program Summary
+  
+  > Generated: 2026-04-12T00:56:51.599820  
+  > Generator: rule_based_summarizer  
+  > Project: test1  
+  > Processing Time: 0.0097s
+  
+  ---
+  
+  ## Purpose
+  
+  DATEDAYS: Interactive/utility calling 1 external program(s)
+  
+  ## Overview
+  
+  DATEDAYS is a cli COBOL program with 1 paragraph(s), 3 data record(s) (8 field(s)), and 18 statement(s). Execution begins at paragraph MAIN-LOGIC. Calls external programs: DATECALC.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (3)
+  
+  #### INPUT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INPUT-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | INPUT-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | INPUT-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### CURRENT-DATE-DATA
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WORK-FIELDS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | DAYS-DIFFERENCE | INTEGER | PIC S9 ( 8 ) |
+  | DISPLAY-DAYS | STRING | PIC - ( 7 ) 9 |
+  
+  ### Key Variables (3)
+  
+  - **INPUT-DATE** — GROUP — Level 1 record
+  - **CURRENT-DATE-DATA** — GROUP — Level 1 record
+  - **WORK-FIELDS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** MAIN-LOGIC
+  
+  Program execution starts at MAIN-LOGIC.
+  
+  ### Paragraphs (1)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | MAIN-LOGIC | 11 | Contains 11 statement(s): 2 ACCEPT, 1 CALL, 5 DISPLAY, 1 IF, 1 MOVE, 1 STOP, (3 branches) |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - DISPLAY (8x)
+  - ACCEPT (2x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  ### Called Programs
+  - DATECALC
+  
+  
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Conditional/business rule processing (3 branches)
+  - Subprogram delegation (1 CALL statements)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - Simple program structure
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 1 signed numeric field(s) need careful sign handling
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose": "Calculates and displays the difference in days between a user-input date and the current date by calling an external date calculation program.", "overview": "DATEDAYS is a simple command-line COBOL utility that begins execution at the MAIN-LOGIC paragraph. It accepts user input for a date (year, month, day) and retrieves the current date, storing both in structured data records. The program then calls an external subprogram, DATECALC, to compute the difference in days between the two dates. The result, stored as a signed numeric field, is conditionally processed and displayed to the user. The program uses three main data records to manage input, current date, and working fields, including a signed integer for the day difference and a string for display formatting. With only one paragraph and minimal branching, the program maintains a straightforward control flow. Conversion considerations include careful handling of the signed numeric field to ensure accurate sign representation during modernization."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-12 00:57:01.494
+CALL_ID: unknown_20260412_005658_801067
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.694 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## DATECALC
+  Purpose: Calculates the difference in days between an input date and the current date.
+  Overview: DATECALC is a simple command-line COBOL program structured around a single paragraph, CALC-DAYS, which performs the core calculation. It uses four main data records to represent the input date, current date, and the computed difference in days, each broken down into integer fields for year, month, and day components. The program begins execution at CALC-DAYS, where it performs three arithmetic COMPUTE operations to calculate the day difference, followed by a GOBACK statement to terminate. There are no input/output operations or external dependencies, indicating that the program likely relies on pre-initialized data or is intended to be integrated into a larger system. The business logic is straightforward, focusing solely on date arithmetic without any complex branching or error handling. From a modernization perspective, the lack of I/O and external calls simplifies conversion, and the program's low complexity suggests it can be easily refactored or integrated into modern environments without special considerations.
+  
+  ## DATEDAYS
+  Purpose: Calculates and displays the difference in days between a user-input date and the current date by calling an external date calculation program.
+  Overview: DATEDAYS is a simple command-line COBOL utility that begins execution at the MAIN-LOGIC paragraph. It accepts user input for a date (year, month, day) and retrieves the current date, storing both in structured data records. The program then calls an external subprogram, DATECALC, to compute the difference in days between the two dates. The result, stored as a signed numeric field, is conditionally processed and displayed to the user. The program uses three main data records to manage input, current date, and working fields, including a signed integer for the day difference and a string for display formatting. With only one paragraph and minimal branching, the program maintains a straightforward control flow. Conversion considerations include careful handling of the signed numeric field to ensure accurate sign representation during modernization.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This COBOL codebase provides utilities for calculating the difference in days between dates. The main themes include date arithmetic and user interaction via command-line input and output. The core program, DATECALC, performs the actual day difference calculation without I/O, while DATEDAYS serves as a user-facing utility that gathers input, obtains the current date, calls DATECALC for computation, and displays the result. Together, they separate calculation logic from user interaction, facilitating modular use and potential integration.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+

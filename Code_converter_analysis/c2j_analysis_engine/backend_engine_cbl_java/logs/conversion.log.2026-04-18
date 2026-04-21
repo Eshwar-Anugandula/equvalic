@@ -1,0 +1,42 @@
+2026-04-18 00:07:08 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-18 00:07:12 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=28024, port=8001)
+2026-04-18 00:09:24 - INFO - api.services.job_manager - Created job b82d3b0d-c6c4-40f7-84da-76e222352a70 for project 525affe9-434e-408d-bc38-ecddda77c735
+2026-04-18 00:09:24 - INFO - api.routers.analysis_jobs - ✅ Created analysis job b82d3b0d-c6c4-40f7-84da-76e222352a70 for project 525affe9-434e-408d-bc38-ecddda77c735
+2026-04-18 00:09:24 - INFO - api.routers.analysis_jobs - [Job b82d3b0d-c6c4-40f7-84da-76e222352a70] Starting analysis for project 525affe9-434e-408d-bc38-ecddda77c735
+2026-04-18 00:09:24 - INFO - api.services.job_manager - Job b82d3b0d-c6c4-40f7-84da-76e222352a70 status updated to RUNNING
+2026-04-18 00:09:37 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-18 00:09:37 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-18 00:09:46 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-18 00:09:46 - INFO - api.services.job_manager - Job b82d3b0d-c6c4-40f7-84da-76e222352a70 result set
+2026-04-18 00:09:46 - INFO - api.services.job_manager - Job b82d3b0d-c6c4-40f7-84da-76e222352a70 status updated to COMPLETED
+2026-04-18 00:09:46 - INFO - api.routers.analysis_jobs - [Job b82d3b0d-c6c4-40f7-84da-76e222352a70] ✅ Analysis completed successfully in 22.4s
+2026-04-18 18:23:21 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-18 18:23:25 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=14888, port=8001)
+2026-04-18 18:25:37 - INFO - api.services.job_manager - Created job 0f9bb2d0-e57d-449b-947e-552f9a930006 for project e7725aad-c0f3-4bcc-87d7-51ebf0140c77
+2026-04-18 18:25:37 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 0f9bb2d0-e57d-449b-947e-552f9a930006 for project e7725aad-c0f3-4bcc-87d7-51ebf0140c77
+2026-04-18 18:25:37 - INFO - api.routers.analysis_jobs - [Job 0f9bb2d0-e57d-449b-947e-552f9a930006] Starting analysis for project e7725aad-c0f3-4bcc-87d7-51ebf0140c77
+2026-04-18 18:25:37 - INFO - api.services.job_manager - Job 0f9bb2d0-e57d-449b-947e-552f9a930006 status updated to RUNNING
+2026-04-18 18:26:03 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-18 18:26:04 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-18 18:26:18 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-18 18:26:18 - INFO - api.services.job_manager - Job 0f9bb2d0-e57d-449b-947e-552f9a930006 result set
+2026-04-18 18:26:18 - INFO - api.services.job_manager - Job 0f9bb2d0-e57d-449b-947e-552f9a930006 status updated to COMPLETED
+2026-04-18 18:26:18 - INFO - api.routers.analysis_jobs - [Job 0f9bb2d0-e57d-449b-947e-552f9a930006] ✅ Analysis completed successfully in 41.0s
+2026-04-18 18:42:45 - INFO - api.services.job_manager - Created job 0ae670c3-3c17-4012-8bf0-03287acd2546 for project 0b8ff2f3-f84a-4f9d-8379-89b6f0125007
+2026-04-18 18:42:45 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 0ae670c3-3c17-4012-8bf0-03287acd2546 for project 0b8ff2f3-f84a-4f9d-8379-89b6f0125007
+2026-04-18 18:42:45 - INFO - api.routers.analysis_jobs - [Job 0ae670c3-3c17-4012-8bf0-03287acd2546] Starting analysis for project 0b8ff2f3-f84a-4f9d-8379-89b6f0125007
+2026-04-18 18:42:45 - INFO - api.services.job_manager - Job 0ae670c3-3c17-4012-8bf0-03287acd2546 status updated to RUNNING
+2026-04-18 18:43:18 - INFO - core.ir_parser - IRParser enriched BANKCICS: 12 paragraphs processed
+2026-04-18 18:43:27 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-18 18:43:27 - INFO - api.services.job_manager - Job 0ae670c3-3c17-4012-8bf0-03287acd2546 result set
+2026-04-18 18:43:27 - INFO - api.services.job_manager - Job 0ae670c3-3c17-4012-8bf0-03287acd2546 status updated to COMPLETED
+2026-04-18 18:43:27 - INFO - api.routers.analysis_jobs - [Job 0ae670c3-3c17-4012-8bf0-03287acd2546] ✅ Analysis completed successfully in 42.0s
+2026-04-18 18:49:13 - INFO - api.services.job_manager - Created job 98506a80-870c-42e9-b2d1-d01b27e4d435 for project 8bf301b2-5dbb-4c81-92a3-babca1a14562
+2026-04-18 18:49:13 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 98506a80-870c-42e9-b2d1-d01b27e4d435 for project 8bf301b2-5dbb-4c81-92a3-babca1a14562
+2026-04-18 18:49:13 - INFO - api.routers.analysis_jobs - [Job 98506a80-870c-42e9-b2d1-d01b27e4d435] Starting analysis for project 8bf301b2-5dbb-4c81-92a3-babca1a14562
+2026-04-18 18:49:13 - INFO - api.services.job_manager - Job 98506a80-870c-42e9-b2d1-d01b27e4d435 status updated to RUNNING
+2026-04-18 18:50:07 - INFO - core.ir_parser - IRParser enriched INVCICS: 14 paragraphs processed
+2026-04-18 18:50:16 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-18 18:50:16 - INFO - api.services.job_manager - Job 98506a80-870c-42e9-b2d1-d01b27e4d435 result set
+2026-04-18 18:50:16 - INFO - api.services.job_manager - Job 98506a80-870c-42e9-b2d1-d01b27e4d435 status updated to COMPLETED
+2026-04-18 18:50:16 - INFO - api.routers.analysis_jobs - [Job 98506a80-870c-42e9-b2d1-d01b27e4d435] ✅ Analysis completed successfully in 62.8s

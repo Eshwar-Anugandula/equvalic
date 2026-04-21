@@ -1,0 +1,16 @@
+package {{ package }};
+
+/**
+ * Base exception for all business exceptions
+ * Generated from COBOL error patterns
+ */
+public class {{ class_name }} extends RuntimeException {
+    
+    public {{ class_name }}(String message) {
+        super(message);
+    }
+    
+    public {{ class_name }}(String message, Throwable cause) {
+        super(message, cause);
+    }
+}

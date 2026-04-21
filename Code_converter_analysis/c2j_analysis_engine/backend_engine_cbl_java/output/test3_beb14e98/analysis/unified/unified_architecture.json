@@ -1,0 +1,58 @@
+{
+  "project_id": "test3",
+  "artifact_type": "MULTI_MODULE_MAVEN_PROJECT",
+  "base_package": "com.company.cobol",
+  "modules": [
+    {
+      "name": "shared-module",
+      "type": "SHARED",
+      "entity_count": 3,
+      "service_count": 0
+    },
+    {
+      "name": "util-module",
+      "type": "UTILITY",
+      "entity_count": 0,
+      "service_count": 1
+    },
+    {
+      "name": "main-module",
+      "type": "MAIN",
+      "entity_count": 0,
+      "service_count": 1
+    }
+  ],
+  "shared_entities": [
+    {
+      "name": "OrderStructure",
+      "mapped_from": "ORDSTRUC",
+      "module": "shared-module",
+      "consumers": [
+        "ORDVAL"
+      ]
+    },
+    {
+      "name": "InventoryStructure",
+      "mapped_from": "INVSTRUC",
+      "module": "shared-module",
+      "consumers": [
+        "ORDVAL"
+      ]
+    },
+    {
+      "name": "SqlReturnCodes",
+      "mapped_from": "SQLCODES",
+      "module": "shared-module",
+      "consumers": [
+        "ORDINV"
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_by": "BlueprintGenerator",
+    "generator_version": "2.0",
+    "total_entities": 3,
+    "total_services": 2,
+    "timestamp": "2026-04-15T14:26:42.716007Z"
+  }
+}

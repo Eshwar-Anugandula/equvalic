@@ -1,0 +1,23 @@
+{
+  "programs": [
+    "DATEDAYS"
+  ],
+  "calls": {
+    "DATEDAYS": [
+      "DATECALC"
+    ]
+  },
+  "files": {
+    "DATEDAYS": []
+  },
+  "metadata": {
+    "pruning": {
+      "enabled": true,
+      "max_hops": 1,
+      "max_programs": 120,
+      "root_program": "DATEDAYS",
+      "kept_nodes": 1,
+      "total_nodes": 1
+    }
+  }
+}

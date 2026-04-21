@@ -1,0 +1,518 @@
+{
+  "program_name": "ORDINV",
+  "purpose": "ORDINV is a batch COBOL program that processes orders by reading input records, checking inventory, updating order statuses, and writing results while interacting with a DB2 database through embedded SQL.",
+  "overview": "The program ORDINV begins execution at the 0000-MAIN-PROCESS paragraph and is structured into 10 paragraphs that handle initialization, reading orders, processing orders, inventory checks, updates, order status inserts, backorder handling, writing updated orders, and finalization. It processes 14 data records with 35 fields, including key records for valid orders, updated orders, SQL return codes, and various working storage flags and counters. The business logic involves reading order data from a file, verifying inventory availability via SQL SELECT statements, conditionally updating inventory and order statuses using SQL UPDATE and INSERT commands, and managing transaction control with COMMIT and ROLLBACK. The program relies on external dependencies such as DB2 for database operations and a COPYBOOK for SQL codes. Conversion considerations include careful handling of signed numeric fields, mapping embedded SQL to modern data access frameworks like Spring JDBC or JPA, and translating level-88 condition names into boolean methods or enums. Overall, the program demonstrates moderate complexity with iterative processing, conditional branching, and integrated file and database I/O operations.",
+  "data_structures": {
+    "records": [
+      {
+        "name": "VALID-ORDER-RECORD",
+        "description": "Level 1 data record with 6 field(s)",
+        "fields": [
+          {
+            "name": "VO-ORDER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "VO-CUSTOMER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "VO-PRODUCT-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "VO-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "VO-ORDER-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "FILLER-1",
+            "type": "STRING",
+            "description": "PIC X ( 155 )"
+          }
+        ]
+      },
+      {
+        "name": "UPDATED-RECORD",
+        "description": "Level 1 data record with 8 field(s)",
+        "fields": [
+          {
+            "name": "UPD-ORDER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "UPD-CUSTOMER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "UPD-PRODUCT-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "UPD-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 5 )"
+          },
+          {
+            "name": "UPD-ORDER-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "UPD-STATUS",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "UPD-PROCESS-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "FILLER-2",
+            "type": "STRING",
+            "description": "PIC X ( 195 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-RETURN-CODES",
+        "description": "Level 1 data record with 5 field(s)",
+        "fields": [
+          {
+            "name": "SQL-SUCCESS",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 4 )"
+          },
+          {
+            "name": "SQL-NOT-FOUND",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 4 )"
+          },
+          {
+            "name": "SQL-DUPLICATE",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 4 )"
+          },
+          {
+            "name": "SQL-DEADLOCK",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 4 )"
+          },
+          {
+            "name": "SQL-TIMEOUT",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 4 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-FILE-STATUS",
+        "description": "Level 1 data record with 2 field(s)",
+        "fields": [
+          {
+            "name": "WS-VALID-STATUS",
+            "type": "STRING",
+            "description": "PIC XX"
+          },
+          {
+            "name": "WS-UPDATE-STATUS",
+            "type": "STRING",
+            "description": "PIC XX"
+          }
+        ]
+      },
+      {
+        "name": "WS-COUNTERS",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "WS-ORDERS-PROC",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          },
+          {
+            "name": "WS-ORDERS-SUCCESS",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          },
+          {
+            "name": "WS-ORDERS-FAILED",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 7 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-EOF-FLAG",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-EOF-FLAG",
+            "type": "STRING",
+            "description": "PIC X"
+          }
+        ]
+      },
+      {
+        "name": "WS-CURRENT-DATE",
+        "description": "Level 1 data record with 3 field(s)",
+        "fields": [
+          {
+            "name": "WS-CURR-YEAR",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 4 )"
+          },
+          {
+            "name": "WS-CURR-MONTH",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          },
+          {
+            "name": "WS-CURR-DAY",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 2 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-FORMATTED-DATE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-FORMATTED-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-ORDER-ID",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-ORDER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-PRODUCT-ID",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-PRODUCT-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-QUANTITY",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-QUANTITY",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 5 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-AVAILABLE-QTY",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-AVAILABLE-QTY",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 5 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-ORDER-STATUS",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-ORDER-STATUS",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "SQL-PROCESS-DATE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "SQL-PROCESS-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "name": "VALID-ORDER-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "UPDATED-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-RETURN-CODES",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-FILE-STATUS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-COUNTERS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-EOF-FLAG",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CURRENT-DATE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-FORMATTED-DATE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-ORDER-ID",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-PRODUCT-ID",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-QUANTITY",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-AVAILABLE-QTY",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-ORDER-STATUS",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "SQL-PROCESS-DATE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      }
+    ]
+  },
+  "control_flow": {
+    "entry_point": "0000-MAIN-PROCESS",
+    "paragraphs": [
+      {
+        "name": "0000-MAIN-PROCESS",
+        "description": "Contains 4 statement(s): 3 PERFORM, 1 STOP",
+        "statements": [
+          "PERFORM",
+          "PERFORM",
+          "PERFORM",
+          "STOP"
+        ]
+      },
+      {
+        "name": "1000-INITIALIZE",
+        "description": "Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING",
+        "statements": [
+          "OPEN",
+          "OPEN",
+          "ACCEPT",
+          "STRING",
+          "DISPLAY",
+          "PERFORM"
+        ]
+      },
+      {
+        "name": "1100-READ-ORDER",
+        "description": "Contains 1 statement(s): 1 READ",
+        "statements": [
+          "READ"
+        ]
+      },
+      {
+        "name": "2000-PROCESS-ORDERS",
+        "description": "Contains 3 statement(s): 3 PERFORM",
+        "statements": [
+          "PERFORM",
+          "PERFORM",
+          "PERFORM"
+        ]
+      },
+      {
+        "name": "2100-CHECK-INVENTORY",
+        "description": "Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches)",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "SQL",
+          "IF"
+        ]
+      },
+      {
+        "name": "2200-UPDATE-INVENTORY",
+        "description": "Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL",
+        "statements": [
+          "COMPUTE",
+          "CONTINUE",
+          "SQL",
+          "IF",
+          "SQL"
+        ]
+      },
+      {
+        "name": "2300-INSERT-ORDER-STATUS",
+        "description": "Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches)",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "SQL",
+          "IF",
+          "SQL",
+          "SQL"
+        ]
+      },
+      {
+        "name": "2400-INSERT-BACKORDER",
+        "description": "Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "SQL",
+          "IF",
+          "SQL"
+        ]
+      },
+      {
+        "name": "2500-WRITE-UPDATED-ORDER",
+        "description": "Contains 8 statement(s): 7 MOVE, 1 WRITE",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "WRITE"
+        ]
+      },
+      {
+        "name": "3000-FINALIZE",
+        "description": "Contains 6 statement(s): 2 CLOSE, 4 DISPLAY",
+        "statements": [
+          "CLOSE",
+          "CLOSE",
+          "DISPLAY",
+          "DISPLAY",
+          "DISPLAY",
+          "DISPLAY"
+        ]
+      }
+    ],
+    "flow_description": "Program execution starts at 0000-MAIN-PROCESS."
+  },
+  "io_operations": {
+    "files": [],
+    "operations": [
+      "READ (1x)",
+      "WRITE (1x)",
+      "OPEN (2x)",
+      "CLOSE (2x)",
+      "DISPLAY (5x)",
+      "ACCEPT (1x)"
+    ]
+  },
+  "dependencies": {
+    "called_programs": [],
+    "file_dependencies": [
+      "VALID-ORDER-FILE",
+      "UPDATED-FILE"
+    ],
+    "external_dependencies": [
+      "DB2",
+      "COPYBOOK:SQLCODES"
+    ]
+  },
+  "key_business_logic": [
+    "Arithmetic/calculation logic (4 operations)",
+    "Conditional/business rule processing (6 branches)",
+    "File I/O processing (2 operations)",
+    "SQL INSERT",
+    "SQL COMMIT",
+    "SQL SELECT",
+    "SQL UPDATE",
+    "SQL INCLUDE",
+    "SQL ROLLBACK",
+    "SQL END",
+    "SQL BEGIN",
+    "Iterative processing with 10 PERFORM calls",
+    "String manipulation (1 operations)"
+  ],
+  "complexity": {
+    "level": "Medium",
+    "factors": [
+      "71 total statements (moderate)",
+      "35 data fields (moderate)",
+      "6 conditional branches (moderate)",
+      "11 SQL statements (high)"
+    ]
+  },
+  "conversion_notes": [
+    "5 signed numeric field(s) need careful sign handling",
+    "Embedded SQL requires Spring JDBC or JPA mapping",
+    "1 level-88 condition name(s) - map to boolean methods or enum"
+  ],
+  "metadata": {
+    "conversion_id": "batch_ORDINV",
+    "generated_at": "2026-04-14T08:41:23.501722",
+    "generator": "rule_based_summarizer",
+    "project_name": "test3",
+    "processing_time": 0.0215,
+    "stage": 3,
+    "timestamp": "2026-04-14T08:41:23.510205",
+    "llm_polished": true
+  }
+}

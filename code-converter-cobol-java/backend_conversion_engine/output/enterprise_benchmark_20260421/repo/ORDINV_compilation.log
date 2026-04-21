@@ -1,0 +1,9 @@
+warning: [options] location of system modules is not set in conjunction with -source 17
+  not setting the location of system modules may lead to class files that cannot run on JDK 17
+    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421\repo\ORDINV-module\src\main\java\com\company\main\service\OrdinvService.java:219: error: incompatible types: Instant cannot be converted to String
+            inventory.setLastUpdate(java.time.Instant.now());
+                                                         ^
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+1 error
+1 warning

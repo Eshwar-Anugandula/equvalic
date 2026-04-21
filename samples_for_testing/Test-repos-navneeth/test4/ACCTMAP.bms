@@ -1,0 +1,83 @@
+***********************************************************************
+* BMS MAP DEFINITION FOR ACCOUNT INQUIRY                             *
+***********************************************************************
+ACCTMAP  DFHMSD TYPE=&SYSPARM,                                         X
+               MODE=INOUT,                                             X
+               LANG=COBOL,                                             X
+               CTRL=FREEKB,                                            X
+               STORAGE=AUTO,                                           X
+               TIOAPFX=YES
+***********************************************************************
+* MAP: ACCTSCR - ACCOUNT INQUIRY SCREEN                              *
+***********************************************************************
+ACCTSCR  DFHMDI SIZE=(24,80),                                          X
+               LINE=1,                                                 X
+               COLUMN=1
+***********************************************************************
+* SCREEN TITLE                                                        *
+***********************************************************************
+         DFHMDF POS=(01,25),                                           X
+               LENGTH=30,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='ACCOUNT INQUIRY SYSTEM'
+***********************************************************************
+* ACCOUNT NUMBER INPUT FIELD                                          *
+***********************************************************************
+         DFHMDF POS=(05,10),                                           X
+               LENGTH=15,                                              X
+               ATTRB=ASKIP,                                            X
+               INITIAL='ACCOUNT NUMBER:'
+ACCTNOI  DFHMDF POS=(05,27),                                           X
+               LENGTH=10,                                              X
+               ATTRB=(UNPROT,IC,FSET),                                 X
+               INITIAL='          '
+         DFHMDF POS=(05,38),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+* ACCOUNT INFORMATION DISPLAY FIELDS                                  *
+***********************************************************************
+         DFHMDF POS=(08,10),                                           X
+               LENGTH=15,                                              X
+               ATTRB=ASKIP,                                            X
+               INITIAL='ACCOUNT NAME  :'
+ACCTNAMEO DFHMDF POS=(08,27),                                          X
+               LENGTH=30,                                              X
+               ATTRB=(ASKIP,PROT)
+         DFHMDF POS=(10,10),                                           X
+               LENGTH=15,                                              X
+               ATTRB=ASKIP,                                            X
+               INITIAL='ACCOUNT TYPE  :'
+ACCTTYPEO DFHMDF POS=(10,27),                                          X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,PROT)
+         DFHMDF POS=(12,10),                                           X
+               LENGTH=15,                                              X
+               ATTRB=ASKIP,                                            X
+               INITIAL='BALANCE       :'
+BALANCEO DFHMDF POS=(12,27),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,PROT)
+         DFHMDF POS=(14,10),                                           X
+               LENGTH=15,                                              X
+               ATTRB=ASKIP,                                            X
+               INITIAL='STATUS        :'
+STATUSO  DFHMDF POS=(14,27),                                           X
+               LENGTH=10,                                              X
+               ATTRB=(ASKIP,PROT)
+***********************************************************************
+* ERROR MESSAGE FIELD                                                 *
+***********************************************************************
+ERRMSGO  DFHMDF POS=(20,10),                                           X
+               LENGTH=60,                                              X
+               ATTRB=(ASKIP,BRT,FSET),                                 X
+               COLOR=RED
+***********************************************************************
+* INSTRUCTION LINE                                                    *
+***********************************************************************
+         DFHMDF POS=(23,10),                                           X
+               LENGTH=60,                                              X
+               ATTRB=ASKIP,                                            X
+               INITIAL='ENTER=PROCESS  CLEAR=EXIT  PF3=EXIT'
+         DFHMSD TYPE=FINAL
+         END

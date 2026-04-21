@@ -1,0 +1,202 @@
+{
+  "project_id": "test",
+  "artifact_type": "MULTI_MODULE_MAVEN_PROJECT",
+  "base_package": "com.company.cobol",
+  "modules": [
+    {
+      "name": "shared-module",
+      "type": "SHARED",
+      "entity_count": 21,
+      "service_count": 0
+    },
+    {
+      "name": "util-module",
+      "type": "UTILITY",
+      "entity_count": 0,
+      "service_count": 1
+    },
+    {
+      "name": "main-module",
+      "type": "MAIN",
+      "entity_count": 0,
+      "service_count": 0
+    }
+  ],
+  "shared_entities": [
+    {
+      "name": "BankcicsCustomerRecord",
+      "mapped_from": "CUSTOMER-RECORD",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsTransactionRecord",
+      "mapped_from": "TRANSACTION-RECORD",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsCustomerMapData",
+      "mapped_from": "CUSTOMER-MAP-DATA",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsCommarea",
+      "mapped_from": "WS-COMMAREA",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsResp",
+      "mapped_from": "WS-RESP",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsResp2",
+      "mapped_from": "WS-RESP2",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsCustomerId",
+      "mapped_from": "WS-CUSTOMER-ID",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsTransactionId",
+      "mapped_from": "WS-TRANSACTION-ID",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsNewBalance",
+      "mapped_from": "WS-NEW-BALANCE",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsOldBalance",
+      "mapped_from": "WS-OLD-BALANCE",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsTransAmount",
+      "mapped_from": "WS-TRANS-AMOUNT",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsErrorFlag",
+      "mapped_from": "WS-ERROR-FLAG",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsRetryCount",
+      "mapped_from": "WS-RETRY-COUNT",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsMaxRetries",
+      "mapped_from": "WS-MAX-RETRIES",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsCustomerFile",
+      "mapped_from": "WS-CUSTOMER-FILE",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsTransFile",
+      "mapped_from": "WS-TRANS-FILE",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsCreditCheckPgm",
+      "mapped_from": "WS-CREDIT-CHECK-PGM",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsAuditLogPgm",
+      "mapped_from": "WS-AUDIT-LOG-PGM",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsCustomerMap",
+      "mapped_from": "WS-CUSTOMER-MAP",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsWsCustomerMapset",
+      "mapped_from": "WS-CUSTOMER-MAPSET",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    },
+    {
+      "name": "BankcicsDfhcommarea",
+      "mapped_from": "DFHCOMMAREA",
+      "module": "shared-module",
+      "consumers": [
+        "BANKCICS"
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_by": "BlueprintGenerator",
+    "generator_version": "2.0",
+    "total_entities": 21,
+    "total_services": 1,
+    "timestamp": "2026-04-18T13:13:25.036861Z"
+  }
+}

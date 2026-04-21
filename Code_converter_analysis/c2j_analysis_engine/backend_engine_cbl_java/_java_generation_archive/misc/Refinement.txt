@@ -1,0 +1,13 @@
+LLM refinement is tightly sandboxed rather than a free‑form rewrite:
+Entry criteria: Files are only refined after deterministic stages succeed (IR parsing, structural filter, IR comparison). The LLM never runs on raw COBOL—it receives already generated Java files plus explicit issue lists.
+Iteration harness (CobolCodeRefinerService):
+For each file we first call analyze_java_code_with_llm(), which must return strict JSON (issue list + counts). If the summary says 0 issues, no rewrite is attempted.
+When issues exist, refine_java_code_iteration() builds a prompt containing only the offending file, the exact issue list, iteration count, and instructions to modify minimally.
+Every iteration output is validated deterministically (JSON parsing, size checks). If the LLM response doesn’t meet the schema, the iteration is discarded and logged—no file update occurs.
+Safety rails:
+File-by-file scope: Each LLM pass only sees the current Java file; it cannot invent new artifacts or delete other files.
+Strict instructions: Prompts emphasize “only change the code required to fix these issues; do not modify other logic; keep package/import headers intact.” Unsupported constructs (e.g., adding new dependencies) are flagged and rolled back.
+Iteration controls: Iterations are capped (default 2). If issues remain after the cap, we keep the last deterministic version instead of accepting speculative fixes.
+Audit trail: Every response is saved to refinement/<project>_refinement_history.json, so we can diff each iteration and manually revert if needed.
+Post-processing: After refinement, we still run deterministic structural/IR checks, and refined files are stored in a Maven tree (refinement/java_code/src/main/java). The “Fix with AI” UI only displays what was actually written there; it doesn’t trust inline LLM responses.
+So hallucination risk is limited because the LLM works within narrow prompts, on one file at a time, and the system only accepts outputs that pass schema and validation gates. Any issues that slip through are traceable per iteration via the history JSON.

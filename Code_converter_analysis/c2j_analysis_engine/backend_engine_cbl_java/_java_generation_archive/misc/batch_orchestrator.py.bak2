@@ -1,0 +1,1116 @@
+"""
+Batch Orchestrator
+
+Orchestrates the complete multi-file repository conversion pipeline.
+"""
+from pathlib import Path
+from typing import Dict, Any, List, Optional
+import logging
+import json
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import time
+
+# Import clean console logger
+from utils.clean_console_output import get_console_logger
+
+logger = logging.getLogger(__name__)
+console = get_console_logger()  # Clean console output
+
+
+class BatchOrchestrator:
+    """Orchestrates multi-file COBOL repository conversion."""
+    
+    def __init__(self, output_base_dir: Optional[Path] = None):
+        """Initialize batch orchestrator."""
+        self.output_base_dir = output_base_dir
+    
+    def convert_repository(
+        self,
+        source_dir: Path,
+        project_name: str,
+        output_dir: Path,
+        options: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """
+        Convert entire COBOL repository to Java.
+        
+        Implements 8-stage pipeline from MULTI_FILE_STRATEGY.md
+        """
+        start_time = time.time()
+        
+        try:
+            # Show clean header
+            console.header(f"BATCH CONVERSION: {project_name}")
+            
+            # Log to file (detailed)
+            logger.info("="*60)
+            logger.info(f"Starting batch conversion: {project_name}")
+            logger.info(f"Source: {source_dir}")
+            logger.info(f"Output: {output_dir}")
+            logger.info("="*60)
+            
+            # Stage 1: File Discovery & Classification
+            console.stage_start("File Discovery & Classification", 1, 8)
+            logger.info("\n[STAGE 1/8] File Discovery & Classification")
+            discovery_result = self._stage1_discover_files(source_dir)
+            if not discovery_result['success']:
+                console.stage_end(success=False)
+                return discovery_result
+            
+            files = discovery_result['files']
+            console.success(f"Found {len(files['programs'])} programs, {len(files['copybooks'])} copybooks")
+            logger.info(f"✓ Found {len(files['programs'])} programs, "
+                       f"{len(files['copybooks'])} copybooks")
+            console.stage_end(success=True)
+            
+            # Stage 2: Parallel AST/IR Generation
+            console.stage_start("Parallel AST/IR Generation", 2, 8)
+            logger.info("\n[STAGE 2/8] Parallel AST/IR Generation")
+            analysis_result = self._stage2_parallel_analysis(
+                files, project_name, output_dir, options
+            )
+            if not analysis_result['success']:
+                console.stage_end(success=False)
+                return analysis_result
+            
+            console.success(f"Generated {len(analysis_result['irs'])} IRs")
+            logger.info(f"✓ Generated {len(analysis_result['irs'])} IRs")
+            console.stage_end(success=True)
+            
+            # Stage 3: Cross-File Dependency Analysis
+            console.stage_start("Cross-File Dependency Analysis", 3, 8)
+            logger.info("\n[STAGE 3/8] Cross-File Dependency Analysis")
+            dependency_result = self._stage3_resolve_dependencies(
+                analysis_result['irs'], output_dir
+            )
+            if not dependency_result['success']:
+                return dependency_result
+            
+            conversion_order = dependency_result['conversion_order']
+            logger.info(f"✓ Conversion order: {' → '.join(conversion_order[:5])}...")
+            
+            # Display dependency graph visually
+            self._display_dependency_graph(dependency_result)
+            
+            # Stage 4: Copybook Resolution
+            logger.info("\n[STAGE 4/8] Copybook Resolution")
+            copybook_result = self._stage4_resolve_copybooks(
+                analysis_result, files
+            )
+            logger.info(f"✓ Resolved {copybook_result['copybooks_resolved']} copybooks")
+            
+            # Stage 5: Enhanced Summarization
+            logger.info("\n[STAGE 5/8] Enhanced Summarization")
+            summary_result = self._stage5_enhanced_summarization(
+                analysis_result, dependency_result, project_name, output_dir
+            )
+            if not summary_result['success']:
+                return summary_result
+            
+            logger.info(f"✓ Generated {len(summary_result['summaries'])} summaries")
+            
+            # Stage 5.5: Blueprint Enhancement (NEW)
+            logger.info("\n[STAGE 5.5/9] Blueprint Enhancement")
+            enhancement_result = self._stage5_5_enhance_blueprints(
+                summary_result['blueprints'],
+                output_dir
+            )
+            if not enhancement_result['success']:
+                logger.warning(f"  ⚠ Blueprint enhancement failed: {enhancement_result.get('error')}")
+                # Continue with original blueprints
+                enhanced_blueprints = summary_result['blueprints']
+            else:
+                logger.info(f"✓ Enhanced {len(enhancement_result['enhanced_blueprints'])} blueprints")
+                enhanced_blueprints = enhancement_result['enhanced_blueprints']
+            
+            # Stage 6: Blueprint Merging
+            logger.info("\n[STAGE 6/9] Blueprint Merging")
+            merge_result = self._stage6_merge_blueprints(
+                enhanced_blueprints,  # Use enhanced blueprints
+                dependency_result['dependency_graph_path'],
+                output_dir,
+                analysis_result['irs']  # Pass IR paths
+            )
+            if not merge_result['success']:
+                return merge_result
+            
+            logger.info(f"✓ Merged into {len(merge_result['modules'])} modules")
+            
+            # Stage 7: Cross-Module Code Generation
+            logger.info("\n[STAGE 7/9] Cross-Module Code Generation")
+            codegen_result = self._stage7_generate_code(
+                merge_result['unified_blueprint_path'],
+                project_name,
+                output_dir
+            )
+            if not codegen_result['success']:
+                logger.error(f"  ✗ Code generation failed: {codegen_result.get('error')}")
+                # Continue anyway to generate Maven structure
+            else:
+                logger.info(f"✓ Generated code for {len(codegen_result['modules'])} modules")
+            
+            # Stage 8: Multi-Module Maven Project
+            logger.info("\n[STAGE 8/9] Multi-Module Maven Project")
+            maven_result = self._stage8_generate_maven_project(
+                merge_result['unified_blueprint_path'],
+                output_dir,
+                project_name,
+                codegen_result  # Pass code generation result
+            )
+            if not maven_result['success']:
+                return maven_result
+            
+            logger.info(f"✓ Maven project: {maven_result['project_dir']}")
+            
+            # Stage 9: Maven Build & Compilation (NEW)
+            logger.info("\n[STAGE 9/9] Maven Build & Compilation")
+            build_result = self._stage9_maven_build(
+                Path(maven_result['project_dir'])
+            )
+            
+            # Add project_dir to result for display
+            build_result['project_dir'] = maven_result['project_dir']
+            
+            # Display Maven build results in a box
+            self._display_maven_results(build_result)
+            
+            # Success!
+            elapsed_time = time.time() - start_time
+            
+            logger.info("\n" + "="*60)
+            logger.info("✓ BATCH CONVERSION COMPLETE")
+            logger.info(f"  Files processed: {len(files['programs'])}")
+            logger.info(f"  Modules generated: {len(merge_result['modules'])}")
+            logger.info(f"  Output: {maven_result['project_dir']}")
+            logger.info(f"  Maven build: {build_result['compile_status']}")
+            logger.info(f"  Time: {elapsed_time:.1f}s")
+            logger.info("="*60)
+            
+            return {
+                'success': True,
+                'project_name': project_name,
+                'files_processed': len(files['programs']),
+                'modules_generated': len(merge_result['modules']),
+                'output_path': maven_result['project_dir'],
+                'conversion_order': conversion_order,
+                'processing_time': elapsed_time,
+                'maven_build': build_result
+            }
+            
+        except Exception as e:
+            logger.error(f"Batch conversion failed: {e}", exc_info=True)
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def _stage1_discover_files(self, source_dir: Path) -> Dict[str, Any]:
+        """Stage 1: Discover and classify files."""
+        from .file_discovery_service import FileDiscoveryService
+        
+        discovery_service = FileDiscoveryService()
+        return discovery_service.discover_files(source_dir)
+    
+    def _stage2_parallel_analysis(
+        self,
+        files: Dict[str, List[Path]],
+        project_name: str,
+        output_dir: Path,
+        options: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Stage 2: Parallel AST/IR generation."""
+        from ...analysis.interfaces import AnalysisModule
+        
+        analysis_module = AnalysisModule()
+        
+        programs = files['programs']
+        max_workers = options.get('max_workers', 4)
+        parallel = options.get('parallel_processing', True)
+        
+        irs = {}
+        asts = {}
+        errors = []
+        
+        if parallel and len(programs) > 1:
+            # Parallel processing
+            with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                futures = {}
+                
+                for program_path in programs:
+                    conversion_id = f"batch_{program_path.stem}"
+                    
+                    # Read COBOL code
+                    with open(program_path, 'r') as f:
+                        cobol_code = f.read()
+                    
+                    # Submit analysis task
+                    future = executor.submit(
+                        analysis_module.analyze_cobol,
+                        cobol_code,
+                        program_path.name,
+                        conversion_id,
+                        output_dir,
+                        project_name,
+                        str(program_path)  # Pass source file path for copybook resolution
+                    )
+                    futures[future] = program_path.stem
+                
+                # Collect results
+                for future in as_completed(futures):
+                    program_name = futures[future]
+                    try:
+                        result = future.result()
+                        if result['success']:
+                            output_files = result['output_files']
+                            irs[program_name] = Path(output_files['ir_path'])
+                            asts[program_name] = Path(output_files['ast_path'])
+                            logger.info(f"  ✓ {program_name}")
+                        else:
+                            errors.extend(result.get('errors', []))
+                            logger.error(f"  ✗ {program_name}: {result.get('errors')}")
+                    except Exception as e:
+                        errors.append(f"{program_name}: {str(e)}")
+                        logger.error(f"  ✗ {program_name}: {e}")
+        else:
+            # Sequential processing
+            for program_path in programs:
+                conversion_id = f"batch_{program_path.stem}"
+                
+                with open(program_path, 'r') as f:
+                    cobol_code = f.read()
+                
+                result = analysis_module.analyze_cobol(
+                    cobol_code,
+                    program_path.name,
+                    conversion_id,
+                    output_dir,
+                    project_name,
+                    str(program_path)  # Pass source file path for copybook resolution
+                )
+                
+                if result['success']:
+                    output_files = result['output_files']
+                    irs[program_path.stem] = Path(output_files['ir_path'])
+                    asts[program_path.stem] = Path(output_files['ast_path'])
+                    logger.info(f"  ✓ {program_path.stem}")
+                else:
+                    errors.extend(result.get('errors', []))
+                    logger.error(f"  ✗ {program_path.stem}")
+        
+        return {
+            'success': len(irs) > 0,
+            'irs': irs,
+            'asts': asts,
+            'errors': errors
+        }
+    
+    def _stage3_resolve_dependencies(
+        self,
+        irs: Dict[str, Path],
+        output_dir: Path
+    ) -> Dict[str, Any]:
+        """Stage 3: Cross-file dependency analysis."""
+        from .cross_file_dependency_resolver import CrossFileDependencyResolver
+        
+        resolver = CrossFileDependencyResolver()
+        return resolver.resolve_dependencies(
+            list(irs.values()),
+            output_dir / "analysis"
+        )
+    
+    def _stage4_resolve_copybooks(
+        self,
+        analysis_result: Dict[str, Any],
+        files: Dict[str, List[Path]]
+    ) -> Dict[str, Any]:
+        """Stage 4: Copybook resolution."""
+        from .copybook_resolver import CopybookResolver
+        
+        # For now, just count copybooks
+        # Full implementation would inline-expand them
+        copybooks = files.get('copybooks', [])
+        
+        return {
+            'success': True,
+            'copybooks_resolved': len(copybooks)
+        }
+    
+    def _stage5_enhanced_summarization(
+        self,
+        analysis_result: Dict[str, Any],
+        dependency_result: Dict[str, Any],
+        project_name: str,
+        output_dir: Path
+    ) -> Dict[str, Any]:
+        """Stage 5: Enhanced summarization with cross-file context."""
+        # For now, return mock summaries
+        # Full implementation would call summarizer with cross-file context
+        
+        irs = analysis_result['irs']
+        summaries = {}
+        blueprints = []
+        
+        logger.debug(f"Looking for blueprints for {len(irs)} programs")
+        
+        for program_name in irs.keys():
+            # ✅ FIX: Program names in IRs are UPPERCASE, but directories are lowercase
+            program_name_lower = program_name.lower()
+            
+            summary_path = output_dir / "analysis" / f"batch_{program_name_lower}" / "summary" / "program_summary.json"
+            if summary_path.exists():
+                summaries[program_name] = summary_path
+                
+                # ✅ FIX: Blueprint is in analysis folder, not generation folder
+                blueprint_path = output_dir / "analysis" / f"batch_{program_name_lower}" / "summary" / "blueprint.json"
+                if blueprint_path.exists():
+                    blueprints.append(blueprint_path)
+                    logger.debug(f"Found blueprint for {program_name}: {blueprint_path}")
+                else:
+                    logger.warning(f"Blueprint not found for {program_name}: {blueprint_path}")
+        
+        logger.info(f"Found {len(blueprints)} blueprints")
+        
+        return {
+            'success': True,
+            'summaries': summaries,
+            'blueprints': blueprints
+        }
+    
+    def _stage5_5_enhance_blueprints(
+        self,
+        blueprint_paths: List[Path],
+        output_dir: Path
+    ) -> Dict[str, Any]:
+        """
+        Stage 5.5: Blueprint Enhancement (NEW)
+        
+        Enhances individual program blueprints with explicit class assignments:
+        - Adds metadata.enhanced flag
+        - Creates classes array with explicit module, package, file_path
+        - Preserves backward compatibility with legacy format
+        
+        This runs BEFORE blueprint merging so each program blueprint is enhanced.
+        """
+        from core.blueprint_enhancer import BlueprintEnhancer
+        
+        try:
+            logger.info(f"  Enhancing {len(blueprint_paths)} blueprints...")
+            logger.debug(f"  Blueprint paths: {[str(p) for p in blueprint_paths]}")
+            
+            enhanced_paths = []
+            total_classes = 0
+            
+            for blueprint_path in blueprint_paths:
+                try:
+                    # Load blueprint
+                    with open(blueprint_path, 'r') as f:
+                        blueprint = json.load(f)
+                    
+                    # Initialize enhancer
+                    base_package = blueprint.get('base_package', 'com.company')
+                    enhancer = BlueprintEnhancer(base_package=base_package)
+                    
+                    # Enhance blueprint
+                    enhanced_blueprint = enhancer.enhance(blueprint)
+                    
+                    # Save enhanced blueprint (overwrite original)
+                    with open(blueprint_path, 'w') as f:
+                        json.dump(enhanced_blueprint, f, indent=2)
+                    
+                    enhanced_paths.append(blueprint_path)
+                    classes_count = len(enhanced_blueprint.get('classes', []))
+                    total_classes += classes_count
+                    
+                    logger.info(f"    ✓ Enhanced {blueprint_path.name}: {classes_count} classes")
+                    
+                except Exception as e:
+                    logger.warning(f"    ⚠ Failed to enhance {blueprint_path.name}: {e}")
+                    # Continue with original blueprint
+                    enhanced_paths.append(blueprint_path)
+            
+            logger.info(f"  ✓ Enhanced {len(enhanced_paths)} blueprints with {total_classes} total classes")
+            
+            return {
+                'success': True,
+                'enhanced_blueprints': enhanced_paths,
+                'total_classes': total_classes
+            }
+            
+        except Exception as e:
+            logger.error(f"  ✗ Blueprint enhancement failed: {e}", exc_info=True)
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def _stage6_merge_blueprints(
+        self,
+        blueprint_paths: List[Path],
+        dependency_graph_path: str,
+        output_dir: Path,
+        irs: Dict[str, Path]
+    ) -> Dict[str, Any]:
+        """Stage 6: Blueprint merging with IR paths."""
+        from .blueprint_merger import BlueprintMerger
+        
+        merger = BlueprintMerger()
+        result = merger.merge_blueprints(
+            blueprint_paths,
+            Path(dependency_graph_path),
+            output_dir / "generation" / "unified",
+            irs  # Pass IR paths
+        )
+        return result
+    
+    def _stage6_5_enhance_blueprint(
+        self,
+        unified_blueprint_path: str,
+        output_dir: Path
+    ) -> Dict[str, Any]:
+        """
+        Stage 6.5: Blueprint Enhancement (NEW)
+        
+        Enhances the unified blueprint with explicit class assignments:
+        - Adds metadata.enhanced flag
+        - Creates classes array with explicit module, package, file_path
+        - Preserves backward compatibility with legacy format
+        """
+        from core.blueprint_enhancer import BlueprintEnhancer
+        
+        try:
+            logger.info(f"  Enhancing blueprint: {unified_blueprint_path}")
+            
+            # Load unified blueprint
+            with open(unified_blueprint_path, 'r') as f:
+                unified_blueprint = json.load(f)
+            
+            # Initialize enhancer
+            enhancer = BlueprintEnhancer()
+            
+            # Enhance blueprint
+            enhanced_blueprint = enhancer.enhance(unified_blueprint)
+            
+            # Save enhanced blueprint (overwrite original)
+            enhanced_path = Path(unified_blueprint_path)
+            with open(enhanced_path, 'w') as f:
+                json.dump(enhanced_blueprint, f, indent=2)
+            
+            logger.info(f"  ✓ Enhanced blueprint saved: {enhanced_path}")
+            logger.info(f"  ✓ Classes: {len(enhanced_blueprint.get('classes', []))}")
+            
+            return {
+                'success': True,
+                'enhanced_blueprint_path': str(enhanced_path),
+                'classes_count': len(enhanced_blueprint.get('classes', []))
+            }
+            
+        except Exception as e:
+            logger.error(f"  ✗ Blueprint enhancement failed: {e}", exc_info=True)
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def _stage7_generate_code(
+        self,
+        unified_blueprint_path: str,
+        project_name: str,
+        output_dir: Path
+    ) -> Dict[str, Any]:
+        """
+        Stage 7: Cross-module code generation using deduplicated classes.
+        
+        ✅ NEW: Uses generation_manifest.json with deduplicated classes
+        ✅ Eliminates duplicate COPYBOOK entities
+        ✅ Enforces SINGLE_OWNER policy
+        """
+        from ...generation.services.code_generator_service import CodeGeneratorService
+        
+        try:
+            # Load unified architecture (ownership rules)
+            architecture_path = Path(unified_blueprint_path).parent / "unified_architecture.json"
+            if architecture_path.exists():
+                with open(architecture_path, 'r') as f:
+                    architecture = json.load(f)
+                logger.info("  ✓ Loaded unified architecture (v3.0)")
+            else:
+                # Fallback to unified blueprint
+                with open(unified_blueprint_path, 'r') as f:
+                    architecture = json.load(f)
+                logger.warning("  ⚠ Using unified_blueprint.json (no unified_architecture.json found)")
+            
+            # Load generation manifest (deduplicated classes)
+            manifest_path = Path(unified_blueprint_path).parent / "generation_manifest.json"
+            if manifest_path.exists():
+                with open(manifest_path, 'r') as f:
+                    manifest = json.load(f)
+                all_classes = manifest.get('generated_classes', [])
+                logger.info(f"  ✓ Loaded generation manifest with {len(all_classes)} deduplicated classes")
+            else:
+                # Fallback to unified blueprint classes
+                all_classes = architecture.get('classes', [])
+                logger.warning(f"  ⚠ Using classes from unified_blueprint.json ({len(all_classes)} classes)")
+            
+            modules = architecture.get('modules', [])
+            if not modules:
+                logger.warning("  No modules found in architecture")
+                return {
+                    'success': False,
+                    'error': 'No modules in architecture'
+                }
+            
+            # Validate no duplicate entities
+            logger.info("  Validating entity ownership...")
+            entity_ownership = architecture.get('entity_ownership', {})
+            seen_entities = {}
+            
+            for cls in all_classes:
+                if cls.get('type') == 'DOMAIN':
+                    cls_name = cls.get('name')
+                    cls_package = cls.get('package')
+                    
+                    if cls_name in seen_entities:
+                        prev_package = seen_entities[cls_name]
+                        if prev_package != cls_package:
+                            logger.error(f"  ❌ Duplicate entity: {cls_name} in {cls_package} and {prev_package}")
+                            return {
+                                'success': False,
+                                'error': f"Duplicate entity detected: {cls_name}"
+                            }
+                    else:
+                        seen_entities[cls_name] = cls_package
+                    
+                    # Check ownership
+                    if cls_name in entity_ownership:
+                        expected_package = entity_ownership[cls_name].get('canonical_package')
+                        if expected_package and cls_package != expected_package:
+                            logger.error(f"  ❌ Entity {cls_name} in wrong package: {cls_package} (expected {expected_package})")
+                            return {
+                                'success': False,
+                                'error': f"Entity {cls_name} violates ownership rules"
+                            }
+            
+            logger.info(f"  ✓ Validated {len(seen_entities)} unique entities (no duplicates)")
+            
+            # Initialize code generator
+            code_generator = CodeGeneratorService()
+            
+            generated_modules = []
+            base_package = architecture.get('base_package', 'com.company.cobol')
+            
+            # Generate code for each module using deduplicated classes
+            for module in modules:
+                module_name = module['name']
+                logger.info(f"  Generating code for module: {module_name}")
+                
+                # Filter classes for THIS module
+                module_classes = [c for c in all_classes if c.get('module') == module_name]
+                
+                if not module_classes:
+                    logger.info(f"    No classes for {module_name}, skipping")
+                    continue
+                
+                logger.info(f"    Generating {len(module_classes)} classes...")
+                
+                # Create synthetic blueprint with ONLY this module's classes
+                synthetic_blueprint = {
+                    'artifact_type': 'SPRING_BOOT_APPLICATION',
+                    'base_package': base_package,
+                    'classes': module_classes,
+                    'metadata': {
+                        'enhanced': True,
+                        'module': module_name
+                    }
+                }
+                
+                # Generate code for this module
+                module_output_dir = output_dir / "generation" / project_name / module_name
+                
+                result = code_generator.generate_code_from_blueprint(
+                    blueprint=synthetic_blueprint,  # ✅ Use deduplicated classes
+                    output_dir=module_output_dir,
+                    module_name=module_name
+                )
+                
+                if result.get('success'):
+                    generated_modules.append({
+                        'name': module_name,
+                        'classes_count': len(module_classes),
+                        'output_dir': str(module_output_dir)
+                    })
+                    logger.info(f"    ✓ Generated {len(module_classes)} classes for {module_name}")
+                else:
+                    logger.error(f"    ✗ Failed to generate {module_name}: {result.get('error')}")
+            
+            return {
+                'success': True,
+                'modules': generated_modules,
+                'total_classes': len(all_classes),
+                'unique_entities': len(seen_entities)
+            }
+            
+        except Exception as e:
+            logger.error(f"  ✗ Code generation failed: {e}", exc_info=True)
+            return {
+                'success': False,
+                'error': str(e)
+            }
+                    
+            }
+    
+    def _stage8_generate_maven_project(
+        self,
+        unified_blueprint_path: str,
+        output_dir: Path,
+        project_name: str,
+        codegen_result: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        """
+        Stage 8: Multi-module Maven project generation.
+        
+        Args:
+            unified_blueprint_path: Path to unified blueprint
+            output_dir: Output directory
+            project_name: Project name
+            codegen_result: Optional code generation result from Stage 7
+        """
+        from .maven_project_generator import MavenProjectGenerator
+        
+        generator = MavenProjectGenerator()
+        result = generator.generate_multi_module_project(
+            Path(unified_blueprint_path),
+            output_dir / "generation",
+            project_name,
+            codegen_result  # Pass codegen_result
+        )
+        
+        return result
+    
+    def _stage9_maven_build(
+        self,
+        project_dir: Path
+    ) -> Dict[str, Any]:
+        """
+        Stage 9: Maven Build & Compilation.
+        
+        Runs:
+        1. mvn clean
+        2. mvn compile
+        3. Captures compilation output
+        
+        Returns build results with compilation status and output.
+        """
+        import subprocess
+        
+        logger.info(f"  Running Maven build in: {project_dir}")
+        
+        result = {
+            'success': False,
+            'clean_status': 'not_run',
+            'compile_status': 'not_run',
+            'clean_output': '',
+            'compile_output': '',
+            'error': None,
+            'spring_boot_note': 'Run manually: mvn spring-boot:run (in project directory)'
+        }
+        
+        try:
+            # Check if Maven is available
+            try:
+                subprocess.run(
+                    ['mvn', '--version'],
+                    capture_output=True,
+                    text=True,
+                    timeout=10
+                )
+            except (FileNotFoundError, subprocess.TimeoutExpired):
+                result['error'] = 'Maven not found or not accessible'
+                logger.warning("  ⚠ Maven not found, skipping build")
+                return result
+            
+            # Step 1: mvn clean
+            logger.info("  Running: mvn clean...")
+            clean_process = subprocess.run(
+                ['mvn', 'clean'],
+                cwd=project_dir,
+                capture_output=True,
+                text=True,
+                timeout=120  # 2 minutes
+            )
+            
+            result['clean_output'] = clean_process.stdout
+            
+            if clean_process.returncode == 0:
+                result['clean_status'] = 'success'
+                logger.info("  ✓ mvn clean completed")
+            else:
+                result['clean_status'] = 'failed'
+                result['error'] = f"mvn clean failed: {clean_process.stderr[:200]}"
+                logger.error(f"  ✗ mvn clean failed: {clean_process.stderr[:200]}")
+                return result
+            
+            # Step 2: mvn compile
+            logger.info("  Running: mvn compile...")
+            compile_process = subprocess.run(
+                ['mvn', 'compile'],
+                cwd=project_dir,
+                capture_output=True,
+                text=True,
+                timeout=300  # 5 minutes
+            )
+            
+            result['compile_output'] = compile_process.stdout
+            
+            if compile_process.returncode == 0:
+                result['compile_status'] = 'success'
+                result['success'] = True
+                logger.info("  ✓ mvn compile completed successfully")
+                
+                # Extract compilation summary
+                output_lines = compile_process.stdout.split('\n')
+                for line in output_lines:
+                    if 'BUILD SUCCESS' in line:
+                        result['build_success_line'] = line.strip()
+                    elif 'Total time' in line:
+                        result['build_time_line'] = line.strip()
+            else:
+                result['compile_status'] = 'failed'
+                result['error'] = f"mvn compile failed: {compile_process.stderr[:200]}"
+                logger.error(f"  ✗ mvn compile failed")
+                logger.error(f"  Error: {compile_process.stderr[:500]}")
+                
+                # Still mark as partial success if clean worked
+                result['success'] = False
+            
+            return result
+            
+        except subprocess.TimeoutExpired as e:
+            result['error'] = f"Maven command timeout: {str(e)}"
+            logger.error(f"  ✗ Maven command timeout: {e}")
+            return result
+        except Exception as e:
+            result['error'] = f"Maven build error: {str(e)}"
+            logger.error(f"  ✗ Maven build error: {e}", exc_info=True)
+            return result
+    
+    def _display_maven_results(self, build_result: Dict[str, Any]) -> None:
+        """Display Maven build results in a formatted box."""
+        
+        box_width = 80
+        border = "=" * box_width
+        
+        logger.info("\n" + border)
+        logger.info("║" + " " * (box_width - 2) + "║")
+        
+        # Title
+        title = "MAVEN BUILD & COMPILATION RESULTS"
+        padding = (box_width - len(title) - 2) // 2
+        logger.info("║" + " " * padding + title + " " * (box_width - len(title) - padding - 2) + "║")
+        logger.info("║" + " " * (box_width - 2) + "║")
+        logger.info(border)
+        
+        # Clean status
+        clean_status = build_result.get('clean_status', 'not_run')
+        clean_icon = "✓" if clean_status == 'success' else "✗" if clean_status == 'failed' else "⊘"
+        logger.info(f"║  {clean_icon} mvn clean:    {clean_status.upper():<{box_width - 20}}║")
+        
+        # Compile status
+        compile_status = build_result.get('compile_status', 'not_run')
+        compile_icon = "✓" if compile_status == 'success' else "✗" if compile_status == 'failed' else "⊘"
+        logger.info(f"║  {compile_icon} mvn compile:  {compile_status.upper():<{box_width - 20}}║")
+        
+        logger.info("║" + " " * (box_width - 2) + "║")
+        
+        # Build details
+        if build_result.get('success'):
+            if build_result.get('build_success_line'):
+                line = build_result['build_success_line']
+                logger.info(f"║  {line:<{box_width - 4}}║")
+            
+            if build_result.get('build_time_line'):
+                line = build_result['build_time_line']
+                logger.info(f"║  {line:<{box_width - 4}}║")
+            
+            # Output size
+            output_lines = len(build_result.get('compile_output', '').split('\n'))
+            logger.info(f"║  Compilation output: {output_lines} lines{' ' * (box_width - 32)}║")
+        elif build_result.get('error'):
+            error_msg = build_result['error'][:box_width - 10]
+            logger.info(f"║  Error: {error_msg:<{box_width - 12}}║")
+        
+        logger.info("║" + " " * (box_width - 2) + "║")
+        logger.info("║" + "─" * (box_width - 2) + "║")
+        logger.info("║" + " " * (box_width - 2) + "║")
+        
+        # Spring Boot note
+        note = "To run the application (from module directory):"
+        logger.info(f"║  {note:<{box_width - 4}}║")
+        
+        # Get project directory and construct module path
+        project_dir = build_result.get('project_dir', 'project')
+        module_path = f"{project_dir}/main-module"
+        
+        logger.info(f"║  cd {module_path:<{box_width - 8}}║")
+        logger.info(f"║  mvn spring-boot:run{' ' * (box_width - 24)}║")
+        
+        logger.info("║" + " " * (box_width - 2) + "║")
+        logger.info(border)
+        logger.info("")
+
+    def _deduplicate_java_files(
+        self,
+        all_files: List[Path],
+        temp_dirs: List[Path]
+    ) -> List[Path]:
+        """
+        Deduplicate Java files from multiple programs.
+        
+        Rules:
+        - Services: Keep all (unique per program)
+        - Entities/Domain: Keep first, skip duplicates
+        - DAOs: Keep first, skip duplicates
+        - Utils: Keep first (CobolMath, Application)
+        """
+        seen_classes = {}
+        unique_files = []
+        
+        for file_path in all_files:
+            # Extract class name from file
+            class_name = file_path.stem
+            
+            # Determine file type by directory
+            parts = file_path.parts
+            if 'service' in parts:
+                # Services: Keep all (each program has unique service)
+                unique_files.append(file_path)
+            elif 'domain' in parts or 'entity' in parts:
+                # Domain/Entity: Deduplicate by class name
+                if class_name not in seen_classes:
+                    seen_classes[class_name] = file_path
+                    unique_files.append(file_path)
+                else:
+                    logger.debug(f"      Skipping duplicate entity: {class_name}")
+            elif 'dao' in parts:
+                # DAO: Deduplicate by class name
+                if class_name not in seen_classes:
+                    seen_classes[class_name] = file_path
+                    unique_files.append(file_path)
+                else:
+                    logger.debug(f"      Skipping duplicate DAO: {class_name}")
+            elif 'utils' in parts or class_name in ['Application', 'CobolMath']:
+                # Utils: Deduplicate
+                if class_name not in seen_classes:
+                    seen_classes[class_name] = file_path
+                    unique_files.append(file_path)
+                else:
+                    logger.debug(f"      Skipping duplicate util: {class_name}")
+            else:
+                # Unknown type: Keep it
+                unique_files.append(file_path)
+        
+        return unique_files
+    
+    def _copy_merged_files(
+        self,
+        files: List[Path],
+        project_output_dir: Path,
+        base_package: str
+    ) -> Dict[str, Path]:
+        """
+        Copy merged Java files to final project directory, preserving module structure.
+        
+        ✅ NEW: Handles module-based paths from enhanced blueprints.
+        Enhanced blueprints generate paths like: "util-module/src/main/java/com/company/..."
+        This method preserves the module structure when copying files.
+        
+        Args:
+            files: List of source file paths (may contain module prefixes)
+            project_output_dir: Base project directory
+            base_package: Base package name (for legacy paths)
+            
+        Returns:
+            Dict of module_name -> java_dir_path
+        """
+        import shutil
+        import re
+        
+        module_dirs = {}
+        files_by_module = {}  # Track files per module for logging
+        
+        for src_file in files:
+            # Convert to string for pattern matching
+            src_str = str(src_file).replace("\\", "/")
+            
+            # ✅ Check if source path contains module prefix (enhanced blueprint)
+            # Pattern: "shared-module/src/main/java/" or "util-module/src/main/java/"
+            module_pattern = r"([a-z]+-module|maindriver-module)/src/main/java/"
+            module_match = re.search(module_pattern, src_str)
+            
+            if module_match:
+                # ✅ Enhanced blueprint path - preserve module structure
+                module_name = module_match.group(1)
+                
+                # Extract package path after module/src/main/java/
+                parts_after_java = src_str.split(f"{module_name}/src/main/java/")[1]
+                
+                # Create module directory structure
+                module_dir = project_output_dir / module_name
+                java_dir = module_dir / "src" / "main" / "java"
+                java_dir.mkdir(parents=True, exist_ok=True)
+                
+                # Copy file to correct module
+                dest_file = java_dir / parts_after_java
+                dest_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, dest_file)
+                
+                # Track for logging
+                if module_name not in files_by_module:
+                    files_by_module[module_name] = []
+                files_by_module[module_name].append(parts_after_java)
+                
+                module_dirs[module_name] = java_dir
+                logger.debug(f"      Copied to {module_name}: {parts_after_java}")
+            else:
+                # ❌ Legacy path - copy to main module (fallback)
+                module_name = "main-module"
+                java_dir = project_output_dir / module_name / "src" / "main" / "java"
+                java_dir.mkdir(parents=True, exist_ok=True)
+                
+                # Find package structure in source path
+                parts = src_file.parts
+                try:
+                    # Find where 'java' directory is
+                    java_idx = parts.index('java')
+                    # Everything after 'java' is the package structure
+                    relative_path = Path(*parts[java_idx + 1:])
+                    
+                    # Copy to destination
+                    dest_file = java_dir / relative_path
+                    dest_file.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_file, dest_file)
+                    
+                    # Track for logging
+                    if module_name not in files_by_module:
+                        files_by_module[module_name] = []
+                    files_by_module[module_name].append(str(relative_path))
+                    
+                    logger.debug(f"      Copied to {module_name}: {relative_path}")
+                except (ValueError, IndexError) as e:
+                    logger.warning(f"      Could not determine package for {src_file.name}: {e}")
+                    # Fallback: copy to root of java dir
+                    dest_file = java_dir / src_file.name
+                    shutil.copy2(src_file, dest_file)
+                    
+                    if module_name not in files_by_module:
+                        files_by_module[module_name] = []
+                    files_by_module[module_name].append(src_file.name)
+                
+                module_dirs[module_name] = java_dir
+        
+        # Log summary
+        logger.info(f"    ✓ Files copied to {len(module_dirs)} module(s):")
+        for module_name, file_list in files_by_module.items():
+            logger.info(f"      - {module_name}: {len(file_list)} files")
+        
+        return module_dirs
+    
+    def _display_dependency_graph(self, dependency_result: Dict[str, Any]) -> None:
+        """
+        Display dependency graph visually in terminal.
+        
+        Shows:
+        - Program relationships (CALL statements)
+        - Conversion order
+        - Circular dependencies (if any)
+        """
+        import json
+        
+        # Load the dependency graph
+        graph_path = Path(dependency_result['dependency_graph_path'])
+        with open(graph_path, 'r') as f:
+            graph = json.load(f)
+        
+        box_width = 80
+        border = "=" * box_width
+        
+        logger.info("")
+        logger.info(border)
+        logger.info("║" + " " * (box_width - 2) + "║")
+        
+        # Title
+        title = "PROGRAM RELATIONSHIPS"
+        padding = (box_width - len(title) - 2) // 2
+        logger.info("║" + " " * padding + title + " " * (box_width - len(title) - padding - 2) + "║")
+        logger.info("║" + " " * (box_width - 2) + "║")
+        logger.info(border)
+        
+        # Show nodes
+        nodes = graph.get('nodes', [])
+        logger.info(f"║ Programs: {len(nodes):<{box_width - 14}}║")
+        for node in nodes:
+            node_line = f"  • {node['id']} ({node['type']})"
+            logger.info(f"║ {node_line:<{box_width - 4}}║")
+        
+        logger.info("║" + " " * (box_width - 2) + "║")
+        logger.info("║" + "─" * (box_width - 2) + "║")
+        logger.info("║" + " " * (box_width - 2) + "║")
+        
+        # Show relationships
+        edges = graph.get('edges', [])
+        logger.info(f"║ Relationships: {len(edges):<{box_width - 19}}║")
+        
+        if edges:
+            # Group edges by source
+            from collections import defaultdict
+            edges_by_source = defaultdict(list)
+            for edge in edges:
+                edges_by_source[edge['from']].append(edge)
+            
+            for source, source_edges in edges_by_source.items():
+                logger.info("║" + " " * (box_width - 2) + "║")
+                source_line = f"  {source}"
+                logger.info(f"║ {source_line:<{box_width - 4}}║")
+                
+                for i, edge in enumerate(source_edges):
+                    is_last = (i == len(source_edges) - 1)
+                    prefix = "  └─" if is_last else "  ├─"
+                    target_line = f"{prefix} CALL → {edge['to']}"
+                    logger.info(f"║ {target_line:<{box_width - 4}}║")
+        else:
+            logger.info("║   (No CALL relationships found)                                              ║")
+        
+        logger.info("║" + " " * (box_width - 2) + "║")
+        logger.info("║" + "─" * (box_width - 2) + "║")
+        logger.info("║" + " " * (box_width - 2) + "║")
+        
+        # Show conversion order
+        conversion_order = graph.get('conversion_order', [])
+        logger.info(f"║ Conversion Order:<{' ' * (box_width - 23)}║")
+        
+        if conversion_order:
+            # Show as a flow
+            if len(conversion_order) <= 4:
+                order_line = f"  {' → '.join(conversion_order)}"
+                logger.info(f"║ {order_line:<{box_width - 4}}║")
+            else:
+                # Show first 3, then "...", then last 1
+                order_line = f"  {' → '.join(conversion_order[:3])} → ... → {conversion_order[-1]}"
+                logger.info(f"║ {order_line:<{box_width - 4}}║")
+        
+        logger.info("║" + " " * (box_width - 2) + "║")
+        
+        # Show circular dependencies
+        circular_deps = graph.get('circular_dependencies', [])
+        if circular_deps:
+            logger.info("║" + "─" * (box_width - 2) + "║")
+            logger.info("║" + " " * (box_width - 2) + "║")
+            logger.info(f"║ ⚠️  Circular Dependencies: {len(circular_deps):<{box_width - 30}}║")
+            for cycle in circular_deps[:3]:  # Show max 3
+                cycle_line = f"  • {cycle}"
+                if len(cycle_line) > box_width - 4:
+                    cycle_line = cycle_line[:box_width - 7] + "..."
+                logger.info(f"║ {cycle_line:<{box_width - 4}}║")
+            logger.info("║" + " " * (box_width - 2) + "║")
+        
+        logger.info(border)
+        logger.info("")

@@ -1,0 +1,143 @@
+2026-04-15 09:42:08 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-15 09:42:13 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=31140, port=8001)
+2026-04-15 09:43:27 - INFO - api.services.job_manager - Created job 27486bff-29b3-42b7-b2af-d9392a3210ee for project 50a5c66a-62e1-43e9-ad6d-bc617453e724
+2026-04-15 09:43:27 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 27486bff-29b3-42b7-b2af-d9392a3210ee for project 50a5c66a-62e1-43e9-ad6d-bc617453e724
+2026-04-15 09:43:27 - INFO - api.routers.analysis_jobs - [Job 27486bff-29b3-42b7-b2af-d9392a3210ee] Starting analysis for project 50a5c66a-62e1-43e9-ad6d-bc617453e724
+2026-04-15 09:43:27 - INFO - api.services.job_manager - Job 27486bff-29b3-42b7-b2af-d9392a3210ee status updated to RUNNING
+2026-04-15 09:43:36 - INFO - core.ir_parser - IRParser enriched DATEDAYS: 1 paragraphs processed
+2026-04-15 09:43:37 - INFO - core.ir_parser - IRParser enriched DATECALC: 1 paragraphs processed
+2026-04-15 09:43:49 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 09:43:49 - INFO - api.services.job_manager - Job 27486bff-29b3-42b7-b2af-d9392a3210ee result set
+2026-04-15 09:43:49 - INFO - api.services.job_manager - Job 27486bff-29b3-42b7-b2af-d9392a3210ee status updated to COMPLETED
+2026-04-15 09:43:49 - INFO - api.routers.analysis_jobs - [Job 27486bff-29b3-42b7-b2af-d9392a3210ee] ✅ Analysis completed successfully in 21.6s
+2026-04-15 09:45:14 - INFO - api.services.job_manager - Created job 069e0fb9-c635-461f-9261-4d90fdd422f5 for project 87b1c4af-416a-43e6-ae83-cdd077ecf346
+2026-04-15 09:45:14 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 069e0fb9-c635-461f-9261-4d90fdd422f5 for project 87b1c4af-416a-43e6-ae83-cdd077ecf346
+2026-04-15 09:45:14 - INFO - api.routers.analysis_jobs - [Job 069e0fb9-c635-461f-9261-4d90fdd422f5] Starting analysis for project 87b1c4af-416a-43e6-ae83-cdd077ecf346
+2026-04-15 09:45:14 - INFO - api.services.job_manager - Job 069e0fb9-c635-461f-9261-4d90fdd422f5 status updated to RUNNING
+2026-04-15 09:45:23 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 09:45:23 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 09:45:30 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 09:45:30 - INFO - api.services.job_manager - Job 069e0fb9-c635-461f-9261-4d90fdd422f5 result set
+2026-04-15 09:45:30 - INFO - api.services.job_manager - Job 069e0fb9-c635-461f-9261-4d90fdd422f5 status updated to COMPLETED
+2026-04-15 09:45:30 - INFO - api.routers.analysis_jobs - [Job 069e0fb9-c635-461f-9261-4d90fdd422f5] ✅ Analysis completed successfully in 16.0s
+2026-04-15 09:47:53 - INFO - services.conversion_engine_manager - Stopping conversion engine (pid=31140) ...
+2026-04-15 09:47:53 - INFO - services.conversion_engine_manager - Conversion engine stopped gracefully
+2026-04-15 09:50:22 - INFO - services.conversion_engine_manager - Conversion engine already running and healthy at http://localhost:8001
+2026-04-15 09:51:18 - INFO - api.services.job_manager - Created job a67c3acf-975e-4426-9ba1-5b45b402b275 for project a578e093-6be7-4e40-8f10-57b75325b2f9
+2026-04-15 09:51:18 - INFO - api.routers.analysis_jobs - ✅ Created analysis job a67c3acf-975e-4426-9ba1-5b45b402b275 for project a578e093-6be7-4e40-8f10-57b75325b2f9
+2026-04-15 09:51:18 - INFO - api.routers.analysis_jobs - [Job a67c3acf-975e-4426-9ba1-5b45b402b275] Starting analysis for project a578e093-6be7-4e40-8f10-57b75325b2f9
+2026-04-15 09:51:18 - INFO - api.services.job_manager - Job a67c3acf-975e-4426-9ba1-5b45b402b275 status updated to RUNNING
+2026-04-15 09:51:45 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 09:51:48 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 09:51:59 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 09:51:59 - INFO - api.services.job_manager - Job a67c3acf-975e-4426-9ba1-5b45b402b275 result set
+2026-04-15 09:51:59 - INFO - api.services.job_manager - Job a67c3acf-975e-4426-9ba1-5b45b402b275 status updated to COMPLETED
+2026-04-15 09:51:59 - INFO - api.routers.analysis_jobs - [Job a67c3acf-975e-4426-9ba1-5b45b402b275] ✅ Analysis completed successfully in 41.3s
+2026-04-15 10:15:08 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (1/3)
+2026-04-15 10:35:23 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-15 10:35:25 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=28192, port=8001)
+2026-04-15 10:36:03 - INFO - api.services.job_manager - Created job 7c2c609d-9119-4ce2-9184-eb9f1121195d for project 8a913cb0-1c6d-4187-8156-a3469029c059
+2026-04-15 10:36:03 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 7c2c609d-9119-4ce2-9184-eb9f1121195d for project 8a913cb0-1c6d-4187-8156-a3469029c059
+2026-04-15 10:36:03 - INFO - api.routers.analysis_jobs - [Job 7c2c609d-9119-4ce2-9184-eb9f1121195d] Starting analysis for project 8a913cb0-1c6d-4187-8156-a3469029c059
+2026-04-15 10:36:03 - INFO - api.services.job_manager - Job 7c2c609d-9119-4ce2-9184-eb9f1121195d status updated to RUNNING
+2026-04-15 10:36:23 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 10:36:24 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 10:36:34 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 10:36:34 - INFO - api.services.job_manager - Job 7c2c609d-9119-4ce2-9184-eb9f1121195d result set
+2026-04-15 10:36:34 - INFO - api.services.job_manager - Job 7c2c609d-9119-4ce2-9184-eb9f1121195d status updated to COMPLETED
+2026-04-15 10:36:34 - INFO - api.routers.analysis_jobs - [Job 7c2c609d-9119-4ce2-9184-eb9f1121195d] ✅ Analysis completed successfully in 31.5s
+2026-04-15 13:54:42 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (1/3)
+2026-04-15 14:29:04 - INFO - services.conversion_engine_manager - Stopping conversion engine (pid=28192) ...
+2026-04-15 14:29:04 - INFO - services.conversion_engine_manager - Conversion engine stopped gracefully
+2026-04-15 14:29:21 - INFO - services.conversion_engine_manager - Conversion engine already running and healthy at http://localhost:8001
+2026-04-15 14:30:00 - INFO - api.services.job_manager - Created job 5596efd2-efdc-43da-9cf4-ad1849be4094 for project 94116318-212f-497f-9d7e-8bd52ed6b8ff
+2026-04-15 14:30:00 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 5596efd2-efdc-43da-9cf4-ad1849be4094 for project 94116318-212f-497f-9d7e-8bd52ed6b8ff
+2026-04-15 14:30:00 - INFO - api.routers.analysis_jobs - [Job 5596efd2-efdc-43da-9cf4-ad1849be4094] Starting analysis for project 94116318-212f-497f-9d7e-8bd52ed6b8ff
+2026-04-15 14:30:00 - INFO - api.services.job_manager - Job 5596efd2-efdc-43da-9cf4-ad1849be4094 status updated to RUNNING
+2026-04-15 14:30:16 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 14:30:16 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 14:30:28 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 14:30:28 - INFO - api.services.job_manager - Job 5596efd2-efdc-43da-9cf4-ad1849be4094 result set
+2026-04-15 14:30:28 - INFO - api.services.job_manager - Job 5596efd2-efdc-43da-9cf4-ad1849be4094 status updated to COMPLETED
+2026-04-15 14:30:28 - INFO - api.routers.analysis_jobs - [Job 5596efd2-efdc-43da-9cf4-ad1849be4094] ✅ Analysis completed successfully in 27.6s
+2026-04-15 15:00:39 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (1/3)
+2026-04-15 15:01:11 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (2/3)
+2026-04-15 15:01:44 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (3/3)
+2026-04-15 15:01:44 - ERROR - services.conversion_engine_manager - Auto-restarting Conversion Engine after 3 consecutive failures
+2026-04-15 15:01:44 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): stopping...
+2026-04-15 15:01:46 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): starting...
+2026-04-15 15:01:49 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-15 15:01:51 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=24700, port=8001)
+2026-04-15 15:01:51 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): successful
+2026-04-15 15:25:44 - INFO - services.conversion_engine_manager - Stopping conversion engine (pid=24700) ...
+2026-04-15 15:25:44 - INFO - services.conversion_engine_manager - Conversion engine stopped gracefully
+2026-04-15 15:25:53 - INFO - services.conversion_engine_manager - Conversion engine already running and healthy at http://localhost:8001
+2026-04-15 15:26:32 - INFO - api.services.job_manager - Created job 01966339-bbca-451f-8dc4-09da159a2fc8 for project d97f697f-a887-4ba5-805f-7ef0eddca242
+2026-04-15 15:26:32 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 01966339-bbca-451f-8dc4-09da159a2fc8 for project d97f697f-a887-4ba5-805f-7ef0eddca242
+2026-04-15 15:26:32 - INFO - api.routers.analysis_jobs - [Job 01966339-bbca-451f-8dc4-09da159a2fc8] Starting analysis for project d97f697f-a887-4ba5-805f-7ef0eddca242
+2026-04-15 15:26:32 - INFO - api.services.job_manager - Job 01966339-bbca-451f-8dc4-09da159a2fc8 status updated to RUNNING
+2026-04-15 15:26:54 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 15:26:54 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 15:27:05 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 15:27:05 - INFO - api.services.job_manager - Job 01966339-bbca-451f-8dc4-09da159a2fc8 result set
+2026-04-15 15:27:05 - INFO - api.services.job_manager - Job 01966339-bbca-451f-8dc4-09da159a2fc8 status updated to COMPLETED
+2026-04-15 15:27:05 - INFO - api.routers.analysis_jobs - [Job 01966339-bbca-451f-8dc4-09da159a2fc8] ✅ Analysis completed successfully in 32.3s
+2026-04-15 15:45:39 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (1/3)
+2026-04-15 15:46:17 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (2/3)
+2026-04-15 15:46:55 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (3/3)
+2026-04-15 15:46:55 - ERROR - services.conversion_engine_manager - Auto-restarting Conversion Engine after 3 consecutive failures
+2026-04-15 15:46:55 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): stopping...
+2026-04-15 15:46:57 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): starting...
+2026-04-15 15:47:03 - WARNING - services.conversion_engine_manager - Port 8001 still in use, attempting to free it...
+2026-04-15 15:47:03 - WARNING - services.conversion_engine_manager - Killing stale process on port 8001 (pid=31536)
+2026-04-15 15:47:06 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-15 15:47:10 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=33420, port=8001)
+2026-04-15 15:47:10 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): successful
+2026-04-15 19:54:35 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (1/3)
+2026-04-15 19:54:36 - INFO - services.conversion_engine_manager - Stopping conversion engine (pid=33420) ...
+2026-04-15 19:54:36 - INFO - services.conversion_engine_manager - Conversion engine stopped gracefully
+2026-04-15 19:55:34 - INFO - services.conversion_engine_manager - Conversion engine already running and healthy at http://localhost:8001
+2026-04-15 19:56:22 - INFO - api.services.job_manager - Created job aaa170ba-df5d-4167-abda-82fb98355ead for project beb14e98-a167-462a-8896-1a6fe6e4cf51
+2026-04-15 19:56:22 - INFO - api.routers.analysis_jobs - ✅ Created analysis job aaa170ba-df5d-4167-abda-82fb98355ead for project beb14e98-a167-462a-8896-1a6fe6e4cf51
+2026-04-15 19:56:22 - INFO - api.routers.analysis_jobs - [Job aaa170ba-df5d-4167-abda-82fb98355ead] Starting analysis for project beb14e98-a167-462a-8896-1a6fe6e4cf51
+2026-04-15 19:56:22 - INFO - api.services.job_manager - Job aaa170ba-df5d-4167-abda-82fb98355ead status updated to RUNNING
+2026-04-15 19:56:35 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 19:56:35 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 19:56:43 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 19:56:43 - INFO - api.services.job_manager - Job aaa170ba-df5d-4167-abda-82fb98355ead result set
+2026-04-15 19:56:43 - INFO - api.services.job_manager - Job aaa170ba-df5d-4167-abda-82fb98355ead status updated to COMPLETED
+2026-04-15 19:56:43 - INFO - api.routers.analysis_jobs - [Job aaa170ba-df5d-4167-abda-82fb98355ead] ✅ Analysis completed successfully in 21.4s
+2026-04-15 20:27:16 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (1/3)
+2026-04-15 20:27:48 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (2/3)
+2026-04-15 20:28:20 - WARNING - services.conversion_engine_manager - Conversion Engine health check failed (3/3)
+2026-04-15 20:28:20 - ERROR - services.conversion_engine_manager - Auto-restarting Conversion Engine after 3 consecutive failures
+2026-04-15 20:28:20 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): stopping...
+2026-04-15 20:28:22 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): starting...
+2026-04-15 20:28:26 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-15 20:28:27 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=28180, port=8001)
+2026-04-15 20:28:27 - INFO - services.conversion_engine_manager - ConversionEngineManager.restart(): successful
+2026-04-15 20:54:52 - INFO - services.conversion_engine_manager - Stopping conversion engine (pid=28180) ...
+2026-04-15 20:54:52 - INFO - services.conversion_engine_manager - Conversion engine stopped gracefully
+2026-04-15 20:56:08 - INFO - services.conversion_engine_manager - Conversion engine already running and healthy at http://localhost:8001
+2026-04-15 20:57:02 - INFO - api.services.job_manager - Created job 284b59dd-3a7b-41c8-96f5-ab207191e5af for project d442149d-7008-4288-b599-2da1fc34d5cf
+2026-04-15 20:57:02 - INFO - api.routers.analysis_jobs - ✅ Created analysis job 284b59dd-3a7b-41c8-96f5-ab207191e5af for project d442149d-7008-4288-b599-2da1fc34d5cf
+2026-04-15 20:57:02 - INFO - api.routers.analysis_jobs - [Job 284b59dd-3a7b-41c8-96f5-ab207191e5af] Starting analysis for project d442149d-7008-4288-b599-2da1fc34d5cf
+2026-04-15 20:57:02 - INFO - api.services.job_manager - Job 284b59dd-3a7b-41c8-96f5-ab207191e5af status updated to RUNNING
+2026-04-15 20:57:29 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 20:57:31 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 20:57:42 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 20:57:42 - INFO - api.services.job_manager - Job 284b59dd-3a7b-41c8-96f5-ab207191e5af result set
+2026-04-15 20:57:42 - INFO - api.services.job_manager - Job 284b59dd-3a7b-41c8-96f5-ab207191e5af status updated to COMPLETED
+2026-04-15 20:57:43 - INFO - api.routers.analysis_jobs - [Job 284b59dd-3a7b-41c8-96f5-ab207191e5af] ✅ Analysis completed successfully in 40.5s
+2026-04-15 23:12:21 - INFO - services.conversion_engine_manager - Starting conversion engine from C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine on port 8001 ...
+2026-04-15 23:12:24 - INFO - services.conversion_engine_manager - Conversion engine started successfully (pid=2052, port=8001)
+2026-04-15 23:13:20 - INFO - api.services.job_manager - Created job ac7054f8-c587-4101-8a1c-013219af0fc7 for project 648d2c1e-3c5b-402b-9240-b6ea6338f2e6
+2026-04-15 23:13:20 - INFO - api.routers.analysis_jobs - ✅ Created analysis job ac7054f8-c587-4101-8a1c-013219af0fc7 for project 648d2c1e-3c5b-402b-9240-b6ea6338f2e6
+2026-04-15 23:13:20 - INFO - api.routers.analysis_jobs - [Job ac7054f8-c587-4101-8a1c-013219af0fc7] Starting analysis for project 648d2c1e-3c5b-402b-9240-b6ea6338f2e6
+2026-04-15 23:13:20 - INFO - api.services.job_manager - Job ac7054f8-c587-4101-8a1c-013219af0fc7 status updated to RUNNING
+2026-04-15 23:13:50 - INFO - core.ir_parser - IRParser enriched ORDVAL: 8 paragraphs processed
+2026-04-15 23:13:54 - INFO - core.ir_parser - IRParser enriched ORDINV: 10 paragraphs processed
+2026-04-15 23:14:10 - WARNING - analysis.target_preview_builder - Java scaffold dry-run unavailable: No module named 'shared.java_scaffold_preview'
+2026-04-15 23:14:10 - INFO - api.services.job_manager - Job ac7054f8-c587-4101-8a1c-013219af0fc7 result set
+2026-04-15 23:14:10 - INFO - api.services.job_manager - Job ac7054f8-c587-4101-8a1c-013219af0fc7 status updated to COMPLETED
+2026-04-15 23:14:10 - INFO - api.routers.analysis_jobs - [Job ac7054f8-c587-4101-8a1c-013219af0fc7] ✅ Analysis completed successfully in 49.7s

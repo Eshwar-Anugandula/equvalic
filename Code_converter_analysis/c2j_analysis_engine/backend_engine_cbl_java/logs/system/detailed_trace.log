@@ -1,0 +1,125 @@
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:19.180
+LEVEL: INFO
+COMPONENT: main
+MODULE: main
+EVENT_TYPE: INFO
+MESSAGE: Frontend static files mounted from: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\Frontend2
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:19.284
+LEVEL: INFO
+COMPONENT: main
+MODULE: main
+EVENT_TYPE: INFO
+MESSAGE: ✅ [MODULAR] Enterprise COBOL conversion router ready
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:19.652
+LEVEL: INFO
+COMPONENT: main
+MODULE: main
+EVENT_TYPE: INFO
+MESSAGE: Frontend static files mounted from: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\Frontend2
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:19.787
+LEVEL: INFO
+COMPONENT: main
+MODULE: main
+EVENT_TYPE: INFO
+MESSAGE: ✅ [MODULAR] Enterprise COBOL conversion router ready
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:19.904
+LEVEL: INFO
+COMPONENT: api.server
+MODULE: api.server
+EVENT_TYPE: SERVER_START
+MESSAGE: FastAPI application startup initiated
+----------------------------------------------------------------------------------------------------
+METADATA:
+  frontend_dir: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\Frontend2
+  llm_config: Provider: OPENAI | Model: gpt-5.2-2025-12-11 | Endpoint: https://api.openai.com/v1
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:24.148
+LEVEL: INFO
+COMPONENT: infrastructure.docker
+MODULE: infrastructure.docker
+EVENT_TYPE: DOCKER_HEALTHY
+MESSAGE: Docker health check succeeded
+----------------------------------------------------------------------------------------------------
+METADATA:
+  healthy: True
+  docker_installed: {'installed': True, 'version': 'Docker version 29.0.1, build eedd969', 'error': None}
+  docker_daemon: {'running': True, 'error': None}
+  docker_image: {'exists': True, 'image': 'tree-sitter-cobol-parser:latest', 'error': None}
+  docker_test: {'test_passed': True, 'error': None, 'output': 'usage: Cobol_parser_tree_sitter.py [-h] [-o OUTPUT] [input]\n\nParse COBOL code using tree-sitter\n\npositional arguments:\n  input                 Input COBOL file path\n\noptions:\n  -h, --help            s'}
+  ready_for_parsing: True
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:24.155
+LEVEL: INFO
+COMPONENT: api.routers.projects
+MODULE: api.routers.projects
+EVENT_TYPE: INFO
+MESSAGE: Scanning output directory: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\output
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:28.477
+LEVEL: INFO
+COMPONENT: api.routers.projects
+MODULE: api.routers.projects
+EVENT_TYPE: INFO
+MESSAGE: Scanned 58 project(s) from output directory
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 11:57:28.536
+LEVEL: INFO
+COMPONENT: api.server
+MODULE: api.server
+EVENT_TYPE: SERVER_READY
+MESSAGE: FastAPI application started successfully
+----------------------------------------------------------------------------------------------------
+METADATA:
+  docs_url: /api/docs
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 12:03:12.583
+LEVEL: INFO
+COMPONENT: main
+MODULE: main
+EVENT_TYPE: INFO
+MESSAGE: Frontend static files mounted from: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\Frontend2
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+
+====================================================================================================
+TIMESTAMP: 2026-04-21 12:03:12.690
+LEVEL: INFO
+COMPONENT: main
+MODULE: main
+EVENT_TYPE: INFO
+MESSAGE: ✅ [MODULAR] Enterprise COBOL conversion router ready
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+

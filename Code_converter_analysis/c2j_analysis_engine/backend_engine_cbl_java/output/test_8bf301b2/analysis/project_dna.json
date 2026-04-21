@@ -1,0 +1,206 @@
+{
+  "success": true,
+  "project_id": "8bf301b2-5dbb-4c81-92a3-babca1a14562",
+  "project_name": "test",
+  "generated_at": "2026-04-18T18:50:18.859904",
+  "hero_metrics": {
+    "total_programs": 1,
+    "program_breakdown": {
+      "batch": 0,
+      "cics": 1,
+      "mixed": 0
+    },
+    "total_loc": 537,
+    "active_loc_pct": 100.0,
+    "dead_code_pct": 0.0,
+    "complexity_score": 0.0,
+    "complexity_distribution": {
+      "low": 0,
+      "medium": 0,
+      "high": 1
+    },
+    "migration_effort_months": 0.1,
+    "copybook_count": 0,
+    "bms_count": 0,
+    "jcl_count": 0,
+    "total_artifacts": 1
+  },
+  "system_anatomy": {
+    "file_breakdown": {
+      "cbl": 1
+    },
+    "program_breakdown": {
+      "batch": 0,
+      "cics": 1,
+      "ims": 0,
+      "mixed": 0
+    },
+    "complexity_distribution": {
+      "low": 0,
+      "medium": 0,
+      "high": 1
+    },
+    "data_access_patterns": {
+      "sql_heavy": 1,
+      "file_heavy": 0,
+      "mixed": 0,
+      "none": 0
+    }
+  },
+  "dependency_graph": {
+    "nodes": [
+      {
+        "id": "INVCICS",
+        "type": "program",
+        "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test_8bf301b2\\analysis\\analysis\\batch_INVCICS\\ir\\IR.json",
+        "classification": {
+          "execution_environment": [
+            "CICS"
+          ],
+          "data_access": [
+            "VSAM"
+          ],
+          "functional_role": "Main Programs",
+          "programming_model": "Structured COBOL",
+          "hybrid": [
+            "CICS-VSAM"
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "business_impact": {
+    "financial": {
+      "annual_savings": -7703,
+      "mainframe_annual_cost": 96,
+      "cloud_annual_cost": 7800,
+      "migration_cost": 10000,
+      "migration_effort_months": 0.1,
+      "cost_per_month": 100000,
+      "roi_percentage": -77.0,
+      "payback_years": 0,
+      "npv_5year": -48517
+    },
+    "modernization_readiness": {
+      "quality_score": 95.0,
+      "risk_level": "LOW",
+      "readiness_status": "READY"
+    },
+    "risk_mitigation": {
+      "dead_code_pct": 0.0,
+      "dead_programs": [],
+      "missing_dependencies": 0,
+      "missing_deps_list": [],
+      "high_complexity_count": 1,
+      "cics_programs": 1,
+      "empty_files_count": 0,
+      "orphaned_paragraphs_count": 0
+    },
+    "roadmap": {
+      "phase1": {
+        "name": "Low-Hanging Fruit",
+        "duration_months": 0.0,
+        "programs": 0,
+        "effort_pct": 0.0,
+        "risk": "LOW",
+        "description": "Simple programs with no dependencies. Quick wins for stakeholder confidence."
+      },
+      "phase2": {
+        "name": "Core Business Logic",
+        "duration_months": 0.0,
+        "programs": 0,
+        "effort_pct": 0.0,
+        "risk": "MEDIUM",
+        "description": "Medium complexity, SQL-heavy programs. Critical business functionality."
+      },
+      "phase3": {
+        "name": "Complex Programs",
+        "duration_months": 0.1,
+        "programs": 1,
+        "effort_pct": 100.0,
+        "risk": "HIGH",
+        "description": "High complexity, CICS, many dependencies. Requires expert resources."
+      }
+    },
+    "competitive_advantage": {
+      "agility": {
+        "deployment_frequency": "10x faster",
+        "time_to_market": "50% reduction",
+        "developer_productivity": "3x increase"
+      },
+      "scalability": {
+        "cloud_native": true,
+        "auto_scaling": true,
+        "multi_region": true,
+        "cost_model": "Pay-per-use"
+      },
+      "innovation": {
+        "modern_stack": [
+          "Java",
+          "Spring Boot",
+          "Microservices"
+        ],
+        "api_first": true,
+        "devops_ready": true,
+        "ci_cd": "Automated pipelines"
+      }
+    },
+    "complexity_analysis": {
+      "wave_plan": {
+        "wave_1_automated": [],
+        "wave_2_standard": [],
+        "wave_3_complex": [
+          {
+            "name": "INVCICS",
+            "equivalic_score": 80.1,
+            "tshirt_size": "COMPLEX",
+            "loc": 537,
+            "execution_env": "ONLINE_CICS",
+            "conversion_risk": "HIGH",
+            "estimated_effort_weeks": 0.5
+          }
+        ],
+        "wave_4_critical_risk": []
+      },
+      "wave_statistics": {
+        "wave_1": {
+          "count": 0,
+          "total_loc": 0,
+          "total_effort_weeks": 0,
+          "automation": "100%"
+        },
+        "wave_2": {
+          "count": 0,
+          "total_loc": 0,
+          "total_effort_weeks": 0,
+          "automation": "80%"
+        },
+        "wave_3": {
+          "count": 1,
+          "total_loc": 537,
+          "total_effort_weeks": 0.5,
+          "automation": "50%"
+        },
+        "wave_4": {
+          "count": 0,
+          "total_loc": 0,
+          "total_effort_weeks": 0,
+          "automation": "20%"
+        }
+      },
+      "recommended_sequence": [
+        {
+          "wave": 3,
+          "name": "Complex Programs - Expert Handling",
+          "priority": "MEDIUM",
+          "description": "Requires senior engineers + LLM prompt engineering",
+          "estimated_duration": "6-8 weeks",
+          "team_size": "1-2 senior engineers + 1 LLM specialist",
+          "success_probability": "70%",
+          "action": "Start after Wave 1 achieves 80% completion"
+        }
+      ]
+    }
+  }
+}

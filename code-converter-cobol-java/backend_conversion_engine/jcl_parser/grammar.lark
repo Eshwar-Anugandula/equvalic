@@ -1,0 +1,302 @@
+// ============================================================================
+// JCL Lark Grammar
+// ============================================================================
+//
+// Parses preprocessed JCL logical statements.  The preprocessor has already:
+//   1. Assembled continuation lines into single logical lines
+//   2. Stripped sequence numbers (columns 73-80)
+//   3. Removed full-line comments (//* lines)
+//   4. Captured instream data (DD * / DD DATA) separately
+//
+// Each statement arrives as a clean single line starting with "//" or "/*".
+// The Earley parser is selected by the parser wrapper, not in this file.
+//
+// Requirements: 2.1 – 2.21
+// ============================================================================
+
+// ---------------------------------------------------------------------------
+// Top-level rules
+// ---------------------------------------------------------------------------
+
+jcl_file: statement*
+
+?statement: job_stmt
+          | exec_stmt
+          | dd_stmt
+          | set_stmt
+          | proc_stmt
+          | pend_stmt
+          | include_stmt
+          | jcllib_stmt
+          | if_stmt
+          | else_stmt
+          | endif_stmt
+          | null_stmt
+          | jes_control_stmt
+
+// ---------------------------------------------------------------------------
+// JOB statement  (Req 2.1)
+//   //JOBNAME JOB (acct),'pgmr',CLASS=A,...
+//   Name is required for JOB.
+// ---------------------------------------------------------------------------
+
+job_stmt: "//" NAME "JOB" params?
+
+// ---------------------------------------------------------------------------
+// EXEC statement  (Req 2.2)
+//   //STEP1 EXEC PGM=IEFBR14,PARM='VALUE'
+//   //STEP2 EXEC MYPROC,OVERRIDE=VAL
+// ---------------------------------------------------------------------------
+
+exec_stmt: "//" NAME "EXEC" params?
+
+// ---------------------------------------------------------------------------
+// DD statement  (Req 2.3, 2.18, 2.19)
+//   //DD1    DD DSN=MY.DATA,DISP=SHR
+//   //       DD DSN=CONCAT.DATA          (concatenated DD — blank name)
+//   //STEP1.DD1 DD DSN=OVERRIDE.DATA     (step-override DD)
+// ---------------------------------------------------------------------------
+
+dd_stmt: "//" dd_name "DD" params?
+
+?dd_name: STEP_OVERRIDE_NAME   // STEP.DDNAME  (Req 2.18)
+        | NAME                  // simple name
+        |                       // blank name — concatenated DD  (Req 2.19)
+
+// ---------------------------------------------------------------------------
+// SET statement  (Req 2.4)
+//   //      SET VAR1=VALUE1,VAR2=VALUE2
+// ---------------------------------------------------------------------------
+
+set_stmt: "//" NAME? "SET" set_assignments
+
+set_assignments: set_assignment ("," set_assignment)*
+set_assignment: PARAM_KEY "=" set_value?
+
+?set_value: string
+          | symbolic_ref
+          | SIMPLE_VALUE
+
+// ---------------------------------------------------------------------------
+// PROC / PEND statements  (Req 2.5)
+//   //MYPROC PROC DEFAULT1=VAL1,DEFAULT2=VAL2
+//   //       PEND
+// ---------------------------------------------------------------------------
+
+proc_stmt: "//" NAME? "PROC" proc_defaults?
+
+proc_defaults: proc_default ("," proc_default)*
+proc_default: PARAM_KEY "=" proc_default_value?
+
+?proc_default_value: string
+                   | symbolic_ref
+                   | SIMPLE_VALUE
+
+pend_stmt: "//" NAME? "PEND"
+
+// ---------------------------------------------------------------------------
+// INCLUDE statement  (Req 2.6)
+//   //      INCLUDE MEMBER=MYMEMBER
+// ---------------------------------------------------------------------------
+
+include_stmt: "//" NAME? "INCLUDE" "MEMBER" "=" member_name
+
+member_name: NAME
+
+// ---------------------------------------------------------------------------
+// JCLLIB statement  (Req 2.7)
+//   //      JCLLIB ORDER=(SYS1.PROCLIB,SYS2.PROCLIB)
+//   //      JCLLIB ORDER=SYS1.PROCLIB
+// ---------------------------------------------------------------------------
+
+jcllib_stmt: "//" NAME? "JCLLIB" "ORDER" "=" jcllib_order
+
+jcllib_order: "(" jcllib_dsn ("," jcllib_dsn)* ")"
+            | jcllib_dsn
+
+jcllib_dsn: DSN_VALUE
+
+// ---------------------------------------------------------------------------
+// IF / THEN / ELSE / ENDIF construct  (Req 2.8)
+//   //      IF (STEP1.RC = 0) THEN
+//   //      ELSE
+//   //      ENDIF
+//
+// The preprocessor delivers each IF, ELSE, ENDIF as separate logical
+// statements.  The parser wrapper or transformer reassembles them into
+// a single JclIf AST node.
+// ---------------------------------------------------------------------------
+
+if_stmt: "//" NAME? "IF" if_condition "THEN"
+
+else_stmt: "//" NAME? "ELSE"
+
+endif_stmt: "//" NAME? "ENDIF"
+
+// IF condition expressions  (Req 2.8)
+//   Comparison operators: =, >, <, >=, <=, ¬=, ¬>, ¬<
+//   Logical operators: AND, OR, NOT, &, |, ¬
+//   Operands: STEP.RC, STEP.ABEND, STEP.RUN, numeric, step ref
+
+if_condition: if_or_expr
+
+?if_or_expr: if_and_expr (LOGICAL_OR if_and_expr)*
+
+?if_and_expr: if_not_expr (LOGICAL_AND if_not_expr)*
+
+?if_not_expr: LOGICAL_NOT if_not_expr
+            | if_atom
+
+?if_atom: "(" if_condition ")"
+        | if_comparison
+        | step_rc_ref
+        | BOOLEAN_LITERAL
+
+if_comparison: if_operand COMP_OP if_operand
+
+?if_operand: step_rc_ref
+           | NUMERIC
+           | BOOLEAN_LITERAL
+
+// Step return code references: STEP1.RC, STEP1.STEP2.RC, or just STEPNAME
+step_rc_ref: NAME "." NAME "." IF_PROPERTY
+           | NAME "." IF_PROPERTY
+           | NAME
+
+// ---------------------------------------------------------------------------
+// NULL statement  (Req 2.9)
+//   //
+// ---------------------------------------------------------------------------
+
+null_stmt: "//"
+
+// ---------------------------------------------------------------------------
+// JES control statement  (Req 2.20)
+//   /*JOBPARM SYSAFF=*
+//   /*OUTPUT ...
+// Opaque — just capture the text after "/*".
+// ---------------------------------------------------------------------------
+
+jes_control_stmt: JES_STMT
+
+// ---------------------------------------------------------------------------
+// Parameter rules  (Req 2.15, 2.16, 2.17)
+// ---------------------------------------------------------------------------
+
+params: param ("," param)*
+
+?param: key_value_param
+      | positional_param
+
+key_value_param: PARAM_KEY "=" param_value?
+
+positional_param: param_value
+
+?param_value: string
+            | tuple
+            | compound_value
+            | temp_dsn_ref
+            | symbolic_ref
+            | SIMPLE_VALUE
+
+// Compound value: symbolic ref(s) mixed with literal text  (Req 2.15)
+// e.g. &SYSUID..MY.DATA, &&TEMP.SUFFIX, &LIB..&MEM
+compound_value: (temp_dsn_ref | symbolic_ref) VALUE_SUFFIX (temp_dsn_ref | symbolic_ref | VALUE_SUFFIX)*
+              | (temp_dsn_ref | symbolic_ref) (temp_dsn_ref | symbolic_ref) (temp_dsn_ref | symbolic_ref | VALUE_SUFFIX)*
+
+// Nested parenthesized tuples  (Req 2.16)
+// Supports mixed positional and keyword values, and empty elements
+// e.g. (NEW,CATLG,DELETE), (,SHR), (ACCT,'PGM',CLASS=A)
+tuple: "(" tuple_inner? ")"
+
+tuple_inner: tuple_element ("," tuple_element)*
+
+?tuple_element: key_value_param
+              | tuple_value
+              |                 // empty element (e.g. "(,SHR)")
+
+?tuple_value: string
+            | tuple
+            | compound_value
+            | temp_dsn_ref
+            | symbolic_ref
+            | SIMPLE_VALUE
+
+// Quoted strings with '' escape  (Req 2.17)
+string: QUOTED_STRING
+
+// Symbolic variable references  (Req 2.15)
+symbolic_ref: AMPERSAND SYMBOL_NAME PERIOD?
+
+// Temporary dataset references  (Req 2.15)
+temp_dsn_ref: DOUBLE_AMPERSAND SYMBOL_NAME
+
+// ===========================================================================
+// Terminals
+// ===========================================================================
+
+// JES control statement — entire line starting with "/*" captured as one token.
+// This must be high priority to prevent the lexer from splitting it.
+JES_STMT.3: /\/\*[^\n]*/
+
+// Step-override name: STEP.DDNAME  (Req 2.18)
+// Higher priority than NAME to avoid partial match.
+STEP_OVERRIDE_NAME.2: /[A-Z@#$][A-Z0-9@#$]{0,7}\.[A-Z@#$][A-Z0-9@#$]{0,7}/i
+
+// JCL name: 1-8 characters, starts with A-Z @ # $
+NAME: /[A-Z@#$][A-Z0-9@#$]{0,7}/i
+
+// Parameter key: like NAME but allows longer vendor extensions
+PARAM_KEY: /[A-Z@#$][A-Z0-9@#$]*/i
+
+// Symbol name (for &NAME references): same pattern as NAME
+SYMBOL_NAME: /[A-Z@#$][A-Z0-9@#$]{0,7}/i
+
+// Numeric literal (for IF conditions)
+NUMERIC: /[0-9]+/
+
+// IF condition property keywords (ABENDCC before ABEND for longest match)
+IF_PROPERTY.2: /ABENDCC|ABEND|RC|RUN|FLUSH/i
+
+// Boolean literals in IF conditions
+BOOLEAN_LITERAL.2: /TRUE|FALSE/i
+
+// Comparison operators for IF conditions (longer operators first)
+COMP_OP.2: />=|<=|\xac=|\xac>|\xac<|=|>|</
+
+// Logical operators for IF conditions
+LOGICAL_AND: /AND/i | /&/
+LOGICAL_OR: /OR/i | /\|/
+LOGICAL_NOT: /NOT/i | /\xac/
+
+// Quoted string: single-quoted with '' escape sequences  (Req 2.17)
+// Matches the full 'content' including quotes.  Content may be empty: ''
+// which is an empty string (not an escape).
+QUOTED_STRING: /\'[^\']*(?:\'\'[^\']*)*\'/
+
+// Dataset name value (for JCLLIB ORDER)
+DSN_VALUE: /[A-Z@#$][A-Z0-9@#$.{}&-]*/i
+
+// Ampersand tokens for symbolic references
+DOUBLE_AMPERSAND.2: /&&/
+AMPERSAND: /&/
+
+// Period token for symbolic variable terminator
+PERIOD: /\./
+
+// Simple unquoted value: anything that isn't whitespace, comma, equals,
+// single-quote, parentheses, or ampersand.
+// This is the catch-all for parameter values like dataset names, numbers, etc.
+SIMPLE_VALUE: /[^\s,=\'()&]+/
+
+// Value suffix: literal text following a symbolic ref in a compound value.
+// Starts with a dot or alphanumeric and continues with non-delimiter chars.
+// e.g. the ".MY.DATA" in "&SYSUID..MY.DATA"
+VALUE_SUFFIX: /[^\s,=\'()&]+/
+
+// ===========================================================================
+// Whitespace handling
+// ===========================================================================
+
+%import common.WS
+%ignore WS

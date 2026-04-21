@@ -1,0 +1,15 @@
+{
+  "repo_summary": "This codebase consists of batch COBOL programs designed for order processing and validation within a DB2 database environment. The main themes include embedded SQL operations for data validation and updates, file handling for segregating valid and error orders, and transactional control to maintain data integrity. ORDVAL validates customer information and separates orders accordingly, while ORDINV processes validated orders by checking inventory, updating statuses, and managing backorders, with both programs working sequentially to ensure accurate and consistent order management.",
+  "generated_at": "2026-04-17T15:25:47.896060Z",
+  "strategy_used": "single_pass",
+  "program_count": 2,
+  "token_estimate_input": 680,
+  "error": null,
+  "programs_by_category": {
+    "application": [
+      "ORDINV",
+      "ORDVAL"
+    ],
+    "template": []
+  }
+}

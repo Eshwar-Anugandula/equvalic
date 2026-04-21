@@ -1,0 +1,9 @@
+Program: DB2ERR
+Preprocessed File: /Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_DB2ERR/preprocessed/DB2ERR_preprocessed.cbl
+Error Type: ParseError
+Error Message:
+Parse failed with 1 errors
+
+================================================================================
+Full Result:
+{'success': False, 'ast': None, 'metadata': {'parsed_successfully': False, 'error': 'Parse failed with 1 errors', 'errors': [{'line': 52, 'column': 19, 'message': "mismatched input '=' expecting <EOF>"}], 'error_categories': {'missing_periods': 0, 'db2_statements': 0, 'complex_control_flow': 0, 'copybook_issues': 0, 'syntax_errors': 1, 'other': 0}, 'recoverable': False, 'parser': 'antlr_proleap', 'parser_name': 'Unknown Parser', 'source_file': '/Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_DB2ERR/preprocessed/DB2ERR_preprocessed.cbl'}}

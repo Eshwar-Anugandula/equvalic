@@ -1,0 +1,543 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-11T23:29:53.485770",
+  "input_counts": {
+    "cobol": 2,
+    "cobol_batch": 2,
+    "cobol_cics": 0,
+    "copybooks": 0,
+    "jcl": 0,
+    "total": 2
+  },
+  "output_counts": {
+    "successful": 1,
+    "partial": 1,
+    "failed": 0,
+    "total": 2,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 1,
+        "partial": 1,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 0,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "DATECALC.cbl",
+      "relative_path": "test1/DATECALC.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "DATEDAYS.cbl",
+      "relative_path": "test1/DATEDAYS.cbl",
+      "type": "cobol",
+      "status": "partial",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "12 error(s), 2 healing attempt(s)",
+          "errors": [
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext",
+            "cannot find symbol (symbol: method getInputYear()) (location: variable ctx of type DatecalcProgramContext)",
+            "cannot find symbol (symbol: method getInputMonth()) (location: variable ctx of type DatecalcProgramContext)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "100% IR coverage (11/11)",
+          "missing": []
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "12 error(s), 2 healing attempt(s)",
+          "errors": [
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext",
+            "cannot find symbol (symbol: method getInputYear()) (location: variable ctx of type DatecalcProgramContext)",
+            "cannot find symbol (symbol: method getInputMonth()) (location: variable ctx of type DatecalcProgramContext)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "100% IR coverage (11/11)",
+          "missing": []
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "3 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class DatecalcService) (location: package com.company.util.service)",
+            "cannot find symbol (symbol: class DatecalcService) (location: class DatedaysService)",
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "3 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class DatecalcService) (location: package com.company.util.service)",
+            "cannot find symbol (symbol: class DatecalcService) (location: class DatedaysService)",
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "3 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class DatecalcService) (location: package com.company.util.service)",
+            "cannot find symbol (symbol: class DatecalcService) (location: class DatedaysService)",
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "3 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class DatecalcService) (location: package com.company.util.service)",
+            "cannot find symbol (symbol: class DatecalcService) (location: class DatedaysService)",
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "3 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class DatecalcService) (location: package com.company.util.service)",
+            "cannot find symbol (symbol: class DatecalcService) (location: class DatedaysService)",
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "3 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class DatecalcService) (location: package com.company.util.service)",
+            "cannot find symbol (symbol: class DatecalcService) (location: class DatedaysService)",
+            "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        }
+      ],
+      "issue": "Compilation failed after healing",
+      "diagnostics": {
+        "gate_failed": "Compilation (Gate D)",
+        "compilation_errors": [
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 21,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcService) (location: package com.company.util.service)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatecalcService but the import statement is missing."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 41,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcService) (location: class DatedaysService)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatedaysService but the import statement is missing."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+            "line": 35,
+            "column": 0,
+            "message": "incompatible types: DatedaysProgramContext cannot be converted to DatecalcProgramContext",
+            "cobol_paragraph": null,
+            "explanation": "Type mismatch: The method returns one type but the caller expects another. Check the COBOL data type mapping."
+          }
+        ],
+        "compilation_errors_truncated": false,
+        "semantic_gaps": {
+          "overall_coverage_pct": 90.9090909090909,
+          "missing_operations": [
+            "MAIN-LOGIC: CALL"
+          ],
+          "warning_count": 0
+        },
+        "healing_telemetry": {
+          "iterations_used": 3,
+          "initial_error_count": 1,
+          "final_error_count": 1,
+          "oscillation_detected": true,
+          "error_families": {
+            "TYPE_DRIFT": 1
+          },
+          "manual_review_methods": [
+            "run"
+          ]
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "MAIN-LOGIC",
+            "coverage_pct": 90.9090909090909,
+            "matched": 10,
+            "total": 11,
+            "missing_operations": [
+              "CALL"
+            ],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] DATECALC-module                                                    [jar]\n[INFO] DATEDAYS-module                                                    [jar]\n[INFO] \n[INFO] ------------< com"
+        },
+        "quality_score": 27,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-11T17:54:58.098201Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-11T17:56:30.552755+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-11T17:59:38.666130+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "CONVERTED"
+          },
+          {
+            "timestamp": "2026-04-11T18:02:55.080898+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-11T18:05:23.240408+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-11T18:05:23.249743+00:00",
+            "action": "retry",
+            "strategy": "from_gate_b_enhanced",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-11T18:06:32.741689+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-11T18:09:20.719834+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-11T18:09:20.769142+00:00",
+            "action": "retry",
+            "strategy": "from_gate_b_enhanced",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-11T18:09:31.282613+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-11T18:12:28.839886+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-11T18:12:28.868734+00:00",
+            "action": "retry",
+            "strategy": "method_level",
+            "status": "FAILED"
+          }
+        ],
+        "retry_count": 9
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "needs_attention",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "2 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "pass",
+        "detail": "2 LLM call(s), 0 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "fail",
+        "detail": "compile FAILED"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "91% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "fail",
+        "detail": "5 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": false,
+      "semantic_coverage_pct": 90.9,
+      "tests_passed": false,
+      "total_llm_calls": 2,
+      "total_stubs": 0
+    }
+  }
+}

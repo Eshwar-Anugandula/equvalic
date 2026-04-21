@@ -1,0 +1,90 @@
+{
+  "project_id": "test1",
+  "artifact_type": "MULTI_MODULE_MAVEN_PROJECT",
+  "base_package": "com.company.cobol",
+  "modules": [
+    {
+      "name": "shared-module",
+      "type": "SHARED",
+      "entity_count": 7,
+      "service_count": 0
+    },
+    {
+      "name": "util-module",
+      "type": "UTILITY",
+      "entity_count": 0,
+      "service_count": 2
+    },
+    {
+      "name": "main-module",
+      "type": "MAIN",
+      "entity_count": 0,
+      "service_count": 0
+    }
+  ],
+  "shared_entities": [
+    {
+      "name": "DatedaysInputDate",
+      "mapped_from": "INPUT-DATE",
+      "module": "shared-module",
+      "consumers": [
+        "DATEDAYS"
+      ]
+    },
+    {
+      "name": "DatedaysCurrentDateData",
+      "mapped_from": "CURRENT-DATE-DATA",
+      "module": "shared-module",
+      "consumers": [
+        "DATEDAYS"
+      ]
+    },
+    {
+      "name": "DatedaysWorkFields",
+      "mapped_from": "WORK-FIELDS",
+      "module": "shared-module",
+      "consumers": [
+        "DATEDAYS"
+      ]
+    },
+    {
+      "name": "DatecalcWorkFields",
+      "mapped_from": "WORK-FIELDS",
+      "module": "shared-module",
+      "consumers": [
+        "DATECALC"
+      ]
+    },
+    {
+      "name": "DatecalcLsInputDate",
+      "mapped_from": "LS-INPUT-DATE",
+      "module": "shared-module",
+      "consumers": [
+        "DATECALC"
+      ]
+    },
+    {
+      "name": "DatecalcLsCurrentDate",
+      "mapped_from": "LS-CURRENT-DATE",
+      "module": "shared-module",
+      "consumers": [
+        "DATECALC"
+      ]
+    },
+    {
+      "name": "DatecalcLsDaysDiff",
+      "mapped_from": "LS-DAYS-DIFF",
+      "module": "shared-module",
+      "consumers": [
+        "DATECALC"
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_by": "BlueprintGenerator",
+    "generator_version": "2.0",
+    "total_entities": 7,
+    "total_services": 2,
+    "timestamp": "2026-04-11T05:50:58.045095Z"
+  }
+}

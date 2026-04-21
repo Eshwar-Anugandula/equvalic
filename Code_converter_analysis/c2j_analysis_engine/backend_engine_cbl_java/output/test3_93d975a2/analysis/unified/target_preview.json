@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "route_version": "generator_routes_v1",
+    "preview_schema_version": "1.2",
+    "generated_at": "2026-04-09T11:31:43.284114+00:00",
+    "project_name": "test3",
+    "generator_templates": {
+      "cics_transaction_controller": "cics_transaction_controller.java.j2",
+      "rest_controller": "rest_controller.java.j2",
+      "jcl_batch_runner": "jcl_batch_runner.java.j2"
+    },
+    "layout_contract": {
+      "layout_contract_version": 1,
+      "layout_binding": "advisory",
+      "canonical_artifact": "resolved_layout.json",
+      "canonical_producer": "conversion_engine",
+      "note": "folderStructure is an advisory preview from unified_architecture; authoritative layout for a finished run is resolved_layout.json emitted at the Maven repo root."
+    }
+  },
+  "endpoints": [
+    {
+      "id": "ONLINE_EXECUTE_BANKCICS",
+      "category": "ONLINE",
+      "enabled": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "artifact": "classification_report.json",
+          "json_path": "programs_by_environment",
+          "selector": {
+            "program": "BANKCICS"
+          },
+          "note": "Program listed under CICS and/or Online \u2014 routes follow rest_controller.java.j2"
+        },
+        {
+          "artifact": "bms_maps.json",
+          "json_path": "mapsets",
+          "selector": {
+            "program": "BANKCICS"
+          },
+          "note": "No BMS map with fields resolved for program \u2014 fallback ProgramContext typing"
+        }
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/api/bankcics/execute"
+      },
+      "controller": "BankcicsController",
+      "legacyLink": {
+        "type": "ONLINE_PROGRAM",
+        "program": "BANKCICS"
+      },
+      "requestType": "BankcicsProgramContext",
+      "responseType": "BankcicsProgramContext"
+    },
+    {
+      "id": "ONLINE_HEALTH_BANKCICS",
+      "category": "ONLINE",
+      "enabled": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "artifact": "classification_report.json",
+          "json_path": "programs_by_environment",
+          "selector": {
+            "program": "BANKCICS"
+          },
+          "note": "Program listed under CICS and/or Online \u2014 routes follow rest_controller.java.j2"
+        },
+        {
+          "artifact": "classification_report.json",
+          "json_path": "programs_by_environment",
+          "selector": {
+            "program": "BANKCICS"
+          },
+          "note": "Health endpoint is always POST /health in rest_controller template"
+        }
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/api/bankcics/health"
+      },
+      "controller": "BankcicsController",
+      "legacyLink": {
+        "type": "ONLINE_PROGRAM",
+        "program": "BANKCICS"
+      },
+      "requestType": null,
+      "responseType": "String"
+    }
+  ],
+  "not_projected": [],
+  "folderStructure": {
+    "root": "test3_converted",
+    "modules": [
+      {
+        "name": "shared-module",
+        "type": "SHARED",
+        "paths": {
+          "pom": "shared-module/pom.xml",
+          "srcMainJava": "shared-module/src/main/java/com/company/cobol/shared"
+        },
+        "confidence": "high",
+        "evidence": [
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "modules",
+            "selector": {
+              "name": "shared-module",
+              "type": "SHARED"
+            },
+            "note": "Module list originates from BlueprintGenerator unified architecture"
+          },
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "base_package",
+            "selector": {
+              "base_package": "com.company.cobol"
+            },
+            "note": "Java package segment derived from base_package + module role (shared/util/app)"
+          }
+        ]
+      },
+      {
+        "name": "util-module",
+        "type": "UTILITY",
+        "paths": {
+          "pom": "util-module/pom.xml",
+          "srcMainJava": "util-module/src/main/java/com/company/cobol/util"
+        },
+        "confidence": "high",
+        "evidence": [
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "modules",
+            "selector": {
+              "name": "util-module",
+              "type": "UTILITY"
+            },
+            "note": "Module list originates from BlueprintGenerator unified architecture"
+          },
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "base_package",
+            "selector": {
+              "base_package": "com.company.cobol"
+            },
+            "note": "Java package segment derived from base_package + module role (shared/util/app)"
+          }
+        ]
+      },
+      {
+        "name": "main-module",
+        "type": "MAIN",
+        "paths": {
+          "pom": "main-module/pom.xml",
+          "srcMainJava": "main-module/src/main/java/com/company/cobol/app"
+        },
+        "confidence": "high",
+        "evidence": [
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "modules",
+            "selector": {
+              "name": "main-module",
+              "type": "MAIN"
+            },
+            "note": "Module list originates from BlueprintGenerator unified architecture"
+          },
+          {
+            "artifact": "unified_architecture.json",
+            "json_path": "base_package",
+            "selector": {
+              "base_package": "com.company.cobol"
+            },
+            "note": "Java package segment derived from base_package + module role (shared/util/app)"
+          }
+        ]
+      }
+    ]
+  },
+  "javaScaffoldDryRun": {
+    "error": "No module named 'shared.java_scaffold_preview'",
+    "skipped": true
+  },
+  "warnings": [],
+  "_provenance": {
+    "inputs": {
+      "classification_report": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_93d975a2\\analysis\\classification_report.json",
+      "unified_architecture": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_93d975a2\\analysis\\unified\\unified_architecture.json",
+      "cics_resources": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_93d975a2\\analysis\\unified\\cics_resources.json",
+      "bms_maps": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test3_93d975a2\\analysis\\unified\\bms_maps.json"
+    }
+  }
+}

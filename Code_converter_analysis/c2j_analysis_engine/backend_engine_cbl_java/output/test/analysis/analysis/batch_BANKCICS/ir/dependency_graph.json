@@ -1,0 +1,121 @@
+{
+  "programs": [
+    "BANKCICS"
+  ],
+  "calls": {
+    "BANKCICS": []
+  },
+  "files": {
+    "BANKCICS": []
+  },
+  "call_frequency": {
+    "BANKCICS": {}
+  },
+  "file_access_patterns": {
+    "BANKCICS": {}
+  },
+  "copybook_dependencies": {
+    "BANKCICS": []
+  },
+  "data_item_dependencies": {
+    "BANKCICS": {}
+  },
+  "paragraph_dependencies": {
+    "BANKCICS": {
+      "0000-MAIN-PROCESS": [
+        "1000-RECEIVE-CUSTOMER-REQUEST",
+        "3000-SEND-CUSTOMER-RESPONSE",
+        "2000-PROCESS-CUSTOMER-INQUIRY"
+      ],
+      "2000-PROCESS-CUSTOMER-INQUIRY": [
+        "2500-WRITE-TRANSACTION-RECORD",
+        "2200-CHECK-CREDIT-LIMIT",
+        "2300-PROCESS-TRANSACTION",
+        "2600-COMMIT-TRANSACTION",
+        "2400-UPDATE-CUSTOMER-BALANCE",
+        "2700-ROLLBACK-TRANSACTION",
+        "2100-READ-CUSTOMER-RECORD"
+      ],
+      "2600-COMMIT-TRANSACTION": [
+        "2800-LOG-AUDIT-TRAIL"
+      ]
+    }
+  },
+  "granular_calls": {
+    "BANKCICS": {}
+  },
+  "orphaned_paragraphs": {
+    "BANKCICS": []
+  },
+  "orphaned_variables": {
+    "BANKCICS": [
+      "COMM-ERROR-MSG",
+      "COMM-RESULT-CODE",
+      "COMM-TRANS-TYPE",
+      "CUST-ADDRESS",
+      "CUST-ID",
+      "CUST-LAST-UPDATE",
+      "CUST-NAME",
+      "CUST-PHONE",
+      "CUST-STATUS",
+      "CUSTOMER-MAP-DATA",
+      "CUSTOMER-RECORD",
+      "DFHCOMMAREA",
+      "MAP-CUST-NAME",
+      "MAP-MESSAGE",
+      "MAP-TRANS-AMOUNT",
+      "TRANS-DATE",
+      "TRANS-TIME",
+      "TRANS-TYPE",
+      "TRANSACTION-RECORD",
+      "WS-AUDIT-LOG-PGM",
+      "WS-COMMAREA",
+      "WS-CREDIT-CHECK-PGM",
+      "WS-CUSTOMER-FILE",
+      "WS-CUSTOMER-MAP",
+      "WS-CUSTOMER-MAPSET",
+      "WS-ERROR-FLAG",
+      "WS-MAX-RETRIES",
+      "WS-NEW-BALANCE",
+      "WS-OLD-BALANCE",
+      "WS-RESP",
+      "WS-RESP2",
+      "WS-RETRY-COUNT",
+      "WS-TRANS-FILE"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "BANKCICS": {
+      "2200-CHECK-CREDIT-LIMIT": [
+        "COMM-AMOUNT",
+        "COMM-CUST-ID",
+        "WS-CUSTOMER-ID",
+        "WS-TRANS-AMOUNT"
+      ],
+      "2500-WRITE-TRANSACTION-RECORD": [
+        "TRANS-AMOUNT",
+        "TRANS-CUST-ID",
+        "TRANS-ID",
+        "WS-CUSTOMER-ID",
+        "WS-TRANS-AMOUNT",
+        "WS-TRANSACTION-ID"
+      ],
+      "2800-LOG-AUDIT-TRAIL": [
+        "COMM-AMOUNT",
+        "COMM-CUST-ID",
+        "WS-CUSTOMER-ID",
+        "WS-TRANS-AMOUNT"
+      ],
+      "3000-SEND-CUSTOMER-RESPONSE": [
+        "CUST-BALANCE",
+        "MAP-CUST-BALANCE",
+        "MAP-CUST-ID",
+        "WS-CUSTOMER-ID"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "BANKCICS": []
+  }
+}

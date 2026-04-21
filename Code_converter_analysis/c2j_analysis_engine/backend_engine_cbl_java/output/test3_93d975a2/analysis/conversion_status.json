@@ -1,0 +1,409 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-09T17:05:19.407527",
+  "input_counts": {
+    "cobol": 1,
+    "cobol_batch": 0,
+    "cobol_cics": 1,
+    "copybooks": 0,
+    "jcl": 0,
+    "total": 1
+  },
+  "output_counts": {
+    "successful": 0,
+    "partial": 1,
+    "failed": 0,
+    "total": 1,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 1,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 0,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "BANKCICS.cbl",
+      "relative_path": "Test/BANKCICS.cbl",
+      "type": "cobol",
+      "status": "partial",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "success"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "22 error(s), 4 healing attempt(s)",
+          "errors": [
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.exception does not exist"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "98% IR coverage (41/42)",
+          "missing": [
+            "2100-READ-CUSTOMER-RECORD: EVALUATE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "22 error(s), 4 healing attempt(s)",
+          "errors": [
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.exception does not exist"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "98% IR coverage (41/42)",
+          "missing": [
+            "2100-READ-CUSTOMER-RECORD: EVALUATE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "5 method(s) stubbed: receiveCustomerRequest, processCustomerInquiry, readCustomerRecord, updateCustomerBalance, writeTransactionRecord"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "skipped"
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "98% IR coverage (41/42)",
+          "missing": [
+            "2100-READ-CUSTOMER-RECORD: EVALUATE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "5 method(s) stubbed: receiveCustomerRequest, processCustomerInquiry, readCustomerRecord, updateCustomerBalance, writeTransactionRecord"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "skipped"
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "98% IR coverage (41/42)",
+          "missing": [
+            "2100-READ-CUSTOMER-RECORD: EVALUATE"
+          ]
+        }
+      ],
+      "issue": "5 service method(s) stubbed",
+      "is_cics": true,
+      "program_type": "CICS_ONLINE",
+      "diagnostics": {
+        "gate_failed": null,
+        "compilation_errors": [],
+        "compilation_errors_truncated": false,
+        "semantic_gaps": {
+          "overall_coverage_pct": 97.61904761904762,
+          "missing_operations": [
+            "2100-READ-CUSTOMER-RECORD: EVALUATE"
+          ],
+          "warning_count": 1
+        },
+        "healing_telemetry": {
+          "iterations_used": 1,
+          "initial_error_count": 0,
+          "final_error_count": 0,
+          "oscillation_detected": false,
+          "error_families": {},
+          "manual_review_methods": []
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "0000-MAIN-PROCESS",
+            "coverage_pct": 100.0,
+            "matched": 5,
+            "total": 5,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "1000-RECEIVE-CUSTOMER-REQUEST",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2000-PROCESS-CUSTOMER-INQUIRY",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2100-READ-CUSTOMER-RECORD",
+            "coverage_pct": 50.0,
+            "matched": 1,
+            "total": 2,
+            "missing_operations": [
+              "EVALUATE"
+            ],
+            "is_valid": false
+          },
+          {
+            "paragraph_name": "2200-CHECK-CREDIT-LIMIT",
+            "coverage_pct": 100.0,
+            "matched": 7,
+            "total": 7,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2300-PROCESS-TRANSACTION",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2400-UPDATE-CUSTOMER-BALANCE",
+            "coverage_pct": 100.0,
+            "matched": 1,
+            "total": 1,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2500-WRITE-TRANSACTION-RECORD",
+            "coverage_pct": 100.0,
+            "matched": 9,
+            "total": 9,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2600-COMMIT-TRANSACTION",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2700-ROLLBACK-TRANSACTION",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2800-LOG-AUDIT-TRAIL",
+            "coverage_pct": 100.0,
+            "matched": 4,
+            "total": 4,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "3000-SEND-CUSTOMER-RESPONSE",
+            "coverage_pct": 100.0,
+            "matched": 4,
+            "total": 4,
+            "missing_operations": [],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] BANKCICS-module                                                    [jar]\n[INFO] \n[INFO] ------------< com.company.cobolconversion:cobol-conversion >------------\n[INFO] Building cobol-co"
+        },
+        "quality_score": 19,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-09T11:31:43.397469Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-09T11:32:26.365500+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-09T11:35:18.893715+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "CONVERTED"
+          },
+          {
+            "timestamp": "2026-04-09T11:36:18.530414+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-09T11:39:11.666265+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-09T11:39:11.678855+00:00",
+            "action": "retry",
+            "strategy": "from_gate_b_enhanced",
+            "status": "FAILED"
+          }
+        ],
+        "retry_count": 3
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "healthy",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "1 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "warning",
+        "detail": "28 LLM call(s), 5 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "pass",
+        "detail": "compile OK"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "98% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "pass",
+        "detail": "3 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": true,
+      "semantic_coverage_pct": 97.6,
+      "tests_passed": true,
+      "total_llm_calls": 28,
+      "total_stubs": 5
+    }
+  }
+}

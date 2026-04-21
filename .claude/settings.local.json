@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.py$|^d\")",
+      "Bash(grep -r \"class.*Error\\\\|class.*Exception\" /c/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/core/*.py)"
+    ]
+  }
+}

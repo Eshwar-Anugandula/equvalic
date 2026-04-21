@@ -1,0 +1,9 @@
+Program: PORTADD
+Preprocessed File: /Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_PORTADD/preprocessed/PORTADD_preprocessed.cbl
+Error Type: ParseError
+Error Message:
+Parse failed with 1 errors
+
+================================================================================
+Full Result:
+{'success': False, 'ast': None, 'metadata': {'parsed_successfully': False, 'error': 'Parse failed with 1 errors', 'errors': [{'line': 152, 'column': 11, 'message': "extraneous input 'END-IF' expecting {ACCEPT, ADD, ALTER, CALL, CANCEL, CLOSE, COMPUTE, CONTINUE, DELETE, DISABLE, DISPLAY, DIVIDE, ENABLE, ENTRY, EVALUATE, EXHIBIT, EXIT, GENERATE, GOBACK, GO, IF, INITIALIZE, INITIATE, INSPECT, MERGE, MOVE, MULTIPLY, NEXT, OPEN, PERFORM, PURGE, READ, RECEIVE, RELEASE, RETURN, REWRITE, SEARCH, SEND, SET, SORT, START, STOP, STRING, SUBTRACT, TERMINATE, UNSTRING, WRITE, DOT_FS, EXECCICSLINE, EXECSQLIMSLINE, EXECSQLLINE}"}], 'error_categories': {'missing_periods': 0, 'db2_statements': 0, 'complex_control_flow': 1, 'copybook_issues': 0, 'syntax_errors': 0, 'other': 0}, 'recoverable': False, 'parser': 'antlr_proleap', 'parser_name': 'Unknown Parser', 'source_file': '/Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_PORTADD/preprocessed/PORTADD_preprocessed.cbl'}}

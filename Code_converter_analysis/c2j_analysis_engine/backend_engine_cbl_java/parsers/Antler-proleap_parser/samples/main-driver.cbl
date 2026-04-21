@@ -1,0 +1,38 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. MAIN-DRIVER.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       COPY math-contract.
+
+       PROCEDURE DIVISION.
+           DISPLAY "Enter first number: "
+           ACCEPT NUM1 OF MATH-REQUEST
+           DISPLAY "Enter second number: "
+           ACCEPT NUM2 OF MATH-REQUEST
+
+           CALL "SUM-SERVICE"
+                USING MATH-REQUEST MATH-RESPONSE
+           IF STATUS-CODE OF MATH-RESPONSE = "00"
+               DISPLAY "SUM RESULT: " RESULT OF MATH-RESPONSE
+           ELSE
+               DISPLAY "SUM ERROR: " STATUS-MSG OF MATH-RESPONSE
+           END-IF
+
+           CALL "DIVISION-SERVICE"
+                USING MATH-REQUEST MATH-RESPONSE
+           IF STATUS-CODE OF MATH-RESPONSE = "00"
+               DISPLAY "DIV RESULT: " RESULT OF MATH-RESPONSE
+           ELSE
+               DISPLAY "DIV ERROR: " STATUS-MSG OF MATH-RESPONSE
+           END-IF
+
+           CALL "MULTIPLICATION-SERVICE"
+                USING MATH-REQUEST MATH-RESPONSE
+           IF STATUS-CODE OF MATH-RESPONSE = "00"
+               DISPLAY "MUL RESULT: " RESULT OF MATH-RESPONSE
+           ELSE
+               DISPLAY "MUL ERROR: " STATUS-MSG OF MATH-RESPONSE
+           END-IF
+
+           STOP RUN.

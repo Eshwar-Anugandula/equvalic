@@ -1,0 +1,9 @@
+Program: PRCSEQ00
+Preprocessed File: /Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_PRCSEQ00/preprocessed/PRCSEQ00_preprocessed.cbl
+Error Type: ParseError
+Error Message:
+Parse failed with 3 errors
+
+================================================================================
+Full Result:
+{'success': False, 'ast': None, 'metadata': {'parsed_successfully': False, 'error': 'Parse failed with 3 errors', 'errors': [{'line': 362, 'column': 27, 'message': "no viable alternative at input 'MOVE WS-PROC-ID(WS-SEQUENCE-IX)\\n                     TO LS-NEXT-PROCESS\\n                   *> ORIGINAL: *> ORIGINAL: EXIT PERFORM.\\n                   CONTINUE.\\n                   '"}, {'line': 362, 'column': 27, 'message': "missing END_PERFORM at '.\\n                   '"}, {'line': 364, 'column': 15, 'message': "mismatched input 'END-IF' expecting <EOF>"}], 'error_categories': {'missing_periods': 0, 'db2_statements': 0, 'complex_control_flow': 2, 'copybook_issues': 0, 'syntax_errors': 0, 'other': 1}, 'recoverable': False, 'parser': 'antlr_proleap', 'parser_name': 'Unknown Parser', 'source_file': '/Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_PRCSEQ00/preprocessed/PRCSEQ00_preprocessed.cbl'}}

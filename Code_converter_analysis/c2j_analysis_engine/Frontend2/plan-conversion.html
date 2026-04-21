@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Conversion - Wave Orchestrator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="plan-conversion.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Code Wiki</div>
+        <div class="nav-links">
+            <a href="/static/index.html">Code Wiki</a>
+            <a href="/static/conversion-status.html">Conversion Status</a>
+            <a href="/static/project-dna.html">Project DNA</a>
+            <a href="/static/risk-assessment.html">Risk Assessment</a>
+            <a href="/static/plan-conversion.html" class="active">Plan Conversion</a>
+            <a href="#" onclick="handleLogout(event)">Logout</a>
+        </div>
+    </nav>
+    <script>
+        function handleLogout(e) {
+            e.preventDefault();
+            if (confirm('The process will be stopped. Do you want to close the analysis and logout?')) {
+                try { localStorage.removeItem('shiftscripts_session_id'); } catch (err) {}
+                window.location.href = '/?logout=1';
+            }
+        }
+    </script>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="loading-container" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading wave plan data...</p>
+    </div>
+
+    <!-- Error Container -->
+    <div id="error-container" class="error-container" style="display: none;">
+        <div class="error-message">
+            <span class="error-icon">⚠️</span>
+            <p id="error-text">An error occurred while loading data.</p>
+            <button id="retry-button" class="primary-button" onclick="loadWavePlan()">Retry</button>
+        </div>
+    </div>
+
+    <!-- Generate Wave Plan (shown when no plan exists) -->
+    <section id="generate-section" class="dashboard-section" style="display: none;">
+        <div class="generate-prompt">
+            <div class="generate-icon">🚀</div>
+            <h2>Generate Wave Plan</h2>
+            <p>Compute dependency-aware conversion waves from your analyzed COBOL programs.</p>
+            <button class="plan-generate-btn" onclick="generateWavePlan()">Generate Wave Plan</button>
+        </div>
+    </section>
+
+    <!-- Plan Header -->
+    <section id="plan-header" class="dashboard-section" style="display: none;">
+        <div class="plan-header-row">
+            <div>
+                <h2 id="plan-project-name">Conversion Wave Plan</h2>
+                <p class="plan-meta" id="plan-meta">Generated: --</p>
+            </div>
+            <div class="plan-actions">
+                <button class="plan-convert-all-btn" id="convert-all-btn" onclick="convertAllWaves()" disabled>
+                    🚀 Convert All Waves
+                </button>
+                <button class="plan-regenerate-btn" onclick="generateWavePlan()">🔄 Regenerate</button>
+                <button class="plan-refresh-btn" onclick="refreshDashboard()">📊 Refresh Dashboard</button>
+            </div>
+        </div>
+        <div class="conversion-engine-status" id="conversion-engine-status">
+            <span class="engine-status-dot" id="engine-status-dot"></span>
+            <span id="engine-status-text">Checking conversion engine...</span>
+        </div>
+    </section>
+
+    <!-- Active Conversion Jobs -->
+    <section id="conversion-jobs-section" class="dashboard-section" style="display: none;">
+        <h2>Active Conversion Jobs</h2>
+        <div id="conversion-jobs-list" class="conversion-jobs-list">
+            <!-- Populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Progress Summary -->
+    <section id="progress-summary" class="dashboard-section" style="display: none;">
+        <h2>Conversion Progress</h2>
+        <div class="progress-status-cards">
+            <div class="status-card status-not-started">
+                <div class="status-count" id="status-not-started">0</div>
+                <div class="status-label">Not Started</div>
+            </div>
+            <div class="status-card status-in-flight">
+                <div class="status-count" id="status-in-flight">0</div>
+                <div class="status-label">In Flight</div>
+            </div>
+            <div class="status-card status-converted">
+                <div class="status-count" id="status-converted">0</div>
+                <div class="status-label">Converted</div>
+            </div>
+            <div class="status-card status-blocked">
+                <div class="status-count" id="status-blocked">0</div>
+                <div class="status-label">Blocked</div>
+            </div>
+            <div class="status-card status-deferred">
+                <div class="status-count" id="status-deferred">0</div>
+                <div class="status-label">Deferred</div>
+            </div>
+        </div>
+        <div class="progress-bars-row">
+            <div class="progress-bar-card">
+                <div class="progress-bar-label">Programs Converted</div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="programs-pct-bar" style="width: 0%"></div>
+                </div>
+                <div class="progress-bar-value" id="programs-pct-value">0%</div>
+            </div>
+            <div class="progress-bar-card">
+                <div class="progress-bar-label">LOC Converted</div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="loc-pct-bar" style="width: 0%"></div>
+                </div>
+                <div class="progress-bar-value" id="loc-pct-value">0%</div>
+            </div>
+        </div>
+        <div class="current-wave-indicator" id="current-wave-indicator">
+            Current Wave: <span id="current-wave-label">--</span>
+        </div>
+    </section>
+
+    <!-- Progress Chart -->
+    <section id="progress-chart" class="dashboard-section" style="display: none;">
+        <h2>Conversion Progress Over Time</h2>
+        <div class="chart-container pc-chart-container">
+            <canvas id="progress-line-chart"></canvas>
+        </div>
+    </section>
+
+    <!-- Cost Tracking -->
+    <section id="cost-tracking" class="dashboard-section" style="display: none;">
+        <h2>LLM Cost Tracking</h2>
+        <div class="cost-cards-row">
+            <div class="cost-card">
+                <div class="cost-card-label">Estimated Total</div>
+                <div class="cost-card-value" id="cost-estimated">$0.00</div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-card-label">Spent to Date</div>
+                <div class="cost-card-value" id="cost-actual">$0.00</div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-card-label">Remaining</div>
+                <div class="cost-card-value" id="cost-remaining">$0.00</div>
+            </div>
+        </div>
+        <div class="chart-container pc-chart-container">
+            <canvas id="cost-bar-chart"></canvas>
+        </div>
+    </section>
+
+    <!-- Timeline (Gantt) -->
+    <section id="timeline" class="dashboard-section" style="display: none;">
+        <h2>Wave Timeline</h2>
+        <div class="timeline-projected">
+            Projected Completion: <span id="projected-completion-date">--</span>
+            &nbsp;|&nbsp; Velocity: <span id="velocity-value">--</span> programs/week
+        </div>
+        <div class="gantt-container" id="gantt-container">
+            <svg id="gantt-svg"></svg>
+        </div>
+    </section>
+
+    <!-- Wave Plan Table (Accordion) -->
+    <section id="wave-plan-table" class="dashboard-section" style="display: none;">
+        <h2>Wave Plan</h2>
+        <div class="wave-accordion" id="wave-accordion">
+            <!-- Populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- §2.1 — Real-Time Conversion Progress Panel -->
+    <section id="conversion-progress-panel" class="dashboard-section" style="display: none;">
+        <h2>⏳ Conversion Progress</h2>
+        <div id="conversion-progress-content" style="padding:16px;font-size:14px;color:#475569;">
+            Waiting for conversion to start...
+        </div>
+        <div id="conversion-progress-elapsed" style="padding:0 16px 16px;font-size:13px;color:#94a3b8;"></div>
+    </section>
+
+    <!-- Conversion Result Modal -->
+    <div id="conversion-result-modal" class="conversion-modal" style="display: none;">
+        <div class="conversion-modal-content">
+            <div class="conversion-modal-header">
+                <h3 id="conversion-modal-title">Conversion Result</h3>
+                <button class="slide-out-close" onclick="closeConversionModal()">&times;</button>
+            </div>
+            <div class="conversion-modal-body" id="conversion-modal-body">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Strangler Fig Bridges -->
+    <section id="strangler-fig" class="dashboard-section" style="display: none;">
+        <h2>Strangler Fig Bridges</h2>
+        <div class="table-wrapper">
+            <table class="program-metrics-table" id="bridges-table">
+                <thead>
+                    <tr>
+                        <th>Caller</th>
+                        <th>Callee</th>
+                        <th>Direction</th>
+                        <th>Wrapper Type</th>
+                        <th>Needed In Wave</th>
+                        <th>Stub Complexity</th>
+                    </tr>
+                </thead>
+                <tbody id="bridges-body">
+                    <!-- Populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Program Detail Slide-Out Panel -->
+    <div id="program-detail-panel" class="slide-out-panel" style="display: none;">
+        <div class="slide-out-header">
+            <h3 id="detail-program-name">Program Details</h3>
+            <button class="slide-out-close" onclick="closeProgramDetail()">&times;</button>
+        </div>
+        <div class="slide-out-body">
+            <div class="detail-section">
+                <h4>Equivalic Metrics</h4>
+                <div class="detail-grid" id="detail-metrics">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+            <div class="detail-section">
+                <h4>Status</h4>
+                <div class="detail-status-controls">
+                    <select id="detail-status-select" aria-label="Program status">
+                        <option value="NOT_STARTED">Not Started</option>
+                        <option value="IN_FLIGHT">In Flight</option>
+                        <option value="CONVERTED">Converted</option>
+                        <option value="BLOCKED">Blocked</option>
+                        <option value="DEFERRED">Deferred</option>
+                    </select>
+                    <input type="text" id="detail-blocked-reason" placeholder="Blocked reason..." style="display: none;" aria-label="Blocked reason">
+                    <button class="primary-button detail-status-btn" onclick="applyStatusChange()">Update Status</button>
+                </div>
+            </div>
+            <div class="detail-section">
+                <h4>Move to Wave</h4>
+                <div class="detail-move-controls">
+                    <select id="detail-wave-select" aria-label="Target wave">
+                        <!-- Populated by JavaScript -->
+                    </select>
+                    <button class="primary-button detail-move-btn" onclick="applyWaveMove()">Move</button>
+                </div>
+            </div>
+            <div class="detail-section">
+                <h4>Dependencies</h4>
+                <div id="detail-dependencies">--</div>
+            </div>
+            <div class="detail-section">
+                <h4>Dependents</h4>
+                <div id="detail-dependents">--</div>
+            </div>
+        </div>
+    </div>
+    <div id="slide-out-overlay" class="slide-out-overlay" style="display: none;" onclick="closeProgramDetail()"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="plan-conversion.js"></script>
+</body>
+</html>

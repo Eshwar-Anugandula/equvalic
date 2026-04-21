@@ -1,0 +1,252 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-11T11:24:35.613557",
+  "input_counts": {
+    "cobol": 2,
+    "cobol_batch": 2,
+    "cobol_cics": 0,
+    "copybooks": 0,
+    "jcl": 0,
+    "total": 2
+  },
+  "output_counts": {
+    "successful": 2,
+    "partial": 0,
+    "failed": 0,
+    "total": 2,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 2,
+        "partial": 0,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 0,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "DATECALC.cbl",
+      "relative_path": "test1/DATECALC.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "DATEDAYS.cbl",
+      "relative_path": "test1/DATEDAYS.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "skipped"
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "100% IR coverage (11/11)",
+          "missing": []
+        }
+      ],
+      "issue": null,
+      "diagnostics": {
+        "gate_failed": null,
+        "compilation_errors": [],
+        "compilation_errors_truncated": false,
+        "semantic_gaps": {
+          "overall_coverage_pct": 100.0,
+          "missing_operations": [],
+          "warning_count": 0
+        },
+        "healing_telemetry": {
+          "iterations_used": 4,
+          "initial_error_count": 21,
+          "final_error_count": 0,
+          "oscillation_detected": false,
+          "error_families": {},
+          "manual_review_methods": [
+            "date",
+            "getDaysDifference",
+            "run",
+            "getInputYear",
+            "getInputMonth",
+            "getInputDay",
+            "getCurrYear",
+            "getCurrMonth",
+            "getCurrDay"
+          ]
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "MAIN-LOGIC",
+            "coverage_pct": 100.0,
+            "matched": 11,
+            "total": 11,
+            "missing_operations": [],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] DATECALC-module                                                    [jar]\n[INFO] DATEDAYS-module                                                    [jar]\n[INFO] \n[INFO] ------------< com"
+        },
+        "quality_score": 30,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-11T05:50:58.934236Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-11T05:52:14.174456+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-11T05:54:35.472653+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "CONVERTED"
+          }
+        ],
+        "retry_count": 0
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "needs_review",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "2 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "pass",
+        "detail": "1 LLM call(s), 0 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "pass",
+        "detail": "compile OK"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "100% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "fail",
+        "detail": "2 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": true,
+      "semantic_coverage_pct": 100.0,
+      "tests_passed": false,
+      "total_llm_calls": 1,
+      "total_stubs": 0
+    }
+  }
+}

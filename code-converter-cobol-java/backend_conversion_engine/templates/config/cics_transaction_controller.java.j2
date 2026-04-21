@@ -1,0 +1,38 @@
+package {{ package }};
+
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.beans.factory.annotation.Autowired;
+{% for svc in unique_services %}
+import {{ svc.service_package }}.{{ svc.service_class }};
+{% endfor %}
+{% for ctx in unique_contexts %}
+import {{ context_package }}.{{ ctx.context_class }};
+{% endfor %}
+
+/**
+ * CICS transaction gateway: routes transaction IDs to program services.
+ * Generated from unified/cics_resources.json (transaction -> program mapping).
+ * Each endpoint corresponds to one CICS transaction (e.g. PINQ -> INQONLN).
+ */
+@RestController
+@RequestMapping("/api/cics")
+public class CicsTransactionController {
+
+{% for svc in unique_services %}
+    @Autowired
+    private {{ svc.service_class }} {{ svc.service_variable }};
+{% endfor %}
+
+{% for e in entries %}
+    /**
+     * CICS transaction {{ e.transaction_id }} -> {{ e.program_name }}
+     */
+    @PostMapping("/{{ e.transaction_id }}")
+    public {{ e.context_class }} {{ e.method_name }}(@RequestBody {{ e.context_class }} ctx) {
+        return {{ e.service_variable }}.execute(ctx);
+    }
+{% endfor %}
+}

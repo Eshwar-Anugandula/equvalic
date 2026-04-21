@@ -1,0 +1,633 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-18T18:55:42.875313",
+  "input_counts": {
+    "cobol": 1,
+    "cobol_batch": 0,
+    "cobol_cics": 1,
+    "copybooks": 0,
+    "jcl": 0,
+    "total": 1
+  },
+  "output_counts": {
+    "successful": 0,
+    "partial": 1,
+    "failed": 0,
+    "total": 1,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 1,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 0,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "INVCICS.cbl",
+      "relative_path": "Test/INVCICS.cbl",
+      "type": "cobol",
+      "status": "partial",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "success"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "28 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+            "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+            "cannot find symbol (symbol: class InvcicsProgramContext) (location: class CicsTransactionController)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "94% IR coverage (50/53)",
+          "missing": [
+            "2100-READ-PRODUCT: EVALUATE",
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "28 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+            "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+            "cannot find symbol (symbol: class InvcicsProgramContext) (location: class CicsTransactionController)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "94% IR coverage (50/53)",
+          "missing": [
+            "2100-READ-PRODUCT: EVALUATE",
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "5 method(s) stubbed: checkReorder, processAdjustment, processOrder, createOrder, sendResponse"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "2 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+            "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "94% IR coverage (50/53)",
+          "missing": [
+            "2100-READ-PRODUCT: EVALUATE",
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "5 method(s) stubbed: checkReorder, processAdjustment, processOrder, createOrder, sendResponse"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "2 error(s), 2 healing attempt(s)",
+          "errors": [
+            "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+            "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "94% IR coverage (50/53)",
+          "missing": [
+            "2100-READ-PRODUCT: EVALUATE",
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "3 method(s) stubbed: processAdjustment, processOrder, calculatePricing"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "2 error(s), 1 healing attempt(s)",
+          "errors": [
+            "'{' expected",
+            "reached end of file while parsing"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "96% IR coverage (51/53)",
+          "missing": [
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "3 method(s) stubbed: processAdjustment, processOrder, calculatePricing"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "2 error(s), 1 healing attempt(s)",
+          "errors": [
+            "'{' expected",
+            "reached end of file while parsing"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "96% IR coverage (51/53)",
+          "missing": [
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "3 method(s) stubbed: processAdjustment, processOrder, calculatePricing"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "2 error(s), 1 healing attempt(s)",
+          "errors": [
+            "'{' expected",
+            "reached end of file while parsing"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "96% IR coverage (51/53)",
+          "missing": [
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "warning",
+          "detail": "3 method(s) stubbed: processAdjustment, processOrder, calculatePricing"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "2 error(s), 1 healing attempt(s)",
+          "errors": [
+            "'{' expected",
+            "reached end of file while parsing"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "96% IR coverage (51/53)",
+          "missing": [
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ]
+        }
+      ],
+      "issue": "Compilation failed after healing",
+      "is_cics": true,
+      "program_type": "CICS_ONLINE",
+      "diagnostics": {
+        "gate_failed": "Compilation (Gate D)",
+        "compilation_errors": [
+          {
+            "java_file": "INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+            "line": 335,
+            "column": 0,
+            "message": "'{' expected",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+            "line": 336,
+            "column": 0,
+            "message": "reached end of file while parsing",
+            "cobol_paragraph": null,
+            "explanation": ""
+          }
+        ],
+        "compilation_errors_truncated": false,
+        "semantic_gaps": {
+          "overall_coverage_pct": 96.22641509433963,
+          "missing_operations": [
+            "4200-CREATE-ORDER: STRING",
+            "4300-UPDATE-STOCK: COMPUTE"
+          ],
+          "warning_count": 1
+        },
+        "healing_telemetry": {
+          "iterations_used": 3,
+          "initial_error_count": 2,
+          "final_error_count": 2,
+          "oscillation_detected": true,
+          "error_families": {
+            "SYNTAX": 2
+          },
+          "manual_review_methods": [
+            "readProduct"
+          ]
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "0000-MAIN-PROCESS",
+            "coverage_pct": 100.0,
+            "matched": 5,
+            "total": 5,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "1000-RECEIVE-REQUEST",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2000-PROCESS-INQUIRY",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2100-READ-PRODUCT",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2200-BROWSE-LOW-STOCK",
+            "coverage_pct": 100.0,
+            "matched": 6,
+            "total": 6,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2210-WRITE-TO-QUEUE",
+            "coverage_pct": 100.0,
+            "matched": 3,
+            "total": 3,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2300-CHECK-REORDER",
+            "coverage_pct": 100.0,
+            "matched": 1,
+            "total": 1,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "3000-PROCESS-ADJUSTMENT",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "4000-PROCESS-ORDER",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "4100-CALCULATE-PRICING",
+            "coverage_pct": 100.0,
+            "matched": 8,
+            "total": 8,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "4200-CREATE-ORDER",
+            "coverage_pct": 90.9090909090909,
+            "matched": 10,
+            "total": 11,
+            "missing_operations": [
+              "STRING"
+            ],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "4300-UPDATE-STOCK",
+            "coverage_pct": 75.0,
+            "matched": 3,
+            "total": 4,
+            "missing_operations": [
+              "COMPUTE"
+            ],
+            "is_valid": false
+          },
+          {
+            "paragraph_name": "5000-PROCESS-DELETE",
+            "coverage_pct": 100.0,
+            "matched": 2,
+            "total": 2,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "6000-SEND-RESPONSE",
+            "coverage_pct": 100.0,
+            "matched": 3,
+            "total": 3,
+            "missing_operations": [],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 0,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] INVCICS-module                                                     [jar]\n[INFO] \n[INFO] ------------< com.company.cobolconversion:cobol-conversion >------------\n[INFO] Building cobol-co"
+        },
+        "quality_score": 13,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-18T13:20:16.382968Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-18T13:20:37.299727+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-18T13:25:32.607496+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "CONVERTED"
+          },
+          {
+            "timestamp": "2026-04-18T13:28:06.039953+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-18T13:33:26.707057+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-18T13:33:26.738889+00:00",
+            "action": "retry",
+            "strategy": "from_gate_b_enhanced",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-18T13:38:55.204304+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-18T13:43:39.516464+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-18T13:43:39.556612+00:00",
+            "action": "retry",
+            "strategy": "method_level",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-18T13:44:18.371066+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-18T13:50:24.013017+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-18T13:50:24.043832+00:00",
+            "action": "retry",
+            "strategy": "from_gate_b_enhanced",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-18T13:50:24.444209+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          }
+        ],
+        "retry_count": 10
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "needs_attention",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "1 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "warning",
+        "detail": "26 LLM call(s), 3 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "fail",
+        "detail": "compile FAILED"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "96% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "fail",
+        "detail": "4 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": false,
+      "semantic_coverage_pct": 96.2,
+      "tests_passed": false,
+      "total_llm_calls": 26,
+      "total_stubs": 3
+    }
+  }
+}

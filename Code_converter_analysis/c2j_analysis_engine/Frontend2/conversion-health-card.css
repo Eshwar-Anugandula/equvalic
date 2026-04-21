@@ -1,0 +1,196 @@
+/* Conversion Health Card styles */
+.chc-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 16px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.chc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.chc-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+.chc-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+.chc-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.chc-tile {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.chc-tile-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+.chc-tile-label {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.chc-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.chc-gates {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+}
+.chc-gate-row {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.chc-gate-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 10px;
+  cursor: default;
+  background: #f8fafc;
+}
+.chc-gate-row .chc-gate-header[onclick] {
+  cursor: pointer;
+}
+.chc-gate-row .chc-gate-header[onclick]:hover {
+  background: #f1f5f9;
+}
+.chc-gate-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.chc-gate-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1e293b;
+  min-width: 200px;
+}
+.chc-gate-detail {
+  font-size: 13px;
+  color: #64748b;
+  flex: 1;
+}
+.chc-gate-chevron {
+  font-size: 14px;
+  color: #94a3b8;
+  transition: transform 0.2s;
+}
+.chc-open .chc-gate-chevron {
+  transform: rotate(90deg);
+}
+.chc-gate-body {
+  display: none;
+  padding: 12px 16px;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
+}
+.chc-open .chc-gate-body {
+  display: block;
+}
+.chc-detail-list {
+  margin: 0;
+  padding: 0 0 0 20px;
+  font-size: 13px;
+  color: #475569;
+}
+.chc-detail-list li {
+  margin-bottom: 4px;
+}
+.chc-program-list {
+  margin-top: 8px;
+}
+.chc-program-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+.chc-program-name {
+  font-weight: 600;
+  color: #1e293b;
+}
+.chc-program-info {
+  color: #64748b;
+}
+
+/* Deep drill-down styles */
+.chc-error-list, .chc-fix-list, .chc-missing-list, .chc-paragraph-list, .chc-dataflow-list {
+  margin: 4px 0 8px 24px;
+}
+.chc-error-msg {
+  font-size: 12px;
+  color: #dc2626;
+  padding: 3px 0;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  word-break: break-all;
+}
+.chc-fix-msg {
+  font-size: 12px;
+  color: #2563eb;
+  padding: 2px 0;
+}
+.chc-missing-msg {
+  font-size: 12px;
+  color: #d97706;
+  padding: 2px 0;
+}
+.chc-para-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.chc-para-name {
+  font-weight: 500;
+  color: #334155;
+}
+.chc-para-cov {
+  color: #64748b;
+  font-weight: 600;
+}
+.chc-para-missing {
+  font-size: 12px;
+  color: #92400e;
+  padding: 1px 0 1px 16px;
+}
+.chc-dataflow-msg {
+  font-size: 12px;
+  color: #7c3aed;
+  padding: 2px 0;
+}
+.chc-dataflow-summary {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 13px;
+  color: #475569;
+}

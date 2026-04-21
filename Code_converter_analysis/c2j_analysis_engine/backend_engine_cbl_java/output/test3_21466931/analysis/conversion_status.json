@@ -1,0 +1,298 @@
+{
+  "success": true,
+  "project_id": "21466931-4922-4992-a73f-1c10ab046e27",
+  "generated_at": "2026-04-17T21:51:35.897801",
+  "input_counts": {
+    "cobol": 2,
+    "cobol_batch": 2,
+    "cobol_cics": 0,
+    "copybooks": 3,
+    "jcl": 1,
+    "total": 6
+  },
+  "output_counts": {
+    "successful": 3,
+    "partial": 0,
+    "failed": 0,
+    "total": 3,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 2,
+        "partial": 0,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 1,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 3,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "ORDINV.cbl",
+      "relative_path": "test3/COBOL/ORDINV.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "success"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "ORDVAL.cbl",
+      "relative_path": "test3/COBOL/ORDVAL.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "success"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "INVSTRUC.cpy",
+      "relative_path": "test3/COPYBOOK/INVSTRUC.cpy",
+      "type": "copybook",
+      "status": "dependency",
+      "stages": [
+        {
+          "name": "Dependency",
+          "status": "skipped"
+        }
+      ],
+      "issue": "Included as dependency (not converted separately)"
+    },
+    {
+      "name": "ORDSTRUC.cpy",
+      "relative_path": "test3/COPYBOOK/ORDSTRUC.cpy",
+      "type": "copybook",
+      "status": "dependency",
+      "stages": [
+        {
+          "name": "Dependency",
+          "status": "skipped"
+        }
+      ],
+      "issue": "Included as dependency (not converted separately)"
+    },
+    {
+      "name": "SQLCODES.cpy",
+      "relative_path": "test3/COPYBOOK/SQLCODES.cpy",
+      "type": "copybook",
+      "status": "dependency",
+      "stages": [
+        {
+          "name": "Dependency",
+          "status": "skipped"
+        }
+      ],
+      "issue": "Included as dependency (not converted separately)"
+    },
+    {
+      "name": "EXECUTE.jcl",
+      "relative_path": "test3/JCL/EXECUTE.jcl",
+      "type": "jcl",
+      "status": "metadata_extracted",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Metadata Extraction",
+          "status": "success"
+        }
+      ],
+      "issue": null,
+      "metadata": {
+        "jcl_name": "EXECUTE",
+        "file_name": "EXECUTE.jcl",
+        "file_type": "jcl",
+        "job_name": "EXECUTE",
+        "job_class": "A",
+        "msg_class": "X",
+        "msg_level": "1,1",
+        "notify": "&SYSUID",
+        "job_description": "EXECUTE ORDERS",
+        "programs_called": [
+          {
+            "step": "STEP010",
+            "program": "IKJEFT01",
+            "order": 1
+          },
+          {
+            "step": "STEP020",
+            "program": "IKJEFT01",
+            "order": 2
+          },
+          {
+            "step": "STEP010",
+            "program": "ORDVAL",
+            "order": 3,
+            "source": "TSO_SYSIN"
+          },
+          {
+            "step": "STEP020",
+            "program": "ORDINV",
+            "order": 4,
+            "source": "TSO_SYSIN"
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "PROD.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "ORDERS",
+            "dataset": "PROD.ORDERS.INPUT",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "VALIDORD",
+            "dataset": "PROD.ORDERS.VALID",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "ERRORD",
+            "dataset": "PROD.ORDERS.ERROR",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "PROD.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "VALIDORD",
+            "dataset": "PROD.ORDERS.VALID",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "UPDATED",
+            "dataset": "PROD.ORDERS.PROCESSED",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 4,
+        "dataset_count": 7,
+        "inline_dd": [
+          {
+            "dd_name": "SYSTSIN",
+            "type": "inline",
+            "data_lines": 3,
+            "data": [
+              "DSN SYSTEM(DB2P)",
+              "RUN PROGRAM(ORDVAL) PLAN(ORDVAL)",
+              "END"
+            ],
+            "step": "STEP010"
+          },
+          {
+            "dd_name": "SYSTSIN",
+            "type": "inline",
+            "data_lines": 3,
+            "data": [
+              "DSN SYSTEM(DB2P)",
+              "RUN PROGRAM(ORDINV) PLAN(ORDINV)",
+              "END"
+            ],
+            "step": "STEP020"
+          }
+        ],
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSTSPRT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSTSPRT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    }
+  ]
+}

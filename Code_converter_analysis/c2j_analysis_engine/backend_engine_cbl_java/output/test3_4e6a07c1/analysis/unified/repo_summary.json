@@ -1,0 +1,15 @@
+{
+  "repo_summary": null,
+  "generated_at": "2026-04-16T12:06:09.396333Z",
+  "strategy_used": "single_pass",
+  "program_count": 2,
+  "token_estimate_input": 147,
+  "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+  "programs_by_category": {
+    "application": [
+      "ORDINV",
+      "ORDVAL"
+    ],
+    "template": []
+  }
+}

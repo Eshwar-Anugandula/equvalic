@@ -1,0 +1,3500 @@
+{
+  "metadata": {
+    "last_updated": "2026-04-08T15:16:57.528126",
+    "session_id": "session_20260408_151501_2594e584",
+    "session_start_time": "2026-04-08T15:15:01.452223",
+    "governor_version": "1.0.0"
+  },
+  "llm_usage_history": [
+    {
+      "iteration": 5,
+      "error_hash": "fe4d46ca23b1c3e9",
+      "error_message": "incompatible types: <nulltype> cannot be converted to int",
+      "llm_response": "",
+      "fix_applied": "",
+      "success": true,
+      "timestamp": "2026-03-16T14:26:47.325544",
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "line_number": 20
+    },
+    {
+      "iteration": 5,
+      "error_hash": "fe4d46ca23b1c3e9",
+      "error_message": "incompatible types: <nulltype> cannot be converted to int",
+      "llm_response": "",
+      "fix_applied": "",
+      "success": true,
+      "timestamp": "2026-03-16T14:31:07.481161",
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "line_number": 20
+    },
+    {
+      "iteration": 5,
+      "error_hash": "fe4d46ca23b1c3e9",
+      "error_message": "incompatible types: <nulltype> cannot be converted to int",
+      "llm_response": "",
+      "fix_applied": "",
+      "success": true,
+      "timestamp": "2026-03-16T14:35:31.385145",
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "line_number": 20
+    },
+    {
+      "iteration": 5,
+      "error_hash": "fe4d46ca23b1c3e9",
+      "error_message": "incompatible types: <nulltype> cannot be converted to int",
+      "llm_response": "",
+      "fix_applied": "",
+      "success": true,
+      "timestamp": "2026-03-16T14:55:08.247806",
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "line_number": 20
+    }
+  ],
+  "convergence_history": [
+    {
+      "iteration": 3,
+      "error_count": 3,
+      "error_types": [
+        "other",
+        "other",
+        "other"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 2,
+      "failed_fixes": 0,
+      "convergence_score": 0.94,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 4,
+      "error_count": 3,
+      "error_types": [
+        "other",
+        "other",
+        "other"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.94,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "missing_class"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 2,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 2,
+      "error_count": 1,
+      "error_types": [
+        "missing_class"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "exception"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 2,
+      "error_count": 1,
+      "error_types": [
+        "exception"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "exception"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "exception"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "exception"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "exception"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "exception"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 22,
+      "error_types": [
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.7,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 2,
+      "error_count": 22,
+      "error_types": [
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class",
+        "missing_class"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.7,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 1,
+      "error_count": 20,
+      "error_types": [
+        "other",
+        "missing_identifier",
+        "other",
+        "missing_identifier",
+        "other",
+        "other",
+        "missing_identifier",
+        "syntax_error_semicolon",
+        "other",
+        "missing_identifier",
+        "other",
+        "other",
+        "missing_identifier",
+        "other",
+        "missing_identifier",
+        "syntax_error_semicolon",
+        "syntax_error_expression",
+        "other",
+        "other",
+        "other"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.7,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 2,
+      "error_count": 20,
+      "error_types": [
+        "other",
+        "missing_identifier",
+        "other",
+        "other",
+        "missing_identifier",
+        "other",
+        "missing_identifier",
+        "syntax_error_semicolon",
+        "syntax_error_expression",
+        "other",
+        "other",
+        "missing_identifier",
+        "other",
+        "other",
+        "missing_identifier",
+        "syntax_error_semicolon",
+        "other",
+        "other",
+        "missing_identifier",
+        "other"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.7,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 2,
+      "error_count": 1,
+      "error_types": [
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 2,
+      "error_count": 1,
+      "error_types": [
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    },
+    {
+      "iteration": 1,
+      "error_count": 2,
+      "error_types": [
+        "unknown",
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.96,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 2,
+      "error_count": 2,
+      "error_types": [
+        "unknown",
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.96,
+      "stagnation_detected": false
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "error_types": [
+        "unknown"
+      ],
+      "llm_triggers": 0,
+      "deterministic_fixes": 0,
+      "failed_fixes": 0,
+      "convergence_score": 0.98,
+      "stagnation_detected": true
+    }
+  ],
+  "manual_review_flags": [
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:10.928481",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:10.943593",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsErrorFlag()) (location: variable ctx of type com.company.cob",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:10.953855",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class CobolStopRunException) (location: class com.company.util.service.B",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:10.964846",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable CobolMath) (location: class com.company.util.service.BankcicsSe",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:10.974459",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsOldBalance()) (location: variable ctx of type com.company.co",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:10.983725",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsTransAmount()) (location: variable ctx of type com.company.c",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:10.992129",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsNewBalance()) (location: variable ctx of type com.company.co",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:11.003796",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlCode()) (location: variable ctx of type com.company.cobolco",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:11.014918",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlCode()) (location: variable ctx of type com.company.cobolco",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:11.023529",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlCode()) (location: variable ctx of type com.company.cobolco",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:11.033528",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlCode(int)) (location: variable ctx of type com.company.cobo",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:11.039329",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_2/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlerrmc(java.lang.String)) (location: variable ctx of type co",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-07T23:17:11.048184",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.351675",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.358579",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsErrorFlag()) (location: variable ctx of type com.company.cob",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.367010",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class CobolStopRunException) (location: class com.company.util.service.B",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.374541",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsResp()) (location: variable ctx of type com.company.cobolcon",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.381968",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsResp()) (location: variable ctx of type com.company.cobolcon",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.389991",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsResp()) (location: variable ctx of type com.company.cobolcon",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.396442",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getCustBalance()) (location: variable ctx of type com.company.cob",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.404061",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getCustName()) (location: variable ctx of type com.company.cobolc",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.409747",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getCustBalance()) (location: variable ctx of type com.company.cob",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.417146",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsResp()) (location: variable ctx of type com.company.cobolcon",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.425219",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsResp()) (location: variable ctx of type com.company.cobolcon",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.431758",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setMapMessage(java.lang.String)) (location: variable ctx of type ",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.439598",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setWsErrorFlag(java.lang.String)) (location: variable ctx of type",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.447306",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsResp()) (location: variable ctx of type com.company.cobolcon",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.454920",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getWsResp()) (location: variable ctx of type com.company.cobolcon",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.460619",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setMapMessage(java.lang.String)) (location: variable ctx of type ",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.468895",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setWsErrorFlag(java.lang.String)) (location: variable ctx of type",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.475964",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.483175",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlCode()) (location: variable ctx of type com.company.cobolco",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.491055",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlCode(int)) (location: variable ctx of type com.company.cobo",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.496605",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlerrmc()) (location: variable ctx of type com.company.cobolc",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.503864",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlerrmc()) (location: variable ctx of type com.company.cobolc",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.510151",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlerrmc(java.lang.String)) (location: variable ctx of type co",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.518315",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.524535",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlCode()) (location: variable ctx of type com.company.cobolco",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.531853",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method getSqlerrmc()) (location: variable ctx of type com.company.cobolc",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.538397",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlCode(int)) (location: variable ctx of type com.company.cobo",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.545159",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlerrmc(java.lang.String)) (location: variable ctx of type co",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.555900",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlerrmc(java.lang.String)) (location: variable ctx of type co",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.562413",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlerrmc(java.lang.String)) (location: variable ctx of type co",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.569799",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: method setSqlCode(int)) (location: variable ctx of type com.company.cobo",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T00:18:38.576190",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T22:38:51.779752",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable log) (location: class com.company.util.service.BankcicsService)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-08T22:38:51.789118",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "implicitly declared classes are not supported in -source 17",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T18:57:40.227541",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "unclosed comment",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T18:57:40.232690",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "reached end of file while parsing",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T18:57:40.240822",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "compact source file should not have package declaration",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T18:57:40.252568",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "implicitly declared classes are not supported in -source 17",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T19:18:24.240455",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "unclosed comment",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T19:18:24.248880",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "reached end of file while parsing",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T19:18:24.258273",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "compact source file should not have package declaration",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T19:18:24.264403",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "implicitly declared classes are not supported in -source 17",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T22:09:46.396120",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "unclosed comment",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T22:09:46.420160",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "reached end of file while parsing",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T22:09:46.447460",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/company/cobolconversion/shared/dto/BankcicsProgramContext.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "compact source file should not have package declaration",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-10T22:09:46.474704",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "constructor CobolFileStatusException(java.lang.String) is already defined in class com.migration.run",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.085083",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.099290",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(java.lang.String)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.110099",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsInvalidRequestException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.121445",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsInvalidRequestException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(java.lang.String)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.134879",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsLengthException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.145218",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsLengthException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(java.lang.String)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.155892",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsNotFoundException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.166823",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsNotFoundException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(java.lang.String)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.181353",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsQueueException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.200030",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsQueueException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolCicsException(java.lang.String)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.220406",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolDeadlockException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolSqlException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.252026",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolDeadlockException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.279355",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolDeadlockException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.306499",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolDuplicateKeyException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolSqlException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.330352",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolDuplicateKeyException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.358367",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolDuplicateKeyException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.388552",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.Throwable cannot be converted to java.lang.String",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.413150",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlConnectionException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolSqlException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.440876",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlConnectionException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.467018",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlConnectionException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.487557",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolSqlException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.501315",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.519299",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.535803",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlIntegrityException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolSqlException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.551977",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlIntegrityException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.567503",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlIntegrityException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.583843",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlNotFoundException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "no suitable constructor found for CobolSqlException(no arguments)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.591486",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlNotFoundException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.609907",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolSqlNotFoundException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.String cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:17:35.618667",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable resp might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:45:58.434325",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable resp might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:45:58.441130",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.Throwable cannot be converted to java.lang.String",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T17:45:58.446018",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable resp might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T18:15:33.575144",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsGenericException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable resp might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T18:15:33.606034",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: java.lang.Throwable cannot be converted to java.lang.String",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T18:15:33.637184",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T20:36:32.629761",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T20:36:32.637210",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T20:36:32.644726",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T21:47:46.269093",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T21:47:46.281479",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-13T21:47:46.293294",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-14T01:16:34.705675",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-14T01:16:34.712868",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-14T01:16:34.723280",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-14T01:39:10.568407",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-14T01:39:10.574236",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-14T01:39:10.580401",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-15T16:20:43.995520",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-15T16:20:43.999697",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-15T16:20:44.011026",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T12:13:45.239403",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T12:13:45.245614",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T12:13:45.255773",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:10:15.107423",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:10:15.128787",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:10:15.176031",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:14:07.721945",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:14:07.752763",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:14:07.801356",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:18:27.211186",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:18:27.246404",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T13:18:27.273396",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:27:10.821320",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:27:10.852047",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:27:10.884024",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:31:31.881889",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:31:31.917607",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:31:31.946695",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:35:55.254249",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:35:55.286293",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:35:55.315245",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:55:22.182627",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:55:22.194201",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T14:55:22.211146",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T15:00:13.036670",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T15:00:13.044824",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "incompatible types: <nulltype> cannot be converted to int",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T15:00:13.056327",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T15:00:13.068530",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T15:05:23.742585",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T15:05:23.776383",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T15:05:23.811672",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:06:33.039148",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:06:33.047929",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:06:33.059469",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:08:58.244357",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:08:58.256532",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:08:58.264216",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:11:15.650792",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:11:15.656469",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:11:15.664041",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:50:39.276973",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:50:39.285489",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:50:39.294675",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:52:42.696060",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:52:42.704220",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:52:42.713583",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:54:47.707137",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:54:47.715203",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolCicsException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable resp)",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T20:54:47.723850",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:19:46.329718",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:19:46.349277",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:19:46.370939",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:22:15.517172",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:22:15.530764",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:22:15.541528",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:25:27.428584",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:25:27.446818",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-16T23:25:27.462179",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:05:41.590891",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:05:41.595000",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:05:41.606786",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:09:50.529680",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:09:50.540136",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:09:50.550030",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:12:26.865846",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:12:26.884636",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T08:12:26.902107",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable wsOldBalance) (location: class com.company.util.service.Bankcic",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T09:49:51.015694",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable wsOldBalance) (location: class com.company.util.service.Bankcic",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T09:49:51.024355",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable wsOldBalance) (location: class com.company.util.service.Bankcic",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T09:49:51.032537",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T09:54:22.887141",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T09:54:22.901253",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-17T09:54:22.917017",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable customerFileClient) (location: class com.company.util.service.B",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T08:39:52.594633",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T08:42:55.993650",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T08:42:56.001649",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T08:42:56.011492",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T08:46:47.736061",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T08:46:47.750088",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/shared-module/src/main/java/com/migration/runtime/exception/CobolFileStatusException.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "variable fileStatus might not have been initialized",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T08:46:47.768974",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/C:/code_converter/code-converter-cobol-java/backend_conversion_engine/output/batch/wave_1/BANKCICS/util-module/src/main/java/com/company/util/service/BankcicsService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: variable DFHRESP) (location: class com.company.util.service.BankcicsServ",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-18T09:07:54.286802",
+      "severity": "medium"
+    },
+    {
+      "file_path": "unknown",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "No module named 'core.gate_c.docker_maven'",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-29T05:59:56.509457",
+      "severity": "medium"
+    },
+    {
+      "file_path": "unknown",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "No module named 'core.gate_c.docker_maven'",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-29T06:00:47.140969",
+      "severity": "medium"
+    },
+    {
+      "file_path": "unknown",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "No module named 'core.gate_c.docker_maven'",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-29T06:08:04.725131",
+      "severity": "medium"
+    },
+    {
+      "file_path": "unknown",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "No module named 'core.gate_c.docker_maven'",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-29T06:08:54.280821",
+      "severity": "medium"
+    },
+    {
+      "file_path": "unknown",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "No module named 'core.gate_c.docker_maven'",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-29T06:09:54.991730",
+      "severity": "medium"
+    },
+    {
+      "file_path": "unknown",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "No module named 'core.gate_c.docker_maven'",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-29T06:11:07.414887",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.870848",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.874952",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.879370",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.882636",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.885932",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.889212",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.893013",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.896593",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.900223",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.903597",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.906784",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.910007",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.913164",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.916327",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.919563",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.922762",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.925886",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.929035",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.932262",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdinvProgramContext) (location: class com.company.main.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.935516",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.938696",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/code_converter/code-converter-cobol-java/backend_conversion_engine/output/test3_700af4e4/20260331_204358/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "cannot find symbol (symbol: class OrdvalProgramContext) (location: class com.company.util.service.Or",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-03-31T20:46:35.941903",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "invalid method declaration; return type required",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.867928",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.872699",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of type",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.892636",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.914251",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "';' expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.926726",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.933916",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.938936",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.943895",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.951520",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "invalid method declaration; return type required",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.956384",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.966501",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.970952",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of type",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:12.974805",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of type",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.007193",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.021977",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.027548",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.035027",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.039753",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.048770",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.054346",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.059010",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.065006",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.069622",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.074460",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.078499",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.084708",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.089111",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.093550",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.100026",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.104034",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.109258",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.115960",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.120791",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.125523",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.132132",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.136157",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.140442",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.144564",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.150205",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.154285",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.159144",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.165257",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.170093",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.174868",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.181476",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.185971",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.190177",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.194805",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.201692",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.206129",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.210311",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.217186",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.221989",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.226351",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.232908",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.237577",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.242966",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.251881",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.256860",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.263059",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.275756",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.282971",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.287679",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.292574",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.297552",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.302968",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.307337",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.312118",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.317389",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.321896",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.327132",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.333045",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.338296",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.343290",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.349287",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.353797",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.358504",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.363930",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.368913",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.373457",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.378026",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.385023",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.389725",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.395960",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.401743",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.406843",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.411348",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.417383",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.422141",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.434899",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.466319",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.480926",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.487906",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.493568",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "<identifier> expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.499680",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.505977",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.511752",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.518624",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.523715",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.566647",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.579098",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.584733",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.589919",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.769890",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.777976",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.794283",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.814128",
+      "severity": "medium"
+    },
+    {
+      "file_path": "/Users/raghav/Downloads/c2j_new_platform_rajesh-main5/code-converter-cobol-java/backend_conversion_engine/output/test3_327760aa/20260403_105019/batch/repo/ORDVAL-module/src/main/java/com/company/util/service/OrdvalService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-03T10:57:13.840266",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_87cce31a/20260408_011043/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T01:14:18.636458",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_87cce31a/20260408_011043/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T01:14:18.656368",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_87cce31a/20260408_011043/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T09:35:06.382894",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_87cce31a/20260408_011043/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T09:35:06.397348",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T14:59:07.062585",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T14:59:07.074958",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T15:02:49.030594",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T15:02:49.049703",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T15:09:04.667193",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T15:09:04.683000",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T15:09:04.710778",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_454c6517/20260408_145552/batch/repo/DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "class, interface, enum, or record expected",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T15:09:04.728665",
+      "severity": "medium"
+    },
+    {
+      "file_path": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test1_2624890f/20260408_151324/batch/repo/DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+      "reason": "Remaining after Gate D healing",
+      "error_pattern": "illegal start of expression",
+      "failed_attempts": 0,
+      "llm_responses": [],
+      "timestamp": "2026-04-08T15:16:57.528126",
+      "severity": "medium"
+    }
+  ],
+  "repeated_fixes": {
+    "d41d8cd98f00b204": 4
+  },
+  "failed_fix_patterns": [
+    "d41d8cd98f00b204"
+  ],
+  "total_llm_calls": 4,
+  "total_tokens_estimated": 56
+}

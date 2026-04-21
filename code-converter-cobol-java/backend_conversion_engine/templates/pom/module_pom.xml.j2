@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>{{ group_id }}</groupId>
+        <artifactId>{{ parent_artifact_id }}</artifactId>
+        <version>{{ parent_version }}</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>{{ artifact_id }}</artifactId>
+    <name>{{ module_name }}</name>
+
+    <dependencies>
+        {% for dep in dependencies %}
+        <dependency>
+            <groupId>{{ dep.groupId }}</groupId>
+            <artifactId>{{ dep.artifactId }}</artifactId>
+            {# Same-group siblings: always use ${project.version} so the reactor
+               resolves them as workspace modules — not as missing remote POMs
+               (avoids "The POM for ... shared-module ... is missing" warnings). #}
+            {% if dep.version %}
+            {% if dep.groupId == group_id %}
+            <version>${project.version}</version>
+            {% else %}
+            <version>{{ dep.version }}</version>
+            {% endif %}
+            {% endif %}
+        </dependency>
+        {% endfor %}
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        {% if use_lombok %}
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        {% endif %}
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    {% if module_name == 'main-module' %}
+    <!-- RUNTIME FIX #8: Spring Boot plugin configuration for executable JAR -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>{{ group_id }}.main.MainApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    {% endif %}
+</project>

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "pipeline_run_id": "e1810e66-5bb3-467e-a063-9b90dae0f3d2",
+    "gate_d_path": "deep_agent",
+    "compilation_success": null,
+    "healing_iterations": null,
+    "total_fixes_applied": null,
+    "initial_error_count": null,
+    "final_error_count": null,
+    "error_reduction": null,
+    "deep_agent_success": false,
+    "compilation_report_keys": [
+      "enabled",
+      "phase1",
+      "phase2",
+      "programs"
+    ]
+  },
+  "error_patterns": [
+    {
+      "pattern": "[ERROR]",
+      "count": 4
+    },
+    {
+      "pattern": "[ERROR] <path> error: incompatible types: Instant cannot be converted to String",
+      "count": 2
+    },
+    {
+      "pattern": "[ERROR] COMPILATION ERROR :",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:N.N.N:compile (default-compile) on project ORDINV-module: Compilation failure",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] -> [Help N]",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] [Help N] http:<path>",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR] After correcting the problems, you can resume the build with the command",
+      "count": 1
+    },
+    {
+      "pattern": "[ERROR]   mvn <args> -rf :ORDINV-module",
+      "count": 1
+    }
+  ],
+  "prompt_text": "Last Gate D path: deep_agent.\nRecurring normalized compiler message patterns to avoid:\n  - (4\u00d7) [ERROR]\n  - (2\u00d7) [ERROR] <path> error: incompatible types: Instant cannot be converted to String\n  - (1\u00d7) [ERROR] COMPILATION ERROR :\n  - (1\u00d7) [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:N.N.N:compile (default-compile) on project ORDINV-module: Compilation failure\n  - (1\u00d7) [ERROR] -> [Help N]\n  - (1\u00d7) [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n  - (1\u00d7) [ERROR] Re-run Maven using the -X switch to enable full debug logging.\n  - (1\u00d7) [ERROR] For more information about the errors and possible solutions, please read the following articles:\n  - (1\u00d7) [ERROR] [Help N] http:<path>\n  - (1\u00d7) [ERROR] After correcting the problems, you can resume the build with the command\n  - (1\u00d7) [ERROR]   mvn <args> -rf :ORDINV-module"
+}

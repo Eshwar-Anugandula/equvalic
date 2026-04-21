@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "project_id": "0b8ff2f3-f84a-4f9d-8379-89b6f0125007",
+    "generated_at": "2026-04-18T13:13:27.640537Z",
+    "algorithm_version": "1.0",
+    "total_programs": 2,
+    "convertible_cobol_program_count": 1,
+    "reference_node_count": 1,
+    "total_waves": 2,
+    "operational_grouping_enabled": false,
+    "operational_group_count": 0,
+    "config": {
+      "testing_ratio": 0.4,
+      "cost_per_1k_input_tokens": 0.03,
+      "cost_per_1k_output_tokens": 0.06,
+      "tokens_per_loc": 4
+    }
+  },
+  "waves": [
+    {
+      "wave_id": "wave_1",
+      "wave_index": 0,
+      "label": "Wave 1: Complex Programs",
+      "status": "PENDING",
+      "convertible": true,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "BANKCICS",
+          "equivalic_score": 74.6,
+          "tshirt_size": "COMPLEX",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "HIGH",
+          "estimated_effort_weeks": 0.3,
+          "dependency_layer": 1,
+          "dependencies": [
+            "WS-CREDIT-CHECK-PGM"
+          ],
+          "dependents": [],
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir",
+          "status": "CONVERTED",
+          "updated_at": "2026-04-18T13:16:53.855516+00:00",
+          "sequence": 2,
+          "error_message": null
+        }
+      ],
+      "metrics": {
+        "program_count": 1,
+        "total_loc": 0,
+        "total_effort_weeks": 0.3,
+        "testing_effort_weeks": 0.12,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 74.6,
+        "requires_architect_review": false,
+        "automation_level": "0%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "BANKCICS"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [],
+          "outgoing_to_other_waves": [
+            {
+              "from": "BANKCICS",
+              "to": "WS-CREDIT-CHECK-PGM"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "wave_id": "wave_2",
+      "wave_index": 1,
+      "label": "Wave 2: Non-Convertible References (utilities, SQL, \u2026)",
+      "status": "PENDING",
+      "convertible": false,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "WS-CREDIT-CHECK-PGM",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "UTILITY",
+          "node_kind": "EXTERNAL_REFERENCE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "BANKCICS"
+          ],
+          "requires_ir": false,
+          "conversion_mode": "utility",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-18T13:17:06.160311+00:00",
+          "sequence": 3,
+          "error_message": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136."
+        }
+      ],
+      "metrics": {
+        "program_count": 1,
+        "total_loc": 0,
+        "total_effort_weeks": 0.1,
+        "testing_effort_weeks": 0.04,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 0.0,
+        "requires_architect_review": false,
+        "automation_level": "100%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "WS-CREDIT-CHECK-PGM"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [
+            {
+              "from": "BANKCICS",
+              "to": "WS-CREDIT-CHECK-PGM"
+            }
+          ],
+          "outgoing_to_other_waves": []
+        }
+      }
+    }
+  ],
+  "operational_groups": {
+    "source": null,
+    "groups": []
+  },
+  "program_context_links": {
+    "program_to_groups": {
+      "BANKCICS": [],
+      "WS-CREDIT-CHECK-PGM": []
+    },
+    "group_to_programs": {}
+  },
+  "strangler_fig_bridges": [],
+  "conversion_statuses": {
+    "BANKCICS": {
+      "status": "CONVERTED",
+      "updated_at": "2026-04-18T13:16:53.855516+00:00",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-18T13:13:27.637759Z",
+          "action": "initial"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-18T13:13:38.483684+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "CONVERTED",
+          "timestamp": "2026-04-18T13:16:53.855516+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "WS-CREDIT-CHECK-PGM": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-18T13:17:06.160311+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-18T13:13:27.637759Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-18T13:17:06.160311+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    }
+  },
+  "edit_history": [],
+  "dashboard_snapshot": {
+    "programs_converted_pct": 0,
+    "loc_converted_pct": 0,
+    "cost_to_date": 0,
+    "projected_total_cost": 0.0,
+    "projected_completion_date": null,
+    "current_wave": null,
+    "weekly_snapshots": []
+  }
+}

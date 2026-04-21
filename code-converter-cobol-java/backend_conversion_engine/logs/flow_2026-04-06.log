@@ -1,0 +1,54 @@
+2026-04-06 17:59:51.645 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-06 17:59:51.647 | >>> ENTER Dialect:Detection
+2026-04-06 17:59:51.647 | <<< EXIT Dialect:Detection [OK] (0.23ms)
+2026-04-06 17:59:51.648 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-06 17:59:51.655 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (6.85ms)
+2026-04-06 17:59:51.655 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-06 18:01:21.720 | <<< EXIT Gate B:Phase 5 — Services [OK] (90065.01ms)
+2026-04-06 18:01:21.721 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-06 18:01:21.734 | <<< EXIT Gate A:Phase 7 — Configuration [OK] (12.91ms)
+2026-04-06 18:01:21.741 | >>> ENTER Gate C:Phase 8 — Type Consistency
+2026-04-06 18:01:21.745 | <<< EXIT Gate C:Phase 8 — Type Consistency [OK] (4.31ms)
+2026-04-06 18:01:21.746 | >>> ENTER Gate D:Phase 9 — Compilation & Healing
+2026-04-06 18:01:26.406 | <<< EXIT Gate D:Phase 9 — Compilation & Healing [OK] (4660.65ms)
+2026-04-06 18:01:26.407 | >>> ENTER Post-Gate-D:Semantic Equivalence Validation
+2026-04-06 18:01:26.412 | <<< EXIT Post-Gate-D:Semantic Equivalence Validation [OK] (5.52ms)
+2026-04-06 18:01:26.413 | >>> ENTER Post-Pipeline:Testing
+2026-04-06 18:01:30.882 | <<< EXIT Post-Pipeline:Testing [OK] (4469.64ms)
+2026-04-06 18:01:30.887 | FLOW: GENERATION_COMPLETE | gate=Main | component=generate_all
+2026-04-06 18:01:31.337 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-06 18:01:31.338 | >>> ENTER Dialect:Detection
+2026-04-06 18:01:31.338 | <<< EXIT Dialect:Detection [OK] (0.14ms)
+2026-04-06 18:01:31.338 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-06 18:01:31.344 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (6.07ms)
+2026-04-06 18:01:31.344 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-06 18:03:00.567 | <<< EXIT Gate B:Phase 5 — Services [OK] (89222.98ms)
+2026-04-06 18:03:00.568 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-06 18:03:00.586 | <<< EXIT Gate A:Phase 7 — Configuration [OK] (17.73ms)
+2026-04-06 18:03:00.594 | >>> ENTER Gate C:Phase 8 — Type Consistency
+2026-04-06 18:03:00.601 | <<< EXIT Gate C:Phase 8 — Type Consistency [OK] (6.51ms)
+2026-04-06 18:03:00.601 | >>> ENTER Gate D:Phase 9 — Compilation & Healing
+2026-04-06 18:03:18.290 | <<< EXIT Gate D:Phase 9 — Compilation & Healing [OK] (17689.42ms)
+2026-04-06 18:03:18.291 | >>> ENTER Post-Gate-D:Semantic Equivalence Validation
+2026-04-06 18:03:18.300 | <<< EXIT Post-Gate-D:Semantic Equivalence Validation [OK] (9.03ms)
+2026-04-06 18:03:18.300 | >>> ENTER Post-Pipeline:Testing
+2026-04-06 18:03:22.843 | <<< EXIT Post-Pipeline:Testing [OK] (4543.06ms)
+2026-04-06 18:03:22.851 | FLOW: GENERATION_COMPLETE | gate=Main | component=generate_all
+2026-04-06 18:05:51.429 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-06 18:05:51.431 | >>> ENTER Dialect:Detection
+2026-04-06 18:05:51.431 | <<< EXIT Dialect:Detection [OK] (0.16ms)
+2026-04-06 18:05:51.431 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-06 18:05:51.436 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (4.75ms)
+2026-04-06 18:05:51.437 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-06 18:07:35.669 | <<< EXIT Gate B:Phase 5 — Services [OK] (104231.89ms)
+2026-04-06 18:07:35.669 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-06 18:07:35.688 | <<< EXIT Gate A:Phase 7 — Configuration [OK] (18.55ms)
+2026-04-06 18:07:35.696 | >>> ENTER Gate C:Phase 8 — Type Consistency
+2026-04-06 18:07:35.705 | <<< EXIT Gate C:Phase 8 — Type Consistency [OK] (9.14ms)
+2026-04-06 18:07:35.705 | >>> ENTER Gate D:Phase 9 — Compilation & Healing
+2026-04-06 18:07:53.495 | <<< EXIT Gate D:Phase 9 — Compilation & Healing [OK] (17789.47ms)
+2026-04-06 18:07:53.495 | >>> ENTER Post-Gate-D:Semantic Equivalence Validation
+2026-04-06 18:07:53.503 | <<< EXIT Post-Gate-D:Semantic Equivalence Validation [OK] (8.01ms)
+2026-04-06 18:07:53.503 | >>> ENTER Post-Pipeline:Testing
+2026-04-06 18:07:58.095 | <<< EXIT Post-Pipeline:Testing [OK] (4592.07ms)
+2026-04-06 18:07:58.103 | FLOW: GENERATION_COMPLETE | gate=Main | component=generate_all

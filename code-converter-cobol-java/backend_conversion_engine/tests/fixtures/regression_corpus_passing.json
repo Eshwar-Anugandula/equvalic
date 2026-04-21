@@ -1,0 +1,55 @@
+{
+  "note": "NFR-1/NFR-2 verified against synthetic programs; goal ≥5/≥10 real programs — flagged for post-deployment expansion. These 10 synthetic programs represent common patterns that should NOT trigger false positives in hard_fail mode.",
+  "programs": [
+    {
+      "name": "CUSTINQ",
+      "description": "Synthetic: simple ctx getter/setter usage with known fields",
+      "expected_false_positive": false
+    },
+    {
+      "name": "ORDRLST",
+      "description": "Synthetic: repository.findAll() with correct entity type",
+      "expected_false_positive": false
+    },
+    {
+      "name": "INVTCHK",
+      "description": "Synthetic: BigDecimal.valueOf() and BigDecimal.ZERO static members",
+      "expected_false_positive": false
+    },
+    {
+      "name": "PAYROLL",
+      "description": "Synthetic: CobolMath.round() and CobolMath.add() static calls",
+      "expected_false_positive": false
+    },
+    {
+      "name": "EMPMSTR",
+      "description": "Synthetic: entity getter/setter via Lombok @Data derivation",
+      "expected_false_positive": false
+    },
+    {
+      "name": "ACCTBAL",
+      "description": "Synthetic: Optional.orElse() and List.stream() stdlib method calls",
+      "expected_false_positive": false
+    },
+    {
+      "name": "TXNHIST",
+      "description": "Synthetic: Spring Data derived-query findByX pattern on repository",
+      "expected_false_positive": false
+    },
+    {
+      "name": "CUSTUPD",
+      "description": "Synthetic: callee service field method invocation",
+      "expected_false_positive": false
+    },
+    {
+      "name": "RPTSUM",
+      "description": "Synthetic: local variable declaration and usage within nested scopes",
+      "expected_false_positive": false
+    },
+    {
+      "name": "BATCHJB",
+      "description": "Synthetic: Java keywords (this, null, true, false) and standard classes (String, Integer)",
+      "expected_false_positive": false
+    }
+  ]
+}

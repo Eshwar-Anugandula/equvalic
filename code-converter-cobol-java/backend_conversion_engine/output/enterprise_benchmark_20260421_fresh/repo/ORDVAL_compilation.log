@@ -1,0 +1,12 @@
+warning: [options] location of system modules is not set in conjunction with -source 17
+  not setting the location of system modules may lead to class files that cannot run on JDK 17
+    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDVAL-module\src\main\java\com\company\util\service\OrdvalService.java:208: error: implicitly declared classes are not supported in -source 17
+public void writeValidOrder(OrdvalProgramContext ctx) {
+       ^
+  (use -source 25 or higher to enable implicitly declared classes)
+C:\c2j_new_platform_rajesh-main6\code-converter-cobol-java\backend_conversion_engine\output\enterprise_benchmark_20260421_fresh\repo\ORDVAL-module\src\main\java\com\company\util\service\OrdvalService.java:1: error: compact source file should not have package declaration
+package com.company.util.service;
+^
+2 errors
+1 warning

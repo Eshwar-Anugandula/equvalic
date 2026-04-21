@@ -1,0 +1,603 @@
+{
+  "metadata": {
+    "project_id": "010429df-a0c9-4a93-bd0b-1887353365b8",
+    "generated_at": "2026-04-09T11:54:00.093960Z",
+    "algorithm_version": "1.0",
+    "total_programs": 2,
+    "convertible_cobol_program_count": 1,
+    "reference_node_count": 1,
+    "total_waves": 2,
+    "operational_grouping_enabled": false,
+    "operational_group_count": 0,
+    "config": {
+      "testing_ratio": 0.4,
+      "cost_per_1k_input_tokens": 0.03,
+      "cost_per_1k_output_tokens": 0.06,
+      "tokens_per_loc": 4
+    }
+  },
+  "waves": [
+    {
+      "wave_id": "wave_1",
+      "wave_index": 0,
+      "label": "Wave 1: Complex Programs",
+      "status": "PENDING",
+      "convertible": true,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "BANKCICS",
+          "equivalic_score": 74.6,
+          "tshirt_size": "COMPLEX",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "HIGH",
+          "estimated_effort_weeks": 0.3,
+          "dependency_layer": 1,
+          "dependencies": [
+            "WS-CREDIT-CHECK-PGM"
+          ],
+          "dependents": [],
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir",
+          "status": "FAILED",
+          "updated_at": "2026-04-09T12:34:18.982072+00:00",
+          "sequence": 2,
+          "error_message": "Compilation failed with 0 error(s)",
+          "compilation_status": "FAIL",
+          "compilation_errors": 23,
+          "healing_attempts": 4,
+          "phase1_pass": false,
+          "phase2_pass": false,
+          "errors": [
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/cobolconversion/main/BankcicsController.java",
+              "line": 9,
+              "column": 0,
+              "message": "package com.company.cobolconversion.shared.dto does not exist",
+              "type": "missing_package",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\BankcicsController.java:9: error: package com.company.cobolconversion.shared.dto does not exist"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 8,
+              "column": 0,
+              "message": "package com.company.cobolconversion.shared.dto does not exist",
+              "type": "missing_package",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:8: error: package com.company.cobolconversion.shared.dto does not exist"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 9,
+              "column": 0,
+              "message": "package com.company.cobolconversion.shared.exception does not exist",
+              "type": "missing_package",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:9: error: package com.company.cobolconversion.shared.exception does not exist"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 10,
+              "column": 0,
+              "message": "package com.company.cobolconversion.shared.exception does not exist",
+              "type": "missing_package",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:10: error: package com.company.cobolconversion.shared.exception does not exist"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 11,
+              "column": 0,
+              "message": "package com.company.cobolconversion.shared.exception does not exist",
+              "type": "missing_package",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:11: error: package com.company.cobolconversion.shared.exception does not exist"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/cobolconversion/main/BankcicsController.java",
+              "line": 31,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsController)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\BankcicsController.java:31: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/cobolconversion/main/BankcicsController.java",
+              "line": 31,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsController)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\BankcicsController.java:31: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 47,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:47: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 46,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:46: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 74,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:74: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 86,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:86: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 108,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:108: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 152,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:152: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 190,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:190: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 217,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:217: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 245,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:245: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 252,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:252: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 304,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:304: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 327,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:327: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 354,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:354: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 378,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:378: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 104,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:104: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+              "line": 323,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class BankcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:323: error: cannot find symbol"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "program_count": 1,
+        "total_loc": 0,
+        "total_effort_weeks": 0.3,
+        "testing_effort_weeks": 0.12,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 74.6,
+        "requires_architect_review": false,
+        "automation_level": "0%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "BANKCICS"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [],
+          "outgoing_to_other_waves": [
+            {
+              "from": "BANKCICS",
+              "to": "WS-CREDIT-CHECK-PGM"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "wave_id": "wave_2",
+      "wave_index": 1,
+      "label": "Wave 2: Non-Convertible References (utilities, SQL, \u2026)",
+      "status": "PENDING",
+      "convertible": false,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "WS-CREDIT-CHECK-PGM",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "UTILITY",
+          "node_kind": "EXTERNAL_REFERENCE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "BANKCICS"
+          ],
+          "requires_ir": false,
+          "conversion_mode": "utility",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-09T11:57:57.750839+00:00",
+          "sequence": 3,
+          "error_message": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136."
+        }
+      ],
+      "metrics": {
+        "program_count": 1,
+        "total_loc": 0,
+        "total_effort_weeks": 0.1,
+        "testing_effort_weeks": 0.04,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 0.0,
+        "requires_architect_review": false,
+        "automation_level": "100%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "WS-CREDIT-CHECK-PGM"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [
+            {
+              "from": "BANKCICS",
+              "to": "WS-CREDIT-CHECK-PGM"
+            }
+          ],
+          "outgoing_to_other_waves": []
+        }
+      }
+    }
+  ],
+  "operational_groups": {
+    "source": null,
+    "groups": []
+  },
+  "program_context_links": {
+    "program_to_groups": {
+      "BANKCICS": [],
+      "WS-CREDIT-CHECK-PGM": []
+    },
+    "group_to_programs": {}
+  },
+  "strangler_fig_bridges": [],
+  "conversion_statuses": {
+    "BANKCICS": {
+      "status": "FAILED",
+      "updated_at": "2026-04-09T12:34:18.982072+00:00",
+      "blocked_reason": "Compilation failed with 0 error(s)",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-09T11:54:00.093960Z",
+          "action": "initial"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-09T11:55:05.166784+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "CONVERTED",
+          "timestamp": "2026-04-09T11:57:57.742677+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-09T12:31:35.850315+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-09T12:34:18.982072+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-09T12:34:19.007234+00:00",
+          "action": "retry",
+          "strategy": "from_gate_b_enhanced",
+          "fix_rate": 1.0
+        }
+      ],
+      "compilation_status": "FAIL",
+      "compilation_errors": 23,
+      "healing_attempts": 4,
+      "phase1_pass": false,
+      "phase2_pass": false,
+      "errors": [
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/cobolconversion/main/BankcicsController.java",
+          "line": 9,
+          "column": 0,
+          "message": "package com.company.cobolconversion.shared.dto does not exist",
+          "type": "missing_package",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\BankcicsController.java:9: error: package com.company.cobolconversion.shared.dto does not exist"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 8,
+          "column": 0,
+          "message": "package com.company.cobolconversion.shared.dto does not exist",
+          "type": "missing_package",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:8: error: package com.company.cobolconversion.shared.dto does not exist"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 9,
+          "column": 0,
+          "message": "package com.company.cobolconversion.shared.exception does not exist",
+          "type": "missing_package",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:9: error: package com.company.cobolconversion.shared.exception does not exist"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 10,
+          "column": 0,
+          "message": "package com.company.cobolconversion.shared.exception does not exist",
+          "type": "missing_package",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:10: error: package com.company.cobolconversion.shared.exception does not exist"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 11,
+          "column": 0,
+          "message": "package com.company.cobolconversion.shared.exception does not exist",
+          "type": "missing_package",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:11: error: package com.company.cobolconversion.shared.exception does not exist"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/cobolconversion/main/BankcicsController.java",
+          "line": 31,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsController)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\BankcicsController.java:31: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/cobolconversion/main/BankcicsController.java",
+          "line": 31,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsController)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\BankcicsController.java:31: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 47,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:47: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 46,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:46: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 74,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:74: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 86,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:86: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 108,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:108: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 152,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:152: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 190,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:190: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 217,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:217: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 245,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:245: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 252,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:252: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 304,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:304: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 327,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:327: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 354,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:354: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 378,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class BankcicsProgramContext) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:378: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 104,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:104: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test/20260409_172505/batch/repo/BANKCICS-module/src/main/java/com/company/util/service/BankcicsService.java",
+          "line": 323,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class BankcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test\\20260409_172505\\batch\\repo\\BANKCICS-module\\src\\main\\java\\com\\company\\util\\service\\BankcicsService.java:323: error: cannot find symbol"
+        }
+      ]
+    },
+    "WS-CREDIT-CHECK-PGM": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-09T11:57:57.750839+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-09T11:54:00.093960Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-09T11:57:57.750839+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    }
+  },
+  "edit_history": [],
+  "dashboard_snapshot": {
+    "programs_converted_pct": 0,
+    "loc_converted_pct": 0,
+    "cost_to_date": 0,
+    "projected_total_cost": 0.0,
+    "projected_completion_date": null,
+    "current_wave": null,
+    "weekly_snapshots": []
+  }
+}

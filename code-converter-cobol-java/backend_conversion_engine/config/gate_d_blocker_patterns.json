@@ -1,0 +1,46 @@
+{
+  "_doc": "Configurable compilation-blocker patterns for Gate D deterministic healing. Each entry defines a trigger (error message substring match) and a fix strategy.",
+  "patterns": [
+    {
+      "id": "dedupe_imports",
+      "description": "Remove duplicate import statements",
+      "trigger_any": true,
+      "action_type": "dedupe_imports",
+      "enabled": true
+    },
+    {
+      "id": "unclosed_constructor",
+      "description": "Insert } before execute/mainProcess when constructor is unclosed",
+      "trigger_message": "illegal start of expression",
+      "action_type": "fix_unclosed_constructor",
+      "enabled": true
+    },
+    {
+      "id": "cobol_file_status_exception",
+      "description": "Initialize fileStatus field in CobolFileStatusException",
+      "trigger_message": "not initialized",
+      "trigger_file_contains": "cobolfilestatusexception",
+      "action_type": "fix_cobol_file_status_exception",
+      "enabled": true
+    },
+    {
+      "id": "finalize_override",
+      "description": "Rename finalize() to doFinalize() to avoid Object.finalize override",
+      "trigger_message_any": ["finalize", "override"],
+      "action_type": "fix_finalize_override",
+      "enabled": true
+    },
+    {
+      "id": "service_not_public",
+      "description": "Add public modifier to service class",
+      "trigger_message": "is not public",
+      "trigger_message_also": "cannot be accessed from outside package",
+      "action_type": "fix_service_not_public",
+      "enabled": true
+    }
+  ],
+  "telemetry": {
+    "track_frequency": true,
+    "warn_threshold_pct": 20
+  }
+}

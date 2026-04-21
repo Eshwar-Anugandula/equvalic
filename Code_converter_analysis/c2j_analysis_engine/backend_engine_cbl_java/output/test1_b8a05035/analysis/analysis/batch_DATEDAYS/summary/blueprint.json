@@ -1,0 +1,94 @@
+{
+  "artifact_type": "CLI_APP",
+  "base_package": "com.company.datedays",
+  "packages": {
+    "domain": "com.company.datedays.domain",
+    "batch": "com.company.datedays.batch",
+    "config": "com.company.datedays.config",
+    "service": "com.company.datedays.service",
+    "controller": "com.company.datedays.controller"
+  },
+  "entities": [
+    {
+      "name": "DatedaysInputDate",
+      "package": "com.company.datedays.domain",
+      "fields": [
+        {
+          "name": "INPUT-YEAR",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "INPUT-YEAR"
+        },
+        {
+          "name": "INPUT-MONTH",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "INPUT-MONTH"
+        },
+        {
+          "name": "INPUT-DAY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "INPUT-DAY"
+        }
+      ],
+      "mapped_from_record": "INPUT-DATE"
+    },
+    {
+      "name": "DatedaysCurrentDateData",
+      "package": "com.company.datedays.domain",
+      "fields": [
+        {
+          "name": "CURR-YEAR",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "CURR-YEAR"
+        },
+        {
+          "name": "CURR-MONTH",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "CURR-MONTH"
+        },
+        {
+          "name": "CURR-DAY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "CURR-DAY"
+        }
+      ],
+      "mapped_from_record": "CURRENT-DATE-DATA"
+    },
+    {
+      "name": "DatedaysWorkFields",
+      "package": "com.company.datedays.domain",
+      "fields": [
+        {
+          "name": "DAYS-DIFFERENCE",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "DAYS-DIFFERENCE"
+        },
+        {
+          "name": "DISPLAY-DAYS",
+          "type": "STRING",
+          "mapped_from_ir_field": "DISPLAY-DAYS"
+        }
+      ],
+      "mapped_from_record": "WORK-FIELDS"
+    }
+  ],
+  "services": [
+    {
+      "name": "DatedaysService",
+      "package": "com.company.datedays.service",
+      "methods": [
+        {
+          "name": "mainLogic",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "MAIN-LOGIC"
+        }
+      ]
+    }
+  ],
+  "batch_jobs": [],
+  "rest_endpoints": [],
+  "metadata": {
+    "generated_by": "rule_based_summarizer",
+    "timestamp": "2026-04-13T21:18:45.599869"
+  }
+}

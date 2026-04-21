@@ -1,0 +1,53 @@
+package com.codeconversion.cobol;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+import org.junit.jupiter.api.Test;
+
+import com.fasterxml.jackson.databind.JsonNode;
+
+import io.proleap.cobol.preprocessor.CobolPreprocessor.CobolSourceFormatEnum;
+
+class CobolAstGeneratorTest {
+
+    private final CobolAstGenerator generator = new CobolAstGenerator();
+
+    @Test
+    void parsesHelloWorldProgram() throws IOException, URISyntaxException {
+        final Path cobolPath = Paths.get(getClass().getResource("/samples/basic.cob").toURI());
+
+        // Try FIXED format first (file has leading spaces suggesting fixed format)
+        JsonNode ast = null;
+        Exception lastException = null;
+        
+        for (final CobolSourceFormatEnum format : new CobolSourceFormatEnum[] {
+            CobolSourceFormatEnum.FIXED,
+            CobolSourceFormatEnum.VARIABLE,
+            CobolSourceFormatEnum.TANDEM
+        }) {
+            try {
+                ast = generator.parseFile(cobolPath, format);
+                break; // Success, exit loop
+            } catch (final Exception e) {
+                lastException = e;
+                // Try next format
+            }
+        }
+
+        // If all formats failed, provide helpful error message
+        if (ast == null) {
+            throw new AssertionError("Failed to parse COBOL file with any format. Last error: " + 
+                (lastException != null ? lastException.getMessage() : "Unknown error"));
+        }
+
+        assertThat(ast).isNotNull();
+        assertThat(ast.has("type")).isTrue();
+        assertThat(ast.get("type").asText()).isEqualTo("startRule");
+    }
+}
+

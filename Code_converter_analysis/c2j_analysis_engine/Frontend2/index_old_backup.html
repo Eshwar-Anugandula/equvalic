@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepTree Labs Modernization Platform</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/lib/vis-9.1.2/vis-network.css">
+    <link rel="stylesheet" href="/components/pipeline/pipeline-visualization.css?v=5">
+</head>
+<body>
+    <div class="landing-page">
+        <nav class="landing-nav">
+            <div class="landing-logo">
+                <span class="logo-icon">🌲</span>
+                <div>
+                    <h1>DeepTree Labs</h1>
+                    <p>Legacy Modernization Platform</p>
+                </div>
+            </div>
+            <div class="landing-actions">
+                <button class="primary-button" onclick="enterApplication()">Enter the PoC</button>
+            </div>
+        </nav>
+
+        <section class="landing-hero simple" id="home">
+            <div class="hero-copy">
+                <h2>DeepTree Labs is your end-to-end modernization runway.</h2>
+                <p>Pick the path you need—COBOL ➜ Java conversion or COBOL ➜ COBOL optimization—and walk through the proof-of-concept with the same tooling that covers analysis, testing, synthetic datasets, and validation.</p>
+                <div class="hero-cta">
+                    <button class="primary-button" id="enter-app-btn">Enter the PoC</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-pillars single">
+            <div class="pillar-card">
+                <h4>COBOL ➜ Java Conversion</h4>
+                <p>Generate modern Java scaffolds, keep regulated logic intact, and review AI-assisted refactors before you deploy.</p>
+            </div>
+            <div class="pillar-card">
+                <h4>COBOL ➜ COBOL Optimization</h4>
+                <p>Detect hotspots, apply safe refactors, and extend the life of critical workloads without pausing operations.</p>
+            </div>
+            <div class="pillar-card">
+                <h4>Tests, Data & Results</h4>
+                <p>Auto-produce unit tests, spin up synthetic datasets, and capture execution results so every modernization step is verifiable.</p>
+            </div>
+        </section>
+
+        <section class="landing-intro single">
+            <p>DeepTree Labs gives you a guided runway—understand legacy systems, automate the heavy lifting, and ship validated outcomes in one workspace.</p>
+            <button class="secondary-button" onclick="enterApplication()">Enter the PoC</button>
+        </section>
+    </div>
+
+    <div id="app-root" class="app-layout app-hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="sidebar-title">🌲 DeepTree Labs</h2>
+                <p class="sidebar-subtitle" id="sidebar-subtitle">AI-Powered Conversion</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="sidebar-item active" data-tab="mode-selection" onclick="switchTab('mode-selection')">
+                    <span class="sidebar-icon">🏁</span>
+                    <span class="sidebar-label">Start</span>
+                </button>
+                <button class="sidebar-item" data-tab="upload-file" onclick="switchTab('upload-file')">
+                    <span class="sidebar-icon">📁</span>
+                    <span class="sidebar-label">File Upload</span>
+                </button>
+                <button class="sidebar-item" data-tab="code-optimization" onclick="switchTab('code-optimization')">
+                    <span class="sidebar-icon">📊</span>
+                    <span class="sidebar-label">Code Optimization</span>
+                </button>
+                <button class="sidebar-item" data-tab="project-management" onclick="switchTab('project-management')">
+                    <span class="sidebar-icon">📂</span>
+                    <span class="sidebar-label">Project Management</span>
+                </button>
+                <button class="sidebar-item" data-tab="code-summary" onclick="switchTab('code-summary')">
+                    <span class="sidebar-icon">📋</span>
+                    <span class="sidebar-label">Code Summary</span>
+                </button>
+                <button class="sidebar-item" data-tab="analysis-dashboard" onclick="switchTab('analysis-dashboard')">
+                    <span class="sidebar-icon">📊</span>
+                    <span class="sidebar-label">Analysis Dashboard</span>
+                </button>
+                <button class="sidebar-item" data-tab="code-conversion" onclick="switchTab('code-conversion')">
+                    <span class="sidebar-icon">🔄</span>
+                    <span class="sidebar-label">Code Conversion</span>
+                </button>
+                <button class="sidebar-item" data-tab="ai-debug" onclick="switchTab('ai-debug')">
+                    <span class="sidebar-icon">🤖</span>
+                    <span class="sidebar-label">AI Debug Assistant</span>
+                </button>
+                <button class="sidebar-item" data-tab="unit-tests" onclick="switchTab('unit-tests')">
+                    <span class="sidebar-icon">🧪</span>
+                    <span class="sidebar-label">Unit Test Generation</span>
+                </button>
+                <button class="sidebar-item" data-tab="synthetic-data" onclick="switchTab('synthetic-data')">
+                    <span class="sidebar-icon">🎲</span>
+                    <span class="sidebar-label">Synthetic Data Generation</span>
+                </button>
+                <button class="sidebar-item" data-tab="testing" onclick="switchTab('testing')">
+                    <span class="sidebar-icon">🧪</span>
+                    <span class="sidebar-label">Testing</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>🌲 DeepTree Labs Modernization Workspace</h1>
+                        <p class="subtitle">AI-powered COBOL to Java conversion and optimization</p>
+                    </div>
+                    <button class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" aria-pressed="false" onclick="toggleSidebar()">
+                        <span class="toggle-icon">⟨</span>
+                        <span class="toggle-label">Hide Menu</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tab Contents -->
+            <div class="tab-content">
+            <!-- Mode Selection Tab (New Initial Screen) -->
+            <div id="mode-selection" class="tab-pane active">
+                <div class="section">
+                    <h2>Welcome to COBOL Code Processor</h2>
+                    <p style="font-size: 18px; margin-bottom: 40px;">What would you like to do?</p>
+                    
+                    <div class="mode-selection-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 900px; margin: 0 auto;">
+                        <div class="mode-card" onclick="selectMode('optimize')" style="cursor: pointer; padding: 40px; border: 2px solid #e0e0e0; border-radius: 12px; text-align: center; transition: all 0.3s; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                            <div style="font-size: 64px; margin-bottom: 20px;">📊</div>
+                            <h3 style="font-size: 24px; margin-bottom: 15px; color: #333;">Upload to Optimize</h3>
+                            <p style="color: #666; margin-bottom: 20px;">Optimize existing COBOL code</p>
+                            <p style="color: #888; font-size: 14px;">Remove bugs and improve performance</p>
+                            <button class="primary-button" style="margin-top: 20px; width: 100%;" onclick="event.stopPropagation(); selectMode('optimize')">
+                                Select Optimize
+                            </button>
+                        </div>
+                        
+                        <div class="mode-card" onclick="selectMode('convert')" style="cursor: pointer; padding: 40px; border: 2px solid #e0e0e0; border-radius: 12px; text-align: center; transition: all 0.3s; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                            <div style="font-size: 64px; margin-bottom: 20px;">🔄</div>
+                            <h3 style="font-size: 24px; margin-bottom: 15px; color: #333;">Upload to Convert</h3>
+                            <p style="color: #666; margin-bottom: 20px;">Convert COBOL code to Java</p>
+                            <p style="color: #888; font-size: 14px;">Full language migration workflow</p>
+                            <button class="primary-button" style="margin-top: 20px; width: 100%;" onclick="event.stopPropagation(); selectMode('convert')">
+                                Select Convert
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Upload Tab -->
+            <div id="upload-file" class="tab-pane">
+                <div class="section">
+                    <h2>📁 File Upload</h2>
+                    <p>Upload your COBOL file to begin analysis</p>
+                    
+                    <div class="upload-area" id="file-upload-area">
+                        <input type="file" id="file-input" accept=".cob,.cbl,.cobol,.jcl,.cpy,.ccp,.sqb,.pco" style="display: none;" onchange="handleFileSelect(event)">
+                        <button class="upload-button" onclick="document.getElementById('file-input').click()">
+                            📁 Choose COBOL File
+                        </button>
+                        <p class="upload-hint">or drag and drop your file here</p>
+                    </div>
+
+                    <div id="file-info" class="file-info" style="display: none;">
+                        <h3>File Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Filename:</strong> <span id="file-name"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Size:</strong> <span id="file-size"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Type:</strong> <span id="file-type"></span>
+                            </div>
+                        </div>
+                        <button class="primary-button" onclick="generateSummary()" id="generate-summary-btn">
+                            📋 Generate Code Summary
+                        </button>
+                    </div>
+
+                    <!-- Code Summary Display -->
+                    <div id="code-summary" class="section" style="display: none; margin-top: 30px;">
+                        <h2>📋 Code Summary</h2>
+                        <div id="summary-content"></div>
+                        <div class="action-buttons" style="margin-top: 30px;">
+                            <button class="secondary-button" onclick="goBackToUpload()">
+                                ← Back to Upload
+                            </button>
+                            <button class="primary-button" id="continue-optimize-btn" onclick="continueToOptimize()" style="display: none;">
+                                🚀 Continue to Optimize
+                            </button>
+                            <button class="primary-button" id="continue-convert-btn" onclick="continueToConvert()" style="display: none;">
+                                🚀 Continue to Convert
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="analysis-results" style="display: none;">
+                        <h3>📊 Script Statistics</h3>
+                        <div class="stats-grid" id="stats-grid"></div>
+                        
+                        <h3>🌳 Script Nodes Hierarchy</h3>
+                        <div id="hierarchy-container"></div>
+
+                        <div class="action-buttons">
+                            <button class="secondary-button" onclick="switchTab('analysis-dashboard')">
+                                📊 View Detailed Analysis
+                            </button>
+                            <button class="primary-button" onclick="switchTab('code-conversion')">
+                                🚀 Start Conversion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Management Tab -->
+            <div id="project-management" class="tab-pane">
+                <div class="section">
+                    <h2>📂 Project Management</h2>
+                    <p>Create a new project or load an existing project</p>
+
+                    <!-- Project Creation/Loading Section -->
+                    <div id="project-setup-section">
+                        <div class="project-options">
+                            <div class="project-option-card">
+                                <h3>🆕 Create New Project</h3>
+                                <p>Create a new project folder for your COBOL files</p>
+                                <div class="project-input-group">
+                                    <input type="text" id="new-project-name" placeholder="Enter project name" class="project-input">
+                                    <button class="primary-button" onclick="createNewProject()">
+                                        Create Project
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="project-divider">OR</div>
+
+                            <div class="project-option-card">
+                                <h3>📁 Load Existing Project</h3>
+                                <p>Load an existing project to continue working</p>
+                                <div class="project-input-group">
+                                    <select id="existing-projects-list" class="project-select" onfocus="loadExistingProjectsList()" onchange="handleProjectSelectChange(event)">
+                                        <option value="">Select a project...</option>
+                                    </select>
+                                    <button class="primary-button" onclick="loadExistingProject()" id="load-project-btn" disabled>
+                                        Load Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Upload Section (shown after project is created/loaded) -->
+                    <div id="project-file-section" style="display: none;">
+                        <div class="project-info-bar">
+                            <div class="project-info">
+                                <strong>Current Project:</strong> <span id="current-project-name-display"></span>
+                            </div>
+                            <button class="secondary-button" onclick="resetProjectSection()">
+                                🔄 Change Project
+                            </button>
+                        </div>
+
+                        <div class="upload-area" id="project-file-upload-area">
+                            <input type="file" id="project-file-input" accept=".cob,.cbl,.cobol,.jcl,.cpy,.ccp,.sqb,.pco" style="display: none;" onchange="handleProjectFileSelect(event)">
+                            <input type="file" id="project-dir-input" webkitdirectory directory multiple style="display: none;" onchange="handleDirectorySelect(event)">
+
+                            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                                <button class="upload-button" onclick="document.getElementById('project-file-input').click()">
+                                    📄 Upload Single File
+                                </button>
+                                <button class="upload-button" onclick="document.getElementById('project-dir-input').click()">
+                                    📂 Upload Directory
+                                </button>
+                                <button class="upload-button" onclick="connectToGitRepo()">
+                                    🔗 Connect to Git
+                                </button>
+                            </div>
+                            <p class="upload-hint">Upload a single COBOL file or an entire directory</p>
+                        </div>
+
+                        <!-- File Selection Dropdown (shown after directory upload) -->
+                        <div id="file-selection-section" style="display: none; margin-top: 20px;">
+                            <h3>📋 Select a File to Process</h3>
+                            <p style="margin-bottom: 10px; color: #666;">
+                                <span id="files-count-display"></span>
+                            </p>
+                            <select id="file-selection-dropdown" class="file-selector" onchange="handleFileSelectionFromDropdown()" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                                <option value="">-- Select a COBOL file --</option>
+                            </select>
+                            <button class="primary-button" id="process-selected-file-btn" onclick="processSelectedFile()" style="display: none;">
+                                ▶️ Process Selected File
+                            </button>
+                        </div>
+
+                        <div id="project-files-list" class="project-files-list" style="display: none;">
+                            <h3>📋 Files in Project</h3>
+                            <div id="project-files-container"></div>
+                        </div>
+
+                        <div id="project-file-selected" style="display: none;">
+                            <div class="file-info">
+                                <h3>Selected File</h3>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <strong>Filename:</strong> <span id="selected-file-name"></span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Size:</strong> <span id="selected-file-size"></span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Type:</strong> <span id="selected-file-type"></span>
+                                    </div>
+                                </div>
+                                <button class="primary-button" onclick="analyzeSelectedFile()" id="analyze-selected-btn" style="display: none;">
+                                    🔍 Analyze Script
+                                </button>
+                                <!-- Understand Code Button (for Convert flow) -->
+                                <button class="primary-button" onclick="understandCode()" id="understand-code-btn" style="display: none; margin-top: 15px;">
+                                    🧠 Understand Code
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Code Summary Section (for Convert flow) -->
+                        <div id="project-summary-section" style="display: none; margin-top: 30px;">
+                            <h3>📋 Code Summary</h3>
+                            <div id="project-summary-content"></div>
+                        </div>
+
+                        <!-- Analysis Status Section (for Convert flow) -->
+                        <div id="project-analysis-status" style="display: none; margin-top: 30px; padding: 20px; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                            <div id="project-analysis-status-text" style="font-weight: 600; color: #333; margin-bottom: 15px;">
+                                🔄 Analyzing code structure...
+                            </div>
+                            <div id="project-analysis-actions" style="display: none;">
+                                <div class="action-buttons">
+                                    <button class="primary-button" onclick="switchTab('analysis-dashboard')" id="view-analysis-btn">
+                                        📊 View Analysis
+                                    </button>
+                                    <button class="secondary-button" onclick="switchTab('code-conversion')">
+                                        🚀 Continue to Conversion
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="project-analysis-results" style="display: none;">
+                            <h3>📊 Script Statistics</h3>
+                            <div class="stats-grid" id="project-stats-grid"></div>
+                            
+                            <h3>🌳 Script Nodes Hierarchy</h3>
+                            <div id="project-hierarchy-container"></div>
+
+                            <div class="action-buttons">
+                                <button class="secondary-button" onclick="switchTab('analysis-dashboard')">
+                                    📊 View Detailed Analysis
+                                </button>
+                                <button class="primary-button" onclick="switchTab('code-conversion')">
+                                    🚀 Start Conversion
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Summary Tab -->
+            <div id="code-summary" class="tab-pane">
+                <div class="section">
+                    <h2>📋 Code Summary</h2>
+                    <p>Understanding your code structure and purpose</p>
+
+                    <div id="code-summary-loading" style="display: none; text-align: center; padding: 40px;">
+                        <div class="summary-loading-spinner" style="width: 60px; height: 60px; border: 4px solid #f3f3f3; border-top: 4px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+                        <p style="color: #666; font-size: 16px; margin: 0;">Understanding your code...</p>
+                    </div>
+
+                    <div id="code-summary-content" style="display: none;">
+                        <!-- Summary will be displayed here -->
+                        <div id="code-summary-display"></div>
+                        
+                        <!-- Advanced Analysis Button -->
+                        <div id="code-summary-actions" style="margin-top: 30px; text-align: center;">
+                            <button class="primary-button" onclick="showAdvancedAnalysis()" id="advanced-analysis-btn" style="display: none;">
+                                🔍 View Advanced Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Analysis Section -->
+                    <div id="code-summary-advanced" style="display: none; margin-top: 40px;">
+                        <h3>🔍 Advanced Analysis</h3>
+                        
+                        <!-- Analysis Tabs -->
+                        <div class="analysis-tabs">
+                            <button class="analysis-tab-btn active" onclick="switchSummaryAnalysisTab('ast-tree')">
+                                🌳 AST Tree
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchSummaryAnalysisTab('block-analysis')">
+                                📊 Block Analysis
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchSummaryAnalysisTab('global-context')">
+                                🔧 Global Context
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchSummaryAnalysisTab('dataset-lineage')">
+                                🔄 Dataset Lineage
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchSummaryAnalysisTab('dataset-registry')">
+                                📁 Dataset Registry
+                            </button>
+                        </div>
+
+                        <div class="analysis-content">
+                            <div id="summary-ast-tree" class="analysis-pane active">
+                                <h3>🌳 Abstract Syntax Tree (AST)</h3>
+                                <div id="summary-ast-tree-content"></div>
+                            </div>
+
+                            <div id="summary-block-analysis" class="analysis-pane">
+                                <h3>📊 Block Analysis & Stats</h3>
+                                <div id="summary-block-analysis-content"></div>
+                            </div>
+
+                            <div id="summary-global-context" class="analysis-pane">
+                                <h3>🔧 Global Context & Declarations</h3>
+                                <div id="summary-global-context-content"></div>
+                            </div>
+
+                            <div id="summary-dataset-lineage" class="analysis-pane">
+                                <h3>🔄 Dataset Lineage</h3>
+                                <div id="summary-dataset-lineage-content"></div>
+                            </div>
+
+                            <div id="summary-dataset-registry" class="analysis-pane">
+                                <h3>📁 Dataset Registry</h3>
+                                <div id="summary-dataset-registry-content"></div>
+                            </div>
+                        </div>
+
+                        <!-- Proceed to Conversion Button -->
+                        <div class="action-buttons" style="margin-top: 40px; text-align: center;">
+                            <button class="primary-button" onclick="switchTab('code-conversion')" style="font-size: 16px; padding: 12px 30px;">
+                                ➡️ Proceed to Conversion
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="code-summary-empty" class="empty-state">
+                        <p>⚠️ No code summary available. Please upload a file and click "Understand Code" first.</p>
+                        <button class="primary-button" onclick="switchTab('project-management')">
+                            📂 Go to Project Management
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Dashboard Tab -->
+            <div id="analysis-dashboard" class="tab-pane">
+                <div class="section">
+                    <h2>📊 Analysis Dashboard</h2>
+                    <p>Comprehensive script analysis with dataset lineage and insights</p>
+
+                    <div id="analysis-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading analysis...</p>
+                    </div>
+
+                    <div id="analysis-content" style="display: none;">
+                        <!-- Summary Metrics -->
+                        <div class="summary-metrics" id="summary-metrics"></div>
+
+                        <!-- Analysis Tabs -->
+                        <div class="analysis-tabs">
+                            <button class="analysis-tab-btn active" onclick="switchAnalysisTab('ast-tree')">
+                                🌳 AST Tree
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchAnalysisTab('block-analysis')">
+                                📊 Block Analysis
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchAnalysisTab('global-context')">
+                                🔧 Global Context
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchAnalysisTab('dataset-lineage')">
+                                🔄 Dataset Lineage
+                            </button>
+                            <button class="analysis-tab-btn" onclick="switchAnalysisTab('dataset-registry')">
+                                📁 Dataset Registry
+                            </button>
+                        </div>
+
+                        <div class="analysis-content">
+                            <div id="ast-tree" class="analysis-pane active">
+                                <h3>🌳 Abstract Syntax Tree (AST)</h3>
+                                <div id="ast-tree-content"></div>
+                            </div>
+
+                            <div id="block-analysis" class="analysis-pane">
+                                <h3>📊 Block Analysis & Stats</h3>
+                                <div id="block-analysis-content"></div>
+                            </div>
+
+                            <div id="global-context" class="analysis-pane">
+                                <h3>🔧 Global Context & Declarations</h3>
+                                <div id="global-context-content"></div>
+                            </div>
+
+                            <div id="dataset-lineage" class="analysis-pane">
+                                <h3>🔄 Dataset Lineage</h3>
+                                <div id="dataset-lineage-content"></div>
+                            </div>
+
+                            <div id="dataset-registry" class="analysis-pane">
+                                <h3>📁 Dataset Registry</h3>
+                                <div id="dataset-registry-content"></div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="secondary-button" onclick="exportAnalysisReport()">
+                                📊 Export Analysis Report
+                            </button>
+                            <button class="secondary-button" onclick="switchTab('upload-file')">
+                                🔄 Re-analyze
+                            </button>
+                            <button class="primary-button" onclick="switchTab('code-conversion')">
+                                ➡️ Proceed to Conversion
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="analysis-empty" class="empty-state">
+                        <p>⚠️ No analysis data found. Please upload and analyze a file first.</p>
+                        <button class="primary-button" onclick="switchTab('upload-file')">
+                            📁 Go to Upload
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Optimization Tab -->
+            <div id="code-optimization" class="tab-pane">
+                <div class="section">
+                    <h2>📊 Code Optimization</h2>
+                    <p>Optimize your COBOL code by removing bugs and improving performance</p>
+
+                    <div id="optimization-empty" class="empty-state">
+                        <p>⚠️ No code found. Please upload and analyze a file first.</p>
+                        <button class="primary-button" onclick="switchTab('upload-file')">
+                            📁 Go to Upload
+                        </button>
+                    </div>
+
+                    <div id="optimization-content" style="display: none;">
+                        <div class="optimization-controls" style="margin-bottom: 30px;">
+                            <button class="primary-button" onclick="startOptimization()" id="optimize-btn">
+                                🔍 Analyze & Optimize Code
+                            </button>
+                        </div>
+
+                        <div id="optimization-results" style="display: none;">
+                            <div class="optimization-metrics" style="margin-bottom: 30px;">
+                                <h3>📊 Optimization Metrics</h3>
+                                <div class="stats-grid" id="optimization-stats-grid"></div>
+                            </div>
+
+                            <div class="code-comparison">
+                                <div class="code-panel">
+                                    <h3>📄 Original COBOL Code</h3>
+                                    <pre id="original-optimize-code"><code></code></pre>
+                                </div>
+                                <div class="code-panel">
+                                    <h3>✨ Optimized COBOL Code</h3>
+                                    <pre id="optimized-code"><code></code></pre>
+                                </div>
+                            </div>
+
+                            <div id="optimization-issues" style="margin-top: 30px;">
+                                <h3>🔍 Issues Found & Fixed</h3>
+                                <div id="optimization-issues-list"></div>
+                            </div>
+
+                            <div class="action-buttons" style="margin-top: 30px;">
+                                <button class="secondary-button" onclick="resetOptimization()">
+                                    🔄 Optimize Again
+                                </button>
+                                <button class="primary-button" onclick="downloadOptimizedCode()">
+                                    💾 Download Optimized Code
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Conversion Tab -->
+            <div id="code-conversion" class="tab-pane">
+                <div class="section">
+                    <h2>🔄 Code Conversion</h2>
+                    <p>Side-by-side view of original COBOL and converted Java code</p>
+
+                    <div id="conversion-controls" class="conversion-controls">
+                        <div class="control-row">
+                            <label>
+                                <input type="checkbox" id="lint-code" checked>
+                                Code Linting
+                            </label>
+                            <button class="primary-button" onclick="startConversion()" id="convert-btn">
+                                🚀 Start Conversion
+                            </button>
+                        </div>
+                        <div id="conversion-status"></div>
+                    </div>
+
+                    <!-- Pipeline Visualization Container -->
+                    <div id="pipeline-visualization-container" style="display: none; margin-top: 30px;">
+                        <h3>🔄 Conversion Pipeline</h3>
+                        
+                        <!-- Progressive Artifact UI (New!) -->
+                        <div id="progressive-artifact-ui-container"></div>
+                        
+                        <!-- Error Container -->
+                        <div id="pipeline-error-container" style="display: none;"></div>
+                        
+                        <!-- Advanced View Toggle -->
+                        <div style="margin-top: 20px; text-align: center;">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="toggleAdvancedPipelineView()" id="toggle-advanced-view-btn">
+                                📊 Show Advanced Pipeline View
+                            </button>
+                        </div>
+                        
+                        <!-- Advanced Pipeline View (Hidden by default) -->
+                        <div id="advanced-pipeline-view" style="display: none; margin-top: 20px;">
+                            <!-- Flow Diagram -->
+                            <div id="pipeline-flow-diagram" style="margin-bottom: 30px;"></div>
+                            
+                            <!-- Stage Details -->
+                            <div id="pipeline-stages-container" style="margin-bottom: 30px;"></div>
+                            
+                            <!-- Tabs for different views -->
+                            <div class="pipeline-tabs" style="margin-bottom: 20px;">
+                                <button class="pipeline-tab-btn active" onclick="switchPipelineTab('artifacts')">
+                                    📦 Artifacts
+                                </button>
+                                <button class="pipeline-tab-btn" onclick="switchPipelineTab('performance')">
+                                    📊 Performance
+                                </button>
+                                <button class="pipeline-tab-btn" onclick="switchPipelineTab('logs')">
+                                    📋 Logs
+                                </button>
+                            </div>
+                            
+                            <!-- Tab Content -->
+                            <div class="pipeline-tab-content">
+                                <div id="pipeline-artifacts-tab" class="pipeline-tab-pane active">
+                                    <!-- Sequential Artifact Display -->
+                                    <div id="pipeline-sequential-artifacts" style="margin-bottom: 20px;"></div>
+                                    
+                                    <!-- Full Artifact Viewer (for detailed view) -->
+                                    <div id="pipeline-artifact-viewer" style="display: none;"></div>
+                                </div>
+                                <div id="pipeline-performance-tab" class="pipeline-tab-pane">
+                                    <div id="pipeline-performance-dashboard"></div>
+                                </div>
+                                <div id="pipeline-logs-tab" class="pipeline-tab-pane">
+                                    <div id="pipeline-log-stream"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="conversion-results" style="display: none;">
+                        <div class="code-comparison">
+                            <div class="code-panel">
+                                <h3>📝 Original COBOL Code</h3>
+                                <pre id="original-code"><code></code></pre>
+                            </div>
+                            <div class="code-panel">
+                                <h3>✨ Converted Java Code</h3>
+                                <pre id="converted-code"><code></code></pre>
+                            </div>
+                        </div>
+
+                        <div class="conversion-tabs">
+                            <button class="conversion-tab-btn active" onclick="switchConversionTab('log')">
+                                🔄 Conversion Log
+                            </button>
+                            <button class="conversion-tab-btn" onclick="switchConversionTab('summary')">
+                                📊 Results Summary
+                            </button>
+                            <button class="conversion-tab-btn" id="program-summary-tab-btn" onclick="switchConversionTab('program-summary')">
+                                <span class="tab-icon">📋</span>
+                                <span class="tab-label">Program Summary</span>
+                                <span class="tab-status" id="program-summary-status">⏳</span>
+                            </button>
+                            <button class="conversion-tab-btn" id="ir-tab-btn" onclick="switchConversionTab('ir')">
+                                <span class="tab-icon">🔍</span>
+                                <span class="tab-label">IR</span>
+                                <span class="tab-status" id="ir-status">⏳</span>
+                            </button>
+                            <button class="conversion-tab-btn" id="blueprint-tab-btn" onclick="switchConversionTab('blueprint')">
+                                <span class="tab-icon">🏗️</span>
+                                <span class="tab-label">Blueprint</span>
+                                <span class="tab-status" id="blueprint-status">⏳</span>
+                            </button>
+                        </div>
+
+                        <div class="conversion-content">
+                            <div id="conversion-log" class="conversion-pane active">
+                                <h3>🔄 Conversion Process Log</h3>
+                                <div id="log-content"></div>
+                            </div>
+
+                            <div id="conversion-summary" class="conversion-pane">
+                                <h3>📊 Conversion Results Summary</h3>
+                                <div id="summary-content"></div>
+                            </div>
+
+                            <div id="conversion-program-summary" class="conversion-pane">
+                                <div class="pane-header">
+                                    <h3>📋 Program Summary</h3>
+                                    <div class="pane-actions">
+                                        <button class="icon-button" onclick="refreshProgramSummary()" title="Refresh">
+                                            🔄
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="program-summary-content">
+                                    <div class="loading-state">
+                                        <div class="spinner"></div>
+                                        <p>Loading program summary...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="conversion-ir" class="conversion-pane">
+                                <div class="pane-header">
+                                    <h3>🔍 Intermediate Representation (IR)</h3>
+                                    <div class="pane-actions">
+                                        <button class="icon-button" onclick="refreshIR()" title="Refresh">
+                                            🔄
+                                        </button>
+                                        <button class="icon-button" onclick="downloadIR()" title="Download">
+                                            ⬇️
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="ir-content">
+                                    <div class="loading-state">
+                                        <div class="spinner"></div>
+                                        <p>Loading IR data...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="conversion-blueprint" class="conversion-pane">
+                                <div class="pane-header">
+                                    <h3>🏗️ Java Blueprint</h3>
+                                    <div class="pane-actions">
+                                        <button class="icon-button" onclick="refreshBlueprint()" title="Refresh">
+                                            🔄
+                                        </button>
+                                        <button class="icon-button" onclick="downloadBlueprint()" title="Download">
+                                            ⬇️
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="blueprint-content">
+                                    <div class="loading-state">
+                                        <div class="spinner"></div>
+                                        <p>Loading blueprint...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="secondary-button" onclick="resetConversion()">
+                                🔄 Convert Again
+                            </button>
+                            <button class="secondary-button" onclick="switchTab('analysis-dashboard')">
+                                📊 View Analysis
+                            </button>
+                            <button class="primary-button" onclick="switchTab('ai-debug')">
+                                🤖 AI Debug Assistant
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="conversion-empty" class="empty-state">
+                        <p>👆 Configure settings and click 'Start Conversion' to begin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Debug Assistant Tab -->
+            <div id="ai-debug" class="tab-pane">
+                <div class="section">
+                    <h2>🤖 AI-Assisted Debugging</h2>
+                    <p>Before/After code analysis with intelligent issue detection and fixing</p>
+
+                    <div id="debug-empty" class="empty-state">
+                        <p>⚠️ No converted code found. Please complete the conversion first.</p>
+                        <button class="primary-button" onclick="switchTab('code-conversion')">
+                            🔄 Go to Conversion
+                        </button>
+                        <button class="secondary-button" onclick="switchTab('unit-tests')" style="margin-top: 15px;">
+                            🧪 Go to Unit Test Generation
+                        </button>
+                        
+                        <!-- Show chatbot info even when no code -->
+                        <div style="margin-top: 40px; padding: 20px; background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border-color);">
+                            <h3 style="margin-top: 0; color: var(--text-primary);">💬 Code Porter - AI Code Assistant</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                                Once you complete a conversion, you'll see Code Porter, your interactive AI assistant, where you can:
+                            </p>
+                            <ul style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 0;">
+                                <li>Ask to fix bugs or issues in your converted code</li>
+                                <li>Request enhancements or optimizations</li>
+                                <li>Select specific lines of code and ask questions about them</li>
+                                <li>Get explanations and suggestions for improvements</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="debug-content" style="display: none;">
+                        <!-- Control Panel -->
+                        <div class="debug-controls">
+                            <div class="control-group">
+                                <button class="ai-analyze-button" id="ai-analyze-btn" onclick="runAIAnalyze()">
+                                    <span class="button-icon">🔍</span>
+                                    <span>AI Analyze</span>
+                                </button>
+                                <button class="fix-ai-button" id="fix-ai-btn" onclick="runFixWithAI()" disabled>
+                                    <span class="button-icon">🔧</span>
+                                    <span>Fix with AI</span>
+                                </button>
+                            </div>
+                            <div class="control-group">
+                                <div class="iteration-display">
+                                    <label>Iteration</label>
+                                    <div class="iteration-value" id="iteration-value">0</div>
+                                </div>
+                                <button class="reset-button" onclick="resetDebug()">
+                                    <span class="button-icon">🔄</span>
+                                    <span>Reset</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Floating Chat Icon -->
+                        <button class="floating-chat-icon" id="floating-chat-icon" onclick="toggleChatPanel()" title="Chat with Code Porter - AI Code Assistant">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="currentColor"/>
+                                <path d="M7 9H17M7 13H15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+
+                        <!-- Right-Side Chat Panel -->
+                        <div class="chat-panel" id="chat-panel">
+                            <div class="chat-panel-header">
+                                <h3>💬 Code Porter - AI Code Assistant</h3>
+                                <p class="chatbot-subtitle">Ask me to fix, enhance, or modify your code. Select specific lines to reference them.</p>
+                                <button class="chat-panel-close" onclick="toggleChatPanel()" title="Close">×</button>
+                            </div>
+                            <div class="chatbot-messages" id="chatbot-messages">
+                                <div class="chat-message bot-message">
+                                    <div class="message-avatar">🤖</div>
+                                    <div class="message-content">
+                                        <p><strong>Hi! I'm Code Porter,</strong> your AI code assistant. I can help you:</p>
+                                        <ul>
+                                            <li>Fix bugs or issues in your converted code</li>
+                                            <li>Enhance code quality and performance</li>
+                                            <li>Add new features or refactor code</li>
+                                            <li>Explain code sections</li>
+                                        </ul>
+                                        <p>You can select specific lines of code in the "After" panel below, and I'll understand the context. Try asking me something!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chatbot-input-container">
+                                <div class="code-selection-indicator" id="code-selection-indicator" style="display: none;">
+                                    <span class="selection-icon">📎</span>
+                                    <span class="selection-text" id="selection-text">No lines selected</span>
+                                    <button class="clear-selection-btn" onclick="clearCodeSelection()">✕</button>
+                                </div>
+                                <div class="chatbot-input-wrapper">
+                                    <textarea 
+                                        id="chatbot-input" 
+                                        class="chatbot-input" 
+                                        placeholder="Ask me to fix or enhance your code... (Select lines in the code panel below to reference them)"
+                                        rows="2"
+                                        onkeydown="handleChatbotKeyDown(event)"
+                                    ></textarea>
+                                    <button 
+                                        id="chatbot-send-btn" 
+                                        class="chatbot-send-btn" 
+                                        onclick="sendChatbotMessage()"
+                                        title="Send message (Enter)"
+                                    >
+                                        <span class="send-icon">➤</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Issues Summary -->
+                        <div id="issues-summary" class="issues-summary" style="display: none;">
+                            <div class="summary-metrics">
+                                <div class="metric-card">
+                                    <h4>🚨 Errors</h4>
+                                    <div class="metric-value" id="error-count">0</div>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>⚠️ Warnings</h4>
+                                    <div class="metric-value" id="warning-count">0</div>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>ℹ️ Info</h4>
+                                    <div class="metric-value" id="info-count">0</div>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>📊 Total Issues</h4>
+                                    <div class="metric-value" id="total-issues">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="debug-separator"></div>
+
+                        <!-- Before/After Code Panels -->
+                        <div class="before-after-container" id="before-after-container">
+                            <div class="code-panel before-panel" id="before-panel">
+                                <div class="panel-header-controls">
+                                    <h3>📄 Before (Original/Previous)</h3>
+                                    <button class="expand-before-btn" id="expand-before-btn" onclick="expandBeforeContainer()" title="Expand Before container">
+                                        ↔ Expand
+                                    </button>
+                                </div>
+                                <pre id="before-code"><code class="language-python"></code></pre>
+                            </div>
+                            <div class="code-panel after-panel" id="after-panel">
+                                <h3>✨ After</h3>
+                                <pre id="after-code"><code class="language-python"></code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Issues List -->
+                        <div id="issues-list-container" class="issues-list-container" style="display: none;">
+                            <h3>🔍 Detected Issues</h3>
+                            <div id="issues-list"></div>
+                        </div>
+
+                        <!-- Download Button -->
+                        <div class="debug-actions">
+                            <button class="primary-button" onclick="downloadDebuggedCode()">
+                                💾 Download Current Version
+                            </button>
+                        </div>
+
+                        <!-- Shortcut to Unit Test Generation -->
+                        <div class="debug-actions" style="margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border-color);">
+                            <button class="secondary-button" onclick="switchTab('unit-tests')" style="width: 100%;">
+                                🧪 Go to Unit Test Generation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit Test Generation Tab -->
+            <div id="unit-tests" class="tab-pane">
+                <div class="section">
+                    <h2>🧪 Unit Test Generation</h2>
+                    <p>Generate comprehensive unit tests for your converted code</p>
+
+                    <div id="tests-empty" class="empty-state">
+                        <p>⚠️ No converted code found. Please complete the conversion first.</p>
+                        <button class="primary-button" onclick="switchTab('code-conversion')">
+                            🔄 Go to Conversion
+                        </button>
+                    </div>
+
+                    <div id="tests-content" style="display: none;">
+                        <div class="test-settings">
+                            <label><input type="checkbox" id="chunk-tests-standalone" checked> Chunk Code for Test Generation</label>
+                            <button class="primary-button" onclick="generateUnitTests()">
+                                🧪 Generate Unit Tests
+                            </button>
+                        </div>
+                        <div id="tests-results"></div>
+                        <div class="test-actions" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center;">
+                            <button class="secondary-button" onclick="switchTab('synthetic-data')">
+                                🎲 Proceed to Synthetic Data Creation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Synthetic Data Generation Tab -->
+            <div id="synthetic-data" class="tab-pane">
+                <div class="section">
+                    <h2>🎲 Synthetic Data Generation</h2>
+                    <p>Generate synthetic test data for testing your converted code</p>
+
+                    <div id="synthetic-data-empty" class="empty-state">
+                        <p>⚠️ No converted code found. Please complete the conversion first.</p>
+                        <button class="primary-button" onclick="switchTab('code-conversion')">
+                            🔄 Go to Conversion
+                        </button>
+                    </div>
+
+                    <div id="synthetic-data-content" style="display: none;">
+                        <div style="margin-bottom: 30px;">
+                            <button class="primary-button" onclick="generateSyntheticData()" id="generate-synthetic-data-btn">
+                                🎲 Generate Synthetic Data
+                            </button>
+                        </div>
+                        <div id="synthetic-data-results"></div>
+                        
+                        <!-- Navigation to Testing Tab -->
+                        <div id="synthetic-data-navigation" style="display: none; margin-top: 40px; padding-top: 30px; border-top: 2px solid #e0e0e0;">
+                            <div style="text-align: center;">
+                                <p style="margin-bottom: 20px; color: #666;">Ready to test your code with the generated synthetic data?</p>
+                                <button class="primary-button" onclick="switchTab('testing')" style="font-size: 16px; padding: 12px 30px;">
+                                    🧪 Go to Testing Tab →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing Tab -->
+            <div id="testing" class="tab-pane">
+                <div class="section">
+                    <h2>🧪 Testing</h2>
+                    <p>Run tests with synthetic data in both COBOL and Java to verify conversion accuracy</p>
+
+                    <div id="testing-empty" class="empty-state">
+                        <p>⚠️ No synthetic data found. Please generate synthetic data first.</p>
+                        <button class="primary-button" onclick="switchTab('synthetic-data')">
+                            🎲 Go to Synthetic Data Generation
+                        </button>
+                    </div>
+
+                    <div id="testing-content" style="display: none;">
+                        <div style="margin-bottom: 30px;">
+                            <button class="primary-button" onclick="runTestExecution()" id="run-test-execution-btn">
+                                ▶️ Start Testing with Synthetic Data
+                            </button>
+                        </div>
+                        <div id="test-execution-results" style="margin-top: 30px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner-large"></div>
+        <p id="loading-message">Processing...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/config.js?v=5"></script>
+    <script src="/static/api.js?v=5"></script>
+    <!-- Pipeline Visualization Components -->
+    <script src="/components/pipeline/TreeViewer.js?v=1"></script>
+    <script src="/components/pipeline/PipelineManager.js?v=5"></script>
+    <script src="/components/pipeline/StageVisualizer.js?v=5"></script>
+    <script src="/components/pipeline/FlowDiagram.js?v=5"></script>
+    <script src="/components/pipeline/ArtifactViewer.js?v=6"></script>
+    <script src="/components/pipeline/SequentialArtifactDisplay.js?v=5"></script>
+    <script src="/components/pipeline/ProgressiveArtifactUI.js?v=6"></script>
+    <script src="/components/pipeline/PerformanceDashboard.js?v=5"></script>
+    <script src="/components/pipeline/LogStream.js?v=5"></script>
+    <script src="/components/pipeline/ErrorUI.js?v=5"></script>
+    <script src="/components/pipeline/pipeline-integration.js?v=5"></script>
+    <script>
+        // Ensure apiClient is available before loading app.js
+        (function() {
+            console.log('🔍 [DIAGNOSTIC] Checking apiClient availability...');
+            console.log('  - typeof apiClient:', typeof apiClient);
+            console.log('  - window.apiClient:', typeof window !== 'undefined' ? !!window.apiClient : 'N/A');
+            console.log('  - window.APIClient:', typeof window !== 'undefined' ? typeof window.APIClient : 'N/A');
+            
+            if (typeof apiClient === 'undefined' && typeof window !== 'undefined') {
+                if (window.apiClient) {
+                    console.log('✅ Found window.apiClient');
+                } else if (window.APIClient) {
+                    console.warn('⚠️ apiClient not found, but APIClient class is available. Will create instance on demand.');
+                } else {
+                    console.error('❌ apiClient and APIClient class not found. Check api.js for JavaScript errors.');
+                    console.error('   This might indicate a JavaScript error in api.js that prevented initialization.');
+                }
+            } else if (typeof apiClient !== 'undefined') {
+                console.log('✅ Found global apiClient variable');
+            }
+        })();
+    </script>
+    <script src="/static/app.js?v=7"></script>
+    <script src="/lib/vis-9.1.2/vis-network.min.js"></script>
+    <script>
+        // Make functions globally accessible
+        window.handleConversionTypeChange = function(event) {
+            const typeId = event.target.value;
+            const client = (typeof apiClient !== 'undefined' && apiClient) ? apiClient : (typeof window !== 'undefined' ? window.apiClient : null);
+            if (client && client.setConversionType(typeId)) {
+                const conversionType = client.getConversionType();
+                updateUIForConversionType(conversionType);
+                if (typeof showSuccess === 'function') {
+                    showSuccess(`Switched to ${conversionType.name}`);
+                }
+            }
+        };
+        
+        function updateUIForConversionType(conversionType) {
+            // Update sidebar title
+            const titleEl = document.getElementById('sidebar-title');
+            const subtitleEl = document.getElementById('sidebar-subtitle');
+            if (titleEl) titleEl.textContent = `${conversionType.icon} ${conversionType.name}`;
+            if (subtitleEl) subtitleEl.textContent = conversionType.description;
+            
+            // Update header
+            const headerTitle = document.querySelector('.header-title h1');
+            if (headerTitle) {
+                headerTitle.textContent = `${conversionType.icon} ${conversionType.name} Conversion Pipeline`;
+            }
+            
+            // Update file upload accept attribute
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => {
+                if (input.id === 'file-input' || input.id === 'project-file-input') {
+                    input.accept = conversionType.fileExtensions.join(',');
+                }
+            });
+        }
+        
+        // Initialize app on page load (authentication removed)
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize conversion type on page load
+            const client = (typeof apiClient !== 'undefined' && apiClient) ? apiClient : (typeof window !== 'undefined' ? window.apiClient : null);
+            if (client) {
+                const conversionType = client.getConversionType();
+                const selectEl = document.getElementById('conversion-type-select');
+                if (selectEl) {
+                    selectEl.value = conversionType.id;
+                }
+                updateUIForConversionType(conversionType);
+            }
+        });
+
+        // User menu and logout functions removed - no authentication required
+    </script>
+</body>
+</html>
+
+

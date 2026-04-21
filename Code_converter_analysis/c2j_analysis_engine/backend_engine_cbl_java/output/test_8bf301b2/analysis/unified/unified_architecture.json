@@ -1,0 +1,250 @@
+{
+  "project_id": "test",
+  "artifact_type": "MULTI_MODULE_MAVEN_PROJECT",
+  "base_package": "com.company.cobol",
+  "modules": [
+    {
+      "name": "shared-module",
+      "type": "SHARED",
+      "entity_count": 27,
+      "service_count": 0
+    },
+    {
+      "name": "util-module",
+      "type": "UTILITY",
+      "entity_count": 0,
+      "service_count": 1
+    },
+    {
+      "name": "main-module",
+      "type": "MAIN",
+      "entity_count": 0,
+      "service_count": 0
+    }
+  ],
+  "shared_entities": [
+    {
+      "name": "InvcicsProductRecord",
+      "mapped_from": "PRODUCT-RECORD",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsOrderRecord",
+      "mapped_from": "ORDER-RECORD",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsSupplierRecord",
+      "mapped_from": "SUPPLIER-RECORD",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsInventoryMapData",
+      "mapped_from": "INVENTORY-MAP-DATA",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsPriceCommarea",
+      "mapped_from": "WS-PRICE-COMMAREA",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsReorderCommarea",
+      "mapped_from": "WS-REORDER-COMMAREA",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsResp",
+      "mapped_from": "WS-RESP",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsResp2",
+      "mapped_from": "WS-RESP2",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsProductCode",
+      "mapped_from": "WS-PRODUCT-CODE",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsOrderNumber",
+      "mapped_from": "WS-ORDER-NUMBER",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsAdjustedQty",
+      "mapped_from": "WS-ADJUSTED-QTY",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsTotalCost",
+      "mapped_from": "WS-TOTAL-COST",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsErrorFlag",
+      "mapped_from": "WS-ERROR-FLAG",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsBrowseComplete",
+      "mapped_from": "WS-BROWSE-COMPLETE",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsItemsFound",
+      "mapped_from": "WS-ITEMS-FOUND",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsQueueName",
+      "mapped_from": "WS-QUEUE-NAME",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsQueueItem",
+      "mapped_from": "WS-QUEUE-ITEM",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsCurrentDate",
+      "mapped_from": "WS-CURRENT-DATE",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsProductFile",
+      "mapped_from": "WS-PRODUCT-FILE",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsOrderFile",
+      "mapped_from": "WS-ORDER-FILE",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsSupplierFile",
+      "mapped_from": "WS-SUPPLIER-FILE",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsPricingPgm",
+      "mapped_from": "WS-PRICING-PGM",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsReorderPgm",
+      "mapped_from": "WS-REORDER-PGM",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsInvMap",
+      "mapped_from": "WS-INV-MAP",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsInvMapset",
+      "mapped_from": "WS-INV-MAPSET",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsWsNextTransid",
+      "mapped_from": "WS-NEXT-TRANSID",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    },
+    {
+      "name": "InvcicsDfhcommarea",
+      "mapped_from": "DFHCOMMAREA",
+      "module": "shared-module",
+      "consumers": [
+        "INVCICS"
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_by": "BlueprintGenerator",
+    "generator_version": "2.0",
+    "total_entities": 27,
+    "total_services": 1,
+    "timestamp": "2026-04-18T13:20:12.852952Z"
+  }
+}

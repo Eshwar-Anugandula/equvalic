@@ -1,0 +1,36 @@
+package {{ package }};
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
+
+/**
+ * {{ class_name }} Entity
+ * Generated from SQL table: {{ table_name }}
+ * 
+ * This entity was automatically generated from SQL statements in the COBOL program.
+ */
+@Entity
+@Table(name = "{{ table_name }}")
+@Data
+public class {{ class_name }} {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+{% for column in columns %}
+{% if column.name != 'ID' %}
+    /**
+     * Column: {{ column.name }}
+     * Type: {{ column.type }}
+     */
+    @Column(name = "{{ column.name }}"{% if column.type == 'String' %}, length = 255{% endif %}{% if not column.nullable %}, nullable = false{% endif %})
+    private {{ column.type }} {{ column.java_name }};
+    
+{% endif %}
+{% endfor %}
+}

@@ -1,0 +1,1 @@
+ctx.setWsTotal(CobolMath.add(ctx.getWsAmount(), CobolMath.multiply(ctx.getWsQty(), new BigDecimal("100"))).setScale(2, RoundingMode.HALF_UP));

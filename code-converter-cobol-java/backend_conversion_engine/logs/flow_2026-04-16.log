@@ -1,0 +1,55 @@
+2026-04-16 17:36:25.816 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-16 17:36:25.820 | >>> ENTER Gate A:Phase 1 — Maven Structure (program POM only)
+2026-04-16 17:36:25.836 | <<< EXIT Gate A:Phase 1 — Maven Structure (program POM only) [OK] (15.78ms)
+2026-04-16 17:36:25.840 | >>> ENTER Dialect:Detection
+2026-04-16 17:36:25.841 | <<< EXIT Dialect:Detection [OK] (1.06ms)
+2026-04-16 17:36:25.843 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-16 17:36:25.867 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (24.57ms)
+2026-04-16 17:36:25.867 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-16 17:36:40.127 | >>> ENTER Gate B.2:LLM:mainProcess [program=ORDVAL, paragraph=0000-MAIN-PROCESS, attempt=1]
+2026-04-16 17:43:49.236 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-16 17:43:49.244 | >>> ENTER Gate A:Phase 1 — Maven Structure (program POM only)
+2026-04-16 17:43:49.260 | <<< EXIT Gate A:Phase 1 — Maven Structure (program POM only) [OK] (16.96ms)
+2026-04-16 17:43:49.264 | >>> ENTER Dialect:Detection
+2026-04-16 17:43:49.268 | <<< EXIT Dialect:Detection [OK] (3.48ms)
+2026-04-16 17:43:49.270 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-16 17:43:49.304 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (34.50ms)
+2026-04-16 17:43:49.306 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-16 17:45:29.333 | <<< EXIT Gate B:Phase 5 — Services [OK] (100027.17ms)
+2026-04-16 17:45:29.336 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-16 17:45:29.374 | <<< EXIT Gate A:Phase 7 — Configuration [OK] (38.18ms)
+2026-04-16 17:45:29.408 | >>> ENTER Gate C:Phase 8 — Type Consistency
+2026-04-16 17:45:29.423 | <<< EXIT Gate C:Phase 8 — Type Consistency [OK] (15.30ms)
+2026-04-16 17:45:29.423 | >>> ENTER Gate D:Phase 9 — Compilation & Healing
+2026-04-16 17:45:54.611 | <<< EXIT Gate D:Phase 9 — Compilation & Healing [OK] (25187.55ms)
+2026-04-16 17:45:54.611 | >>> ENTER Post-Gate-D:Semantic Equivalence Validation
+2026-04-16 17:45:54.628 | <<< EXIT Post-Gate-D:Semantic Equivalence Validation [OK] (16.61ms)
+2026-04-16 17:45:54.631 | >>> ENTER Post-Pipeline:Testing
+2026-04-16 17:46:07.574 | <<< EXIT Post-Pipeline:Testing [OK] (12942.65ms)
+2026-04-16 17:46:07.593 | FLOW: GENERATION_COMPLETE | gate=Main | component=generate_all
+2026-04-16 17:46:24.459 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-16 17:46:24.469 | >>> ENTER Gate A:Phase 1 — Maven Structure (program POM only)
+2026-04-16 17:46:24.522 | <<< EXIT Gate A:Phase 1 — Maven Structure (program POM only) [OK] (53.56ms)
+2026-04-16 17:46:24.535 | >>> ENTER Dialect:Detection
+2026-04-16 17:46:24.540 | <<< EXIT Dialect:Detection [OK] (5.03ms)
+2026-04-16 17:46:24.549 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-16 17:46:24.624 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (75.01ms)
+2026-04-16 17:46:24.624 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-16 17:47:16.717 | >>> ENTER Gate B.2:LLM:updateInventory [program=ORDINV, paragraph=2200-UPDATE-INVENTORY, attempt=1]
+2026-04-16 17:47:22.079 | <<< EXIT Gate B.2:LLM:updateInventory [OK] (5361.33ms)
+2026-04-16 17:47:34.979 | >>> ENTER Gate B.2:LLM:IR-FIDELITY:insertOrderStatus [program=ORDINV, paragraph=2300-INSERT-ORDER-STATUS, attempt=1]
+2026-04-16 17:47:45.738 | <<< EXIT Gate B.2:LLM:IR-FIDELITY:insertOrderStatus [OK] (10758.51ms)
+2026-04-16 17:48:06.769 | >>> ENTER Gate B.2:LLM:insertBackorder [program=ORDINV, paragraph=2400-INSERT-BACKORDER, attempt=1]
+2026-04-16 17:48:14.703 | <<< EXIT Gate B.2:LLM:insertBackorder [OK] (7934.06ms)
+2026-04-16 17:49:29.980 | <<< EXIT Gate B:Phase 5 — Services [OK] (185355.76ms)
+2026-04-16 17:49:29.982 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-16 17:49:30.034 | <<< EXIT Gate A:Phase 7 — Configuration [OK] (49.27ms)
+2026-04-16 17:49:30.065 | >>> ENTER Gate C:Phase 8 — Type Consistency
+2026-04-16 17:49:30.092 | <<< EXIT Gate C:Phase 8 — Type Consistency [OK] (26.64ms)
+2026-04-16 17:49:30.092 | >>> ENTER Gate D:Phase 9 — Compilation & Healing
+2026-04-16 17:51:26.511 | <<< EXIT Gate D:Phase 9 — Compilation & Healing [OK] (116419.67ms)
+2026-04-16 17:51:26.511 | >>> ENTER Post-Gate-D:Semantic Equivalence Validation
+2026-04-16 17:51:26.537 | <<< EXIT Post-Gate-D:Semantic Equivalence Validation [OK] (25.55ms)
+2026-04-16 17:51:26.539 | >>> ENTER Post-Pipeline:Testing
+2026-04-16 17:51:36.818 | <<< EXIT Post-Pipeline:Testing [OK] (10279.36ms)
+2026-04-16 17:51:36.840 | FLOW: GENERATION_COMPLETE | gate=Main | component=generate_all

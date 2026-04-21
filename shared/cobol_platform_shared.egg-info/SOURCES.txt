@@ -1,0 +1,6 @@
+pyproject.toml
+cobol_platform_shared.egg-info/PKG-INFO
+cobol_platform_shared.egg-info/SOURCES.txt
+cobol_platform_shared.egg-info/dependency_links.txt
+cobol_platform_shared.egg-info/requires.txt
+cobol_platform_shared.egg-info/top_level.txt

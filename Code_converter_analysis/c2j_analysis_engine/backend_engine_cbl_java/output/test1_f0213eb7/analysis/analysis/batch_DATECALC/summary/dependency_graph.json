@@ -1,0 +1,121 @@
+{
+  "programs": [
+    "DATECALC"
+  ],
+  "calls": {
+    "DATECALC": []
+  },
+  "files": {
+    "DATECALC": []
+  },
+  "call_frequency": {
+    "DATECALC": {}
+  },
+  "file_access_patterns": {
+    "DATECALC": {}
+  },
+  "copybook_dependencies": {
+    "DATECALC": []
+  },
+  "data_item_dependencies": {
+    "DATECALC": {}
+  },
+  "paragraph_dependencies": {
+    "DATECALC": {
+      "CALC-DAYS": []
+    }
+  },
+  "granular_calls": {
+    "DATECALC": {}
+  },
+  "orphaned_paragraphs": {
+    "DATECALC": []
+  },
+  "orphaned_variables": {
+    "DATECALC": [
+      "CURRENT-DATE-INT",
+      "INPUT-DATE-INT",
+      "LS-CURR-DAY",
+      "LS-CURR-MONTH",
+      "LS-CURR-YEAR",
+      "LS-CURRENT-DATE",
+      "LS-DAYS-DIFF",
+      "LS-INPUT-DATE",
+      "LS-INPUT-DAY",
+      "LS-INPUT-MONTH",
+      "LS-INPUT-YEAR",
+      "WORK-FIELDS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "DATECALC": {}
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "DATECALC": []
+  },
+  "data_dependencies": {
+    "DATECALC": {
+      "WORK-FIELDS": {
+        "fields": [
+          "INPUT-DATE-INT",
+          "CURRENT-DATE-INT"
+        ],
+        "used_in_paragraphs": []
+      },
+      "LS-INPUT-DATE": {
+        "fields": [
+          "LS-INPUT-YEAR",
+          "LS-INPUT-MONTH",
+          "LS-INPUT-DAY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "LS-CURRENT-DATE": {
+        "fields": [
+          "LS-CURR-YEAR",
+          "LS-CURR-MONTH",
+          "LS-CURR-DAY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "LS-DAYS-DIFF": {
+        "fields": [
+          "LS-DAYS-DIFF"
+        ],
+        "used_in_paragraphs": []
+      }
+    }
+  },
+  "control_flow_dependencies": {
+    "DATECALC": {
+      "entry_point": "CALC-DAYS",
+      "paragraphs": {
+        "CALC-DAYS": {
+          "calls": [],
+          "statement_count": 4
+        }
+      }
+    }
+  },
+  "variable_usage": {
+    "DATECALC": {}
+  },
+  "summary_insights": {
+    "DATECALC": {
+      "called_programs": [],
+      "file_dependencies": [],
+      "external_dependencies": [],
+      "io_operations": [],
+      "flow_description": "Program execution starts at CALC-DAYS.",
+      "key_business_logic": [
+        "Arithmetic/calculation logic (3 operations)"
+      ]
+    }
+  },
+  "metadata": {
+    "enhanced": true,
+    "enhanced_at": "2026-04-10 09:30:04",
+    "enhancement_source": "IR_and_Summary"
+  }
+}

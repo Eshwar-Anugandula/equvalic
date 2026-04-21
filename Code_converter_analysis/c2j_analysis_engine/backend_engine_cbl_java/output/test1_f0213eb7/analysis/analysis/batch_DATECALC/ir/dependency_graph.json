@@ -1,0 +1,55 @@
+{
+  "programs": [
+    "DATECALC"
+  ],
+  "calls": {
+    "DATECALC": []
+  },
+  "files": {
+    "DATECALC": []
+  },
+  "call_frequency": {
+    "DATECALC": {}
+  },
+  "file_access_patterns": {
+    "DATECALC": {}
+  },
+  "copybook_dependencies": {
+    "DATECALC": []
+  },
+  "data_item_dependencies": {
+    "DATECALC": {}
+  },
+  "paragraph_dependencies": {
+    "DATECALC": {}
+  },
+  "granular_calls": {
+    "DATECALC": {}
+  },
+  "orphaned_paragraphs": {
+    "DATECALC": []
+  },
+  "orphaned_variables": {
+    "DATECALC": [
+      "CURRENT-DATE-INT",
+      "INPUT-DATE-INT",
+      "LS-CURR-DAY",
+      "LS-CURR-MONTH",
+      "LS-CURR-YEAR",
+      "LS-CURRENT-DATE",
+      "LS-DAYS-DIFF",
+      "LS-INPUT-DATE",
+      "LS-INPUT-DAY",
+      "LS-INPUT-MONTH",
+      "LS-INPUT-YEAR",
+      "WORK-FIELDS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "DATECALC": {}
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "DATECALC": []
+  }
+}

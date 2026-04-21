@@ -1,0 +1,107 @@
+{
+  "total_programs": 2,
+  "total_jcl_files": 1,
+  "classification_summary": {
+    "execution_environment": {
+      "Batch": 2
+    },
+    "data_access": {
+      "DB2": 2
+    },
+    "functional_role": {
+      "Main Programs": 2
+    },
+    "programming_model": {
+      "Structured COBOL": 2
+    },
+    "hybrid": {
+      "Batch-DB2": 2
+    }
+  },
+  "programs_by_type": {
+    "Batch-DB2": [
+      "ORDVAL",
+      "ORDINV"
+    ]
+  },
+  "programs_by_environment": {
+    "Batch": [
+      "ORDVAL",
+      "ORDINV"
+    ]
+  },
+  "programs_by_data_access": {
+    "DB2": [
+      "ORDVAL",
+      "ORDINV"
+    ]
+  },
+  "programs_by_role": {
+    "Main Programs": [
+      "ORDVAL",
+      "ORDINV"
+    ]
+  },
+  "control_flow_patterns": {
+    "batch_loops_by_program": {
+      "ORDVAL": {
+        "0000-MAIN-PROCESS": "2000-PROCESS-ORDERS"
+      },
+      "ORDINV": {
+        "0000-MAIN-PROCESS": "2000-PROCESS-ORDERS"
+      }
+    },
+    "artifact_type_by_program": {
+      "ORDVAL": "SPRING_BATCH_JOB",
+      "ORDINV": "SPRING_BATCH_JOB"
+    },
+    "batch_jobs": [
+      {
+        "job_name": "ORDVAL",
+        "steps": [],
+        "processor_service": "2000-PROCESS-ORDERS",
+        "driver_paragraphs": [
+          "0000-MAIN-PROCESS"
+        ],
+        "processor_paragraphs": [
+          "2000-PROCESS-ORDERS"
+        ],
+        "program": "ORDVAL"
+      },
+      {
+        "job_name": "ORDINV",
+        "steps": [],
+        "processor_service": "2000-PROCESS-ORDERS",
+        "driver_paragraphs": [
+          "0000-MAIN-PROCESS"
+        ],
+        "processor_paragraphs": [
+          "2000-PROCESS-ORDERS"
+        ],
+        "program": "ORDINV"
+      }
+    ]
+  },
+  "classified_programs": 2,
+  "unclassified_programs": 0,
+  "jcl_orchestration": {
+    "total_jcl_files": 1,
+    "total_programs_orchestrated": 3,
+    "total_datasets": 7,
+    "jcl_files": [
+      {
+        "jcl_name": "EXECUTE",
+        "job_name": "EXECUTE",
+        "programs_called": [
+          "IKJEFT01",
+          "IKJEFT01",
+          "ORDVAL",
+          "ORDINV"
+        ],
+        "program_count": 4,
+        "dataset_count": 7,
+        "step_count": 4
+      }
+    ]
+  }
+}

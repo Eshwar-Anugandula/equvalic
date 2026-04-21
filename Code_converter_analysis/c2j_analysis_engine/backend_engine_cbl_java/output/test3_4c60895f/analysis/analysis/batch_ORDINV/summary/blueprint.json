@@ -1,0 +1,367 @@
+{
+  "artifact_type": "SPRING_BATCH_JOB",
+  "base_package": "com.company.ordinv",
+  "packages": {
+    "domain": "com.company.ordinv.domain",
+    "batch": "com.company.ordinv.batch",
+    "config": "com.company.ordinv.config",
+    "service": "com.company.ordinv.service",
+    "controller": "com.company.ordinv.controller"
+  },
+  "entities": [
+    {
+      "name": "OrdinvValidOrderRecord",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "VO-ORDER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "VO-ORDER-ID"
+        },
+        {
+          "name": "VO-CUSTOMER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "VO-CUSTOMER-ID"
+        },
+        {
+          "name": "VO-PRODUCT-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "VO-PRODUCT-ID"
+        },
+        {
+          "name": "VO-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "VO-QUANTITY"
+        },
+        {
+          "name": "VO-ORDER-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "VO-ORDER-DATE"
+        },
+        {
+          "name": "FILLER-1",
+          "type": "STRING",
+          "mapped_from_ir_field": "FILLER-1"
+        }
+      ],
+      "mapped_from_record": "VALID-ORDER-RECORD"
+    },
+    {
+      "name": "OrdinvUpdatedRecord",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "UPD-ORDER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "UPD-ORDER-ID"
+        },
+        {
+          "name": "UPD-CUSTOMER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "UPD-CUSTOMER-ID"
+        },
+        {
+          "name": "UPD-PRODUCT-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "UPD-PRODUCT-ID"
+        },
+        {
+          "name": "UPD-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "UPD-QUANTITY"
+        },
+        {
+          "name": "UPD-ORDER-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "UPD-ORDER-DATE"
+        },
+        {
+          "name": "UPD-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "UPD-STATUS"
+        },
+        {
+          "name": "UPD-PROCESS-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "UPD-PROCESS-DATE"
+        },
+        {
+          "name": "FILLER-2",
+          "type": "STRING",
+          "mapped_from_ir_field": "FILLER-2"
+        }
+      ],
+      "mapped_from_record": "UPDATED-RECORD"
+    },
+    {
+      "name": "OrdinvSqlReturnCodes",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "SQL-SUCCESS",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SQL-SUCCESS"
+        },
+        {
+          "name": "SQL-NOT-FOUND",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SQL-NOT-FOUND"
+        },
+        {
+          "name": "SQL-DUPLICATE",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SQL-DUPLICATE"
+        },
+        {
+          "name": "SQL-DEADLOCK",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SQL-DEADLOCK"
+        },
+        {
+          "name": "SQL-TIMEOUT",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SQL-TIMEOUT"
+        }
+      ],
+      "mapped_from_record": "SQL-RETURN-CODES"
+    },
+    {
+      "name": "OrdinvWsFileStatus",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "WS-VALID-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-VALID-STATUS"
+        },
+        {
+          "name": "WS-UPDATE-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-UPDATE-STATUS"
+        }
+      ],
+      "mapped_from_record": "WS-FILE-STATUS"
+    },
+    {
+      "name": "OrdinvWsCounters",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "WS-ORDERS-PROC",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ORDERS-PROC"
+        },
+        {
+          "name": "WS-ORDERS-SUCCESS",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ORDERS-SUCCESS"
+        },
+        {
+          "name": "WS-ORDERS-FAILED",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ORDERS-FAILED"
+        }
+      ],
+      "mapped_from_record": "WS-COUNTERS"
+    },
+    {
+      "name": "OrdinvWsEofFlag",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "WS-EOF-FLAG",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-EOF-FLAG"
+        }
+      ],
+      "mapped_from_record": "WS-EOF-FLAG"
+    },
+    {
+      "name": "OrdinvWsCurrentDate",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "WS-CURR-YEAR",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-CURR-YEAR"
+        },
+        {
+          "name": "WS-CURR-MONTH",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-CURR-MONTH"
+        },
+        {
+          "name": "WS-CURR-DAY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-CURR-DAY"
+        }
+      ],
+      "mapped_from_record": "WS-CURRENT-DATE"
+    },
+    {
+      "name": "OrdinvWsFormattedDate",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "WS-FORMATTED-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-FORMATTED-DATE"
+        }
+      ],
+      "mapped_from_record": "WS-FORMATTED-DATE"
+    },
+    {
+      "name": "OrdinvSqlOrderId",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "SQL-ORDER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "SQL-ORDER-ID"
+        }
+      ],
+      "mapped_from_record": "SQL-ORDER-ID"
+    },
+    {
+      "name": "OrdinvSqlProductId",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "SQL-PRODUCT-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "SQL-PRODUCT-ID"
+        }
+      ],
+      "mapped_from_record": "SQL-PRODUCT-ID"
+    },
+    {
+      "name": "OrdinvSqlQuantity",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "SQL-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SQL-QUANTITY"
+        }
+      ],
+      "mapped_from_record": "SQL-QUANTITY"
+    },
+    {
+      "name": "OrdinvSqlAvailableQty",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "SQL-AVAILABLE-QTY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SQL-AVAILABLE-QTY"
+        }
+      ],
+      "mapped_from_record": "SQL-AVAILABLE-QTY"
+    },
+    {
+      "name": "OrdinvSqlOrderStatus",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "SQL-ORDER-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "SQL-ORDER-STATUS"
+        }
+      ],
+      "mapped_from_record": "SQL-ORDER-STATUS"
+    },
+    {
+      "name": "OrdinvSqlProcessDate",
+      "package": "com.company.ordinv.domain",
+      "fields": [
+        {
+          "name": "SQL-PROCESS-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "SQL-PROCESS-DATE"
+        }
+      ],
+      "mapped_from_record": "SQL-PROCESS-DATE"
+    }
+  ],
+  "services": [
+    {
+      "name": "OrdinvService",
+      "package": "com.company.ordinv.service",
+      "methods": [
+        {
+          "name": "0000MainProcess",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "0000-MAIN-PROCESS"
+        },
+        {
+          "name": "1000Initialize",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "1000-INITIALIZE"
+        },
+        {
+          "name": "1100ReadOrder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "1100-READ-ORDER"
+        },
+        {
+          "name": "2000ProcessOrders",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2000-PROCESS-ORDERS"
+        },
+        {
+          "name": "2100CheckInventory",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2100-CHECK-INVENTORY"
+        },
+        {
+          "name": "2200UpdateInventory",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2200-UPDATE-INVENTORY"
+        },
+        {
+          "name": "2300InsertOrderStatus",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2300-INSERT-ORDER-STATUS"
+        },
+        {
+          "name": "2400InsertBackorder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2400-INSERT-BACKORDER"
+        },
+        {
+          "name": "2500WriteUpdatedOrder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2500-WRITE-UPDATED-ORDER"
+        },
+        {
+          "name": "3000Finalize",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "3000-FINALIZE"
+        }
+      ]
+    }
+  ],
+  "batch_jobs": [
+    {
+      "name": "OrdinvJob",
+      "steps": [
+        "step1_process"
+      ]
+    }
+  ],
+  "rest_endpoints": [],
+  "metadata": {
+    "generated_by": "rule_based_summarizer",
+    "timestamp": "2026-04-17T20:55:36.207926"
+  }
+}

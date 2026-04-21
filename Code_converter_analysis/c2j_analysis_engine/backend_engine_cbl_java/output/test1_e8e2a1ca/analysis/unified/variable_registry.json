@@ -1,0 +1,354 @@
+{
+  "entries": [
+    {
+      "program_name": "DATECALC",
+      "field_name": "INPUT-DATE-INT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WORK-FIELDS",
+      "pic": "9 ( 8 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "CURRENT-DATE-INT",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WORK-FIELDS",
+      "pic": "9 ( 8 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "LS-INPUT-YEAR",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "LS-INPUT-DATE",
+      "pic": "9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "LS-INPUT-MONTH",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "LS-INPUT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "LS-INPUT-DAY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "LS-INPUT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "LS-CURR-YEAR",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "LS-CURRENT-DATE",
+      "pic": "9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "LS-CURR-MONTH",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "LS-CURRENT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "LS-CURR-DAY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "LS-CURRENT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATECALC",
+      "field_name": "LS-DAYS-DIFF",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "LS-DAYS-DIFF",
+      "pic": "S9 ( 8 )",
+      "level": 1,
+      "cobol_type": "INTEGER",
+      "usage": null
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "INPUT-YEAR",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INPUT-DATE",
+      "pic": "9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "INPUT-MONTH",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INPUT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "INPUT-DAY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "INPUT-DATE",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "CURR-YEAR",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "CURRENT-DATE-DATA",
+      "pic": "9 ( 4 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "CURR-MONTH",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "CURRENT-DATE-DATA",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "CURR-DAY",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "CURRENT-DATE-DATA",
+      "pic": "9 ( 2 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "DAYS-DIFFERENCE",
+      "java_type": "java.math.BigDecimal",
+      "parent_record": "WORK-FIELDS",
+      "pic": "S9 ( 8 )",
+      "level": 5,
+      "cobol_type": "INTEGER",
+      "usage": "DISPLAY"
+    },
+    {
+      "program_name": "DATEDAYS",
+      "field_name": "DISPLAY-DAYS",
+      "java_type": "String",
+      "parent_record": "WORK-FIELDS",
+      "pic": "- ( 7 ) 9",
+      "level": 5,
+      "cobol_type": "STRING",
+      "usage": "DISPLAY"
+    }
+  ],
+  "by_program": {
+    "DATECALC": [
+      {
+        "program_name": "DATECALC",
+        "field_name": "INPUT-DATE-INT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WORK-FIELDS",
+        "pic": "9 ( 8 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "CURRENT-DATE-INT",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WORK-FIELDS",
+        "pic": "9 ( 8 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "LS-INPUT-YEAR",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "LS-INPUT-DATE",
+        "pic": "9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "LS-INPUT-MONTH",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "LS-INPUT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "LS-INPUT-DAY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "LS-INPUT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "LS-CURR-YEAR",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "LS-CURRENT-DATE",
+        "pic": "9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "LS-CURR-MONTH",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "LS-CURRENT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "LS-CURR-DAY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "LS-CURRENT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATECALC",
+        "field_name": "LS-DAYS-DIFF",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "LS-DAYS-DIFF",
+        "pic": "S9 ( 8 )",
+        "level": 1,
+        "cobol_type": "INTEGER",
+        "usage": null
+      }
+    ],
+    "DATEDAYS": [
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "INPUT-YEAR",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INPUT-DATE",
+        "pic": "9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "INPUT-MONTH",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INPUT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "INPUT-DAY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "INPUT-DATE",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "CURR-YEAR",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "CURRENT-DATE-DATA",
+        "pic": "9 ( 4 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "CURR-MONTH",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "CURRENT-DATE-DATA",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "CURR-DAY",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "CURRENT-DATE-DATA",
+        "pic": "9 ( 2 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "DAYS-DIFFERENCE",
+        "java_type": "java.math.BigDecimal",
+        "parent_record": "WORK-FIELDS",
+        "pic": "S9 ( 8 )",
+        "level": 5,
+        "cobol_type": "INTEGER",
+        "usage": "DISPLAY"
+      },
+      {
+        "program_name": "DATEDAYS",
+        "field_name": "DISPLAY-DAYS",
+        "java_type": "String",
+        "parent_record": "WORK-FIELDS",
+        "pic": "- ( 7 ) 9",
+        "level": 5,
+        "cobol_type": "STRING",
+        "usage": "DISPLAY"
+      }
+    ]
+  },
+  "summary": {
+    "total_fields": 17,
+    "program_count": 2
+  }
+}

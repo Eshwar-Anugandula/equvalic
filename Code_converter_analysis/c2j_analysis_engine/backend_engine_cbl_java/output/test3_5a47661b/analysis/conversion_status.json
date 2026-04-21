@@ -1,0 +1,549 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-19T08:44:04.340909",
+  "input_counts": {
+    "cobol": 2,
+    "cobol_batch": 2,
+    "cobol_cics": 0,
+    "copybooks": 3,
+    "jcl": 1,
+    "total": 6
+  },
+  "output_counts": {
+    "successful": 2,
+    "partial": 1,
+    "failed": 0,
+    "total": 3,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 1,
+        "partial": 1,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 1,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 3,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "ORDINV.cbl",
+      "relative_path": "test3/COBOL/ORDINV.cbl",
+      "type": "cobol",
+      "status": "partial",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "success"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "3 error(s), 2 healing attempt(s)",
+          "errors": [
+            "incompatible types: String cannot be converted to Long",
+            "incompatible types: Integer cannot be converted to String",
+            "incompatible types: Instant cannot be converted to String"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "95% IR coverage (41/43)",
+          "missing": [
+            "1000-INITIALIZE: STRING",
+            "2200-UPDATE-INVENTORY: COMPUTE"
+          ]
+        }
+      ],
+      "issue": "Compilation failed after healing",
+      "diagnostics": {
+        "gate_failed": "Compilation (Gate D)",
+        "compilation_errors": [
+          {
+            "java_file": "ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+            "line": 199,
+            "column": 0,
+            "message": "incompatible types: String cannot be converted to Long",
+            "cobol_paragraph": null,
+            "explanation": "Type mismatch: The method returns one type but the caller expects another. Check the COBOL data type mapping."
+          },
+          {
+            "java_file": "ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+            "line": 205,
+            "column": 0,
+            "message": "incompatible types: Integer cannot be converted to String",
+            "cobol_paragraph": null,
+            "explanation": "Type mismatch: The method returns one type but the caller expects another. Check the COBOL data type mapping."
+          },
+          {
+            "java_file": "ORDINV-module/src/main/java/com/company/main/service/OrdinvService.java",
+            "line": 206,
+            "column": 0,
+            "message": "incompatible types: Instant cannot be converted to String",
+            "cobol_paragraph": null,
+            "explanation": "Type mismatch: The method returns one type but the caller expects another. Check the COBOL data type mapping."
+          }
+        ],
+        "compilation_errors_truncated": false,
+        "semantic_gaps": {
+          "overall_coverage_pct": 95.34883720930233,
+          "missing_operations": [
+            "1000-INITIALIZE: STRING",
+            "2200-UPDATE-INVENTORY: COMPUTE"
+          ],
+          "warning_count": 2
+        },
+        "healing_telemetry": {
+          "iterations_used": 3,
+          "initial_error_count": 3,
+          "final_error_count": 3,
+          "oscillation_detected": true,
+          "error_families": {
+            "TYPE_DRIFT": 3
+          },
+          "manual_review_methods": [
+            "updateInventory"
+          ]
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "0000-MAIN-PROCESS",
+            "coverage_pct": 100.0,
+            "matched": 4,
+            "total": 4,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "1000-INITIALIZE",
+            "coverage_pct": 83.33333333333334,
+            "matched": 5,
+            "total": 6,
+            "missing_operations": [
+              "STRING"
+            ],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "1100-READ-ORDER",
+            "coverage_pct": 100.0,
+            "matched": 1,
+            "total": 1,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2000-PROCESS-ORDERS",
+            "coverage_pct": 100.0,
+            "matched": 3,
+            "total": 3,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2100-CHECK-INVENTORY",
+            "coverage_pct": 100.0,
+            "matched": 4,
+            "total": 4,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2200-UPDATE-INVENTORY",
+            "coverage_pct": 66.66666666666666,
+            "matched": 2,
+            "total": 3,
+            "missing_operations": [
+              "COMPUTE"
+            ],
+            "is_valid": false
+          },
+          {
+            "paragraph_name": "2300-INSERT-ORDER-STATUS",
+            "coverage_pct": 100.0,
+            "matched": 4,
+            "total": 4,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2400-INSERT-BACKORDER",
+            "coverage_pct": 100.0,
+            "matched": 4,
+            "total": 4,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "2500-WRITE-UPDATED-ORDER",
+            "coverage_pct": 100.0,
+            "matched": 8,
+            "total": 8,
+            "missing_operations": [],
+            "is_valid": true
+          },
+          {
+            "paragraph_name": "3000-FINALIZE",
+            "coverage_pct": 100.0,
+            "matched": 6,
+            "total": 6,
+            "missing_operations": [],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 0,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] ORDINV-module                                                      [jar]\n[INFO] ORDVAL-module                                                      [jar]\n[INFO] \n[INFO] ------------< com"
+        },
+        "quality_score": 28,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-19T03:05:12.939999Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-19T03:06:14.578721+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-19T03:13:43.870498+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "CONVERTED"
+          }
+        ],
+        "retry_count": 0
+      }
+    },
+    {
+      "name": "ORDVAL.cbl",
+      "relative_path": "test3/COBOL/ORDVAL.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "success"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "INVSTRUC.cpy",
+      "relative_path": "test3/COPYBOOK/INVSTRUC.cpy",
+      "type": "copybook",
+      "status": "dependency",
+      "stages": [
+        {
+          "name": "Dependency",
+          "status": "skipped"
+        }
+      ],
+      "issue": "Included as dependency (not converted separately)"
+    },
+    {
+      "name": "ORDSTRUC.cpy",
+      "relative_path": "test3/COPYBOOK/ORDSTRUC.cpy",
+      "type": "copybook",
+      "status": "dependency",
+      "stages": [
+        {
+          "name": "Dependency",
+          "status": "skipped"
+        }
+      ],
+      "issue": "Included as dependency (not converted separately)"
+    },
+    {
+      "name": "SQLCODES.cpy",
+      "relative_path": "test3/COPYBOOK/SQLCODES.cpy",
+      "type": "copybook",
+      "status": "dependency",
+      "stages": [
+        {
+          "name": "Dependency",
+          "status": "skipped"
+        }
+      ],
+      "issue": "Included as dependency (not converted separately)"
+    },
+    {
+      "name": "EXECUTE.jcl",
+      "relative_path": "test3/JCL/EXECUTE.jcl",
+      "type": "jcl",
+      "status": "metadata_extracted",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Metadata Extraction",
+          "status": "success"
+        }
+      ],
+      "issue": null,
+      "metadata": {
+        "jcl_name": "EXECUTE",
+        "file_name": "EXECUTE.jcl",
+        "file_type": "jcl",
+        "job_name": "EXECUTE",
+        "job_class": "A",
+        "msg_class": "X",
+        "msg_level": "1,1",
+        "notify": "&SYSUID",
+        "job_description": "EXECUTE ORDERS",
+        "programs_called": [
+          {
+            "step": "STEP010",
+            "program": "IKJEFT01",
+            "order": 1
+          },
+          {
+            "step": "STEP020",
+            "program": "IKJEFT01",
+            "order": 2
+          },
+          {
+            "step": "STEP010",
+            "program": "ORDVAL",
+            "order": 3,
+            "source": "TSO_SYSIN"
+          },
+          {
+            "step": "STEP020",
+            "program": "ORDINV",
+            "order": 4,
+            "source": "TSO_SYSIN"
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "PROD.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "ORDERS",
+            "dataset": "PROD.ORDERS.INPUT",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "VALIDORD",
+            "dataset": "PROD.ORDERS.VALID",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "ERRORD",
+            "dataset": "PROD.ORDERS.ERROR",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "PROD.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "VALIDORD",
+            "dataset": "PROD.ORDERS.VALID",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "UPDATED",
+            "dataset": "PROD.ORDERS.PROCESSED",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 4,
+        "dataset_count": 7,
+        "inline_dd": [
+          {
+            "dd_name": "SYSTSIN",
+            "type": "inline",
+            "data_lines": 3,
+            "data": [
+              "DSN SYSTEM(DB2P)",
+              "RUN PROGRAM(ORDVAL) PLAN(ORDVAL)",
+              "END"
+            ],
+            "step": "STEP010"
+          },
+          {
+            "dd_name": "SYSTSIN",
+            "type": "inline",
+            "data_lines": 3,
+            "data": [
+              "DSN SYSTEM(DB2P)",
+              "RUN PROGRAM(ORDINV) PLAN(ORDINV)",
+              "END"
+            ],
+            "step": "STEP020"
+          }
+        ],
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSTSPRT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSTSPRT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "needs_attention",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "2 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "pass",
+        "detail": "20 LLM call(s), 0 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "fail",
+        "detail": "compile FAILED"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "95% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "fail",
+        "detail": "2 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": false,
+      "semantic_coverage_pct": 95.3,
+      "tests_passed": false,
+      "total_llm_calls": 20,
+      "total_stubs": 0
+    }
+  }
+}

@@ -1,0 +1,4 @@
+2026-04-09 17:23:18.435 | INFO | 010429df-a0c9-4a93-bd0b-1887353365b8 | test | PROJECT_CREATED | Project created successfully | metadata={"description":"Code Wiki Analysis for test","project_dir":"C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test"}
+2026-04-09 17:23:18.450 | INFO | 010429df-a0c9-4a93-bd0b-1887353365b8 | test | DIRECTORY_UPLOAD_RECEIVED | Received directory upload request with 1 files | metadata={"file_count":1}
+2026-04-09 17:23:18.450 | INFO | 010429df-a0c9-4a93-bd0b-1887353365b8 | test | FILE_UPLOADED_TO_DIRECTORY | Uploaded file: Test/BANKCICS.cbl | metadata={"file_id":"d855cd33-a71b-4dc4-a402-b05b473bb413","filename":"Test/BANKCICS.cbl","file_size":16429}
+2026-04-09 17:23:18.450 | INFO | 010429df-a0c9-4a93-bd0b-1887353365b8 | test | DIRECTORY_UPLOAD_COMPLETED | Directory upload completed: 1 files | metadata={"total_files":1,"status":"directory_uploaded"}

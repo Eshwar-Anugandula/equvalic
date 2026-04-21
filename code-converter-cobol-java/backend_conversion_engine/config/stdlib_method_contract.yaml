@@ -1,0 +1,79 @@
+# Method allow-lists for commonly-used JDK types.
+# Used by R5.4 limited type inference in the Symbol Resolution Checker.
+# Extending this file does NOT require source code changes or redeployment.
+#
+# Degraded mode: if this file is missing or fails to load, stdlib types are
+# treated as unknown and method calls pass through unchecked (R5.5 pass-through).
+
+Optional:
+  - get
+  - isPresent
+  - isEmpty
+  - orElse
+  - orElseGet
+  - orElseThrow
+  - ifPresent
+  - ifPresentOrElse
+  - map
+  - flatMap
+  - filter
+  - stream
+
+List:
+  - add
+  - addAll
+  - remove
+  - removeIf
+  - contains
+  - size
+  - isEmpty
+  - stream
+  - iterator
+  - clear
+  - get
+  - set
+  - indexOf
+  - toArray
+  - forEach
+
+Set:
+  - add
+  - remove
+  - contains
+  - size
+  - isEmpty
+  - stream
+  - iterator
+  - clear
+
+Map:
+  - get
+  - put
+  - remove
+  - containsKey
+  - containsValue
+  - keySet
+  - values
+  - entrySet
+  - size
+  - isEmpty
+  - getOrDefault
+  - putIfAbsent
+
+Stream:
+  - filter
+  - map
+  - flatMap
+  - collect
+  - forEach
+  - toList
+  - count
+  - findFirst
+  - findAny
+  - anyMatch
+  - allMatch
+  - noneMatch
+  - reduce
+  - sorted
+  - distinct
+  - limit

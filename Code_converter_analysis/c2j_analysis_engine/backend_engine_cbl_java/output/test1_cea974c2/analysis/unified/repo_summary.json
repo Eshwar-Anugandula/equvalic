@@ -1,0 +1,15 @@
+{
+  "repo_summary": "This COBOL codebase provides utilities for calculating the difference in days between dates. The main themes include date arithmetic and interactive command-line input/output. The core program, DATECALC, performs the actual day difference calculation, while DATEDAYS serves as a user-facing utility that gathers input, invokes DATECALC as a subprogram, and displays the result. Together, they form a simple but cohesive system for date difference computation and reporting.",
+  "generated_at": "2026-04-11T15:30:08.547406Z",
+  "strategy_used": "single_pass",
+  "program_count": 2,
+  "token_estimate_input": 526,
+  "error": null,
+  "programs_by_category": {
+    "application": [
+      "DATECALC",
+      "DATEDAYS"
+    ],
+    "template": []
+  }
+}

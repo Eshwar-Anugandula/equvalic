@@ -1,0 +1,15 @@
+{
+  "entities": [
+    {
+      "name": "OrderRecord",
+      "alternate_keys": ["ordId"]
+    }
+  ],
+  "repositories": [
+    {
+      "file_name": "ORDFILE",
+      "field_name": "orderRepository",
+      "entity_name": "OrderRecord"
+    }
+  ]
+}

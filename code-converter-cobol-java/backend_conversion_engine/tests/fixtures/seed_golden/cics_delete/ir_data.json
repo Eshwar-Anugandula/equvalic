@@ -1,0 +1,26 @@
+{
+  "control_flow": {
+    "paragraphs": [
+      {
+        "name": "DELETE-CUSTOMER",
+        "statements": [
+          {
+            "stmt_type": "EXEC_CICS",
+            "metadata": {
+              "cics_context": {
+                "command": "DELETE",
+                "file_name": "CUSTFILE",
+                "ridfld": "WS-CUST-ID"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "data_division": {
+    "working_storage": [
+      {"name": "WS-CUST-ID", "java_name": "wsCustId"}
+    ]
+  }
+}

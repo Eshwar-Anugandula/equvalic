@@ -1,0 +1,13 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SAMPLE-PROGRAM.
+       
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-NUM1         PIC 9(5) VALUE 10.
+       01  WS-NUM2         PIC 9(5) VALUE 20.
+       01  WS-RESULT       PIC 9(5).
+       
+       PROCEDURE DIVISION.
+           ADD WS-NUM1 TO WS-NUM2 GIVING WS-RESULT.
+           DISPLAY "RESULT: " WS-RESULT.
+           STOP RUN.

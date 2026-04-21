@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: ir-schema
+Version: 0.1.0
+Summary: Shared IR schema package for the COBOL-to-Java conversion platform
+Requires-Python: >=3.10

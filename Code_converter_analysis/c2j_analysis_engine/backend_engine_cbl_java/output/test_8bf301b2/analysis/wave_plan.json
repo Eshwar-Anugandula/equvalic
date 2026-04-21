@@ -1,0 +1,814 @@
+{
+  "metadata": {
+    "project_id": "8bf301b2-5dbb-4c81-92a3-babca1a14562",
+    "generated_at": "2026-04-18T13:20:16.397678Z",
+    "algorithm_version": "1.0",
+    "total_programs": 3,
+    "convertible_cobol_program_count": 1,
+    "reference_node_count": 2,
+    "total_waves": 2,
+    "operational_grouping_enabled": true,
+    "operational_group_count": 1,
+    "config": {
+      "testing_ratio": 0.4,
+      "cost_per_1k_input_tokens": 0.03,
+      "cost_per_1k_output_tokens": 0.06,
+      "tokens_per_loc": 4
+    }
+  },
+  "waves": [
+    {
+      "wave_id": "wave_1",
+      "wave_index": 0,
+      "label": "Wave 1: Group CICS::WS-NEXT-TRANSID (CICS_BUNDLE)",
+      "status": "PENDING",
+      "convertible": true,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "INVCICS",
+          "equivalic_score": 80.1,
+          "tshirt_size": "COMPLEX",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "HIGH",
+          "estimated_effort_weeks": 0.5,
+          "dependency_layer": 1,
+          "dependencies": [
+            "WS-REORDER-PGM",
+            "WS-PRICING-PGM"
+          ],
+          "dependents": [],
+          "operational_group_id": "CICS::WS-NEXT-TRANSID",
+          "operational_group_type": "CICS_BUNDLE",
+          "operational_group_atomic": true,
+          "execution_contexts": [
+            "CICS::WS-NEXT-TRANSID"
+          ],
+          "shared_across_groups": false,
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir",
+          "status": "FAILED",
+          "updated_at": "2026-04-18T13:50:24.444209+00:00",
+          "sequence": 2,
+          "error_message": "Compilation failed with 7 error(s)",
+          "compilation_status": "FAIL",
+          "compilation_errors": 28,
+          "healing_attempts": 2,
+          "phase1_pass": false,
+          "phase2_pass": false,
+          "errors": [
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/CicsTransactionController.java",
+              "line": 9,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\CicsTransactionController.java:9: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 3,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:3: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/CicsTransactionController.java",
+              "line": 27,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class CicsTransactionController)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\CicsTransactionController.java:27: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/CicsTransactionController.java",
+              "line": 27,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class CicsTransactionController)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\CicsTransactionController.java:27: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 39,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:39: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 38,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:38: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 64,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:64: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 76,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:76: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 94,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:94: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 124,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:124: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 146,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:146: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 181,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:181: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 199,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:199: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 234,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:234: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 274,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:274: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 305,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:305: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 333,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:333: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 381,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:381: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 397,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:397: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 417,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:417: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/InvcicsController.java",
+              "line": 9,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\InvcicsController.java:9: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/InvcicsController.java",
+              "line": 31,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsController)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\InvcicsController.java:31: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/InvcicsController.java",
+              "line": 31,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsController)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\InvcicsController.java:31: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 231,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:231: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 271,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:271: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 330,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:330: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 414,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:414: error: cannot find symbol"
+            },
+            {
+              "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+              "line": 429,
+              "column": 0,
+              "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+              "type": "missing_class",
+              "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:429: error: cannot find symbol"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "program_count": 1,
+        "total_loc": 0,
+        "total_effort_weeks": 0.5,
+        "testing_effort_weeks": 0.2,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 80.1,
+        "requires_architect_review": false,
+        "automation_level": "0%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [
+          {
+            "bundle_id": "CICS::WS-NEXT-TRANSID",
+            "bundle_type": "CICS_BUNDLE",
+            "atomic": true,
+            "members": [
+              "INVCICS"
+            ],
+            "direct_members": [
+              "INVCICS"
+            ],
+            "shared_members": [],
+            "shared_with": {},
+            "transactions": [
+              "WS-NEXT-TRANSID"
+            ]
+          }
+        ],
+        "dependency_graph": {
+          "nodes": [
+            "INVCICS"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [],
+          "outgoing_to_other_waves": [
+            {
+              "from": "INVCICS",
+              "to": "WS-PRICING-PGM"
+            },
+            {
+              "from": "INVCICS",
+              "to": "WS-REORDER-PGM"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "wave_id": "wave_2",
+      "wave_index": 1,
+      "label": "Wave 1: Non-Convertible References (utilities, SQL, \u2026)",
+      "status": "PENDING",
+      "convertible": false,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "WS-PRICING-PGM",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "UTILITY",
+          "node_kind": "EXTERNAL_REFERENCE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "INVCICS"
+          ],
+          "requires_ir": false,
+          "conversion_mode": "utility",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-18T13:25:42.751545+00:00",
+          "sequence": 3,
+          "error_message": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136."
+        },
+        {
+          "name": "WS-REORDER-PGM",
+          "equivalic_score": 0.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "UTILITY",
+          "node_kind": "EXTERNAL_REFERENCE",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.1,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "INVCICS"
+          ],
+          "requires_ir": false,
+          "conversion_mode": "utility",
+          "status": "SKIPPED",
+          "updated_at": "2026-04-18T13:25:42.751545+00:00",
+          "sequence": 4,
+          "error_message": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136."
+        }
+      ],
+      "metrics": {
+        "program_count": 2,
+        "total_loc": 0,
+        "total_effort_weeks": 0.2,
+        "testing_effort_weeks": 0.08,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 0.0,
+        "requires_architect_review": false,
+        "automation_level": "100%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "WS-PRICING-PGM",
+            "WS-REORDER-PGM"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [
+            {
+              "from": "INVCICS",
+              "to": "WS-PRICING-PGM"
+            },
+            {
+              "from": "INVCICS",
+              "to": "WS-REORDER-PGM"
+            }
+          ],
+          "outgoing_to_other_waves": []
+        }
+      }
+    }
+  ],
+  "operational_groups": {
+    "source": "inferred_from_artifacts",
+    "groups": [
+      {
+        "group_id": "CICS::WS-NEXT-TRANSID",
+        "group_type": "CICS_BUNDLE",
+        "must_be_atomic": true,
+        "priority": 200,
+        "members": [
+          "INVCICS"
+        ]
+      }
+    ]
+  },
+  "program_context_links": {
+    "program_to_groups": {
+      "INVCICS": [
+        "CICS::WS-NEXT-TRANSID"
+      ],
+      "WS-PRICING-PGM": [],
+      "WS-REORDER-PGM": []
+    },
+    "group_to_programs": {
+      "CICS::WS-NEXT-TRANSID": {
+        "group_type": "CICS_BUNDLE",
+        "members": [
+          "INVCICS"
+        ]
+      }
+    }
+  },
+  "strangler_fig_bridges": [],
+  "conversion_statuses": {
+    "INVCICS": {
+      "status": "FAILED",
+      "updated_at": "2026-04-18T13:50:24.444209+00:00",
+      "blocked_reason": "Compilation failed with 7 error(s)",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-18T13:20:16.382968Z",
+          "action": "initial"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-18T13:20:37.299727+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "CONVERTED",
+          "timestamp": "2026-04-18T13:25:32.607496+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-18T13:28:06.039953+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-18T13:33:26.707057+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-18T13:33:26.738889+00:00",
+          "action": "retry",
+          "strategy": "from_gate_b_enhanced",
+          "fix_rate": 0.9286
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-18T13:38:55.204304+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-18T13:43:39.516464+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-18T13:43:39.556612+00:00",
+          "action": "retry",
+          "strategy": "method_level",
+          "fix_rate": 0.0
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-18T13:44:18.371066+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-18T13:50:24.013017+00:00",
+          "action": "retry"
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-18T13:50:24.043832+00:00",
+          "action": "retry",
+          "strategy": "from_gate_b_enhanced",
+          "fix_rate": 0.0
+        },
+        {
+          "status": "FAILED",
+          "timestamp": "2026-04-18T13:50:24.444209+00:00",
+          "action": "retry"
+        }
+      ],
+      "compilation_status": "FAIL",
+      "compilation_errors": 28,
+      "healing_attempts": 2,
+      "phase1_pass": false,
+      "phase2_pass": false,
+      "errors": [
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/CicsTransactionController.java",
+          "line": 9,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\CicsTransactionController.java:9: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 3,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:3: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/CicsTransactionController.java",
+          "line": 27,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class CicsTransactionController)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\CicsTransactionController.java:27: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/CicsTransactionController.java",
+          "line": 27,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class CicsTransactionController)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\CicsTransactionController.java:27: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 39,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:39: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 38,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:38: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 64,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:64: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 76,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:76: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 94,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:94: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 124,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:124: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 146,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:146: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 181,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:181: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 199,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:199: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 234,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:234: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 274,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:274: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 305,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:305: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 333,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:333: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 381,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:381: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 397,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:397: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 417,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:417: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/InvcicsController.java",
+          "line": 9,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: package com.company.cobolconversion.shared.dto)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\InvcicsController.java:9: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/InvcicsController.java",
+          "line": 31,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsController)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\InvcicsController.java:31: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/cobolconversion/main/InvcicsController.java",
+          "line": 31,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class InvcicsProgramContext) (location: class InvcicsController)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\InvcicsController.java:31: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 231,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:231: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 271,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:271: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 330,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:330: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 414,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:414: error: cannot find symbol"
+        },
+        {
+          "file": "C:/c2j_new_platform_rajesh-main6/code-converter-cobol-java/backend_conversion_engine/output/test_8bf301b2/20260418_185037/batch/repo/INVCICS-module/src/main/java/com/company/util/service/InvcicsService.java",
+          "line": 429,
+          "column": 0,
+          "message": "cannot find symbol (symbol: class CobolStopRunException) (location: class InvcicsService)",
+          "type": "missing_class",
+          "raw_line": "C:\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test_8bf301b2\\20260418_185037\\batch\\repo\\INVCICS-module\\src\\main\\java\\com\\company\\util\\service\\InvcicsService.java:429: error: cannot find symbol"
+        }
+      ]
+    },
+    "WS-PRICING-PGM": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-18T13:25:42.751545+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-18T13:20:16.382968Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-18T13:25:42.751545+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    },
+    "WS-REORDER-PGM": {
+      "status": "SKIPPED",
+      "updated_at": "2026-04-18T13:25:42.751545+00:00",
+      "blocked_reason": "No standalone COBOL IR wave path (execution_env=UTILITY, conversion_mode='utility'); see conversion-engine-hld.md \u00a74\u20136.",
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-18T13:20:16.382968Z",
+          "action": "initial"
+        },
+        {
+          "status": "SKIPPED",
+          "timestamp": "2026-04-18T13:25:42.751545+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ]
+    }
+  },
+  "edit_history": [],
+  "dashboard_snapshot": {
+    "programs_converted_pct": 0,
+    "loc_converted_pct": 0,
+    "cost_to_date": 0,
+    "projected_total_cost": 0.0,
+    "projected_completion_date": null,
+    "current_wave": null,
+    "weekly_snapshots": []
+  }
+}

@@ -1,0 +1,27 @@
+2026-04-07 20:23:09.340 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-07 20:23:09.351 | >>> ENTER Dialect:Detection
+2026-04-07 20:23:09.354 | <<< EXIT Dialect:Detection [OK] (3.06ms)
+2026-04-07 20:23:09.354 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-07 20:23:09.372 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (18.33ms)
+2026-04-07 20:23:09.382 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-07 20:23:57.039 | <<< EXIT Gate B:Phase 5 — Services [OK] (47657.50ms)
+2026-04-07 20:23:57.046 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-07 20:23:57.052 | <<< EXIT Gate A:Phase 7 — Configuration [FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\esdep\\Downloads\\c2j_new_platform_rajesh-main6\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1\\20260407_202302\\batch\\repo\\DATECALC-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\MainApplication.java'] (5.52ms)
+2026-04-07 20:23:59.715 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-07 20:23:59.725 | >>> ENTER Dialect:Detection
+2026-04-07 20:23:59.725 | <<< EXIT Dialect:Detection [OK] (0.00ms)
+2026-04-07 20:23:59.731 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-07 20:23:59.752 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (21.12ms)
+2026-04-07 20:23:59.752 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-07 20:25:30.346 | <<< EXIT Gate B:Phase 5 — Services [OK] (90593.39ms)
+2026-04-07 20:25:30.348 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-07 20:25:30.359 | <<< EXIT Gate A:Phase 7 — Configuration [FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\esdep\\Downloads\\c2j_new_platform_rajesh-main6\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1\\20260407_202302\\batch\\repo\\DATECALC-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\MainApplication.java'] (10.20ms)
+2026-04-07 20:25:33.794 | FLOW: GENERATION_START | gate=Main | component=generate_all
+2026-04-07 20:25:33.800 | >>> ENTER Dialect:Detection
+2026-04-07 20:25:33.800 | <<< EXIT Dialect:Detection [OK] (0.00ms)
+2026-04-07 20:25:33.803 | >>> ENTER Gate A.5:Phase 4.5 — Blueprint Planning
+2026-04-07 20:25:33.818 | <<< EXIT Gate A.5:Phase 4.5 — Blueprint Planning [OK] (15.49ms)
+2026-04-07 20:25:33.818 | >>> ENTER Gate B:Phase 5 — Services
+2026-04-07 20:27:07.379 | <<< EXIT Gate B:Phase 5 — Services [OK] (93560.50ms)
+2026-04-07 20:27:07.379 | >>> ENTER Gate A:Phase 7 — Configuration
+2026-04-07 20:27:07.388 | <<< EXIT Gate A:Phase 7 — Configuration [FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\esdep\\Downloads\\c2j_new_platform_rajesh-main6\\c2j_new_platform_rajesh-main6\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1\\20260407_202302\\batch\\repo\\DATECALC-module\\src\\main\\java\\com\\company\\cobolconversion\\main\\MainApplication.java'] (9.20ms)

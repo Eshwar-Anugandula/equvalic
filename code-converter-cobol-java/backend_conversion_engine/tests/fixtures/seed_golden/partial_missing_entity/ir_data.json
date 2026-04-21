@@ -1,0 +1,26 @@
+{
+  "control_flow": {
+    "paragraphs": [
+      {
+        "name": "READ-UNKNOWN",
+        "statements": [
+          {
+            "stmt_type": "EXEC_CICS",
+            "metadata": {
+              "cics_context": {
+                "command": "READ",
+                "file_name": "XYZFILE",
+                "ridfld": "WS-KEY"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "data_division": {
+    "working_storage": [
+      {"name": "WS-KEY", "java_name": "wsKey"}
+    ]
+  }
+}

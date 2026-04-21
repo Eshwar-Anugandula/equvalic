@@ -1,0 +1,71 @@
+{
+  "programs": [
+    "DATEDAYS"
+  ],
+  "calls": {
+    "DATEDAYS": [
+      "DATECALC"
+    ]
+  },
+  "files": {
+    "DATEDAYS": []
+  },
+  "call_frequency": {
+    "DATEDAYS": {
+      "DATECALC": 1
+    }
+  },
+  "file_access_patterns": {
+    "DATEDAYS": {}
+  },
+  "copybook_dependencies": {
+    "DATEDAYS": []
+  },
+  "data_item_dependencies": {
+    "DATEDAYS": {
+      "DATECALC": [
+        "INPUT-DATE",
+        "CURRENT-DATE-DATA",
+        "DAYS-DIFFERENCE"
+      ]
+    }
+  },
+  "paragraph_dependencies": {
+    "DATEDAYS": {}
+  },
+  "granular_calls": {
+    "DATEDAYS": {
+      "MAIN-LOGIC": [
+        "DATECALC"
+      ]
+    }
+  },
+  "orphaned_paragraphs": {
+    "DATEDAYS": []
+  },
+  "orphaned_variables": {
+    "DATEDAYS": [
+      "CURR-DAY",
+      "CURR-MONTH",
+      "CURR-YEAR",
+      "INPUT-DAY",
+      "INPUT-MONTH",
+      "INPUT-YEAR",
+      "WORK-FIELDS"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "DATEDAYS": {
+      "MAIN-LOGIC": [
+        "CURRENT-DATE-DATA",
+        "DAYS-DIFFERENCE",
+        "DISPLAY-DAYS",
+        "INPUT-DATE"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "DATEDAYS": []
+  }
+}

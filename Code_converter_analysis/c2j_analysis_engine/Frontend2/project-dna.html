@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project DNA - Executive Summary</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project-dna.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Code Wiki</div>
+        <div class="nav-links">
+            <a href="/static/index.html">Code Wiki</a>
+            <a href="/static/conversion-status.html">Conversion Status</a>
+            <a href="/static/project-dna.html" class="active">Project DNA</a>
+            <a href="/static/risk-assessment.html">Risk Assessment</a>
+            <a href="/static/plan-conversion.html">Plan Conversion</a>
+            <a href="#" onclick="handleLogoutFromProjectDna(event)">Logout</a>
+        </div>
+    </nav>
+    <script>
+        function handleLogoutFromProjectDna(e) {
+            e.preventDefault();
+            if (confirm('The process will be stopped. Do you want to close the analysis and logout?')) {
+                try {
+                    localStorage.removeItem('shiftscripts_session_id');
+                } catch (err) {}
+                window.location.href = '/?logout=1';
+            }
+        }
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>Project DNA: <span id="project-name">Loading...</span></h1>
+        <p class="subtitle">Executive Summary & Business Impact Analysis</p>
+        <p class="generated-at">Generated: <span id="generated-at">-</span></p>
+    </section>
+
+    <!-- Phase 1: Hero Metrics (Top 5 Cards) -->
+    <section class="hero-metrics">
+        <div class="metric-card">
+            <div class="metric-icon">📊</div>
+            <div class="metric-value" id="total-programs">-</div>
+            <div class="metric-label">Total Programs</div>
+            <div class="metric-breakdown" id="program-breakdown">-</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">📝</div>
+            <div class="metric-value" id="total-loc">-</div>
+            <div class="metric-label">Lines of Code</div>
+            <div class="metric-breakdown" id="loc-breakdown">-</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">🎯</div>
+            <div class="metric-value" id="complexity-score">-</div>
+            <div class="metric-label">Complexity Score</div>
+            <div class="metric-breakdown" id="complexity-breakdown">-</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">📋</div>
+            <div class="metric-value" id="copybook-count">-</div>
+            <div class="metric-label">Copybooks</div>
+            <div class="metric-breakdown" id="copybook-breakdown">Shared data definitions</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">🖥️</div>
+            <div class="metric-value" id="bms-count">-</div>
+            <div class="metric-label">BMS Maps</div>
+            <div class="metric-breakdown" id="bms-breakdown">Screen layouts</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">⚙️</div>
+            <div class="metric-value" id="jcl-count">-</div>
+            <div class="metric-label">JCL Scripts</div>
+            <div class="metric-breakdown" id="jcl-breakdown">Job control</div>
+        </div>
+    </section>
+
+    <!-- Phase 2: Risk Mitigation -->
+    <section class="business-impact" id="business-impact">
+        <h2>Risk Mitigation</h2>
+
+        <!-- Risk Mitigation -->
+        <div class="impact-section">
+            <h3>🛡️ Risk Mitigation</h3>
+            <div class="risk-list" id="risk-list">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- System Anatomy -->
+    <section class="system-anatomy">
+        <h2>System Anatomy</h2>
+        <div class="anatomy-grid">
+            <div class="anatomy-card">
+                <h3>All Files Breakdown</h3>
+                <canvas id="all-files-breakdown-chart"></canvas>
+            </div>
+            <div class="anatomy-card">
+                <h3>Program Breakdown</h3>
+                <canvas id="program-breakdown-chart"></canvas>
+            </div>
+            <div class="anatomy-card">
+                <h3>Complexity Distribution</h3>
+                <canvas id="complexity-chart"></canvas>
+            </div>
+            <div class="anatomy-card">
+                <h3>Data Access Patterns</h3>
+                <canvas id="data-access-chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dependency Graph -->
+    <section class="dependency-section">
+        <h2>Dependency Graph</h2>
+        <div class="dependency-controls">
+            <button class="scroll-btn" id="zoom-in-btn" onclick="zoomIn()">
+                <span>🔍+</span> Zoom In
+            </button>
+            <button class="scroll-btn" id="zoom-out-btn" onclick="zoomOut()">
+                <span>🔍-</span> Zoom Out
+            </button>
+            <button class="scroll-btn" id="scroll-up-btn" onclick="scrollGraphUp()">
+                <span>▲</span> Scroll Up
+            </button>
+            <button class="scroll-btn" id="scroll-down-btn" onclick="scrollGraphDown()">
+                <span>▼</span> Scroll Down
+            </button>
+            <button class="scroll-btn" id="reset-graph-btn" onclick="resetGraph()">
+                Reset View
+            </button>
+        </div>
+        <div id="dependency-viz-container">
+            <div id="dependency-viz"></div>
+        </div>
+    </section>
+
+    <!-- Next Steps CTA -->
+    <section class="next-steps-section">
+        <div class="next-steps-container">
+            <h2>Ready to Dive Deeper?</h2>
+            <p class="next-steps-subtitle">Explore the technical details and code-level insights</p>
+            <div class="next-steps-buttons">
+                <button class="primary-cta-button" onclick="navigateToCodeWiki()">
+                    📚 View Code Wiki (Detailed Analysis)
+                </button>
+                <button class="secondary-cta-button" onclick="navigateToProjectSummary()">
+                    📋 Project Summary
+                </button>
+                <button class="secondary-cta-button" onclick="navigateToConversionStatus()">
+                    📊 View Conversion Status
+                </button>
+                <button class="secondary-cta-button" onclick="navigateToRiskAssessment()">
+                    ⚠️ Risk Assessment
+                </button>
+                <button class="secondary-cta-button" onclick="navigateToTargetArchitecturePreview()">
+                    🧭 Target architecture preview
+                </button>
+                <button class="secondary-cta-button" onclick="navigateToPlanConversion()">
+                    Wave plan and conversion
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="project-dna.js"></script>
+</body>
+</html>

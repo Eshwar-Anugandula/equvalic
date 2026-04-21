@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EnrichedManifest",
+  "type": "object",
+  "required": [
+    "classes"
+  ],
+  "properties": {
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "file_path": {
+            "type": "string"
+          },
+          "mapped_from": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "method_count": {
+            "type": "integer"
+          },
+          "dependencies": {
+            "type": "array"
+          },
+          "source_info": {
+            "type": "object"
+          },
+          "source_category": {
+            "type": "string"
+          },
+          "working_storage_variables": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "total_classes": {
+          "type": "integer"
+        },
+        "domain_classes": {
+          "type": "integer"
+        },
+        "service_classes": {
+          "type": "integer"
+        },
+        "generated_by": {
+          "type": "string"
+        },
+        "generator_version": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      }
+    },
+    "enrichment_metadata": {
+      "type": "object",
+      "properties": {
+        "enriched_at": {
+          "type": "string"
+        },
+        "enriched_classes": {
+          "type": "integer"
+        },
+        "ir_files_used": {
+          "type": "integer"
+        },
+        "enrichment_version": {
+          "type": "string"
+        }
+      }
+    },
+    "variable_registry": {},
+    "programs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string"
+          },
+          "entry_point": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          },
+          "has_linkage_section": {
+            "type": "boolean"
+          },
+          "has_using_clause": {
+            "type": "boolean"
+          },
+          "using_parameters": {
+            "type": "array"
+          },
+          "termination_type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cics_summary": {
+      "type": "array"
+    },
+    "conversion_contract": {
+      "type": "object",
+      "description": "Optional handoff metadata: topology enum and manifest versioning. Conversion engine may infer topology from wave mode when omitted.",
+      "properties": {
+        "maven_topology": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "consolidated"
+          ],
+          "description": "classic = shared/util/main modules; consolidated = one Maven module per COBOL program in scope."
+        },
+        "manifest_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

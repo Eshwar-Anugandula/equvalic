@@ -1,0 +1,39 @@
+PARSER ERROR ANALYSIS SUMMARY
+================================================================================
+
+Total Programs Tested: 23
+Success: 5
+Failed: 18
+Not Found: 0
+
+ERROR CATEGORIES:
+--------------------------------------------------------------------------------
+
+ParseError (18 programs):
+  - CKPRST
+  - DB2CMT
+  - DB2CONN
+  - DB2ERR
+  - DB2RECV
+  - DB2STAT
+  - ERRHNDL
+  - HISTLD00
+  - INQHIST
+  - PORTADD
+  - PORTMSTR
+  - PORTTRAN
+  - PORTVALD
+  - PRCSEQ00
+  - RPTAUD00
+  - RPTPOS00
+  - RPTSTA00
+  - UTLVAL00
+
+
+UNEXPECTED SUCCESSES:
+--------------------------------------------------------------------------------
+  - AUDPROC
+  - ERRPROC
+  - PORTDEL
+  - RCVPRC00
+  - UTLMON00

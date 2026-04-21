@@ -1,0 +1,480 @@
+{
+  "programs": [
+    "INVCICS"
+  ],
+  "calls": {
+    "INVCICS": []
+  },
+  "files": {
+    "INVCICS": []
+  },
+  "call_frequency": {
+    "INVCICS": {}
+  },
+  "file_access_patterns": {
+    "INVCICS": {}
+  },
+  "copybook_dependencies": {
+    "INVCICS": []
+  },
+  "data_item_dependencies": {
+    "INVCICS": {}
+  },
+  "paragraph_dependencies": {
+    "INVCICS": {
+      "0000-MAIN-PROCESS": [],
+      "2000-PROCESS-INQUIRY": [],
+      "2200-BROWSE-LOW-STOCK": [],
+      "3000-PROCESS-ADJUSTMENT": [],
+      "4000-PROCESS-ORDER": [],
+      "5000-PROCESS-DELETE": [],
+      "1000-RECEIVE-REQUEST": [],
+      "2100-READ-PRODUCT": [],
+      "2210-WRITE-TO-QUEUE": [],
+      "2300-CHECK-REORDER": [],
+      "4100-CALCULATE-PRICING": [],
+      "4200-CREATE-ORDER": [],
+      "4300-UPDATE-STOCK": [],
+      "6000-SEND-RESPONSE": []
+    }
+  },
+  "granular_calls": {
+    "INVCICS": {}
+  },
+  "orphaned_paragraphs": {
+    "INVCICS": []
+  },
+  "orphaned_variables": {
+    "INVCICS": [
+      "DFHCOMMAREA",
+      "INVENTORY-MAP-DATA",
+      "MAP-ACTION",
+      "MAP-MESSAGE",
+      "MAP-PROD-NAME",
+      "MAP-PROD-PRICE",
+      "MAP-PROD-QTY",
+      "ORD-DATE",
+      "ORD-NUMBER",
+      "ORD-STATUS",
+      "ORDER-RECORD",
+      "PRICE-DISCOUNT-PCT",
+      "PRICE-RESULT-CODE",
+      "PRICE-TOTAL",
+      "PROD-CATEGORY",
+      "PROD-CODE",
+      "PROD-LAST-UPDATED",
+      "PROD-NAME",
+      "PROD-QTY-ON-HAND",
+      "PROD-REORDER-LEVEL",
+      "PROD-STATUS",
+      "PROD-SUPPLIER-ID",
+      "PRODUCT-RECORD",
+      "REORDER-MSG",
+      "REORDER-PROD-CODE",
+      "REORDER-QTY",
+      "REORDER-RESULT-CODE",
+      "REORDER-SUPPLIER-ID",
+      "SUPP-ID",
+      "SUPP-LEAD-DAYS",
+      "SUPP-NAME",
+      "SUPP-RATING",
+      "SUPPLIER-RECORD",
+      "WS-ADJUSTED-QTY",
+      "WS-BROWSE-COMPLETE",
+      "WS-CURRENT-DATE",
+      "WS-ERROR-FLAG",
+      "WS-INV-MAP",
+      "WS-INV-MAPSET",
+      "WS-ITEMS-FOUND",
+      "WS-NEXT-TRANSID",
+      "WS-ORDER-FILE",
+      "WS-ORDER-NUMBER",
+      "WS-PRICE-COMMAREA",
+      "WS-PRICING-PGM",
+      "WS-PRODUCT-FILE",
+      "WS-QUEUE-ITEM",
+      "WS-QUEUE-NAME",
+      "WS-REORDER-COMMAREA",
+      "WS-REORDER-PGM",
+      "WS-RESP",
+      "WS-RESP2",
+      "WS-SUPPLIER-FILE"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "INVCICS": {
+      "4100-CALCULATE-PRICING": [
+        "MAP-ORD-QUANTITY",
+        "PRICE-PROD-CODE",
+        "PRICE-QUANTITY",
+        "PRICE-UNIT-COST",
+        "PROD-UNIT-PRICE",
+        "WS-PRODUCT-CODE"
+      ],
+      "4200-CREATE-ORDER": [
+        "MAP-ORD-QUANTITY",
+        "MAP-PROD-CODE",
+        "ORD-CUSTOMER-ID",
+        "ORD-PROD-CODE",
+        "ORD-QUANTITY",
+        "ORD-TOTAL-AMOUNT",
+        "ORD-UNIT-PRICE",
+        "PROD-UNIT-PRICE",
+        "WS-PRODUCT-CODE",
+        "WS-TOTAL-COST"
+      ],
+      "6000-SEND-RESPONSE": [
+        "MAP-PROD-CODE",
+        "WS-PRODUCT-CODE"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "INVCICS": []
+  },
+  "data_dependencies": {
+    "INVCICS": {
+      "PRODUCT-RECORD": {
+        "fields": [
+          "PROD-CODE",
+          "PROD-NAME",
+          "PROD-CATEGORY",
+          "PROD-UNIT-PRICE",
+          "PROD-QTY-ON-HAND",
+          "PROD-REORDER-LEVEL",
+          "PROD-STATUS",
+          "PROD-LAST-UPDATED",
+          "PROD-SUPPLIER-ID"
+        ],
+        "used_in_paragraphs": []
+      },
+      "ORDER-RECORD": {
+        "fields": [
+          "ORD-NUMBER",
+          "ORD-PROD-CODE",
+          "ORD-QUANTITY",
+          "ORD-UNIT-PRICE",
+          "ORD-TOTAL-AMOUNT",
+          "ORD-STATUS",
+          "ORD-DATE",
+          "ORD-CUSTOMER-ID"
+        ],
+        "used_in_paragraphs": []
+      },
+      "SUPPLIER-RECORD": {
+        "fields": [
+          "SUPP-ID",
+          "SUPP-NAME",
+          "SUPP-LEAD-DAYS",
+          "SUPP-RATING"
+        ],
+        "used_in_paragraphs": []
+      },
+      "INVENTORY-MAP-DATA": {
+        "fields": [
+          "MAP-PROD-CODE",
+          "MAP-PROD-NAME",
+          "MAP-PROD-PRICE",
+          "MAP-PROD-QTY",
+          "MAP-ORD-QUANTITY",
+          "MAP-ACTION",
+          "MAP-MESSAGE"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-PRICE-COMMAREA": {
+        "fields": [
+          "PRICE-PROD-CODE",
+          "PRICE-QUANTITY",
+          "PRICE-UNIT-COST",
+          "PRICE-DISCOUNT-PCT",
+          "PRICE-TOTAL",
+          "PRICE-RESULT-CODE"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-REORDER-COMMAREA": {
+        "fields": [
+          "REORDER-PROD-CODE",
+          "REORDER-SUPPLIER-ID",
+          "REORDER-QTY",
+          "REORDER-RESULT-CODE",
+          "REORDER-MSG"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-RESP": {
+        "fields": [
+          "WS-RESP"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-RESP2": {
+        "fields": [
+          "WS-RESP2"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-PRODUCT-CODE": {
+        "fields": [
+          "WS-PRODUCT-CODE"
+        ],
+        "used_in_paragraphs": [
+          "4200-CREATE-ORDER",
+          "4100-CALCULATE-PRICING",
+          "6000-SEND-RESPONSE"
+        ]
+      },
+      "WS-ORDER-NUMBER": {
+        "fields": [
+          "WS-ORDER-NUMBER"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-ADJUSTED-QTY": {
+        "fields": [
+          "WS-ADJUSTED-QTY"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-TOTAL-COST": {
+        "fields": [
+          "WS-TOTAL-COST"
+        ],
+        "used_in_paragraphs": [
+          "4200-CREATE-ORDER"
+        ]
+      },
+      "WS-ERROR-FLAG": {
+        "fields": [
+          "WS-ERROR-FLAG"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-BROWSE-COMPLETE": {
+        "fields": [
+          "WS-BROWSE-COMPLETE"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-ITEMS-FOUND": {
+        "fields": [
+          "WS-ITEMS-FOUND"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-QUEUE-NAME": {
+        "fields": [
+          "WS-QUEUE-NAME"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-QUEUE-ITEM": {
+        "fields": [
+          "WS-QUEUE-ITEM"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-CURRENT-DATE": {
+        "fields": [
+          "WS-CURRENT-DATE"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-PRODUCT-FILE": {
+        "fields": [
+          "WS-PRODUCT-FILE"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-ORDER-FILE": {
+        "fields": [
+          "WS-ORDER-FILE"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-SUPPLIER-FILE": {
+        "fields": [
+          "WS-SUPPLIER-FILE"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-PRICING-PGM": {
+        "fields": [
+          "WS-PRICING-PGM"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-REORDER-PGM": {
+        "fields": [
+          "WS-REORDER-PGM"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-INV-MAP": {
+        "fields": [
+          "WS-INV-MAP"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-INV-MAPSET": {
+        "fields": [
+          "WS-INV-MAPSET"
+        ],
+        "used_in_paragraphs": []
+      },
+      "WS-NEXT-TRANSID": {
+        "fields": [
+          "WS-NEXT-TRANSID"
+        ],
+        "used_in_paragraphs": []
+      },
+      "DFHCOMMAREA": {
+        "fields": [
+          "DFHCOMMAREA"
+        ],
+        "used_in_paragraphs": []
+      }
+    }
+  },
+  "control_flow_dependencies": {
+    "INVCICS": {
+      "entry_point": "0000-MAIN-PROCESS",
+      "paragraphs": {
+        "0000-MAIN-PROCESS": {
+          "calls": [],
+          "statement_count": 6
+        },
+        "1000-RECEIVE-REQUEST": {
+          "calls": [],
+          "statement_count": 3
+        },
+        "2000-PROCESS-INQUIRY": {
+          "calls": [],
+          "statement_count": 2
+        },
+        "2100-READ-PRODUCT": {
+          "calls": [],
+          "statement_count": 3
+        },
+        "2200-BROWSE-LOW-STOCK": {
+          "calls": [],
+          "statement_count": 8
+        },
+        "2210-WRITE-TO-QUEUE": {
+          "calls": [],
+          "statement_count": 4
+        },
+        "2300-CHECK-REORDER": {
+          "calls": [],
+          "statement_count": 2
+        },
+        "3000-PROCESS-ADJUSTMENT": {
+          "calls": [],
+          "statement_count": 5
+        },
+        "4000-PROCESS-ORDER": {
+          "calls": [],
+          "statement_count": 2
+        },
+        "4100-CALCULATE-PRICING": {
+          "calls": [],
+          "statement_count": 9
+        },
+        "4200-CREATE-ORDER": {
+          "calls": [],
+          "statement_count": 12
+        },
+        "4300-UPDATE-STOCK": {
+          "calls": [],
+          "statement_count": 7
+        },
+        "5000-PROCESS-DELETE": {
+          "calls": [],
+          "statement_count": 4
+        },
+        "6000-SEND-RESPONSE": {
+          "calls": [],
+          "statement_count": 4
+        }
+      }
+    }
+  },
+  "variable_usage": {
+    "INVCICS": {
+      "WHEN DFHRESP ( NORMAL ) CONTINUE": [
+        "2100-READ-PRODUCT"
+      ],
+      "WHEN DFHRESP ( NOTFND ) MOVE 'PRODUCT NOT FOUND' TO MAP-MESSAGE MOVE 'Y' TO WS-ERROR-FLAG": [
+        "2100-READ-PRODUCT"
+      ],
+      "OTHER": [
+        "2100-READ-PRODUCT"
+      ],
+      "N": [
+        "2200-BROWSE-LOW-STOCK"
+      ],
+      "0": [
+        "2200-BROWSE-LOW-STOCK"
+      ],
+      "WS-PRODUCT-CODE": [
+        "4200-CREATE-ORDER",
+        "4100-CALCULATE-PRICING",
+        "6000-SEND-RESPONSE"
+      ],
+      "MAP-ORD-QUANTITY": [
+        "4200-CREATE-ORDER",
+        "4100-CALCULATE-PRICING"
+      ],
+      "PROD-UNIT-PRICE": [
+        "4200-CREATE-ORDER",
+        "4100-CALCULATE-PRICING"
+      ],
+      "ZEROS": [
+        "4100-CALCULATE-PRICING"
+      ],
+      "FUNCTION CURRENT-DATE ( 1 : 8 )": [
+        "4200-CREATE-ORDER",
+        "4300-UPDATE-STOCK"
+      ],
+      "WS-TOTAL-COST": [
+        "4200-CREATE-ORDER"
+      ],
+      "P": [
+        "4200-CREATE-ORDER"
+      ],
+      "MAP-PROD-CODE": [
+        "4200-CREATE-ORDER"
+      ]
+    }
+  },
+  "summary_insights": {
+    "INVCICS": {
+      "called_programs": [],
+      "file_dependencies": [],
+      "external_dependencies": [
+        "CICS"
+      ],
+      "io_operations": [
+        "CICS READ (1x)",
+        "CICS RECEIVE (1x)",
+        "CICS SEND (1x)",
+        "CICS WRITE (1x)"
+      ],
+      "flow_description": "Program execution starts at 0000-MAIN-PROCESS.",
+      "key_business_logic": [
+        "Arithmetic/calculation logic (5 operations)",
+        "Conditional/business rule processing (26 branches)",
+        "CICS online transaction processing (19 commands)",
+        "Iterative processing with 13 PERFORM calls",
+        "String manipulation (1 operations)"
+      ]
+    }
+  },
+  "metadata": {
+    "enhanced": true,
+    "enhanced_at": "2026-04-18 18:50:09",
+    "enhancement_source": "IR_and_Summary"
+  }
+}

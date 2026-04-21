@@ -1,0 +1,434 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-10T00:02:19.085625",
+  "input_counts": {
+    "cobol": 2,
+    "cobol_batch": 2,
+    "cobol_cics": 0,
+    "copybooks": 0,
+    "jcl": 0,
+    "total": 2
+  },
+  "output_counts": {
+    "successful": 1,
+    "partial": 1,
+    "failed": 0,
+    "total": 2,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 1,
+        "partial": 1,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 0,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "DATECALC.cbl",
+      "relative_path": "test1/DATECALC.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "DATEDAYS.cbl",
+      "relative_path": "test1/DATEDAYS.cbl",
+      "type": "cobol",
+      "status": "partial",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "17 error(s), 4 healing attempt(s)",
+          "errors": [
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.exception does not exist"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "17 error(s), 4 healing attempt(s)",
+          "errors": [
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.dto does not exist",
+            "package com.company.cobolconversion.shared.exception does not exist"
+          ]
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        }
+      ],
+      "issue": "Compilation failed after healing",
+      "diagnostics": {
+        "gate_failed": "Compilation (Gate D)",
+        "compilation_errors": [
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+            "line": 8,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.dto does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 8,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.dto does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 9,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.exception does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 10,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.exception does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 11,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.exception does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATECALC-module/src/main/java/com/company/util/service/DatecalcService.java",
+            "line": 8,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.dto does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATECALC-module/src/main/java/com/company/util/service/DatecalcService.java",
+            "line": 9,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.exception does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATECALC-module/src/main/java/com/company/util/service/DatecalcService.java",
+            "line": 10,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.exception does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATECALC-module/src/main/java/com/company/util/service/DatecalcService.java",
+            "line": 11,
+            "column": 0,
+            "message": "package com.company.cobolconversion.shared.exception does not exist",
+            "cobol_paragraph": null,
+            "explanation": "Missing dependency: The Maven dependency for this package is not in the module's pom.xml."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 52,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcProgramContext) (location: class DatedaysService)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatedaysService but the import statement is missing."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 51,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcProgramContext) (location: class DatedaysService)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatedaysService but the import statement is missing."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 74,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcProgramContext) (location: class DatedaysService)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatedaysService but the import statement is missing."
+          },
+          {
+            "java_file": "DATECALC-module/src/main/java/com/company/util/service/DatecalcService.java",
+            "line": 50,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcProgramContext) (location: class DatecalcService)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatecalcService but the import statement is missing."
+          },
+          {
+            "java_file": "DATECALC-module/src/main/java/com/company/util/service/DatecalcService.java",
+            "line": 49,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcProgramContext) (location: class DatecalcService)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatecalcService but the import statement is missing."
+          },
+          {
+            "java_file": "DATECALC-module/src/main/java/com/company/util/service/DatecalcService.java",
+            "line": 77,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatecalcProgramContext) (location: class DatecalcService)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatecalcService but the import statement is missing."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+            "line": 32,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatedaysProgramContext) (location: class DatedaysRunner)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatedaysRunner but the import statement is missing."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+            "line": 32,
+            "column": 0,
+            "message": "cannot find symbol (symbol: class DatedaysProgramContext) (location: class DatedaysRunner)",
+            "cobol_paragraph": null,
+            "explanation": "Missing import: The code uses class DatedaysRunner but the import statement is missing."
+          }
+        ],
+        "compilation_errors_truncated": false,
+        "semantic_gaps": {
+          "overall_coverage_pct": 90.9090909090909,
+          "missing_operations": [
+            "MAIN-LOGIC: CALL"
+          ],
+          "warning_count": 0
+        },
+        "healing_telemetry": {
+          "iterations_used": 4,
+          "initial_error_count": 19,
+          "final_error_count": 1,
+          "oscillation_detected": true,
+          "error_families": {
+            "TYPE_DRIFT": 1
+          },
+          "manual_review_methods": [
+            "date",
+            "getDaysDifference",
+            "run",
+            "getInputYear",
+            "getInputMonth",
+            "getInputDay",
+            "getCurrYear",
+            "getCurrMonth",
+            "getCurrDay",
+            "getDisplayDays"
+          ]
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "MAIN-LOGIC",
+            "coverage_pct": 90.9090909090909,
+            "matched": 10,
+            "total": 11,
+            "missing_operations": [
+              "CALL"
+            ],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] DATECALC-module                                                    [jar]\n[INFO] DATEDAYS-module                                                    [jar]\n[INFO] \n[INFO] ------------< com"
+        },
+        "quality_score": 27,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-09T18:28:39.005542Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-09T18:29:43.140033+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-09T18:32:18.990214+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "CONVERTED"
+          }
+        ],
+        "retry_count": 0
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "needs_attention",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "2 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "pass",
+        "detail": "1 LLM call(s), 0 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "fail",
+        "detail": "compile FAILED"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "91% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "fail",
+        "detail": "2 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": false,
+      "semantic_coverage_pct": 90.9,
+      "tests_passed": false,
+      "total_llm_calls": 1,
+      "total_stubs": 0
+    }
+  }
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Output Folder - ShiftScripts</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        .output-page { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+        .output-title { font-size: 1.5rem; font-weight: 600; color: var(--color-text-primary, #111); }
+        .output-path { font-size: 0.875rem; color: var(--color-text-secondary, #6b7280); margin-top: 0.25rem; }
+        .output-table { width: 100%; border-collapse: collapse; background: var(--color-white, #fff); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+        .output-table th, .output-table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--color-border, #e5e7eb); }
+        .output-table th { background: #f9fafb; font-weight: 600; font-size: 0.875rem; }
+        .output-table tr:last-child td { border-bottom: none; }
+        .output-table tr:hover td { background: #f9fafb; }
+        .col-name { font-weight: 500; }
+        .col-type { font-size: 0.875rem; color: #6b7280; }
+        .col-size { font-size: 0.875rem; color: #6b7280; white-space: nowrap; }
+        .btn-delete { padding: 0.35rem 0.75rem; font-size: 0.8rem; background: #dc2626; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        .btn-delete:hover { background: #b91c1c; }
+        .btn-delete:disabled { opacity: 0.6; cursor: not-allowed; }
+        .output-actions { display: flex; gap: 0.5rem; align-items: center; }
+        .output-loading { text-align: center; padding: 2rem; color: #6b7280; }
+        .output-error { padding: 1rem; background: #fef2f2; color: #b91c1c; border-radius: 8px; margin-bottom: 1rem; }
+        .output-empty { padding: 2rem; text-align: center; color: #6b7280; }
+        .link-back { color: var(--color-accent, #6366f1); text-decoration: none; font-size: 0.9rem; }
+        .link-back:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="output-page">
+        <div class="output-header">
+            <div>
+                <h1 class="output-title">Output Folder</h1>
+                <p class="output-path" id="output-path">—</p>
+            </div>
+            <a href="/" class="link-back">← Back to ShiftScripts</a>
+        </div>
+
+        <div id="output-error" class="output-error" style="display: none;"></div>
+        <div id="output-loading" class="output-loading">Loading...</div>
+        <div id="output-content" style="display: none;">
+            <table class="output-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Size</th>
+                        <th style="width: 100px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="output-tbody"></tbody>
+            </table>
+            <div id="output-empty" class="output-empty" style="display: none;">No items in output folder.</div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var SESSION_KEY = 'shiftscripts_session_id';
+            function getSession() {
+                try { return localStorage.getItem(SESSION_KEY) || ''; } catch (e) { return ''; }
+            }
+            function getHeaders() {
+                var h = {};
+                var sid = getSession();
+                if (sid) h['X-Session-ID'] = sid;
+                return h;
+            }
+            function checkAuth() {
+                if (!getSession()) {
+                    window.location.href = '/?redirect=' + encodeURIComponent('/output');
+                    return false;
+                }
+                return true;
+            }
+            function formatSize(bytes) {
+                if (bytes === 0) return '0 B';
+                var k = 1024, i = Math.floor(Math.log(bytes) / Math.log(k));
+                return (bytes / Math.pow(k, i)).toFixed(1) + ' ' + ['B', 'KB', 'MB', 'GB'][i];
+            }
+            function showError(msg) {
+                var el = document.getElementById('output-error');
+                el.textContent = msg;
+                el.style.display = 'block';
+            }
+            function hideError() {
+                document.getElementById('output-error').style.display = 'none';
+            }
+            function loadList() {
+                if (!checkAuth()) return;
+                hideError();
+                document.getElementById('output-loading').style.display = 'block';
+                document.getElementById('output-content').style.display = 'none';
+                fetch('/api/v1/output/list', { headers: getHeaders(), credentials: 'same-origin' })
+                    .then(function (r) {
+                        if (r.status === 401) {
+                            window.location.href = '/?redirect=' + encodeURIComponent('/output');
+                            return;
+                        }
+                        if (!r.ok) throw new Error('Failed to load list');
+                        return r.json();
+                    })
+                    .then(function (data) {
+                        document.getElementById('output-loading').style.display = 'none';
+                        document.getElementById('output-content').style.display = 'block';
+                        if (!data) return;
+                        document.getElementById('output-path').textContent = data.path || '—';
+                        var tbody = document.getElementById('output-tbody');
+                        var empty = document.getElementById('output-empty');
+                        tbody.innerHTML = '';
+                        if (!data.items || data.items.length === 0) {
+                            empty.style.display = 'block';
+                            return;
+                        }
+                        empty.style.display = 'none';
+                        data.items.forEach(function (item) {
+                            var tr = document.createElement('tr');
+                            tr.innerHTML =
+                                '<td class="col-name">' + escapeHtml(item.name) + '</td>' +
+                                '<td class="col-type">' + (item.is_dir ? 'Folder' : 'File') + '</td>' +
+                                '<td class="col-size">' + formatSize(item.size || 0) + '</td>' +
+                                '<td><button type="button" class="btn-delete" data-name="' + escapeHtml(item.name) + '" data-dir="' + item.is_dir + '">Delete</button></td>';
+                            tbody.appendChild(tr);
+                        });
+                    })
+                    .catch(function (e) {
+                        document.getElementById('output-loading').style.display = 'none';
+                        document.getElementById('output-content').style.display = 'block';
+                        showError(e.message || 'Failed to load output folder.');
+                    });
+            }
+            function escapeHtml(s) {
+                var div = document.createElement('div');
+                div.textContent = s;
+                return div.innerHTML;
+            }
+            function deleteItem(name) {
+                if (!checkAuth()) return;
+                if (!confirm('Delete “‘ + name + ’”? This cannot be undone.')) return;
+                var url = '/api/v1/output/items/' + encodeURIComponent(name);
+                fetch(url, { method: 'DELETE', headers: getHeaders(), credentials: 'same-origin' })
+                    .then(function (r) {
+                        if (r.status === 401) {
+                            window.location.href = '/?redirect=' + encodeURIComponent('/output');
+                            return;
+                        }
+                        if (!r.ok) return r.json().then(function (d) { throw new Error(d.detail || 'Delete failed'); });
+                        loadList();
+                    })
+                    .catch(function (e) {
+                        showError(e.message || 'Delete failed.');
+                    });
+            }
+            document.getElementById('output-content').addEventListener('click', function (e) {
+                if (e.target.classList.contains('btn-delete')) {
+                    e.target.disabled = true;
+                    deleteItem(e.target.getAttribute('data-name'));
+                }
+            });
+            if (checkAuth()) loadList();
+        })();
+    </script>
+</body>
+</html>

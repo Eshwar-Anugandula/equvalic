@@ -1,0 +1,259 @@
+{
+  "_schema_version": "1.0",
+  "_description": "COBOL to Java type mapping configuration",
+  
+  "type_mapping_rules": [
+    {
+      "rule_id": "alphanumeric_string",
+      "name": "Alphanumeric to String",
+      "description": "COBOL PIC X fields to Java String",
+      "conditions": {
+        "is_alphanumeric": true
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value} != null ? {value}.trim() : \"\"",
+        "domain_to_dao_null_safe": "{value} != null ? {value} : \"\""
+      }
+    },
+    {
+      "rule_id": "numeric_integer_small",
+      "name": "Small Integer (1-9 digits, no decimals)",
+      "description": "COBOL PIC 9(1-9) to Java Integer",
+      "conditions": {
+        "is_numeric": true,
+        "has_decimals": false,
+        "length_min": 1,
+        "length_max": 9
+      },
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value} != null ? {value} : 0",
+        "domain_to_dao_null_safe": "{value} != null ? {value} : 0"
+      }
+    },
+    {
+      "rule_id": "numeric_long",
+      "name": "Long Integer (10-18 digits, no decimals)",
+      "description": "COBOL PIC 9(10-18) to Java Long",
+      "conditions": {
+        "is_numeric": true,
+        "has_decimals": false,
+        "length_min": 10,
+        "length_max": 18
+      },
+      "domain_type": "Long",
+      "dao_type": "Long",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value} != null ? {value} : 0L",
+        "domain_to_dao_null_safe": "{value} != null ? {value} : 0L"
+      }
+    },
+    {
+      "rule_id": "numeric_decimal",
+      "name": "Decimal Number",
+      "description": "COBOL PIC 9(n)V99 to Java BigDecimal",
+      "conditions": {
+        "is_numeric": true,
+        "has_decimals": true
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value} != null ? {value} : BigDecimal.ZERO",
+        "domain_to_dao_null_safe": "{value} != null ? {value} : BigDecimal.ZERO"
+      }
+    },
+    {
+      "rule_id": "signed_decimal",
+      "name": "Signed Decimal Number",
+      "description": "COBOL PIC S9(n)V99 to Java BigDecimal",
+      "conditions": {
+        "is_numeric": true,
+        "is_signed": true,
+        "has_decimals": true
+      },
+      "domain_type": "BigDecimal",
+      "dao_type": "BigDecimal",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value} != null ? {value} : BigDecimal.ZERO",
+        "domain_to_dao_null_safe": "{value} != null ? {value} : BigDecimal.ZERO"
+      }
+    },
+    {
+      "rule_id": "edited_numeric_display",
+      "name": "Edited Numeric (Display)",
+      "description": "COBOL edited numerics with Z, $, commas to String",
+      "conditions": {
+        "pic_contains_any": ["Z", "$", ",", "+", "-", "B", "0", "/"]
+      },
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}"
+      }
+    }
+  ],
+  
+  "special_types": {
+    "date_8_digit": {
+      "naming_hints": ["DATE", "DT", "DOB", "OPENED"],
+      "patterns": ["PIC 9(8)", "PIC 9(08)"],
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value} != null ? {value} : 0",
+        "domain_to_dao_null_safe": "{value} != null ? {value} : 0"
+      },
+      "description": "8-digit date YYYYMMDD stored as Integer"
+    },
+    "date_6_digit": {
+      "naming_hints": ["DATE", "DT"],
+      "patterns": ["PIC 9(6)", "PIC 9(06)"],
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}"
+      },
+      "description": "6-digit date YYMMDD stored as Integer"
+    },
+    "time_6_digit": {
+      "naming_hints": ["TIME", "TM"],
+      "patterns": ["PIC 9(6)", "PIC 9(06)"],
+      "domain_type": "Integer",
+      "dao_type": "Integer",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}"
+      },
+      "description": "6-digit time HHMMSS stored as Integer"
+    },
+    "boolean_flag": {
+      "naming_hints": ["FLAG", "IND", "SW", "INDICATOR", "SWITCH"],
+      "patterns": ["PIC X", "PIC X(1)", "PIC 9", "PIC 9(1)"],
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}",
+        "dao_to_domain_null_safe": "{value} != null ? {value}.trim() : \"\"",
+        "domain_to_dao_null_safe": "{value} != null ? {value} : \"\""
+      },
+      "description": "Boolean flag as single character"
+    },
+    "status_code": {
+      "naming_hints": ["STATUS", "CODE", "STAT"],
+      "patterns": ["PIC X(2)", "PIC XX", "PIC 99", "PIC 9(2)"],
+      "domain_type": "String",
+      "dao_type": "String",
+      "conversions": {
+        "dao_to_domain": "{value}",
+        "domain_to_dao": "{value}"
+      },
+      "description": "2-character status code"
+    }
+  },
+  
+  "customization": {
+    "custom_rules": [
+      {
+        "rule_id": "account_number",
+        "name": "Account Number Override",
+        "field_name_patterns": ["ACCOUNT-NUMBER", "ACCT-NUM", "ACCOUNT-NO"],
+        "override_domain_type": "Long",
+        "override_dao_type": "Long",
+        "dao_to_domain_conversion": "{value}",
+        "domain_to_dao_conversion": "{value}"
+      },
+      {
+        "rule_id": "amount_fields",
+        "name": "Monetary Amount Override",
+        "field_name_patterns": ["AMOUNT", "BALANCE", "TOTAL", "PRICE", "COST"],
+        "override_domain_type": "BigDecimal",
+        "override_dao_type": "BigDecimal",
+        "dao_to_domain_conversion": "{value}",
+        "domain_to_dao_conversion": "{value}"
+      }
+    ]
+  },
+  
+  "null_handling": {
+    "string_default": "\"\"",
+    "integer_default": "0",
+    "long_default": "0L",
+    "bigdecimal_default": "BigDecimal.ZERO",
+    "boolean_default": "false"
+  },
+  
+  "parsing_methods": {
+    "alphanumeric": {
+      "method": "value.trim()",
+      "description": "Trim whitespace from string"
+    },
+    "numeric_display": {
+      "method": "Integer.parseInt(value.trim())",
+      "description": "Parse numeric display format"
+    },
+    "packed_comp3": {
+      "method": "CobolMath.unpackComp3(value)",
+      "description": "Unpack COMP-3 format"
+    },
+    "binary_comp": {
+      "method": "CobolMath.binaryToInt(value)",
+      "description": "Convert binary COMP format"
+    }
+  },
+  
+  "formatting_methods": {
+    "alphanumeric": {
+      "method": "String.format(\"%-{length}s\", value)",
+      "description": "Left-justify with padding"
+    },
+    "numeric_display": {
+      "method": "String.format(\"%0{length}d\", value)",
+      "description": "Zero-pad numeric"
+    },
+    "packed_comp3": {
+      "method": "CobolMath.packComp3(value)",
+      "description": "Pack to COMP-3 format"
+    },
+    "binary_comp": {
+      "method": "CobolMath.intToBinary(value)",
+      "description": "Convert to binary COMP format"
+    }
+  },
+  
+  "default_values": {
+    "String": "\"\"",
+    "Integer": "0",
+    "Long": "0L",
+    "BigDecimal": "BigDecimal.ZERO",
+    "Boolean": "false",
+    "LocalDate": "null",
+    "LocalTime": "null",
+    "LocalDateTime": "null"
+  },
+  
+  "java_imports": {
+    "BigDecimal": "java.math.BigDecimal",
+    "LocalDate": "java.time.LocalDate",
+    "LocalTime": "java.time.LocalTime",
+    "LocalDateTime": "java.time.LocalDateTime"
+  }
+}

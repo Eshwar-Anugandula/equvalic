@@ -1,0 +1,110 @@
+{
+  "8a98e60de4cb4f08bd424cdda0a08570": {
+    "status": "failed",
+    "artifacts_dir": "C:\\Users\\esdep\\AppData\\Local\\Temp\\artifacts_ynuwbftr",
+    "output_dir": "C:\\code_converter\\code-converter-cobol-java\\backend_conversion_engine\\output\\app-authorization-ims-db2-mq_converted",
+    "error": "enriched_manifest.json not found in C:\\Users\\esdep\\AppData\\Local\\Temp\\artifacts_ynuwbftr. Searched: unified/, root, and recursive glob. Directory contains: ['app-authorization-ims-db2-mq']",
+    "summary": null,
+    "started_at": "artifacts_ynuwbftr",
+    "download_url": null
+  },
+  "f92c5b0833134a498c63c2e78709a1ab": {
+    "status": "failed",
+    "artifacts_dir": "C:\\Users\\esdep\\AppData\\Local\\Temp\\artifacts_xyj2j9h_",
+    "output_dir": "C:\\code_converter\\code-converter-cobol-java\\backend_conversion_engine\\output\\app-authorization-ims-db2-mq_converted",
+    "error": "enriched_manifest.json not found in C:\\Users\\esdep\\AppData\\Local\\Temp\\artifacts_xyj2j9h_. Searched: unified/, root, and recursive glob. Directory contains: ['app-authorization-ims-db2-mq']",
+    "summary": null,
+    "started_at": "artifacts_xyj2j9h_",
+    "download_url": null
+  },
+  "59120cb498304f9dbfcda2f69f015517": {
+    "status": "interrupted",
+    "artifacts_dir": "C:\\Users\\esdep\\AppData\\Local\\Temp\\app-authorization-ims-db2-mq_analysis\\analysis",
+    "output_dir": "C:\\code_converter\\code-converter-cobol-java\\backend_conversion_engine\\output\\app-authorization-ims-db2-mq_converted",
+    "error": "Server restarted while job was in progress",
+    "summary": null,
+    "started_at": "analysis",
+    "download_url": null,
+    "analysis_ran": true,
+    "analysis_metadata": {
+      "is_raw_cobol": true,
+      "analysis_ran": true,
+      "analysis_result": {
+        "success": true,
+        "elapsed_seconds": 482.863214969635,
+        "files_processed": 8,
+        "copybooks_processed": 11,
+        "modules_identified": 3,
+        "conversion_order": [
+          "PAUDBLOD",
+          "COPAUA0C",
+          "CBPAUP0C",
+          "COPAUS2C",
+          "COPAUS0C",
+          "DBUNLDGS",
+          "COPAUS1C",
+          "PAUDBUNL"
+        ],
+        "output_artifacts": {
+          "unified_architecture": "C:\\Users\\esdep\\AppData\\Local\\Temp\\app-authorization-ims-db2-mq_analysis\\analysis\\unified\\unified_architecture.json",
+          "generation_manifest": "C:\\Users\\esdep\\AppData\\Local\\Temp\\app-authorization-ims-db2-mq_analysis\\analysis\\unified\\generation_manifest.json",
+          "enriched_manifest": "C:\\Users\\esdep\\AppData\\Local\\Temp\\app-authorization-ims-db2-mq_analysis\\analysis\\unified\\enriched_manifest.json",
+          "dependency_graph": "C:\\Users\\esdep\\AppData\\Local\\Temp\\app-authorization-ims-db2-mq_analysis\\analysis\\analysis\\project_dependency_graph.json",
+          "classification_report": "C:\\Users\\esdep\\AppData\\Local\\Temp\\app-authorization-ims-db2-mq_analysis\\analysis\\classification_report.json",
+          "analysis_dir": "C:\\Users\\esdep\\AppData\\Local\\Temp\\app-authorization-ims-db2-mq_analysis\\analysis\\analysis"
+        },
+        "error": null
+      },
+      "cobol_file_count": 16,
+      "copybook_count": 22,
+      "supplementary_count": 12,
+      "total_files": 62,
+      "error": null
+    }
+  },
+  "fe47ac2c25984f79a845ad1b5462ba49": {
+    "status": "failed",
+    "artifacts_dir": "C:\\Users\\bhuvv\\AppData\\Local\\Temp\\artifacts_qmcgbsmq\\test1",
+    "output_dir": "D:\\S_S\\c2j_new_platform_rajesh\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1_converted",
+    "error": "Required input artifact \"ir_programs\" is missing or empty. Ensure the Analysis Engine has produced this artifact before starting the Conversion Engine.",
+    "summary": null,
+    "started_at": "test1",
+    "download_url": null
+  },
+  "3961448293294ba9a4d528768e7e0c24": {
+    "status": "failed",
+    "artifacts_dir": "C:\\Users\\bhuvv\\AppData\\Local\\Temp\\artifacts_ueoo94r5\\extracted\\test1",
+    "output_dir": "D:\\S_S\\c2j_new_platform_rajesh\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1_converted",
+    "error": "Required input artifact \"ir_programs\" is missing or empty. Ensure the Analysis Engine has produced this artifact before starting the Conversion Engine.",
+    "summary": null,
+    "started_at": "test1",
+    "download_url": null
+  },
+  "6e2cfb95d5524bd1abd2528624a7d71b": {
+    "status": "failed",
+    "artifacts_dir": "C:\\Users\\bhuvv\\AppData\\Local\\Temp\\artifacts_9zfwjbdt\\extracted\\test1",
+    "output_dir": "D:\\S_S\\c2j_new_platform_rajesh\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1_converted",
+    "error": "Required input artifact \"ir_programs\" is missing or empty. Ensure the Analysis Engine has produced this artifact before starting the Conversion Engine.",
+    "summary": null,
+    "started_at": "test1",
+    "download_url": null
+  },
+  "0939be3bf79746d6974755631275c6ff": {
+    "status": "failed",
+    "artifacts_dir": "C:\\Users\\bhuvv\\AppData\\Local\\Temp\\artifacts_a9qj85gq\\extracted\\test1",
+    "output_dir": "D:\\S_S\\c2j_new_platform_rajesh\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1_converted",
+    "error": "Required input artifact \"program_summaries\" is missing or empty. Ensure the Analysis Engine has produced this artifact before starting the Conversion Engine.",
+    "summary": null,
+    "started_at": "test1",
+    "download_url": null
+  },
+  "ea31a60f87ae47829a07903a373dbc4a": {
+    "status": "failed",
+    "artifacts_dir": "C:\\Users\\bhuvv\\AppData\\Local\\Temp\\artifacts_l8d9bfml\\extracted\\test1",
+    "output_dir": "D:\\S_S\\c2j_new_platform_rajesh\\code-converter-cobol-java\\backend_conversion_engine\\output\\test1_converted",
+    "error": "Required input artifact \"wave_plan.json\" is missing. Ensure the Analysis Engine has produced wave_plan.json before starting the Conversion Engine. Searched: C:\\Users\\bhuvv\\AppData\\Local\\Temp\\artifacts_l8d9bfml\\extracted\\test1\\wave_plan.json, C:\\Users\\bhuvv\\AppData\\Local\\Temp\\artifacts_l8d9bfml\\extracted\\test1\\analysis\\wave_plan.json",
+    "summary": null,
+    "started_at": "test1",
+    "download_url": null
+  }
+}

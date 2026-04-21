@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "files": {
+    "BANKCICS": {
+      "hash": "31c59435af66a7db1adb0f2a277ce2765562e5a069379fd2cd8b3a167e0cf7a1",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test_0b8ff2f3\\analysis\\analysis\\batch_BANKCICS\\ir\\IR.json",
+      "ast_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test_0b8ff2f3\\analysis\\analysis\\batch_BANKCICS\\ast\\BANKCICS_ast.json"
+    }
+  }
+}

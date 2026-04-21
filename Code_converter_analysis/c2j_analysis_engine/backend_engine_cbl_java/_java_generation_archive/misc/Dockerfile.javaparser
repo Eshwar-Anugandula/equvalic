@@ -1,0 +1,71 @@
+# syntax=docker/dockerfile:1.6
+# JavaParser Dockerfile
+# Builds JavaParser from source and creates a runtime image for parsing Java code
+# JavaParser: https://github.com/javaparser/javaparser
+# Documentation: https://javaparser.org
+
+FROM maven:3.9.6-eclipse-temurin-17 AS build
+WORKDIR /workspace
+
+# Verify Java and Maven are available
+RUN java -version && mvn -version
+
+# Install git for cloning JavaParser repository
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+# Build JavaParser from source
+# JavaParser supports Java 1-21 and provides AST parsing capabilities
+RUN git clone --depth 1 https://github.com/javaparser/javaparser.git /tmp/javaparser && \
+    cd /tmp/javaparser && \
+    ./mvnw clean install -DskipTests && \
+    mkdir -p /workspace/lib && \
+    cp javaparser-core/target/javaparser-core-*.jar /workspace/lib/ && \
+    cp javaparser-symbol-solver-core/target/javaparser-symbol-solver-core-*.jar /workspace/lib/ && \
+    (cp javaparser-core-serialization/target/javaparser-core-serialization-*.jar /workspace/lib/ 2>/dev/null || true) && \
+    rm -rf /tmp/javaparser
+
+# Create a simple Java wrapper script to use JavaParser
+RUN mkdir -p /workspace/bin && \
+    echo '#!/bin/bash\n\
+set -e\n\
+\n\
+# JavaParser CLI wrapper\n\
+# Usage: java -cp "/app/lib/*" <main-class> [args]\n\
+\n\
+if [ "$#" -eq 0 ]; then\n\
+    echo "JavaParser - Java 1-21 Parser and AST Library"\n\
+    echo "Repository: https://github.com/javaparser/javaparser"\n\
+    echo "Documentation: https://javaparser.org"\n\
+    echo ""\n\
+    echo "Usage: java -cp \"/app/lib/*\" <main-class> [args]"\n\
+    echo ""\n\
+    echo "Available JARs:"\n\
+    ls -lh /app/lib/*.jar 2>/dev/null || echo "No JARs found"\n\
+    echo ""\n\
+    echo "Example: Parse a Java file programmatically"\n\
+    echo "  See JavaParser documentation: https://javaparser.org"\n\
+    exit 0\n\
+fi\n\
+\n\
+exec java -cp "/app/lib/*" "$@"\n\
+' > /workspace/bin/javaparser && \
+    chmod +x /workspace/bin/javaparser
+
+FROM eclipse-temurin:17-jre-jammy AS runtime
+WORKDIR /app
+
+# Verify Java runtime is available
+RUN java -version
+
+# Copy built JARs from build stage
+COPY --from=build /workspace/lib /app/lib
+COPY --from=build /workspace/bin /app/bin
+
+# Set up environment
+ENV CLASSPATH="/app/lib/*"
+ENV PATH="/app/bin:${PATH}"
+
+# Default entry point - show usage
+ENTRYPOINT ["/app/bin/javaparser"]
+CMD []
+

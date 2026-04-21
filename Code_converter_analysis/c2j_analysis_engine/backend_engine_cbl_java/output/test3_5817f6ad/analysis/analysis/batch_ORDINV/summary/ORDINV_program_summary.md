@@ -1,0 +1,249 @@
+# ORDINV — Program Summary
+
+> Generated: 2026-04-17T18:19:32.471528  
+> Generator: rule_based_summarizer  
+> Project: test3  
+> Processing Time: 0.0336s
+
+---
+
+## Purpose
+
+Processes batch order records by validating inventory, updating order status, and managing backorders with embedded SQL operations.
+
+## Overview
+
+ORDINV is a medium-complexity batch COBOL program structured around 10 paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, performs inventory checks via embedded SQL SELECT statements, and conditionally updates inventory and order status using SQL UPDATE and INSERT commands. The program handles backorders when inventory is insufficient, writing updated order records to an output file. It maintains counters for processed, successful, and failed orders, and manages transaction control with SQL COMMIT and ROLLBACK to ensure data integrity. External dependencies include DB2 for database operations and a COPYBOOK for SQL return codes. Conversion considerations include careful handling of signed numeric fields and mapping embedded SQL to modern data access frameworks such as Spring JDBC or JPA, as well as translating level-88 condition names to boolean methods or enums.
+
+---
+
+## Data Structures
+
+### Records (14)
+
+#### VALID-ORDER-RECORD
+
+Level 1 data record with 6 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| VO-ORDER-ID | STRING | PIC X ( 10 ) |
+| VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+| VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+| VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+| VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+| FILLER-1 | STRING | PIC X ( 155 ) |
+#### UPDATED-RECORD
+
+Level 1 data record with 8 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+| UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+| UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+| UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+| UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+| UPD-STATUS | STRING | PIC X ( 10 ) |
+| UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+| FILLER-2 | STRING | PIC X ( 195 ) |
+#### SQL-RETURN-CODES
+
+Level 1 data record with 5 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+| SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+| SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+| SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+| SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+#### WS-FILE-STATUS
+
+Level 1 data record with 2 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| WS-VALID-STATUS | STRING | PIC XX |
+| WS-UPDATE-STATUS | STRING | PIC XX |
+#### WS-COUNTERS
+
+Level 1 data record with 3 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+| WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+| WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+#### WS-EOF-FLAG
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| WS-EOF-FLAG | STRING | PIC X |
+#### WS-CURRENT-DATE
+
+Level 1 data record with 3 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+| WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+| WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+#### WS-FORMATTED-DATE
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+#### SQL-ORDER-ID
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+#### SQL-PRODUCT-ID
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+#### SQL-QUANTITY
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+#### SQL-AVAILABLE-QTY
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+#### SQL-ORDER-STATUS
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+#### SQL-PROCESS-DATE
+
+Level 1 data record with 1 field(s)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+
+### Key Variables (14)
+
+- **VALID-ORDER-RECORD** — GROUP — Level 1 record
+- **UPDATED-RECORD** — GROUP — Level 1 record
+- **SQL-RETURN-CODES** — GROUP — Level 1 record
+- **WS-FILE-STATUS** — GROUP — Level 1 record
+- **WS-COUNTERS** — GROUP — Level 1 record
+- **WS-EOF-FLAG** — GROUP — Level 1 record
+- **WS-CURRENT-DATE** — GROUP — Level 1 record
+- **WS-FORMATTED-DATE** — GROUP — Level 1 record
+- **SQL-ORDER-ID** — GROUP — Level 1 record
+- **SQL-PRODUCT-ID** — GROUP — Level 1 record
+- **SQL-QUANTITY** — GROUP — Level 1 record
+- **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+- **SQL-ORDER-STATUS** — GROUP — Level 1 record
+- **SQL-PROCESS-DATE** — GROUP — Level 1 record
+
+---
+
+## Control Flow
+
+**Entry Point:** 0000-MAIN-PROCESS
+
+Program execution starts at 0000-MAIN-PROCESS.
+
+### Paragraphs (10)
+
+| Paragraph | Statements | Details |
+|-----------|------------|---------|
+| 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+| 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+| 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+| 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+| 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+| 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+| 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+| 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+| 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+| 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+
+---
+
+## I/O Operations
+
+
+### Operations
+
+- READ (1x)
+- WRITE (1x)
+- OPEN (2x)
+- CLOSE (2x)
+- DISPLAY (5x)
+- ACCEPT (1x)
+
+
+---
+
+## Dependencies
+
+
+### File Dependencies
+- VALID-ORDER-FILE
+- UPDATED-FILE
+
+### External Dependencies
+- DB2
+- COPYBOOK:SQLCODES
+
+
+---
+
+## Business Logic
+
+- Arithmetic/calculation logic (4 operations)
+- Conditional/business rule processing (6 branches)
+- File I/O processing (2 operations)
+- SQL COMMIT
+- SQL UPDATE
+- SQL INSERT
+- SQL END
+- SQL INCLUDE
+- SQL SELECT
+- SQL ROLLBACK
+- SQL BEGIN
+- Iterative processing with 10 PERFORM calls
+- String manipulation (1 operations)
+
+---
+
+## Complexity Assessment
+
+**Level:** Medium
+
+**Factors:**
+- 71 total statements (moderate)
+- 35 data fields (moderate)
+- 6 conditional branches (moderate)
+- 11 SQL statements (high)
+
+---
+
+## Conversion Notes
+
+- 5 signed numeric field(s) need careful sign handling
+- Embedded SQL requires Spring JDBC or JPA mapping
+- 1 level-88 condition name(s) - map to boolean methods or enum

@@ -1,0 +1,9 @@
+Program: DB2RECV
+Preprocessed File: /Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_DB2RECV/preprocessed/DB2RECV_preprocessed.cbl
+Error Type: ParseError
+Error Message:
+Parse failed with 3 errors
+
+================================================================================
+Full Result:
+{'success': False, 'ast': None, 'metadata': {'parsed_successfully': False, 'error': 'Parse failed with 3 errors', 'errors': [{'line': 92, 'column': 25, 'message': "no viable alternative at input 'CONTINUE.\\n                 '"}, {'line': 92, 'column': 25, 'message': "extraneous input '.\\n                 ' expecting {ACCEPT, ADD, ALTER, CALL, CANCEL, CLOSE, COMPUTE, CONTINUE, DELETE, DISABLE, DISPLAY, DIVIDE, ENABLE, END_PERFORM, ENTRY, EVALUATE, EXHIBIT, EXIT, GENERATE, GOBACK, GO, IF, INITIALIZE, INITIATE, INSPECT, MERGE, MOVE, MULTIPLY, NEXT, OPEN, PERFORM, PURGE, READ, RECEIVE, RELEASE, RETURN, REWRITE, SEARCH, SEND, SET, SORT, START, STOP, STRING, SUBTRACT, TERMINATE, UNSTRING, WRITE, EXECCICSLINE, EXECSQLIMSLINE, EXECSQLLINE}"}, {'line': 94, 'column': 14, 'message': "mismatched input 'ELSE' expecting <EOF>"}], 'error_categories': {'missing_periods': 0, 'db2_statements': 0, 'complex_control_flow': 0, 'copybook_issues': 0, 'syntax_errors': 2, 'other': 1}, 'recoverable': False, 'parser': 'antlr_proleap', 'parser_name': 'Unknown Parser', 'source_file': '/Users/raghav/Downloads/code_wiki_artifacts_392b0f37-4ea6-4a73-91b6-7f1f16f27217/analysis/batch_DB2RECV/preprocessed/DB2RECV_preprocessed.cbl'}}

@@ -1,0 +1,1 @@
+customerRepository.findByCustId(ctx.getWsCustId()).ifPresent(e -> customerRepository.delete(e));

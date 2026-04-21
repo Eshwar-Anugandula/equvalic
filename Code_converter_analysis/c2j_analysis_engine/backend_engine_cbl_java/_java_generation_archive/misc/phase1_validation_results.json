@@ -1,0 +1,798 @@
+{
+  "summary": {
+    "total_jcls": 11,
+    "jcls_with_job_class": 11,
+    "jcls_with_msg_class": 11,
+    "total_datasets": 36,
+    "datasets_with_disposition": 36,
+    "datasets_unknown": 0,
+    "disposition_capture_rate": 1.0
+  },
+  "success_criteria": {
+    "All JCLs have job_class": true,
+    "All JCLs have msg_class": true,
+    "Dataset disposition > 80%": true,
+    "UNKNOWN datasets < 20%": true
+  },
+  "detailed_results": [
+    {
+      "jcl_name": "RPTAUD",
+      "job_name": "RPTAUD00",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "N/A",
+      "programs": 1,
+      "total_datasets": 4,
+      "datasets_with_disposition": 4,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "RPTAUD",
+        "file_name": "RPTAUD.jcl",
+        "file_type": "jcl",
+        "job_name": "RPTAUD00",
+        "job_class": "A",
+        "msg_class": "X",
+        "msg_level": "1,1",
+        "job_description": "AUDIT REPORT",
+        "programs_called": [
+          {
+            "step": "STEP01",
+            "program": "RPTAUD00",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "PROD.LOAD.LIBRARY",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "AUDITLOG",
+            "dataset": "PROD.AUDIT.LOG",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "ERRLOG",
+            "dataset": "PROD.ERROR.LOG",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "RPTFILE",
+            "dataset": "PROD.AUDIT.REPORT",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 4,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "RPTPOS",
+      "job_name": "RPTPOS00",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "N/A",
+      "programs": 1,
+      "total_datasets": 4,
+      "datasets_with_disposition": 4,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "RPTPOS",
+        "file_name": "RPTPOS.jcl",
+        "file_type": "jcl",
+        "job_name": "RPTPOS00",
+        "job_class": "A",
+        "msg_class": "X",
+        "msg_level": "1,1",
+        "job_description": "DAILY POSITION RPT",
+        "programs_called": [
+          {
+            "step": "STEP01",
+            "program": "RPTPOS00",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "PROD.LOAD.LIBRARY",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "POSMSTRE",
+            "dataset": "PROD.POSITION.MASTER",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "TRANHIST",
+            "dataset": "PROD.TRANSACTION.HISTORY",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "RPTFILE",
+            "dataset": "PROD.DAILY.POSITION.REPORT",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 4,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "RPTSTA",
+      "job_name": "RPTSTA00",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "N/A",
+      "programs": 1,
+      "total_datasets": 4,
+      "datasets_with_disposition": 4,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "RPTSTA",
+        "file_name": "RPTSTA.jcl",
+        "file_type": "jcl",
+        "job_name": "RPTSTA00",
+        "job_class": "A",
+        "msg_class": "X",
+        "msg_level": "1,1",
+        "job_description": "SYSTEM STATS RPT",
+        "programs_called": [
+          {
+            "step": "STEP01",
+            "program": "RPTSTA00",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "PROD.LOAD.LIBRARY",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "DB2STATS",
+            "dataset": "PROD.DB2.STATISTICS",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "BCHSTATS",
+            "dataset": "PROD.BATCH.STATISTICS",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "RPTFILE",
+            "dataset": "PROD.SYSTEM.STATS.REPORT",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 4,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "PORTADD",
+      "job_name": "PORTADD",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "&SYSUID",
+      "programs": 1,
+      "total_datasets": 3,
+      "datasets_with_disposition": 3,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "PORTADD",
+        "file_name": "PORTADD.jcl",
+        "file_type": "jcl",
+        "job_name": "PORTADD",
+        "job_class": "A",
+        "msg_class": "X",
+        "notify": "&SYSUID",
+        "job_description": "ADD PORTFOLIO",
+        "programs_called": [
+          {
+            "step": "STEP1",
+            "program": "PORTADD",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "YOUR.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "PORTFILE",
+            "dataset": "PORTFOLIO.MASTER.FILE",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "INPTFILE",
+            "dataset": "PORTFOLIO.INPUT.FILE",
+            "disposition": "INPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 3,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "PORTDEF",
+      "job_name": "PORTDEF",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "&SYSUID",
+      "programs": 1,
+      "total_datasets": 0,
+      "datasets_with_disposition": 0,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "PORTDEF",
+        "file_name": "PORTDEF.jcl",
+        "file_type": "jcl",
+        "job_name": "PORTDEF",
+        "job_class": "A",
+        "msg_class": "X",
+        "notify": "&SYSUID",
+        "job_description": "DEFINE PORTFOLIO",
+        "programs_called": [
+          {
+            "step": "DEFVSAM",
+            "program": "IDCAMS",
+            "order": 1
+          }
+        ],
+        "datasets": [],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 0,
+        "inline_dd": [
+          {
+            "dd_name": "SYSIN",
+            "type": "inline",
+            "data_lines": 9,
+            "data": [
+              "DELETE PORTFOLIO.MASTER.FILE CLUSTER",
+              "SET MAXCC = 0",
+              "DEFINE CLUSTER (NAME(PORTFOLIO.MASTER.FILE) -",
+              "INDEXED -",
+              "RECORDSIZE(200 200) -",
+              "KEYS(18 0) -",
+              "CYLINDERS(5 1) -",
+              "FREESPACE(10 10) -",
+              "SHAREOPTIONS(2 3))"
+            ]
+          }
+        ],
+        "sysout_dds": [
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          }
+        ],
+        "idcams_commands": [
+          {
+            "command": "DELETE",
+            "target": "PORTFOLIO.MASTER.FILE",
+            "object_type": "CLUSTER"
+          },
+          {
+            "command": "SET MAXCC",
+            "value": 0
+          },
+          {
+            "command": "DEFINE CLUSTER",
+            "type": "VSAM"
+          }
+        ],
+        "vsam_definition": {
+          "dataset": "PORTFOLIO.MASTER.FILE",
+          "vsam_type": "KSDS",
+          "record_size": {
+            "average": 200,
+            "maximum": 200
+          },
+          "keys": {
+            "length": 18,
+            "offset": 0
+          },
+          "space": {
+            "type": "CYLINDERS",
+            "primary": 5,
+            "secondary": 1
+          },
+          "freespace": {
+            "ci_percent": 10,
+            "ca_percent": 10
+          },
+          "share_options": {
+            "cross_region": 2,
+            "cross_system": 3
+          }
+        }
+      }
+    },
+    {
+      "jcl_name": "PORTDEL",
+      "job_name": "PORTDEL",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "&SYSUID",
+      "programs": 1,
+      "total_datasets": 4,
+      "datasets_with_disposition": 4,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "PORTDEL",
+        "file_name": "PORTDEL.jcl",
+        "file_type": "jcl",
+        "job_name": "PORTDEL",
+        "job_class": "A",
+        "msg_class": "X",
+        "notify": "&SYSUID",
+        "job_description": "DELETE PORTFOLIO",
+        "programs_called": [
+          {
+            "step": "STEP1",
+            "program": "PORTDEL",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "YOUR.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "PORTFILE",
+            "dataset": "PORTFOLIO.MASTER.FILE",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "DELEFILE",
+            "dataset": "PORTFOLIO.DELETE.FILE",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "AUDFILE",
+            "dataset": "PORTFOLIO.AUDIT.FILE",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 4,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "PORTREAD",
+      "job_name": "PORTREAD",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "&SYSUID",
+      "programs": 1,
+      "total_datasets": 2,
+      "datasets_with_disposition": 2,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "PORTREAD",
+        "file_name": "PORTREAD.jcl",
+        "file_type": "jcl",
+        "job_name": "PORTREAD",
+        "job_class": "A",
+        "msg_class": "X",
+        "notify": "&SYSUID",
+        "job_description": "READ PORTFOLIO",
+        "programs_called": [
+          {
+            "step": "STEP1",
+            "program": "PORTREAD",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "YOUR.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "PORTFILE",
+            "dataset": "PORTFOLIO.MASTER.FILE",
+            "disposition": "INPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 2,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "PORTTEST",
+      "job_name": "PORTTEST",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "&SYSUID",
+      "programs": 1,
+      "total_datasets": 2,
+      "datasets_with_disposition": 2,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "PORTTEST",
+        "file_name": "PORTTEST.jcl",
+        "file_type": "jcl",
+        "job_name": "PORTTEST",
+        "job_class": "A",
+        "msg_class": "X",
+        "notify": "&SYSUID",
+        "job_description": "GEN TEST DATA",
+        "programs_called": [
+          {
+            "step": "STEP1",
+            "program": "PORTTEST",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "YOUR.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "TESTFILE",
+            "dataset": "PORTFOLIO.TEST.FILE",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 2,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "PORTUPDT",
+      "job_name": "PORTUPDT",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "&SYSUID",
+      "programs": 1,
+      "total_datasets": 3,
+      "datasets_with_disposition": 3,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "PORTUPDT",
+        "file_name": "PORTUPDT.jcl",
+        "file_type": "jcl",
+        "job_name": "PORTUPDT",
+        "job_class": "A",
+        "msg_class": "X",
+        "notify": "&SYSUID",
+        "job_description": "UPDATE PORTFOLIO",
+        "programs_called": [
+          {
+            "step": "STEP1",
+            "program": "PORTUPDT",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "YOUR.LOADLIB",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "PORTFILE",
+            "dataset": "PORTFOLIO.MASTER.FILE",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "UPDTFILE",
+            "dataset": "PORTFOLIO.UPDATE.FILE",
+            "disposition": "INPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 3,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "TSTGEN",
+      "job_name": "TSTGEN00",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "N/A",
+      "programs": 1,
+      "total_datasets": 5,
+      "datasets_with_disposition": 5,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "TSTGEN",
+        "file_name": "TSTGEN.jcl",
+        "file_type": "jcl",
+        "job_name": "TSTGEN00",
+        "job_class": "A",
+        "msg_class": "X",
+        "msg_level": "1,1",
+        "job_description": "TEST DATA GEN",
+        "programs_called": [
+          {
+            "step": "STEP01",
+            "program": "TSTGEN00",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "TEST.LOAD.LIBRARY",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "TSTCFG",
+            "dataset": "TEST.CONFIG.FILE",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "PORTOUT",
+            "dataset": "TEST.PORTFOLIO.DATA",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "TRANOUT",
+            "dataset": "TEST.TRANSACTION.DATA",
+            "disposition": "OUTPUT"
+          },
+          {
+            "dd_name": "RANDSEED",
+            "dataset": "TEST.RANDOM.SEED",
+            "disposition": "INPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 5,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    },
+    {
+      "jcl_name": "TSTVAL",
+      "job_name": "TSTVAL00",
+      "has_job_class": true,
+      "has_msg_class": true,
+      "job_class": "A",
+      "msg_class": "X",
+      "notify": "N/A",
+      "programs": 1,
+      "total_datasets": 5,
+      "datasets_with_disposition": 5,
+      "datasets_unknown": 0,
+      "metadata": {
+        "jcl_name": "TSTVAL",
+        "file_name": "TSTVAL.jcl",
+        "file_type": "jcl",
+        "job_name": "TSTVAL00",
+        "job_class": "A",
+        "msg_class": "X",
+        "msg_level": "1,1",
+        "job_description": "TEST VALIDATION",
+        "programs_called": [
+          {
+            "step": "STEP01",
+            "program": "TSTVAL00",
+            "order": 1
+          }
+        ],
+        "datasets": [
+          {
+            "dd_name": "STEPLIB",
+            "dataset": "TEST.LOAD.LIBRARY",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "TESTCASE",
+            "dataset": "TEST.CASE.FILE",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "EXPECTED",
+            "dataset": "TEST.EXPECTED.RESULTS",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "ACTUAL",
+            "dataset": "TEST.ACTUAL.RESULTS",
+            "disposition": "INPUT"
+          },
+          {
+            "dd_name": "TESTRPT",
+            "dataset": "TEST.VALIDATION.REPORT",
+            "disposition": "OUTPUT"
+          }
+        ],
+        "procedures": [],
+        "data_flow": [],
+        "step_count": 1,
+        "dataset_count": 5,
+        "sysout_dds": [
+          {
+            "dd_name": "SYSOUT",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSUDUMP",
+            "sysout_class": "*"
+          },
+          {
+            "dd_name": "SYSPRINT",
+            "sysout_class": "*"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "program_name": "BANKCICS",
+  "purpose": "Processes online banking transactions using CICS commands to manage customer inquiries and update account balances.",
+  "overview": "BANKCICS is a CICS-based COBOL online transaction processing program structured into 12 paragraphs, starting execution at 0000-MAIN-PROCESS. It handles customer requests by receiving input via CICS RECEIVE, reading customer records, checking credit limits, processing transactions, updating balances, writing transaction records, and logging audit trails. The program uses 21 data records with 40 fields, including detailed customer and transaction records, and communicates results back to the user through CICS SEND commands. Key business logic includes conditional branching for credit checks and transaction validation, arithmetic computations for balance updates, and error handling with retry mechanisms. External dependencies are primarily on CICS commands for I/O and transaction control, with 9 CICS commands used throughout. For modernization, the program’s CICS online flow and level-88 condition names suggest mapping to RESTful services and boolean or enum constructs in modern languages.",
+  "data_structures": {
+    "records": [
+      {
+        "name": "CUSTOMER-RECORD",
+        "description": "Level 1 data record with 7 field(s)",
+        "fields": [
+          {
+            "name": "CUST-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "CUST-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 30 )"
+          },
+          {
+            "name": "CUST-ADDRESS",
+            "type": "STRING",
+            "description": "PIC X ( 50 )"
+          },
+          {
+            "name": "CUST-PHONE",
+            "type": "STRING",
+            "description": "PIC X ( 15 )"
+          },
+          {
+            "name": "CUST-BALANCE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "CUST-STATUS",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          },
+          {
+            "name": "CUST-LAST-UPDATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "TRANSACTION-RECORD",
+        "description": "Level 1 data record with 6 field(s)",
+        "fields": [
+          {
+            "name": "TRANS-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "TRANS-CUST-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "TRANS-TYPE",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          },
+          {
+            "name": "TRANS-AMOUNT",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "TRANS-DATE",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "TRANS-TIME",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "CUSTOMER-MAP-DATA",
+        "description": "Level 1 data record with 5 field(s)",
+        "fields": [
+          {
+            "name": "MAP-CUST-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "MAP-CUST-NAME",
+            "type": "STRING",
+            "description": "PIC X ( 30 )"
+          },
+          {
+            "name": "MAP-CUST-BALANCE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "MAP-TRANS-AMOUNT",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "MAP-MESSAGE",
+            "type": "STRING",
+            "description": "PIC X ( 50 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-COMMAREA",
+        "description": "Level 1 data record with 5 field(s)",
+        "fields": [
+          {
+            "name": "COMM-CUST-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          },
+          {
+            "name": "COMM-TRANS-TYPE",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          },
+          {
+            "name": "COMM-AMOUNT",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          },
+          {
+            "name": "COMM-RESULT-CODE",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 02 )"
+          },
+          {
+            "name": "COMM-ERROR-MSG",
+            "type": "STRING",
+            "description": "PIC X ( 50 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-RESP",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-RESP",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 8 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-RESP2",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-RESP2",
+            "type": "INTEGER",
+            "description": "PIC S9 ( 8 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-CUSTOMER-ID",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-CUSTOMER-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-TRANSACTION-ID",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-TRANSACTION-ID",
+            "type": "STRING",
+            "description": "PIC X ( 10 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-NEW-BALANCE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-NEW-BALANCE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          }
+        ]
+      },
+      {
+        "name": "WS-OLD-BALANCE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-OLD-BALANCE",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          }
+        ]
+      },
+      {
+        "name": "WS-TRANS-AMOUNT",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-TRANS-AMOUNT",
+            "type": "DECIMAL",
+            "description": "PIC 9 ( 7 ) V99"
+          }
+        ]
+      },
+      {
+        "name": "WS-ERROR-FLAG",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-ERROR-FLAG",
+            "type": "STRING",
+            "description": "PIC X ( 01 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-RETRY-COUNT",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-RETRY-COUNT",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 02 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-MAX-RETRIES",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-MAX-RETRIES",
+            "type": "INTEGER",
+            "description": "PIC 9 ( 02 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-CUSTOMER-FILE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-CUSTOMER-FILE",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-TRANS-FILE",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-TRANS-FILE",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-CREDIT-CHECK-PGM",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-CREDIT-CHECK-PGM",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-AUDIT-LOG-PGM",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-AUDIT-LOG-PGM",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-CUSTOMER-MAP",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-CUSTOMER-MAP",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "WS-CUSTOMER-MAPSET",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "WS-CUSTOMER-MAPSET",
+            "type": "STRING",
+            "description": "PIC X ( 08 )"
+          }
+        ]
+      },
+      {
+        "name": "DFHCOMMAREA",
+        "description": "Level 1 data record with 1 field(s)",
+        "fields": [
+          {
+            "name": "DFHCOMMAREA",
+            "type": "STRING",
+            "description": "PIC X ( 32768 )"
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "name": "CUSTOMER-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "TRANSACTION-RECORD",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "CUSTOMER-MAP-DATA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-COMMAREA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-RESP",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-RESP2",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CUSTOMER-ID",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-TRANSACTION-ID",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-NEW-BALANCE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-OLD-BALANCE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-TRANS-AMOUNT",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-ERROR-FLAG",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-RETRY-COUNT",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-MAX-RETRIES",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CUSTOMER-FILE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-TRANS-FILE",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CREDIT-CHECK-PGM",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-AUDIT-LOG-PGM",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CUSTOMER-MAP",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "WS-CUSTOMER-MAPSET",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      },
+      {
+        "name": "DFHCOMMAREA",
+        "type": "GROUP",
+        "description": "Level 1 record"
+      }
+    ]
+  },
+  "control_flow": {
+    "entry_point": "0000-MAIN-PROCESS",
+    "paragraphs": [
+      {
+        "name": "0000-MAIN-PROCESS",
+        "description": "Contains 6 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 2 PERFORM, 1 STOP",
+        "statements": [
+          "PERFORM",
+          "IF",
+          "PERFORM",
+          "CONTINUE",
+          "STOP",
+          "CICS"
+        ]
+      },
+      {
+        "name": "1000-RECEIVE-CUSTOMER-REQUEST",
+        "description": "Contains 3 statement(s): 1 CICS, 1 CONTINUE, 1 IF, (2 branches)",
+        "statements": [
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2000-PROCESS-CUSTOMER-INQUIRY",
+        "description": "Contains 2 statement(s): 1 IF, 1 PERFORM",
+        "statements": [
+          "PERFORM",
+          "IF"
+        ]
+      },
+      {
+        "name": "2100-READ-CUSTOMER-RECORD",
+        "description": "Contains 3 statement(s): 1 CICS, 1 CONTINUE, 1 EVALUATE",
+        "statements": [
+          "CONTINUE",
+          "EVALUATE",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2200-CHECK-CREDIT-LIMIT",
+        "description": "Contains 8 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 5 MOVE, (2 branches)",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2300-PROCESS-TRANSACTION",
+        "description": "Contains 2 statement(s): 1 COMPUTE, 1 IF, (2 branches)",
+        "statements": [
+          "COMPUTE",
+          "IF"
+        ]
+      },
+      {
+        "name": "2400-UPDATE-CUSTOMER-BALANCE",
+        "description": "Contains 2 statement(s): 1 CICS, 1 PERFORM",
+        "statements": [
+          "PERFORM",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2500-WRITE-TRANSACTION-RECORD",
+        "description": "Contains 10 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 7 MOVE",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2600-COMMIT-TRANSACTION",
+        "description": "Contains 3 statement(s): 1 CICS, 1 CONTINUE, 1 IF, (2 branches)",
+        "statements": [
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2700-ROLLBACK-TRANSACTION",
+        "description": "Contains 3 statement(s): 1 CICS, 1 CONTINUE, 1 IF, (2 branches)",
+        "statements": [
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      },
+      {
+        "name": "2800-LOG-AUDIT-TRAIL",
+        "description": "Contains 4 statement(s): 1 CONTINUE, 3 MOVE",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "MOVE",
+          "CONTINUE"
+        ]
+      },
+      {
+        "name": "3000-SEND-CUSTOMER-RESPONSE",
+        "description": "Contains 5 statement(s): 1 CICS, 1 CONTINUE, 1 IF, 2 MOVE",
+        "statements": [
+          "MOVE",
+          "MOVE",
+          "CONTINUE",
+          "IF",
+          "CICS"
+        ]
+      }
+    ],
+    "flow_description": "Program execution starts at 0000-MAIN-PROCESS."
+  },
+  "io_operations": {
+    "files": [],
+    "operations": [
+      "CICS READ (1x)",
+      "CICS RECEIVE (1x)",
+      "CICS SEND (1x)",
+      "CICS WRITE (1x)"
+    ]
+  },
+  "dependencies": {
+    "called_programs": [],
+    "file_dependencies": [],
+    "external_dependencies": [
+      "CICS"
+    ]
+  },
+  "key_business_logic": [
+    "Arithmetic/calculation logic (1 operations)",
+    "Conditional/business rule processing (22 branches)",
+    "CICS online transaction processing (9 commands)",
+    "Iterative processing with 13 PERFORM calls"
+  ],
+  "complexity": {
+    "level": "High",
+    "factors": [
+      "12 paragraphs (moderate)",
+      "111 total statements (moderate)",
+      "40 data fields (moderate)",
+      "22 conditional branches (high)",
+      "9 CICS commands"
+    ]
+  },
+  "conversion_notes": [
+    "CICS online program - map to Spring REST controller or service",
+    "6 level-88 condition name(s) - map to boolean methods or enum"
+  ],
+  "metadata": {
+    "conversion_id": "batch_BANKCICS",
+    "generated_at": "2026-04-09T17:01:35.387362",
+    "generator": "rule_based_summarizer",
+    "project_name": "test3",
+    "processing_time": 0.0419,
+    "stage": 3,
+    "timestamp": "2026-04-09T17:01:35.387362",
+    "llm_polished": true
+  }
+}

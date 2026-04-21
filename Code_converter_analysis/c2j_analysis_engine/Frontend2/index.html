@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShiftScripts - Enterprise Code Transformation Platform</title>
+    <script>
+        document.write('<link rel="stylesheet" href="/static/styles.css?v=' + Date.now() + '">');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- D3.js for force-directed graph visualization -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- Chart.js for pie chart (file summary by extension) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Homepage -->
+    <div id="homepage" class="page active">
+        <div class="container">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                    <span class="logo-tagline">Enterprise Code Transformation</span>
+                </div>
+                <nav class="header-nav">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#solutions" class="nav-link">Solutions</a>
+                    <a href="#enterprise" class="nav-link">Enterprise</a>
+                    <div class="header-auth-buttons" id="header-auth-buttons">
+                        <button type="button" class="nav-login-btn" id="btn-login-header" onclick="openLoginModal()">Login</button>
+                        <button type="button" class="nav-logout-btn" id="btn-logout-header" style="display: none;" onclick="logoutWithConfirm()">Logout</button>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-badge">
+                    <span class="badge-icon">⚡</span>
+                    <span>Enterprise Code Transformation Platform</span>
+                </div>
+                <h1 class="hero-title">Demystify Your Legacy Code<br>Get Instant Clarity & Insights</h1>
+                <p class="hero-subtitle">ShiftScripts empowers enterprises to understand and analyze legacy COBOL
+                    systems with AI-powered precision, providing complete visibility into your codebase architecture and
+                    dependencies.</p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Visibility</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10x</div>
+                        <div class="stat-label">Faster Analysis</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Zero</div>
+                        <div class="stat-label">Downtime</div>
+                    </div>
+                </div>
+
+                <button class="cta-button" onclick="showProducts()">
+                    <span>Try Me</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </section>
+
+            <!-- Value Proposition Section -->
+            <section class="value-proposition">
+                <div class="quote-card">
+                    <div class="quote-icon">💼</div>
+                    <blockquote class="quote-text">
+                        "The future of enterprise code transformation is here. ShiftScripts combines AI-powered
+                        precision with enterprise-grade reliability, making legacy modernization faster, safer, and more
+                        predictable than ever before."
+                    </blockquote>
+                    <div class="quote-author">
+                        <div class="author-name">Built for Enterprise</div>
+                        <div class="author-title">Trusted by technology leaders worldwide</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What We Do Section -->
+            <section class="what-we-do">
+                <div class="section-header">
+                    <h2 class="section-title-large">What We Do</h2>
+                    <p class="section-description">Enterprise-grade solutions for legacy code modernization</p>
+                </div>
+
+                <div class="features-preview">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Code Conversion</h3>
+                        <p>AI-powered COBOL to Java conversion with 99.9% accuracy. Preserve business logic while
+                            modernizing your stack.</p>
+                        <ul class="feature-benefits">
+                            <li>Zero-downtime migration</li>
+                            <li>Automated testing</li>
+                            <li>Full codebase support</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Code Optimization</h3>
+                        <p>Intelligent refactoring and performance enhancement. Detect and fix issues before they impact
+                            production.</p>
+                        <ul class="feature-benefits">
+                            <li>Performance analysis</li>
+                            <li>Bug detection</li>
+                            <li>Security scanning</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Code Wiki</h3>
+                        <p>Comprehensive documentation and knowledge base. Understand your legacy code like never
+                            before.</p>
+                        <ul class="feature-benefits">
+                            <li>Auto-generated docs</li>
+                            <li>Code lineage tracking</li>
+                            <li>Team collaboration</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust Indicators -->
+            <section class="trust-section">
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <div class="trust-icon">🔒</div>
+                        <div class="trust-text">Enterprise Security</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">✅</div>
+                        <div class="trust-text">Production Ready</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">🌐</div>
+                        <div class="trust-text">24/7 Support</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">🏆</div>
+                        <div class="trust-text">Industry Leader</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page">
+        <div class="container">
+            <!-- Header with Back Button -->
+            <header class="page-header">
+                <button class="back-button" onclick="showHomepage()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <h2 class="section-title">Our Product Suite</h2>
+                <p class="section-subtitle">Choose a module to get started</p>
+
+                <div class="products-grid">
+                    <!-- Code Wiki Card (LIVE) -->
+                    <div class="product-card" onclick="showWikiSetup()">
+                        <div class="product-icon">📚</div>
+                        <h3>Code Wiki</h3>
+                        <p class="product-subtitle">(Analysis)</p>
+                        <div class="live-badge">LIVE</div>
+                        <p>System Map, Dependency Traceability, AI-Generated Insights</p>
+                        <div class="product-features">
+                            <span class="feature-tag">System Map</span>
+                            <span class="feature-tag">Dependency</span>
+                            <span class="feature-tag">Traceability</span>
+                        </div>
+                        <div class="product-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Code Conversion Card (Coming Q3) -->
+                    <div class="product-card coming-soon">
+                        <div class="product-icon">🔄</div>
+                        <h3>Code Conversion</h3>
+                        <p>Transform your legacy COBOL code into modern Java applications</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Single File</span>
+                            <span class="feature-tag">Batch/Folder</span>
+                            <span class="feature-tag">Multi-Lang</span>
+                        </div>
+                        <div class="coming-soon-badge">Coming Q3</div>
+                    </div>
+
+                    <!-- Testing & Fix Card (Coming Q4) -->
+                    <div class="product-card coming-soon">
+                        <div class="product-icon">🧪</div>
+                        <h3>Testing & Fix</h3>
+                        <p>Automatically detect and fix bugs, generate unit tests</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Unit Tests</span>
+                            <span class="feature-tag">Bug Detect</span>
+                            <span class="feature-tag">Auto-Patch</span>
+                        </div>
+                        <div class="coming-soon-badge">Coming Q4</div>
+                    </div>
+
+                    <!-- Code Optimization Card (Coming Q4) -->
+                    <div class="product-card coming-soon">
+                        <div class="product-icon">⚡</div>
+                        <h3>Code Optimization</h3>
+                        <p>Intelligent refactoring and performance enhancement</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Dead Code</span>
+                            <span class="feature-tag">Performance</span>
+                            <span class="feature-tag">Refactoring</span>
+                        </div>
+                        <div class="coming-soon-badge">Coming Q4</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Code Conversion Page -->
+    <div id="conversion-page" class="page">
+        <div class="container">
+            <!-- Header with Back Button -->
+            <header class="page-header">
+                <button class="back-button" onclick="showProducts()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <!-- Conversion Section -->
+            <section class="conversion-section">
+                <h2 class="section-title">Code Conversion</h2>
+                <p class="section-subtitle">Choose how you want to upload your code</p>
+
+                <div class="upload-options">
+                    <!-- Single File Upload -->
+                    <div class="upload-option-card" onclick="showSingleFileUpload()">
+                        <div class="upload-icon">📄</div>
+                        <h3>Single File Upload</h3>
+                        <p>Upload and convert a single COBOL file</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Folder Upload -->
+                    <div class="upload-option-card" onclick="showFolderUpload()">
+                        <div class="upload-icon">📂</div>
+                        <h3>Folder Upload</h3>
+                        <p>Upload an entire folder for batch conversion</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Single File Upload Page -->
+    <div id="single-file-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showCodeConversion()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <section class="upload-section">
+                <h2 class="section-title">Upload Single File</h2>
+                <p class="section-subtitle">Drag and drop your COBOL file or click to browse</p>
+
+                <div class="upload-area" id="single-file-upload-area">
+                    <input type="file" id="single-file-input" accept=".cob,.cbl,.cobol,.jcl,.cpy,.ccp,.sqb,.pco"
+                        style="display: none;" onchange="handleSingleFileSelect(event)">
+                    <div class="upload-content">
+                        <div class="upload-icon-large">📄</div>
+                        <p class="upload-text">Drag and drop your file here</p>
+                        <p class="upload-hint">or</p>
+                        <button class="upload-button" onclick="document.getElementById('single-file-input').click()">
+                            Browse Files
+                        </button>
+                        <p class="upload-info">Supports .cob, .cbl, .cobol files</p>
+                    </div>
+                </div>
+
+                <div id="single-file-info" class="file-info-card" style="display: none;">
+                    <div class="file-info-header">
+                        <div class="file-info-icon">📄</div>
+                        <div class="file-info-details">
+                            <h3 id="single-file-name"></h3>
+                            <p id="single-file-size"></p>
+                        </div>
+                    </div>
+
+                    <div class="project-name-input-group">
+                        <label for="single-file-project-name" class="input-label">Project Name</label>
+                        <input type="text" id="single-file-project-name" class="project-name-input"
+                            placeholder="Enter project name (e.g., my-cobol-file)" value="" />
+                        <p class="input-hint">This name will be used to identify your conversion project</p>
+                    </div>
+
+                    <button class="primary-button" onclick="startSingleFileConversion()" id="convert-single-file-btn">
+                        Start Conversion
+                    </button>
+                </div>
+
+                <div id="single-file-progress" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="single-file-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="single-file-progress-text">Processing...</p>
+                </div>
+
+                <div id="single-file-results" class="results-section" style="display: none;">
+                    <h3>Conversion Complete</h3>
+                    <div id="single-file-results-content"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Wiki Setup Page (Ingestion Selection) -->
+    <div id="wiki-setup-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showProducts()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <section class="upload-section">
+                <h2 class="section-title">Step 1: Ingestion Method</h2>
+                <p class="section-subtitle">What would you like to analyze?</p>
+
+                <div class="upload-options">
+                    <!-- Single File Scan -->
+                    <div class="upload-option-card" onclick="showSingleFileAnalysis()">
+                        <div class="upload-icon">📄</div>
+                        <h3>Single File Scan</h3>
+                        <p>Deep dive into a single file.</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Repository Scan -->
+                    <div class="upload-option-card" onclick="showFolderUpload()">
+                        <div class="upload-icon">📂</div>
+                        <h3>Repository Scan</h3>
+                        <p>Analyze your entire project at once.</p>
+                        <div class="upload-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Folder Upload Page (Code Wiki Analysis) -->
+    <div id="folder-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showWikiSetup()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+            </header>
+
+            <section class="upload-section">
+                <h2 class="section-title" id="upload-step-title">Step 2: Upload Repository</h2>
+                <p class="section-subtitle" id="upload-step-subtitle">Select your COBOL project folder</p>
+
+                <div class="upload-area" id="folder-upload-area">
+                    <input type="file" id="folder-input" webkitdirectory directory multiple style="display: none;"
+                        onchange="handleFolderSelect(event)">
+                    <div class="upload-content">
+                        <div class="upload-icon-large">📂</div>
+                        <p class="upload-text">Drag and drop your folder here</p>
+                        <p class="upload-hint">or</p>
+                        <button class="upload-button" onclick="document.getElementById('folder-input').click()">
+                            Browse Folder
+                        </button>
+                        <p class="upload-info">All files (including in subfolders) are uploaded and identified by filename extension — no fixed list; e.g. .cbl, .jcl, .txt, .db</p>
+                    </div>
+                </div>
+
+                <div id="folder-info" class="file-info-card" style="display: none;">
+                    <div class="file-info-header">
+                        <div class="file-info-icon">📂</div>
+                        <div class="file-info-details">
+                            <h3 id="folder-name"></h3>
+                            <p id="folder-file-count"></p>
+                        </div>
+                    </div>
+
+                    <div class="project-name-input-group">
+                        <label for="folder-project-name" class="input-label">Project Name</label>
+                        <input type="text" id="folder-project-name" class="project-name-input"
+                            placeholder="Enter project name (e.g., my-cobol-project)" value="" />
+                        <p class="input-hint">This name will be used to identify your conversion project</p>
+                    </div>
+
+                    <button class="primary-button" onclick="uploadFolderAndShowSummary()" id="upload-folder-btn">
+                        Upload Folder
+                    </button>
+                </div>
+
+                <!-- File Summary Section (shown after upload) -->
+                <div id="folder-summary" class="file-summary-card" style="display: none;">
+                    <h3 class="summary-title">Files Ready for Analysis</h3>
+                    <div id="file-summary-content"></div>
+                    <div class="summary-actions">
+                        <button class="secondary-button" onclick="goBackToUpload()">Back</button>
+                        <button class="primary-button" onclick="startCodeWikiAnalysis()" id="start-analysis-btn">
+                            Start Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <div id="folder-progress" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="folder-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="folder-progress-text">Processing...</p>
+                    <div id="folder-progress-details" class="progress-details"></div>
+                </div>
+
+                <div id="folder-results" class="results-section" style="display: none;">
+                    <h3>Analysis Complete</h3>
+                    <div id="folder-results-content"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Code Wiki Dashboard (Analytics Dashboard) -->
+    <div id="analytics-dash-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+                <div class="header-actions">
+                    <span class="project-name" id="dashboard-project-name">Project: Loading...</span>
+                    <button class="primary-button small" onclick="showProjectOverview()"
+                        style="margin-right: 0.5rem; font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                        Project Summary
+                    </button>
+                    <button class="primary-button small" onclick="viewConversionStatus()"
+                        style="margin-right: 0.5rem; font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                        Conversion Status
+                    </button>
+                    <button class="primary-button small" onclick="showDownloadModal()"
+                        style="margin-right: 0.5rem; font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                        Download Artifacts
+                    </button>
+                    <button class="primary-button small" onclick="showTargetArchitecturePreview()"
+                        style="margin-right: 0.5rem; font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                        Preview Target Architecture
+                    </button>
+                    <button class="primary-button small" onclick="openPlanConversion()"
+                        style="margin-right: 0.5rem; font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                        Plan conversion (waves)
+                    </button>
+                    <button type="button" class="secondary-button small" onclick="logoutWithConfirm()" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Logout</button>
+                </div>
+            </header>
+
+            <section class="dashboard-section">
+                <div class="dashboard-header">
+                    <h1>CODE WIKI</h1>
+                    <div class="status-badge success">ANALYSIS COMPLETED</div>
+                </div>
+
+                <!-- Graph Statistics -->
+                <div id="dependency-graph-stats" class="graph-stats-container">
+                    <div class="graph-stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Programs</div>
+                            <div class="stat-value" id="graph-stat-programs">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Dependencies</div>
+                            <div class="stat-value" id="graph-stat-dependencies">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Entry Points</div>
+                            <div class="stat-value" id="graph-stat-entry-points">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Wiki view switcher: Project Structure | Risk | System Diagnostics + wave plan -->
+                <div class="code-wiki-tabs">
+                    <div class="code-wiki-tabs-group">
+                        <button type="button" class="code-wiki-tab active" data-view="structure" id="code-wiki-tab-structure" onclick="switchCodeWikiView('structure')">
+                            Project Structure
+                        </button>
+                        <button type="button" class="code-wiki-tab" data-view="risk" id="code-wiki-tab-risk" onclick="switchCodeWikiView('risk')">
+                            Risk
+                        </button>
+                        <button type="button" class="code-wiki-tab" data-view="dna" id="code-wiki-tab-dna" onclick="switchCodeWikiView('dna')">
+                            System Diagnostics
+                        </button>
+                    </div>
+                    <button type="button" class="code-wiki-wave-btn" id="code-wiki-wave-btn" onclick="openPlanConversion()" title="Plan conversion (dependency waves)" aria-label="Open wave plan and conversion">
+                        <svg class="code-wiki-wave-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 12l10 5 10-5" />
+                            <path d="M2 17l10 5 10-5" />
+                        </svg>
+                        <span>Waves</span>
+                    </button>
+                </div>
+
+                <!-- Risk view: health badge + dependency health (unused programs, missing references) -->
+                <div id="risk-view" class="risk-view" style="display: none;">
+                    <div class="risk-health-badge-wrap" id="risk-health-badge-wrap">
+                        <span class="risk-health-badge good" id="risk-health-badge">Good</span>
+                        <span class="risk-health-score" id="risk-health-score">100</span>
+                        <span class="risk-health-desc">Dependency health</span>
+                    </div>
+                    <div class="risk-cards">
+                        <div class="risk-card" id="risk-card-unused">
+                            <div class="risk-card-value" id="risk-unused-count">0</div>
+                            <div class="risk-card-label">Programs not used in this codebase</div>
+                            <div class="risk-card-hint">Not called by any program, JCL step, or CICS transaction</div>
+                        </div>
+                        <div class="risk-card" id="risk-card-missing">
+                            <div class="risk-card-value" id="risk-missing-count">0</div>
+                            <div class="risk-card-label">Calls to programs outside this project</div>
+                            <div class="risk-card-hint">Caller exists but callee is not in the project</div>
+                        </div>
+                    </div>
+                    <div class="risk-tables">
+                        <div class="risk-section">
+                            <h4>Programs not used in this codebase</h4>
+                            <p class="risk-section-desc">Candidates for review or retirement. Expand "Why?" to see evidence.</p>
+                            <div class="risk-table-wrap">
+                                <table class="risk-table" id="risk-table-unused">
+                                    <thead><tr><th>Program</th><th style="width:120px">Why?</th></tr></thead>
+                                    <tbody id="risk-tbody-unused"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="risk-section">
+                            <h4>Calls to programs outside this project</h4>
+                            <p class="risk-section-desc">These callers reference a program not in the project. Expand "Why?" for evidence.</p>
+                            <div class="risk-table-wrap">
+                                <table class="risk-table" id="risk-table-missing">
+                                    <thead><tr><th>Caller</th><th>Calls</th><th>Note</th><th style="width:120px">Why?</th></tr></thead>
+                                    <tbody id="risk-tbody-missing"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Diagnostics view -->
+                <div id="dna-view" class="dna-view" style="display: none;">
+                    <div class="dna-page" id="dna-page">
+                        <div class="dna-grid">
+                            <div class="dna-block">
+                                <h4>Entry points</h4>
+                                <p id="dna-entry-summary">—</p>
+                                <ul id="dna-entry-list"></ul>
+                            </div>
+                            <div class="dna-block">
+                                <h4>Batch flow</h4>
+                                <p id="dna-batch-summary">—</p>
+                                <ol id="dna-batch-sequence"></ol>
+                            </div>
+                            <div class="dna-block dna-risk">
+                                <h4>Risk snapshot</h4>
+                                <p><span class="dna-badge good" id="dna-health-badge">Good</span></p>
+                                <p id="dna-risk-counts">—</p>
+                            </div>
+                            <div class="dna-block">
+                                <h4>System personality</h4>
+                                <p id="dna-personality">—</p>
+                            </div>
+                        </div>
+                        <div class="dna-block full">
+                            <h4>Most called programs</h4>
+                            <p class="dna-hint">Programs invoked most often (CALLs and JCL steps)</p>
+                            <table class="dna-table" id="dna-called-programs-table"><thead><tr><th>Program</th><th>Called by (count)</th><th>Callers</th></tr></thead><tbody id="dna-called-programs-tbody"></tbody></table>
+                        </div>
+                        <div class="dna-block full">
+                            <h4>Top copybooks (by usage)</h4>
+                            <p class="dna-hint">Most referenced copybooks in this codebase</p>
+                            <table class="dna-table" id="dna-copybooks-table"><thead><tr><th>Copybook</th><th>Used by</th></tr></thead><tbody id="dna-copybooks-tbody"></tbody></table>
+                        </div>
+                        <div class="dna-block full">
+                            <h4>Top DB2 tables</h4>
+                            <p class="dna-hint">Tables defined in this project</p>
+                            <table class="dna-table" id="dna-tables-table"><thead><tr><th>Table</th><th>Columns</th></tr></thead><tbody id="dna-tables-tbody"></tbody></table>
+                        </div>
+                        <div class="dna-block full dna-shortcuts-block">
+                            <h4>Planning and preview</h4>
+                            <p class="dna-hint">Target architecture preview and dependency-wave planning use the same project context as Code Wiki.</p>
+                            <div class="dna-shortcuts-actions">
+                                <button type="button" class="primary-button small dna-shortcut-btn" onclick="showTargetArchitecturePreview()" title="Open target architecture preview">
+                                    <span class="dna-shortcut-emoji" aria-hidden="true">🧭</span>
+                                    Target architecture preview
+                                </button>
+                                <button type="button" class="secondary-button small dna-shortcut-btn" onclick="openPlanConversion()" title="Open wave plan and conversion">
+                                    <svg class="code-wiki-wave-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                        <path d="M2 12l10 5 10-5" />
+                                        <path d="M2 17l10 5 10-5" />
+                                    </svg>
+                                    Wave plan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dependency Explorer - Tree + Details Split View -->
+                <div class="dependency-explorer" id="dependency-explorer">
+                    <!-- Left Panel: Tree View -->
+                    <div class="explorer-tree-panel">
+                        <div class="panel-header">
+                            <h3>Project Structure</h3>
+                        </div>
+                        <div class="tree-container" id="dependency-tree">
+                            <!-- Tree will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Details View -->
+                    <div class="explorer-details-panel">
+                        <div class="panel-header">
+                            <h3 id="details-panel-title">Select an item</h3>
+                            <div class="panel-header-actions">
+                                <div class="view-toggle" id="view-toggle">
+                                    <button class="view-toggle-btn active" data-view="summary"
+                                        onclick="switchDetailView('summary')">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                            <line x1="8" y1="7" x2="16" y2="7"></line>
+                                            <line x1="8" y1="11" x2="12" y2="11"></line>
+                                        </svg>
+                                        Summary
+                                    </button>
+                                    <button class="view-toggle-btn" data-view="sql" onclick="switchDetailView('sql')">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z">
+                                            </path>
+                                            <line x1="8" y1="7" x2="16" y2="7"></line>
+                                            <line x1="8" y1="11" x2="16" y2="11"></line>
+                                            <line x1="8" y1="15" x2="12" y2="15"></line>
+                                        </svg>
+                                        SQL
+                                    </button>
+                                    <button class="view-toggle-btn" data-view="tree" onclick="switchDetailView('tree')">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                                        </svg>
+                                        Tree
+                                    </button>
+                                    <button class="view-toggle-btn" data-view="mindmap"
+                                        onclick="switchDetailView('mindmap')">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <circle cx="4" cy="6" r="2"></circle>
+                                            <circle cx="20" cy="6" r="2"></circle>
+                                            <circle cx="4" cy="18" r="2"></circle>
+                                            <circle cx="20" cy="18" r="2"></circle>
+                                            <line x1="9.5" y1="10" x2="5.5" y2="7.5"></line>
+                                            <line x1="14.5" y1="10" x2="18.5" y2="7.5"></line>
+                                            <line x1="9.5" y1="14" x2="5.5" y2="16.5"></line>
+                                            <line x1="14.5" y1="14" x2="18.5" y2="16.5"></line>
+                                        </svg>
+                                        Mind Map
+                                    </button>
+                                    <button class="view-toggle-btn" data-view="graph"
+                                        onclick="switchDetailView('graph')">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="2"></circle>
+                                            <circle cx="5" cy="5" r="2"></circle>
+                                            <circle cx="19" cy="5" r="2"></circle>
+                                            <circle cx="5" cy="19" r="2"></circle>
+                                            <circle cx="19" cy="19" r="2"></circle>
+                                            <line x1="7" y1="7" x2="10" y2="10"></line>
+                                            <line x1="17" y1="7" x2="14" y2="10"></line>
+                                            <line x1="7" y1="17" x2="10" y2="14"></line>
+                                            <line x1="17" y1="17" x2="14" y2="14"></line>
+                                        </svg>
+                                        Graph
+                                    </button>
+                                    <button class="view-toggle-btn" data-view="variables"
+                                        onclick="switchDetailView('variables')">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="9" y1="3" x2="9" y2="21"></line>
+                                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                                        </svg>
+                                        Variables
+                                    </button>
+                                    <button class="view-toggle-btn" data-view="json" onclick="switchDetailView('json')">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+                                            <path d="M14 2v6h6"></path>
+                                            <path d="M10 12h4M10 16h4"></path>
+                                        </svg>
+                                        JSON
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Program Summary View (default when a COBOL program is selected) -->
+                        <div class="summary-view-container" id="summary-view-container">
+                            <div id="summary-content" class="summary-content">
+                                <div class="details-placeholder" id="summary-placeholder">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                        <line x1="8" y1="7" x2="16" y2="7"></line>
+                                        <line x1="8" y1="11" x2="12" y2="11"></line>
+                                    </svg>
+                                    <p>Select a COBOL program in the tree to see its summary</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Overview View (repo-level) -->
+                        <div class="overview-view-container" id="overview-view-container" style="display: none;">
+                            <div id="overview-content" class="overview-content">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <!-- SQL Statements View -->
+                        <div class="sql-view-container" id="sql-view-container" style="display: none;">
+                            <div id="sql-content" class="sql-content">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <!-- Tree View -->
+                        <div class="details-content" id="details-content" style="display: none;">
+                            <div class="details-placeholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9ca3af"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                                    </path>
+                                </svg>
+                                <p>Click on a program or copybook in the tree to view its dependencies</p>
+                            </div>
+                        </div>
+                        <!-- Mind Map View -->
+                        <div class="mindmap-container" id="mindmap-container" style="display: none;">
+                            <svg id="mindmap-svg" width="100%" height="100%"></svg>
+                        </div>
+                        <!-- Network Graph View (project / program dependency graph) -->
+                        <div class="graph-view-container" id="graph-view-container" style="display: none;">
+                            <div class="graph-view-header" id="graph-view-header">
+                                <span class="graph-view-title">Project / program dependency graph</span>
+                                <p class="graph-view-subtitle">Programs, copybooks, and call relationships for the selected item</p>
+                            </div>
+                            <div class="graph-zoom-controls">
+                                <button class="zoom-btn" id="graph-zoom-in" title="Zoom In">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                                    </svg>
+                                </button>
+                                <button class="zoom-btn" id="graph-zoom-out" title="Zoom Out">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                                    </svg>
+                                </button>
+                                <button class="zoom-btn" id="graph-zoom-reset" title="Reset Zoom">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                            <svg id="network-graph-svg" width="100%" height="100%"></svg>
+                            <div class="graph-legend" id="network-graph-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #EF4444;"></span>
+                                    <span>Paragraphs</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #F59E0B;"></span>
+                                    <span>Copybooks</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #10B981;"></span>
+                                    <span>Variables</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #3B82F6;"></span>
+                                    <span>Orphaned</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #8B5CF6;"></span>
+                                    <span>Programs</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Variables View -->
+                        <div class="variables-view-container" id="variables-view-container" style="display: none;">
+                            <div class="variables-view-header">
+                                <span class="variables-view-title">Variables from IR</span>
+                                <div class="variables-stats" id="variables-stats"></div>
+                            </div>
+                            <div class="variables-view-content">
+                                <div id="variables-table-container"></div>
+                            </div>
+                        </div>
+                        <!-- JSON View -->
+                        <!-- Wiki artifact Fields/Columns view (BMS map fields, DB2 table columns) -->
+                        <div class="wiki-extra-view-container" id="wiki-extra-view-container" style="display: none;">
+                            <div id="wiki-extra-content" class="wiki-extra-content">
+                                <!-- Populated by renderWikiExtraContent() -->
+                            </div>
+                        </div>
+                        <div class="json-view-container" id="json-view-container" style="display: none;">
+                            <div class="json-view-header">
+                                <span class="json-view-title">Dependency Graph JSON</span>
+                                <button class="copy-json-btn" onclick="copyCurrentJSON()" id="copy-json-btn">
+                                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                                        <path
+                                            d="M5.5 4.5V2.5C5.5 1.94772 5.94772 1.5 6.5 1.5H11.5C12.0523 1.5 12.5 1.94772 12.5 2.5V7.5C12.5 8.05228 12.0523 8.5 11.5 8.5H9.5M5.5 4.5H4.5C3.94772 4.5 3.5 4.94772 3.5 5.5V13.5C3.5 14.0523 3.94772 14.5 4.5 14.5H9.5C10.0523 14.5 10.5 14.0523 10.5 13.5V12.5M5.5 4.5C5.5 4.94772 5.94772 5.5 6.5 5.5H9.5"
+                                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                    <span id="copy-btn-text">Copy JSON</span>
+                                </button>
+                            </div>
+                            <div class="json-view-content">
+                                <pre id="json-display"><code>Select an item to view its JSON</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+    <!-- System Architecture Map -->
+    <div id="arch-map-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showAnalyticsDash()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Dashboard</span>
+                </button>
+                <h1 class="page-title">SYSTEM ARCHITECTURE MAP</h1>
+                <button type="button" class="secondary-button small" onclick="logoutWithConfirm()" style="margin-left: auto;">Logout</button>
+            </header>
+
+            <section class="arch-map-section">
+                <div class="graph-controls">
+                    <button class="graph-control-btn" onclick="layoutGraph('hierarchical')">Hierarchical Layout</button>
+                    <button class="graph-control-btn" onclick="layoutGraph('force')">Force-Directed Layout</button>
+                    <button class="graph-control-btn" onclick="exportGraph()">Export Image</button>
+                    <button class="graph-control-btn" onclick="showDownloadModal()"
+                        style="background-color: #3B82F6; color: white; border: none;">Download Artifacts</button>
+                </div>
+                <div id="architecture-map-container" class="architecture-map">
+                    <!-- Dependency graph visualization will be rendered here -->
+                    <svg id="dependency-graph-svg" width="100%" height="100%"></svg>
+                    <div id="graph-legend" class="graph-legend">
+                        <div class="legend-item">
+                            <div class="legend-node program"></div>
+                            <span>COBOL Program</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-node copybook"></div>
+                            <span>Copybook</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-node jcl"></div>
+                            <span>JCL/Job</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- File Detail Page (Deep Dive Code Insight Panel) -->
+    <div id="file-detail-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showArchitectureMap()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Map</span>
+                </button>
+                <h1 class="page-title">FILE: <span id="detail-file-name">LOADING...</span></h1>
+                <button type="button" class="secondary-button small" onclick="logoutWithConfirm()" style="margin-left: auto;">Logout</button>
+            </header>
+
+            <section class="file-detail-section">
+                <div class="detail-grid">
+                    <!-- AI Summary -->
+                    <div class="detail-card">
+                        <h2>1. AI SUMMARY</h2>
+                        <div class="summary-content" id="ai-summary-content">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Dependencies -->
+                    <div class="detail-card">
+                        <h2>2. DEPENDENCIES</h2>
+                        <div class="dependencies-content" id="dependencies-content">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insights Preview -->
+                <div class="detail-card full-width">
+                    <h2>3. INSIGHTS PREVIEW (Coming to Optimization/Testing)</h2>
+                    <div class="insights-list" id="insights-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="detail-actions">
+                    <button class="secondary-button" onclick="viewSource()">📄 VIEW SOURCE</button>
+                    <button class="primary-button" onclick="showDownloadModal()">📥 DOWNLOAD ALL ARTIFACTS
+                        (.ZIP)</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Project Overview Page -->
+    <div id="project-overview-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-button" onclick="showAnalyticsDash()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShiftScripts</span>
+                </div>
+                <button type="button" class="secondary-button small" onclick="logoutWithConfirm()" style="margin-left: auto;">Logout</button>
+            </header>
+
+            <section class="dashboard-section summary-dashboard">
+                <div class="dashboard-header summary-header">
+                    <h1>Project Summary</h1>
+                    <div class="status-badge success" id="overview-project-name">Loading...</div>
+                </div>
+
+                <!-- Repo Summary (LLM narrative) -->
+                <div class="overview-section summary-repo-block" id="overview-repo-summary-section" style="display: none;">
+                    <h2 class="summary-section-title">Repository Summary</h2>
+                    <div class="summary-card summary-repo-card">
+                        <p id="overview-repo-summary-text" class="summary-repo-text"></p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="overview-stats-grid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Classification Section -->
+                <div class="overview-section" id="classification-section">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- SQL Analysis Section -->
+                <div class="overview-section" id="sql-section">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Table Usage Section -->
+                <div class="overview-section" id="table-section">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Skipped / Empty Programs Section -->
+                <div class="overview-section" id="overview-skipped-section" style="display: none;">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Recommendations Section -->
+                <div class="overview-section" id="recommendations-section">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button type="button" class="modal-close" onclick="closeLoginModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="login-hint">Sign in to use ShiftScripts (no signup required).</p>
+                <div class="login-form-group">
+                    <label for="login-username">Email / Username</label>
+                    <input type="text" id="login-username" class="login-input" placeholder="Enter email or username" autocomplete="username" />
+                </div>
+                <div class="login-form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="login-input" placeholder="Password" autocomplete="current-password" />
+                </div>
+                <p id="login-error" class="login-error" style="display: none;"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="secondary-button" onclick="closeLoginModal()">Cancel</button>
+                <button type="button" class="primary-button" id="login-submit-btn" onclick="submitLogin()">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Not logged in - Try Me prompt -->
+    <div id="login-prompt-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h2>Not logged in</h2>
+            </div>
+            <div class="modal-body">
+                <p>You are not logged in. Do you want to login to continue?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="secondary-button" onclick="closeLoginPromptModal()">No</button>
+                <button type="button" class="primary-button" onclick="closeLoginPromptModal(); openLoginModal();">Yes, Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout confirmation: process will be stopped -->
+    <div id="logout-confirm-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2>Logout</h2>
+            </div>
+            <div class="modal-body">
+                <p>The process will be stopped. Do you want to close the analysis and logout?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="secondary-button" onclick="closeLogoutConfirmModal()">Cancel</button>
+                <button type="button" class="primary-button" id="logout-confirm-yes" onclick="confirmLogout()">Yes, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Target Preview Modal -->
+    <div id="target-preview-modal" class="modal" style="display: none;">
+        <div class="modal-content target-preview-modal-content">
+            <div class="modal-header">
+                <h2>🧭 Target Architecture Preview</h2>
+            </div>
+            <div class="modal-body target-preview-body">
+                <div id="target-preview-empty" class="target-preview-empty" style="display: none;">
+                    Loading target preview...
+                </div>
+
+                <div id="target-preview-summary" class="target-preview-stats"></div>
+
+                <div id="target-preview-meta" class="target-preview-meta" style="display: none;"></div>
+
+                <div class="target-preview-grid">
+                    <div class="target-preview-card">
+                        <h3>Projected API Surface</h3>
+                        <div id="target-preview-endpoints" class="target-preview-list"></div>
+                    </div>
+                    <div class="target-preview-card">
+                        <h3>Target Folder Structure</h3>
+                        <div class="target-preview-tree-toolbar">
+                            <button type="button" class="secondary-button small" onclick="expandTargetPreviewTree()">Expand all</button>
+                            <button type="button" class="secondary-button small" onclick="collapseTargetPreviewTree()">Collapse all</button>
+                        </div>
+                        <div id="target-preview-folders" class="target-preview-tree"></div>
+                    </div>
+                </div>
+
+                <details id="target-preview-not-details" class="target-preview-not-wrap" style="display: none;">
+                    <summary>Not projected / gaps (<span id="target-preview-not-count">0</span>)</summary>
+                    <div id="target-preview-not-projected" class="target-preview-not-list"></div>
+                </details>
+
+                <details class="target-preview-raw">
+                    <summary>View raw JSON</summary>
+                    <pre id="target-preview-json"></pre>
+                </details>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-button" onclick="closeTargetArchitecturePreview()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📥 Packaging Your Knowledge Base...</h2>
+            </div>
+            <div class="modal-body">
+                <div class="package-list">
+                    <div class="package-item">
+                        <span class="check-icon">✅</span>
+                        <span>1. System Architecture Map (High-Res Image & JSON)</span>
+                    </div>
+                    <div class="package-item">
+                        <span class="check-icon">✅</span>
+                        <span>2. Complete Dependency Matrix (.CSV)</span>
+                    </div>
+                    <div class="package-item">
+                        <span class="check-icon">✅</span>
+                        <span>3. AI Generated Program Summaries (.TXT)</span>
+                    </div>
+                    <div class="package-item">
+                        <span class="check-icon">✅</span>
+                        <span>4. Risk & Dead Code Insights Report (.PDF)</span>
+                    </div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="download-progress-fill" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text" id="download-progress-text">0%</p>
+                </div>
+                <p class="modal-hint">( The .ZIP file will download automatically )</p>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-button" onclick="closeDownloadModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loading-message">Processing...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+        const scripts = [
+            '/static/config.js',
+            '/static/api.js',
+            '/static/conversion-animation.js',
+            '/static/jcl-dashboard.js',
+            '/static/app.js'
+        ];
+        scripts.forEach(src => {
+            document.write('<script src="' + src + '?v=' + Date.now() + '"><\/script>');
+        });
+    </script>
+</body>
+
+</html>

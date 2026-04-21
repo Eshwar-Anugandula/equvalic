@@ -1,0 +1,80 @@
+====================================================================================================
+[2026-04-15 09:42:01,130] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-15 09:50:16,923] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-15 10:35:17,984] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-15 14:29:11,448] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-15 15:25:48,760] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-15 19:55:30,675] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-15 20:56:00,807] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+
+====================================================================================================
+[2026-04-15 23:12:13,884] [32m[1mINFO[0m
+Logger: main_application
+Location: C:\c2j_new_platform_rajesh-main6\Code_converter_analysis\c2j_analysis_engine\backend_engine_cbl_java\utils\enhanced_logging.py:222 in log()
+Component: api.server
+Event Type: SERVER_START
+
+Message: 🚀 Application startup initiated
+====================================================================================================
+

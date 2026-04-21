@@ -1,0 +1,12 @@
+{
+  "project_id": "HELLO_TEST",
+  "architecture_type": "batch",
+  "components": [
+    {
+      "name": "HELLO",
+      "type": "batch_program",
+      "language": "COBOL",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "control_flow": {
+    "paragraphs": [
+      {
+        "name": "READ-CUSTOMER",
+        "statements": [
+          {
+            "stmt_type": "EXEC_CICS",
+            "metadata": {
+              "cics_context": {
+                "command": "READ",
+                "file_name": "CUSTFILE",
+                "ridfld": "WS-CUST-ID",
+                "into": "WS-CUST-REC"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "data_division": {
+    "working_storage": [
+      {"name": "WS-CUST-ID", "java_name": "wsCustId"},
+      {"name": "WS-CUST-REC", "java_name": "wsCustRec"}
+    ]
+  }
+}

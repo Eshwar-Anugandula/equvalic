@@ -1,0 +1,47 @@
+package {{ package }};
+
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
+import {{ service_package }}.{{ service_class }};
+import {{ context_package }}.{{ context_class }};
+import {{ dto_package }}.{{ bms_dto_class }};
+
+/**
+ * REST controller for {{ program_name }}
+ * Uses BMS map DTO for request/response contract (from unified/bms_maps.json).
+ * Request body is validated; maps to ProgramContext for service execution.
+ */
+@RestController
+@RequestMapping("/api/{{ program_name | kebab_case }}")
+public class {{ controller_class }} {
+
+    @Autowired
+    private {{ service_class }} {{ service_variable }};
+
+    /**
+     * Execute {{ program_name }} service.
+     * Request/response use BMS map DTO for clear contract and validation.
+     */
+    @PostMapping("/execute")
+    public {{ bms_dto_class }} execute(@RequestBody @Valid {{ bms_dto_class }} dto) {
+        {{ context_class }} ctx = new {{ context_class }}();
+{% for f in bms_fields %}
+        ctx.{{ f.setter }}(dto.{{ f.getter }}());
+{% endfor %}
+        {{ context_class }} result = {{ service_variable }}.execute(ctx);
+        {{ bms_dto_class }} response = new {{ bms_dto_class }}();
+{% for f in bms_fields %}
+        response.{{ f.setter }}(result.{{ f.getter }}());
+{% endfor %}
+        return response;
+    }
+
+    @PostMapping("/health")
+    public String health() {
+        return "{{ program_name }} service is running";
+    }
+}

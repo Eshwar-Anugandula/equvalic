@@ -1,0 +1,24 @@
+{
+  "transactions": [],
+  "programs": [
+    {
+      "name": "WS-CREDIT-CHECK-PGM",
+      "inferred": true
+    }
+  ],
+  "mapsets": [
+    "WS-CUSTOMER-MAP",
+    "WS-CUSTOMER-MAPSET"
+  ],
+  "files": [
+    {
+      "name": "WS-CUSTOMER-FILE",
+      "inferred": true
+    },
+    {
+      "name": "WS-TRANS-FILE",
+      "inferred": true
+    }
+  ],
+  "db2_entries": []
+}

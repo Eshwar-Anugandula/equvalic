@@ -1,0 +1,79 @@
+{
+  "project_id": "test",
+  "nodes": [
+    {
+      "id": "BANKCICS",
+      "type": "program",
+      "ir_path": "C:\\c2j_new_platform_rajesh-main6\\Code_converter_analysis\\c2j_analysis_engine\\backend_engine_cbl_java\\output\\test\\analysis\\analysis\\batch_BANKCICS\\ir\\IR.json",
+      "classification": {
+        "execution_environment": [
+          "CICS"
+        ],
+        "data_access": [
+          "VSAM"
+        ],
+        "functional_role": "Main Programs",
+        "programming_model": "Structured COBOL",
+        "hybrid": [
+          "CICS-VSAM"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "BANKCICS",
+      "to": "WS-CREDIT-CHECK-PGM",
+      "type": "CICS_LINK"
+    }
+  ],
+  "conversion_order": [
+    "BANKCICS"
+  ],
+  "circular_dependencies": [],
+  "semantic_validation": {
+    "validation_passed": true,
+    "copybook_consistency": {
+      "status": "PASS",
+      "copybooks_validated": 0,
+      "fields_validated": 0
+    },
+    "call_linkage_matching": {
+      "status": "PASS",
+      "calls_validated": 0,
+      "calls_matched": 0,
+      "details": []
+    },
+    "errors": [],
+    "warnings": [],
+    "infos": []
+  },
+  "copybook_registry": {},
+  "copybook_semantics": {},
+  "call_contract_bindings": {},
+  "negative_validation": {
+    "status": "PASS",
+    "violations": [],
+    "warnings": [],
+    "programs_validated": 0
+  },
+  "copybook_versioning": {},
+  "failed_programs": [],
+  "project_summary": {
+    "execution_environment_types": [
+      "CICS"
+    ],
+    "data_access_types": [
+      "VSAM"
+    ],
+    "functional_role_types": [
+      "Main Programs"
+    ],
+    "programming_model_types": [
+      "Structured COBOL"
+    ],
+    "hybrid_types": [
+      "CICS-VSAM"
+    ]
+  }
+}

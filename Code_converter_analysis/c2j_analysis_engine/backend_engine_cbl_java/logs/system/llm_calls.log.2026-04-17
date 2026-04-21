@@ -1,0 +1,2995 @@
+========================================================================================================================
+TIMESTAMP: 2026-04-17 18:19:41.187
+CALL_ID: unknown_20260417_181937_122536
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 4.058 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-17T18:19:32.471528  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0336s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: COMMIT, UPDATE, INSERT, END, INCLUDE, SELECT, ROLLBACK, BEGIN.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL COMMIT
+  - SQL UPDATE
+  - SQL INSERT
+  - SQL END
+  - SQL INCLUDE
+  - SQL SELECT
+  - SQL ROLLBACK
+  - SQL BEGIN
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"Processes batch order records by validating inventory, updating order status, and managing backorders with embedded SQL operations.","overview":"ORDINV is a medium-complexity batch COBOL program structured around 10 paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, performs inventory checks via embedded SQL SELECT statements, and conditionally updates inventory and order status using SQL UPDATE and INSERT commands. The program handles backorders when inventory is insufficient, writing updated order records to an output file. It maintains counters for processed, successful, and failed orders, and manages transaction control with SQL COMMIT and ROLLBACK to ensure data integrity. External dependencies include DB2 for database operations and a COPYBOOK for SQL return codes. Conversion considerations include careful handling of signed numeric fields and mapping embedded SQL to modern data access frameworks such as Spring JDBC or JPA, as well as translating level-88 condition names to boolean methods or enums."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 18:19:42.488
+CALL_ID: unknown_20260417_181937_122536
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 5.366 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-17T18:19:32.159284  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0114s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, SELECT, BEGIN, END.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL INCLUDE
+  - SQL SELECT
+  - SQL BEGIN
+  - SQL END
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.","overview":"The program ORDVAL begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with embedded SQL statements to interact with a DB2 database for customer validation. Orders are read from an input file, validated against customer data retrieved via SQL SELECT statements, and then written to either a valid order file or an error order file based on validation results. The program maintains counters for orders read, valid, and error, and uses conditional logic to branch processing accordingly. External dependencies include DB2 for database access and copybooks for data structure definitions. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA mappings and to map COBOL level-88 condition names to boolean methods or enums for modern environments."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 18:19:46.771
+CALL_ID: unknown_20260417_181944_788962
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.983 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: Processes batch order records by validating inventory, updating order status, and managing backorders with embedded SQL operations.
+  Overview: ORDINV is a medium-complexity batch COBOL program structured around 10 paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, performs inventory checks via embedded SQL SELECT statements, and conditionally updates inventory and order status using SQL UPDATE and INSERT commands. The program handles backorders when inventory is insufficient, writing updated order records to an output file. It maintains counters for processed, successful, and failed orders, and manages transaction control with SQL COMMIT and ROLLBACK to ensure data integrity. External dependencies include DB2 for database operations and a COPYBOOK for SQL return codes. Conversion considerations include careful handling of signed numeric fields and mapping embedded SQL to modern data access frameworks such as Spring JDBC or JPA, as well as translating level-88 condition names to boolean methods or enums.
+  
+  ## ORDVAL
+  Purpose: ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.
+  Overview: The program ORDVAL begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with embedded SQL statements to interact with a DB2 database for customer validation. Orders are read from an input file, validated against customer data retrieved via SQL SELECT statements, and then written to either a valid order file or an error order file based on validation results. The program maintains counters for orders read, valid, and error, and uses conditional logic to branch processing accordingly. External dependencies include DB2 for database access and copybooks for data structure definitions. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA mappings and to map COBOL level-88 condition names to boolean methods or enums for modern environments.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This codebase consists of batch COBOL programs designed for processing and validating order records with embedded SQL operations against a DB2 database. The main themes include order validation, inventory checking, status updating, and error handling through file segregation and database transactions. ORDINV focuses on inventory validation and order status management including backorder handling, while ORDVAL validates customer information and separates valid and error orders. Together, these programs form a batch processing pipeline that ensures order data integrity and correctness before further processing or fulfillment.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 18:58:23.555
+CALL_ID: unknown_20260417_185819_785330
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 3.770 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-17T18:58:15.784887  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0154s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: ROLLBACK, BEGIN, UPDATE, INCLUDE, COMMIT, END, SELECT, INSERT.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL ROLLBACK
+  - SQL BEGIN
+  - SQL UPDATE
+  - SQL INCLUDE
+  - SQL COMMIT
+  - SQL END
+  - SQL SELECT
+  - SQL INSERT
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDINV processes batch order records by validating inventory, updating order statuses, and managing backorders through embedded SQL operations.","overview":"ORDINV is a medium-complexity batch COBOL program structured into 10 paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, checks inventory availability via embedded DB2 SQL SELECT statements, and conditionally updates inventory and order status tables using SQL UPDATE and INSERT commands. The program handles backorders when inventory is insufficient and writes updated order records to an output file. It maintains counters for processed, successful, and failed orders, and manages transaction control with SQL BEGIN, COMMIT, and ROLLBACK statements to ensure data integrity. Key data structures include VALID-ORDER-RECORD and UPDATED-RECORD, with several working storage variables for status flags and dates. Conversion considerations include careful handling of signed numeric fields, mapping embedded SQL to modern persistence frameworks like Spring JDBC or JPA, and translating level-88 condition names to boolean logic or enums."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 18:58:24.303
+CALL_ID: unknown_20260417_185819_794394
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 4.509 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-17T18:58:15.685265  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0826s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: INCLUDE, SELECT, BEGIN, END.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:INVSTRUC
+  - COPYBOOK:ORDSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL INCLUDE
+  - SQL SELECT
+  - SQL BEGIN
+  - SQL END
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose": "ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.", "overview": "The program ORDVAL begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records with 34 fields, including detailed order, inventory, and customer structures, and uses embedded SQL statements to interact with a DB2 database for customer validation. The business logic includes reading order records from an input file, validating customer existence and status through SQL SELECT queries, and writing valid or error orders to respective output files while maintaining counters for processed records. The program performs arithmetic operations and conditional branching to enforce business rules, with iterative processing implemented via multiple PERFORM calls. External dependencies include DB2 for database access and copybooks for inventory and order structures, which must be carefully mapped during modernization. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA equivalents and to translate COBOL level-88 condition names into boolean methods or enums for improved maintainability."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 18:58:28.584
+CALL_ID: unknown_20260417_185826_603093
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.982 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV processes batch order records by validating inventory, updating order statuses, and managing backorders through embedded SQL operations.
+  Overview: ORDINV is a medium-complexity batch COBOL program structured into 10 paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, checks inventory availability via embedded DB2 SQL SELECT statements, and conditionally updates inventory and order status tables using SQL UPDATE and INSERT commands. The program handles backorders when inventory is insufficient and writes updated order records to an output file. It maintains counters for processed, successful, and failed orders, and manages transaction control with SQL BEGIN, COMMIT, and ROLLBACK statements to ensure data integrity. Key data structures include VALID-ORDER-RECORD and UPDATED-RECORD, with several working storage variables for status flags and dates. Conversion considerations include careful handling of signed numeric fields, mapping embedded SQL to modern persistence frameworks like Spring JDBC or JPA, and translating level-88 condition names to boolean logic or enums.
+  
+  ## ORDVAL
+  Purpose: ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.
+  Overview: The program ORDVAL begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records with 34 fields, including detailed order, inventory, and customer structures, and uses embedded SQL statements to interact with a DB2 database for customer validation. The business logic includes reading order records from an input file, validating customer existence and status through SQL SELECT queries, and writing valid or error orders to respective output files while maintaining counters for processed records. The program performs arithmetic operations and conditional branching to enforce business rules, with iterative processing implemented via multiple PERFORM calls. External dependencies include DB2 for database access and copybooks for inventory and order structures, which must be carefully mapped during modernization. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA equivalents and to translate COBOL level-88 condition names into boolean methods or enums for improved maintainability.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This codebase consists of batch COBOL programs designed for processing and validating order records with embedded DB2 SQL operations. The main themes include order validation, inventory checking, customer verification, and managing order statuses and backorders through database interactions. ORDVAL validates customer information and segregates orders accordingly, while ORDINV handles inventory validation, updates order statuses, and manages backorders, with both programs maintaining processing counters and ensuring data integrity via transaction control. Together, they form a cohesive batch processing system for order management reliant on embedded SQL and structured COBOL logic.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 20:55:46.427
+CALL_ID: unknown_20260417_205539_975035
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 6.452 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-17T20:55:36.195327  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0508s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, INCLUDE, COMMIT, ROLLBACK, UPDATE, BEGIN, END.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL INSERT
+  - SQL INCLUDE
+  - SQL COMMIT
+  - SQL ROLLBACK
+  - SQL UPDATE
+  - SQL BEGIN
+  - SQL END
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders using embedded SQL operations.","overview":"The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and orchestrates a sequence of operations including initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses, handling backorders, writing updated orders, and finalizing the batch run. It manages 14 data records with 35 fields, including key structures for valid orders, updated orders, SQL return codes, and various working storage variables for counters, flags, and dates. The program performs 11 embedded SQL statements such as SELECT, INSERT, UPDATE, COMMIT, and ROLLBACK to interact with a DB2 database, ensuring transactional integrity and concurrency control. Business logic includes conditional branching to handle inventory availability and order status updates, arithmetic calculations for quantities, and string manipulations for date formatting. File I/O operations involve reading from a valid order file and writing to an updated order file, with careful handling of file statuses and end-of-file conditions. Conversion considerations highlight the need for precise sign handling on numeric fields, mapping embedded SQL to modern data access frameworks like Spring JDBC or JPA, and translating level-88 condition names into boolean methods or enums for improved readability and maintainability."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 20:55:46.427
+CALL_ID: unknown_20260417_205539_973528
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 6.454 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-17T20:55:36.115849  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.063s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, END, BEGIN, INCLUDE.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL SELECT
+  - SQL END
+  - SQL BEGIN
+  - SQL INCLUDE
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.","overview":"The ORDVAL program begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with key fields such as order ID, customer ID, product ID, quantity, and order amount. The program performs embedded SQL operations to validate customers against a DB2 database, using SELECT statements to confirm customer existence and status. Valid orders are written to a valid order file, while invalid ones are routed to an error file, with counters tracking processed records. The program relies on external copybooks for order and inventory structures and requires conversion of embedded SQL to modern data access layers like Spring JDBC or JPA. Notable considerations include mapping level-88 condition names to boolean methods or enums and ensuring transactional integrity during batch processing."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 20:55:46.427
+CALL_ID: unknown_20260417_205539_975035
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 6.452 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-17T20:55:36.195327  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0508s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, INSERT, INCLUDE, COMMIT, ROLLBACK, UPDATE, BEGIN, END.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL SELECT
+  - SQL INSERT
+  - SQL INCLUDE
+  - SQL COMMIT
+  - SQL ROLLBACK
+  - SQL UPDATE
+  - SQL BEGIN
+  - SQL END
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders using embedded SQL operations.","overview":"The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and orchestrates a sequence of operations including initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses, handling backorders, writing updated orders, and finalizing the batch run. It manages 14 data records with 35 fields, including key structures for valid orders, updated orders, SQL return codes, and various working storage variables for counters, flags, and dates. The program performs 11 embedded SQL statements such as SELECT, INSERT, UPDATE, COMMIT, and ROLLBACK to interact with a DB2 database, ensuring transactional integrity and concurrency control. Business logic includes conditional branching to handle inventory availability and order status updates, arithmetic calculations for quantities, and string manipulations for date formatting. File I/O operations involve reading from a valid order file and writing to an updated order file, with careful handling of file statuses and end-of-file conditions. Conversion considerations highlight the need for precise sign handling on numeric fields, mapping embedded SQL to modern data access frameworks like Spring JDBC or JPA, and translating level-88 condition names into boolean methods or enums for improved readability and maintainability."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 20:55:46.427
+CALL_ID: unknown_20260417_205539_973528
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 6.454 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-17T20:55:36.115849  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.063s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, END, BEGIN, INCLUDE.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:ORDSTRUC
+  - COPYBOOK:INVSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL SELECT
+  - SQL END
+  - SQL BEGIN
+  - SQL INCLUDE
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.","overview":"The ORDVAL program begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with key fields such as order ID, customer ID, product ID, quantity, and order amount. The program performs embedded SQL operations to validate customers against a DB2 database, using SELECT statements to confirm customer existence and status. Valid orders are written to a valid order file, while invalid ones are routed to an error file, with counters tracking processed records. The program relies on external copybooks for order and inventory structures and requires conversion of embedded SQL to modern data access layers like Spring JDBC or JPA. Notable considerations include mapping level-88 condition names to boolean methods or enums and ensuring transactional integrity during batch processing."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 20:55:50.312
+CALL_ID: unknown_20260417_205547_901634
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.411 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders using embedded SQL operations.
+  Overview: The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and orchestrates a sequence of operations including initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses, handling backorders, writing updated orders, and finalizing the batch run. It manages 14 data records with 35 fields, including key structures for valid orders, updated orders, SQL return codes, and various working storage variables for counters, flags, and dates. The program performs 11 embedded SQL statements such as SELECT, INSERT, UPDATE, COMMIT, and ROLLBACK to interact with a DB2 database, ensuring transactional integrity and concurrency control. Business logic includes conditional branching to handle inventory availability and order status updates, arithmetic calculations for quantities, and string manipulations for date formatting. File I/O operations involve reading from a valid order file and writing to an updated order file, with careful handling of file statuses and end-of-file conditions. Conversion considerations highlight the need for precise sign handling on numeric fields, mapping embedded SQL to modern data access frameworks like Spring JDBC or JPA, and translating level-88 condition names into boolean methods or enums for improved readability and maintainability.
+  
+  ## ORDVAL
+  Purpose: ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.
+  Overview: The ORDVAL program begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with key fields such as order ID, customer ID, product ID, quantity, and order amount. The program performs embedded SQL operations to validate customers against a DB2 database, using SELECT statements to confirm customer existence and status. Valid orders are written to a valid order file, while invalid ones are routed to an error file, with counters tracking processed records. The program relies on external copybooks for order and inventory structures and requires conversion of embedded SQL to modern data access layers like Spring JDBC or JPA. Notable considerations include mapping level-88 condition names to boolean methods or enums and ensuring transactional integrity during batch processing.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This codebase consists of batch COBOL programs designed for order processing and validation within a DB2 database environment. The main themes include embedded SQL operations for data validation and updates, file handling for segregating valid and error orders, and transactional control to maintain data integrity. ORDVAL validates customer information and separates orders accordingly, while ORDINV processes validated orders by checking inventory, updating statuses, and managing backorders, with both programs working sequentially to ensure accurate and consistent order management.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 20:55:50.312
+CALL_ID: unknown_20260417_205547_901634
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 2.411 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders using embedded SQL operations.
+  Overview: The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and orchestrates a sequence of operations including initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses, handling backorders, writing updated orders, and finalizing the batch run. It manages 14 data records with 35 fields, including key structures for valid orders, updated orders, SQL return codes, and various working storage variables for counters, flags, and dates. The program performs 11 embedded SQL statements such as SELECT, INSERT, UPDATE, COMMIT, and ROLLBACK to interact with a DB2 database, ensuring transactional integrity and concurrency control. Business logic includes conditional branching to handle inventory availability and order status updates, arithmetic calculations for quantities, and string manipulations for date formatting. File I/O operations involve reading from a valid order file and writing to an updated order file, with careful handling of file statuses and end-of-file conditions. Conversion considerations highlight the need for precise sign handling on numeric fields, mapping embedded SQL to modern data access frameworks like Spring JDBC or JPA, and translating level-88 condition names into boolean methods or enums for improved readability and maintainability.
+  
+  ## ORDVAL
+  Purpose: ORDVAL is a batch COBOL program that processes order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.
+  Overview: The ORDVAL program begins execution at the 0000-MAIN-PROCESS paragraph and follows a structured flow involving initialization, reading orders, processing and validating customer data, and finalizing resources. It handles 12 data records including order, inventory, and status structures, with key fields such as order ID, customer ID, product ID, quantity, and order amount. The program performs embedded SQL operations to validate customers against a DB2 database, using SELECT statements to confirm customer existence and status. Valid orders are written to a valid order file, while invalid ones are routed to an error file, with counters tracking processed records. The program relies on external copybooks for order and inventory structures and requires conversion of embedded SQL to modern data access layers like Spring JDBC or JPA. Notable considerations include mapping level-88 condition names to boolean methods or enums and ensuring transactional integrity during batch processing.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This codebase consists of batch COBOL programs designed for order processing and validation within a DB2 database environment. The main themes include embedded SQL operations for data validation and updates, file handling for segregating valid and error orders, and transactional control to maintain data integrity. ORDVAL validates customer information and separates orders accordingly, while ORDINV processes validated orders by checking inventory, updating statuses, and managing backorders, with both programs working sequentially to ensure accurate and consistent order management.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 21:50:00.989
+CALL_ID: unknown_20260417_214957_260804
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 3.726 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDVAL — Program Summary
+  
+  > Generated: 2026-04-17T21:49:53.390293  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0373s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDVAL: Batch processing with 4 SQL statement(s)
+  
+  ## Overview
+  
+  ORDVAL is a batch COBOL program with 8 paragraph(s), 12 data record(s) (34 field(s)), and 36 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: SELECT, END, BEGIN, INCLUDE.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (12)
+  
+  #### ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ORD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | ORD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | ORD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | ORD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | ORD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VALID-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ERROR-ORDER-RECORD
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | ERROR-ORDER-RECORD | STRING | PIC X ( 200 ) |
+  #### ORDER-STRUCTURE
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | OS-ORDER-ID | STRING | PIC X ( 10 ) |
+  | OS-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | OS-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | OS-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | OS-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | OS-ORDER-AMOUNT | DECIMAL | PIC 9 ( 7 ) V99 |
+  | OS-CURRENCY | STRING | PIC X ( 3 ) |
+  | FILLER-2 | STRING | PIC X ( 143 ) |
+  #### INVENTORY-STRUCTURE
+  
+  Level 1 data record with 7 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | INV-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | INV-PRODUCT-NAME | STRING | PIC X ( 50 ) |
+  | INV-AVAILABLE-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-RESERVED-QTY | INTEGER | PIC 9 ( 7 ) |
+  | INV-REORDER-LEVEL | INTEGER | PIC 9 ( 5 ) |
+  | INV-UNIT-PRICE | DECIMAL | PIC 9 ( 7 ) V99 |
+  | FILLER-3 | STRING | PIC X ( 108 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDER-STATUS | STRING | PIC XX |
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-ERROR-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-READ | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-VALID | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-ERROR | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CUSTOMER-FOUND
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CUSTOMER-FOUND | STRING | PIC X |
+  #### SQL-CUSTOMER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-CUSTOMER-NAME
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-NAME | STRING | PIC X ( 50 ) |
+  #### SQL-CUSTOMER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-CUSTOMER-STATUS | STRING | PIC X ( 1 ) |
+  
+  ### Key Variables (12)
+  
+  - **ORDER-RECORD** — GROUP — Level 1 record
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **ERROR-ORDER-RECORD** — GROUP — Level 1 record
+  - **ORDER-STRUCTURE** — GROUP — Level 1 record
+  - **INVENTORY-STRUCTURE** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CUSTOMER-FOUND** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-ID** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-NAME** — GROUP — Level 1 record
+  - **SQL-CUSTOMER-STATUS** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (8)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 5 | Contains 5 statement(s): 1 DISPLAY, 3 OPEN, 1 PERFORM |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 1 IF, 2 PERFORM, (2 branches) |
+  | 2100-VALIDATE-CUSTOMER | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL |
+  | 2200-WRITE-VALID-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 2300-WRITE-ERROR-ORDER | 2 | Contains 2 statement(s): 1 ADD, 1 WRITE |
+  | 3000-FINALIZE | 7 | Contains 7 statement(s): 3 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (2x)
+  - OPEN (3x)
+  - CLOSE (3x)
+  - DISPLAY (5x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - ORDER-FILE
+  - VALID-ORDER-FILE
+  - ERROR-ORDER-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:INVSTRUC
+  - COPYBOOK:ORDSTRUC
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (2 operations)
+  - Conditional/business rule processing (3 branches)
+  - File I/O processing (3 operations)
+  - SQL SELECT
+  - SQL END
+  - SQL BEGIN
+  - SQL INCLUDE
+  - Iterative processing with 8 PERFORM calls
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Low
+  
+  **Factors:**
+  - 34 data fields (moderate)
+  - 4 SQL statements
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 2 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDVAL processes batch order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.","overview":"ORDVAL is a batch COBOL program structured around eight paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, validates customer data through embedded DB2 SQL SELECT statements, and writes validated orders to a valid order file or errors to an error order file. The program uses multiple data structures including ORDER-RECORD, VALID-ORDER-RECORD, ERROR-ORDER-RECORD, and INVENTORY-STRUCTURE to manage order and inventory details. Key business logic includes customer validation, conditional branching based on validation results, and arithmetic operations for order processing. External dependencies include DB2 for SQL operations and copybooks for inventory and order structures. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA mappings and to map COBOL level-88 condition names to boolean methods or enums for modern environments."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 21:50:02.503
+CALL_ID: unknown_20260417_214957_258281
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 5.245 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are a COBOL modernization expert. Below is a structured summary of a COBOL program extracted from its IR (Intermediate Representation). Write exactly two sections:
+  
+  1. **Purpose** — A single concise sentence describing what this program does.
+  2. **Overview** — A detailed paragraph (4-8 sentences) explaining the program's structure, data flow, key business logic, external dependencies, and any notable conversion considerations.
+  
+  Respond ONLY with valid JSON: {"purpose": "...", "overview": "..."}
+  Do NOT include markdown fences or any other text.
+  
+  --- PROGRAM SUMMARY ---
+  # ORDINV — Program Summary
+  
+  > Generated: 2026-04-17T21:49:53.531444  
+  > Generator: rule_based_summarizer  
+  > Project: test3  
+  > Processing Time: 0.0152s
+  
+  ---
+  
+  ## Purpose
+  
+  ORDINV: Batch processing with 11 SQL statement(s)
+  
+  ## Overview
+  
+  ORDINV is a batch COBOL program with 10 paragraph(s), 14 data record(s) (35 field(s)), and 71 statement(s). Execution begins at paragraph 0000-MAIN-PROCESS. Embedded SQL: BEGIN, UPDATE, END, INSERT, INCLUDE, SELECT, COMMIT, ROLLBACK.
+  
+  ---
+  
+  ## Data Structures
+  
+  ### Records (14)
+  
+  #### VALID-ORDER-RECORD
+  
+  Level 1 data record with 6 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | VO-ORDER-ID | STRING | PIC X ( 10 ) |
+  | VO-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | VO-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | VO-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | VO-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-1 | STRING | PIC X ( 155 ) |
+  #### UPDATED-RECORD
+  
+  Level 1 data record with 8 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | UPD-ORDER-ID | STRING | PIC X ( 10 ) |
+  | UPD-CUSTOMER-ID | STRING | PIC X ( 10 ) |
+  | UPD-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  | UPD-QUANTITY | INTEGER | PIC 9 ( 5 ) |
+  | UPD-ORDER-DATE | STRING | PIC X ( 10 ) |
+  | UPD-STATUS | STRING | PIC X ( 10 ) |
+  | UPD-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  | FILLER-2 | STRING | PIC X ( 195 ) |
+  #### SQL-RETURN-CODES
+  
+  Level 1 data record with 5 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-SUCCESS | INTEGER | PIC S9 ( 4 ) |
+  | SQL-NOT-FOUND | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DUPLICATE | INTEGER | PIC S9 ( 4 ) |
+  | SQL-DEADLOCK | INTEGER | PIC S9 ( 4 ) |
+  | SQL-TIMEOUT | INTEGER | PIC S9 ( 4 ) |
+  #### WS-FILE-STATUS
+  
+  Level 1 data record with 2 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-VALID-STATUS | STRING | PIC XX |
+  | WS-UPDATE-STATUS | STRING | PIC XX |
+  #### WS-COUNTERS
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-ORDERS-PROC | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-SUCCESS | INTEGER | PIC 9 ( 7 ) |
+  | WS-ORDERS-FAILED | INTEGER | PIC 9 ( 7 ) |
+  #### WS-EOF-FLAG
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-EOF-FLAG | STRING | PIC X |
+  #### WS-CURRENT-DATE
+  
+  Level 1 data record with 3 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-CURR-YEAR | INTEGER | PIC 9 ( 4 ) |
+  | WS-CURR-MONTH | INTEGER | PIC 9 ( 2 ) |
+  | WS-CURR-DAY | INTEGER | PIC 9 ( 2 ) |
+  #### WS-FORMATTED-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | WS-FORMATTED-DATE | STRING | PIC X ( 10 ) |
+  #### SQL-ORDER-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-ID | STRING | PIC X ( 10 ) |
+  #### SQL-PRODUCT-ID
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PRODUCT-ID | STRING | PIC X ( 10 ) |
+  #### SQL-QUANTITY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-QUANTITY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-AVAILABLE-QTY
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-AVAILABLE-QTY | INTEGER | PIC S9 ( 5 ) |
+  #### SQL-ORDER-STATUS
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-ORDER-STATUS | STRING | PIC X ( 10 ) |
+  #### SQL-PROCESS-DATE
+  
+  Level 1 data record with 1 field(s)
+  
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | SQL-PROCESS-DATE | STRING | PIC X ( 10 ) |
+  
+  ### Key Variables (14)
+  
+  - **VALID-ORDER-RECORD** — GROUP — Level 1 record
+  - **UPDATED-RECORD** — GROUP — Level 1 record
+  - **SQL-RETURN-CODES** — GROUP — Level 1 record
+  - **WS-FILE-STATUS** — GROUP — Level 1 record
+  - **WS-COUNTERS** — GROUP — Level 1 record
+  - **WS-EOF-FLAG** — GROUP — Level 1 record
+  - **WS-CURRENT-DATE** — GROUP — Level 1 record
+  - **WS-FORMATTED-DATE** — GROUP — Level 1 record
+  - **SQL-ORDER-ID** — GROUP — Level 1 record
+  - **SQL-PRODUCT-ID** — GROUP — Level 1 record
+  - **SQL-QUANTITY** — GROUP — Level 1 record
+  - **SQL-AVAILABLE-QTY** — GROUP — Level 1 record
+  - **SQL-ORDER-STATUS** — GROUP — Level 1 record
+  - **SQL-PROCESS-DATE** — GROUP — Level 1 record
+  
+  ---
+  
+  ## Control Flow
+  
+  **Entry Point:** 0000-MAIN-PROCESS
+  
+  Program execution starts at 0000-MAIN-PROCESS.
+  
+  ### Paragraphs (10)
+  
+  | Paragraph | Statements | Details |
+  |-----------|------------|---------|
+  | 0000-MAIN-PROCESS | 4 | Contains 4 statement(s): 3 PERFORM, 1 STOP |
+  | 1000-INITIALIZE | 6 | Contains 6 statement(s): 1 ACCEPT, 1 DISPLAY, 2 OPEN, 1 PERFORM, 1 STRING |
+  | 1100-READ-ORDER | 1 | Contains 1 statement(s): 1 READ |
+  | 2000-PROCESS-ORDERS | 3 | Contains 3 statement(s): 3 PERFORM |
+  | 2100-CHECK-INVENTORY | 5 | Contains 5 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 1 SQL, (2 branches) |
+  | 2200-UPDATE-INVENTORY | 5 | Contains 5 statement(s): 1 COMPUTE, 1 CONTINUE, 1 IF, 2 SQL |
+  | 2300-INSERT-ORDER-STATUS | 7 | Contains 7 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 3 SQL, (2 branches) |
+  | 2400-INSERT-BACKORDER | 6 | Contains 6 statement(s): 1 CONTINUE, 1 IF, 2 MOVE, 2 SQL |
+  | 2500-WRITE-UPDATED-ORDER | 8 | Contains 8 statement(s): 7 MOVE, 1 WRITE |
+  | 3000-FINALIZE | 6 | Contains 6 statement(s): 2 CLOSE, 4 DISPLAY |
+  
+  ---
+  
+  ## I/O Operations
+  
+  
+  ### Operations
+  
+  - READ (1x)
+  - WRITE (1x)
+  - OPEN (2x)
+  - CLOSE (2x)
+  - DISPLAY (5x)
+  - ACCEPT (1x)
+  
+  
+  ---
+  
+  ## Dependencies
+  
+  
+  ### File Dependencies
+  - VALID-ORDER-FILE
+  - UPDATED-FILE
+  
+  ### External Dependencies
+  - DB2
+  - COPYBOOK:SQLCODES
+  
+  
+  ---
+  
+  ## Business Logic
+  
+  - Arithmetic/calculation logic (4 operations)
+  - Conditional/business rule processing (6 branches)
+  - File I/O processing (2 operations)
+  - SQL BEGIN
+  - SQL UPDATE
+  - SQL END
+  - SQL INSERT
+  - SQL INCLUDE
+  - SQL SELECT
+  - SQL COMMIT
+  - SQL ROLLBACK
+  - Iterative processing with 10 PERFORM calls
+  - String manipulation (1 operations)
+  
+  ---
+  
+  ## Complexity Assessment
+  
+  **Level:** Medium
+  
+  **Factors:**
+  - 71 total statements (moderate)
+  - 35 data fields (moderate)
+  - 6 conditional branches (moderate)
+  - 11 SQL statements (high)
+  
+  ---
+  
+  ## Conversion Notes
+  
+  - 5 signed numeric field(s) need careful sign handling
+  - Embedded SQL requires Spring JDBC or JPA mapping
+  - 1 level-88 condition name(s) - map to boolean methods or enum
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  {"purpose":"ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders through embedded SQL operations.","overview":"The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and is structured into 10 paragraphs that handle initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses and backorders, writing updated orders, and finalizing the batch process. It operates on two primary files: VALID-ORDER-FILE for input and UPDATED-FILE for output, utilizing 14 data records with 35 fields to manage order details, SQL return codes, counters, and date handling. The program performs 11 embedded SQL statements including SELECT, UPDATE, INSERT, COMMIT, and ROLLBACK to interact with a DB2 database, ensuring transactional integrity and error handling. Key business logic includes inventory validation against available quantities, conditional branching for order status updates or backorder creation, and arithmetic computations for quantities and dates. External dependencies include DB2 and a SQLCODES copybook for standardized SQL return code handling. Conversion considerations highlight the need for careful sign handling of numeric fields and mapping embedded SQL to modern frameworks such as Spring JDBC or JPA, as well as translating level-88 condition names into boolean methods or enums for improved maintainability."}
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+
+========================================================================================================================
+TIMESTAMP: 2026-04-17 21:50:06.128
+CALL_ID: unknown_20260417_215004_224184
+PROVIDER: openai
+MODEL: gpt-4.1-mini
+COMPONENT: unknown
+STATUS: success
+------------------------------------------------------------------------------------------------------------------------
+DURATION: 1.904 seconds
+------------------------------------------------------------------------------------------------------------------------
+REQUEST MESSAGES:
+
+  Message 1 [SYSTEM]:
+  --------------------------------------------------------------------------------------------------------------------
+  You are summarizing a COBOL repository. Below are per-program summaries (purpose and overview) for every program in the project.
+  Write one short repo-level summary (2–5 sentences) that describes:
+  1. What this codebase is for overall.
+  2. Main themes (e.g. batch reporting, date utilities, CICS transactions).
+  3. How the main programs relate.
+  Be concise and factual. Output only the repo summary, no preamble.
+  --------------------------------------------------------------------------------------------------------------------
+
+  Message 2 [HUMAN]:
+  --------------------------------------------------------------------------------------------------------------------
+  ## ORDINV
+  Purpose: ORDINV is a batch COBOL program that processes order records by validating inventory, updating order statuses, and managing backorders through embedded SQL operations.
+  Overview: The ORDINV program begins execution at the 0000-MAIN-PROCESS paragraph and is structured into 10 paragraphs that handle initialization, reading orders, processing inventory checks, updating inventory, inserting order statuses and backorders, writing updated orders, and finalizing the batch process. It operates on two primary files: VALID-ORDER-FILE for input and UPDATED-FILE for output, utilizing 14 data records with 35 fields to manage order details, SQL return codes, counters, and date handling. The program performs 11 embedded SQL statements including SELECT, UPDATE, INSERT, COMMIT, and ROLLBACK to interact with a DB2 database, ensuring transactional integrity and error handling. Key business logic includes inventory validation against available quantities, conditional branching for order status updates or backorder creation, and arithmetic computations for quantities and dates. External dependencies include DB2 and a SQLCODES copybook for standardized SQL return code handling. Conversion considerations highlight the need for careful sign handling of numeric fields and mapping embedded SQL to modern frameworks such as Spring JDBC or JPA, as well as translating level-88 condition names into boolean methods or enums for improved maintainability.
+  
+  ## ORDVAL
+  Purpose: ORDVAL processes batch order records by validating customer information via embedded SQL and segregating valid and error orders into separate files.
+  Overview: ORDVAL is a batch COBOL program structured around eight paragraphs, beginning execution at 0000-MAIN-PROCESS. It reads order records from an input file, validates customer data through embedded DB2 SQL SELECT statements, and writes validated orders to a valid order file or errors to an error order file. The program uses multiple data structures including ORDER-RECORD, VALID-ORDER-RECORD, ERROR-ORDER-RECORD, and INVENTORY-STRUCTURE to manage order and inventory details. Key business logic includes customer validation, conditional branching based on validation results, and arithmetic operations for order processing. External dependencies include DB2 for SQL operations and copybooks for inventory and order structures. Conversion considerations highlight the need to replace embedded SQL with Spring JDBC or JPA mappings and to map COBOL level-88 condition names to boolean methods or enums for modern environments.
+  
+  --------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------------------------------
+RESPONSE CONTENT:
+
+  This codebase consists of batch COBOL programs designed for processing and validating order records within an inventory and customer management context. The main themes include embedded DB2 SQL operations for data validation, inventory checks, order status updates, and error handling, with a focus on transactional integrity and batch file processing. The ORDVAL program validates customer information and segregates orders into valid and error files, while ORDINV further processes these validated orders by checking inventory, updating statuses, and managing backorders, demonstrating a sequential workflow between validation and inventory management.
+
+------------------------------------------------------------------------------------------------------------------------
+TOKEN USAGE:
+  input_tokens: None
+  output_tokens: None
+  total_tokens: None
+------------------------------------------------------------------------------------------------------------------------
+========================================================================================================================
+

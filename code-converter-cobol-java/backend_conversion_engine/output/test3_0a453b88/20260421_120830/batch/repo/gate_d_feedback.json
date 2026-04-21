@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "pipeline_run_id": "25c925d3-7eff-4538-8442-fa4cd7b8644e",
+    "gate_d_path": "deep_agent",
+    "compilation_success": null,
+    "healing_iterations": null,
+    "total_fixes_applied": null,
+    "initial_error_count": null,
+    "final_error_count": null,
+    "error_reduction": null,
+    "deep_agent_success": true
+  },
+  "error_patterns": [],
+  "prompt_text": "Last Gate D path: deep_agent."
+}

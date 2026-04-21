@@ -1,0 +1,607 @@
+{
+  "artifact_type": "REST_SERVICE",
+  "base_package": "com.company.invcics",
+  "packages": {
+    "domain": "com.company.invcics.domain",
+    "batch": "com.company.invcics.batch",
+    "config": "com.company.invcics.config",
+    "service": "com.company.invcics.service",
+    "controller": "com.company.invcics.controller"
+  },
+  "entities": [
+    {
+      "name": "InvcicsProductRecord",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "PROD-CODE",
+          "type": "STRING",
+          "mapped_from_ir_field": "PROD-CODE"
+        },
+        {
+          "name": "PROD-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "PROD-NAME"
+        },
+        {
+          "name": "PROD-CATEGORY",
+          "type": "STRING",
+          "mapped_from_ir_field": "PROD-CATEGORY"
+        },
+        {
+          "name": "PROD-UNIT-PRICE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "PROD-UNIT-PRICE"
+        },
+        {
+          "name": "PROD-QTY-ON-HAND",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "PROD-QTY-ON-HAND"
+        },
+        {
+          "name": "PROD-REORDER-LEVEL",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "PROD-REORDER-LEVEL"
+        },
+        {
+          "name": "PROD-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "PROD-STATUS"
+        },
+        {
+          "name": "PROD-LAST-UPDATED",
+          "type": "STRING",
+          "mapped_from_ir_field": "PROD-LAST-UPDATED"
+        },
+        {
+          "name": "PROD-SUPPLIER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "PROD-SUPPLIER-ID"
+        }
+      ],
+      "mapped_from_record": "PRODUCT-RECORD"
+    },
+    {
+      "name": "InvcicsOrderRecord",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "ORD-NUMBER",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-NUMBER"
+        },
+        {
+          "name": "ORD-PROD-CODE",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-PROD-CODE"
+        },
+        {
+          "name": "ORD-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "ORD-QUANTITY"
+        },
+        {
+          "name": "ORD-UNIT-PRICE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "ORD-UNIT-PRICE"
+        },
+        {
+          "name": "ORD-TOTAL-AMOUNT",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "ORD-TOTAL-AMOUNT"
+        },
+        {
+          "name": "ORD-STATUS",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-STATUS"
+        },
+        {
+          "name": "ORD-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-DATE"
+        },
+        {
+          "name": "ORD-CUSTOMER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "ORD-CUSTOMER-ID"
+        }
+      ],
+      "mapped_from_record": "ORDER-RECORD"
+    },
+    {
+      "name": "InvcicsSupplierRecord",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "SUPP-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "SUPP-ID"
+        },
+        {
+          "name": "SUPP-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "SUPP-NAME"
+        },
+        {
+          "name": "SUPP-LEAD-DAYS",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "SUPP-LEAD-DAYS"
+        },
+        {
+          "name": "SUPP-RATING",
+          "type": "STRING",
+          "mapped_from_ir_field": "SUPP-RATING"
+        }
+      ],
+      "mapped_from_record": "SUPPLIER-RECORD"
+    },
+    {
+      "name": "InvcicsInventoryMapData",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "MAP-PROD-CODE",
+          "type": "STRING",
+          "mapped_from_ir_field": "MAP-PROD-CODE"
+        },
+        {
+          "name": "MAP-PROD-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "MAP-PROD-NAME"
+        },
+        {
+          "name": "MAP-PROD-PRICE",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "MAP-PROD-PRICE"
+        },
+        {
+          "name": "MAP-PROD-QTY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "MAP-PROD-QTY"
+        },
+        {
+          "name": "MAP-ORD-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "MAP-ORD-QUANTITY"
+        },
+        {
+          "name": "MAP-ACTION",
+          "type": "STRING",
+          "mapped_from_ir_field": "MAP-ACTION"
+        },
+        {
+          "name": "MAP-MESSAGE",
+          "type": "STRING",
+          "mapped_from_ir_field": "MAP-MESSAGE"
+        }
+      ],
+      "mapped_from_record": "INVENTORY-MAP-DATA"
+    },
+    {
+      "name": "InvcicsWsPriceCommarea",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "PRICE-PROD-CODE",
+          "type": "STRING",
+          "mapped_from_ir_field": "PRICE-PROD-CODE"
+        },
+        {
+          "name": "PRICE-QUANTITY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "PRICE-QUANTITY"
+        },
+        {
+          "name": "PRICE-UNIT-COST",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "PRICE-UNIT-COST"
+        },
+        {
+          "name": "PRICE-DISCOUNT-PCT",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "PRICE-DISCOUNT-PCT"
+        },
+        {
+          "name": "PRICE-TOTAL",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "PRICE-TOTAL"
+        },
+        {
+          "name": "PRICE-RESULT-CODE",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "PRICE-RESULT-CODE"
+        }
+      ],
+      "mapped_from_record": "WS-PRICE-COMMAREA"
+    },
+    {
+      "name": "InvcicsWsReorderCommarea",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "REORDER-PROD-CODE",
+          "type": "STRING",
+          "mapped_from_ir_field": "REORDER-PROD-CODE"
+        },
+        {
+          "name": "REORDER-SUPPLIER-ID",
+          "type": "STRING",
+          "mapped_from_ir_field": "REORDER-SUPPLIER-ID"
+        },
+        {
+          "name": "REORDER-QTY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "REORDER-QTY"
+        },
+        {
+          "name": "REORDER-RESULT-CODE",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "REORDER-RESULT-CODE"
+        },
+        {
+          "name": "REORDER-MSG",
+          "type": "STRING",
+          "mapped_from_ir_field": "REORDER-MSG"
+        }
+      ],
+      "mapped_from_record": "WS-REORDER-COMMAREA"
+    },
+    {
+      "name": "InvcicsWsResp",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-RESP",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-RESP"
+        }
+      ],
+      "mapped_from_record": "WS-RESP"
+    },
+    {
+      "name": "InvcicsWsResp2",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-RESP2",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-RESP2"
+        }
+      ],
+      "mapped_from_record": "WS-RESP2"
+    },
+    {
+      "name": "InvcicsWsProductCode",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-PRODUCT-CODE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-PRODUCT-CODE"
+        }
+      ],
+      "mapped_from_record": "WS-PRODUCT-CODE"
+    },
+    {
+      "name": "InvcicsWsOrderNumber",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-ORDER-NUMBER",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-ORDER-NUMBER"
+        }
+      ],
+      "mapped_from_record": "WS-ORDER-NUMBER"
+    },
+    {
+      "name": "InvcicsWsAdjustedQty",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-ADJUSTED-QTY",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ADJUSTED-QTY"
+        }
+      ],
+      "mapped_from_record": "WS-ADJUSTED-QTY"
+    },
+    {
+      "name": "InvcicsWsTotalCost",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-TOTAL-COST",
+          "type": "DECIMAL",
+          "mapped_from_ir_field": "WS-TOTAL-COST"
+        }
+      ],
+      "mapped_from_record": "WS-TOTAL-COST"
+    },
+    {
+      "name": "InvcicsWsErrorFlag",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-ERROR-FLAG",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-ERROR-FLAG"
+        }
+      ],
+      "mapped_from_record": "WS-ERROR-FLAG"
+    },
+    {
+      "name": "InvcicsWsBrowseComplete",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-BROWSE-COMPLETE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-BROWSE-COMPLETE"
+        }
+      ],
+      "mapped_from_record": "WS-BROWSE-COMPLETE"
+    },
+    {
+      "name": "InvcicsWsItemsFound",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-ITEMS-FOUND",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-ITEMS-FOUND"
+        }
+      ],
+      "mapped_from_record": "WS-ITEMS-FOUND"
+    },
+    {
+      "name": "InvcicsWsQueueName",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-QUEUE-NAME",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-QUEUE-NAME"
+        }
+      ],
+      "mapped_from_record": "WS-QUEUE-NAME"
+    },
+    {
+      "name": "InvcicsWsQueueItem",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-QUEUE-ITEM",
+          "type": "INTEGER",
+          "mapped_from_ir_field": "WS-QUEUE-ITEM"
+        }
+      ],
+      "mapped_from_record": "WS-QUEUE-ITEM"
+    },
+    {
+      "name": "InvcicsWsCurrentDate",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-CURRENT-DATE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-CURRENT-DATE"
+        }
+      ],
+      "mapped_from_record": "WS-CURRENT-DATE"
+    },
+    {
+      "name": "InvcicsWsProductFile",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-PRODUCT-FILE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-PRODUCT-FILE"
+        }
+      ],
+      "mapped_from_record": "WS-PRODUCT-FILE"
+    },
+    {
+      "name": "InvcicsWsOrderFile",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-ORDER-FILE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-ORDER-FILE"
+        }
+      ],
+      "mapped_from_record": "WS-ORDER-FILE"
+    },
+    {
+      "name": "InvcicsWsSupplierFile",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-SUPPLIER-FILE",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-SUPPLIER-FILE"
+        }
+      ],
+      "mapped_from_record": "WS-SUPPLIER-FILE"
+    },
+    {
+      "name": "InvcicsWsPricingPgm",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-PRICING-PGM",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-PRICING-PGM"
+        }
+      ],
+      "mapped_from_record": "WS-PRICING-PGM"
+    },
+    {
+      "name": "InvcicsWsReorderPgm",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-REORDER-PGM",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-REORDER-PGM"
+        }
+      ],
+      "mapped_from_record": "WS-REORDER-PGM"
+    },
+    {
+      "name": "InvcicsWsInvMap",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-INV-MAP",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-INV-MAP"
+        }
+      ],
+      "mapped_from_record": "WS-INV-MAP"
+    },
+    {
+      "name": "InvcicsWsInvMapset",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-INV-MAPSET",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-INV-MAPSET"
+        }
+      ],
+      "mapped_from_record": "WS-INV-MAPSET"
+    },
+    {
+      "name": "InvcicsWsNextTransid",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "WS-NEXT-TRANSID",
+          "type": "STRING",
+          "mapped_from_ir_field": "WS-NEXT-TRANSID"
+        }
+      ],
+      "mapped_from_record": "WS-NEXT-TRANSID"
+    },
+    {
+      "name": "InvcicsDfhcommarea",
+      "package": "com.company.invcics.domain",
+      "fields": [
+        {
+          "name": "DFHCOMMAREA",
+          "type": "STRING",
+          "mapped_from_ir_field": "DFHCOMMAREA"
+        }
+      ],
+      "mapped_from_record": "DFHCOMMAREA"
+    }
+  ],
+  "services": [
+    {
+      "name": "InvcicsService",
+      "package": "com.company.invcics.service",
+      "methods": [
+        {
+          "name": "0000MainProcess",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "0000-MAIN-PROCESS"
+        },
+        {
+          "name": "1000ReceiveRequest",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "1000-RECEIVE-REQUEST"
+        },
+        {
+          "name": "2000ProcessInquiry",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2000-PROCESS-INQUIRY"
+        },
+        {
+          "name": "2100ReadProduct",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2100-READ-PRODUCT"
+        },
+        {
+          "name": "2200BrowseLowStock",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2200-BROWSE-LOW-STOCK"
+        },
+        {
+          "name": "2210WriteToQueue",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2210-WRITE-TO-QUEUE"
+        },
+        {
+          "name": "2300CheckReorder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "2300-CHECK-REORDER"
+        },
+        {
+          "name": "3000ProcessAdjustment",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "3000-PROCESS-ADJUSTMENT"
+        },
+        {
+          "name": "4000ProcessOrder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "4000-PROCESS-ORDER"
+        },
+        {
+          "name": "4100CalculatePricing",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "4100-CALCULATE-PRICING"
+        },
+        {
+          "name": "4200CreateOrder",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "4200-CREATE-ORDER"
+        },
+        {
+          "name": "4300UpdateStock",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "4300-UPDATE-STOCK"
+        },
+        {
+          "name": "5000ProcessDelete",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "5000-PROCESS-DELETE"
+        },
+        {
+          "name": "6000SendResponse",
+          "params": [],
+          "return_type": "void",
+          "mapped_from_paragraph": "6000-SEND-RESPONSE"
+        }
+      ]
+    }
+  ],
+  "batch_jobs": [],
+  "rest_endpoints": [
+    {
+      "controller_name": "InvcicsController",
+      "path": "/api/invcics",
+      "method": "POST",
+      "handler": "invcics"
+    }
+  ],
+  "metadata": {
+    "generated_by": "rule_based_summarizer",
+    "timestamp": "2026-04-18T18:50:09.435472"
+  }
+}

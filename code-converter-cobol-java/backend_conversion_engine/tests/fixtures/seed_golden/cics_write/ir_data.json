@@ -1,0 +1,26 @@
+{
+  "control_flow": {
+    "paragraphs": [
+      {
+        "name": "WRITE-CUSTOMER",
+        "statements": [
+          {
+            "stmt_type": "EXEC_CICS",
+            "metadata": {
+              "cics_context": {
+                "command": "WRITE",
+                "file_name": "CUSTFILE",
+                "from_field": "WS-CUST-REC"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "data_division": {
+    "working_storage": [
+      {"name": "WS-CUST-REC", "java_name": "wsCustRec"}
+    ]
+  }
+}

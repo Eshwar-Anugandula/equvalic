@@ -1,0 +1,131 @@
+package {{ package }};
+
+{% if use_lombok %}
+import lombok.extern.slf4j.Slf4j;
+{% endif %}
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.dao.DataAccessResourceFailureException;
+
+import {{ dto_package }}.{{ class_name.replace('Service', '') }}ProgramContext;
+import {{ exception_package }}.BusinessException;
+import {{ exception_package }}.ValidationException;
+import {{ exception_package }}.RecordNotFoundException;
+
+{% if service_dependencies %}
+// Service dependency context imports
+{% for dep in service_dependencies %}
+import {{ dto_package }}.{{ dep.name.replace('Service', '') }}ProgramContext;
+{% endfor %}
+{% endif %}
+
+{% if repositories %}
+// Repository imports
+{% for repo in repositories %}
+import {{ repo.package }}.{{ repo.name }};
+{% endfor %}
+{% endif %}
+
+{% if entities %}
+// Entity imports
+{% for entity in entities %}
+import {{ entity.package }}.{{ entity.name }};
+{% endfor %}
+{% endif %}
+
+{% if cursor_dtos %}
+// DTO imports
+{% for dto in cursor_dtos %}
+import {{ dto_package }}.{{ dto.class_name }};
+{% endfor %}
+{% endif %}
+
+import java.math.BigDecimal;
+import java.util.Optional;
+import java.util.List;
+
+/**
+ * Service for {{ program_name }} COBOL Program
+ * 
+ * Purpose: {{ purpose }}
+ * 
+ * Overview:
+ * {{ overview }}
+ * 
+ * CRITICAL: This service is stateless (Spring Singleton).
+ * All program state is managed through ProgramContext parameter.
+ * 
+ * Generated from COBOL to Java Conversion Engine V2.2
+ */
+@Service
+{% if use_lombok %}
+@Slf4j
+{% endif %}
+public class {{ class_name }} {
+    
+    {% if service_dependencies %}
+    // Service dependencies (inter-program calls)
+    {% for dep in service_dependencies %}
+    @Autowired
+    private {{ dep.name }} {{ dep.variable }};
+    
+    {% endfor %}
+    {% endif %}
+    {% if repositories %}
+    // Repository dependencies
+    {% for repo in repositories %}
+    @Autowired
+    private {{ repo.name }} {{ repo.variable }};
+    
+    {% endfor %}
+    {% else %}
+    // TODO: Inject repositories when database entities are defined
+    {% endif %}
+    
+    /**
+     * Main entry point for {{ program_name }} program
+     * 
+     * @param ctx Program context containing all WORKING-STORAGE variables
+     * @return Updated program context
+     */
+    @Transactional
+    public {{ class_name.replace('Service', '') }}ProgramContext execute(
+            {{ class_name.replace('Service', '') }}ProgramContext ctx) {
+        
+        {% if use_lombok %}
+        log.info("Executing {{ program_name }} program");
+        {% endif %}
+        
+        {% if has_business_logic %}
+        // Call main program logic
+        {% if main_method_name %}
+        {{ main_method_name }}(ctx);
+        {% else %}
+        // TODO: No main entry point found
+        log.warn("No main entry point defined for {{ program_name }}");
+        {% endif %}
+        {% else %}
+        // TODO: Business logic will be generated from COBOL PROCEDURE DIVISION
+        {% endif %}
+        
+        {% if use_lombok %}
+        log.info("{{ program_name }} program execution completed");
+        {% endif %}
+        
+        return ctx;
+    }
+    
+    {% if generated_methods %}
+    // ========================================================================
+    // GENERATED BUSINESS METHODS (from COBOL PROCEDURE DIVISION)
+    // ========================================================================
+    
+    {% for method in generated_methods %}
+{{ method }}
+    
+    {% endfor %}
+    {% else %}
+    // TODO: Business methods will be generated from COBOL paragraphs
+    {% endif %}
+}

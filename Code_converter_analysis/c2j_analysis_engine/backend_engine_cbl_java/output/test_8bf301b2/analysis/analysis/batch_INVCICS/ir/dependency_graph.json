@@ -1,0 +1,150 @@
+{
+  "programs": [
+    "INVCICS"
+  ],
+  "calls": {
+    "INVCICS": []
+  },
+  "files": {
+    "INVCICS": []
+  },
+  "call_frequency": {
+    "INVCICS": {}
+  },
+  "file_access_patterns": {
+    "INVCICS": {}
+  },
+  "copybook_dependencies": {
+    "INVCICS": []
+  },
+  "data_item_dependencies": {
+    "INVCICS": {}
+  },
+  "paragraph_dependencies": {
+    "INVCICS": {
+      "0000-MAIN-PROCESS": [
+        "3000-PROCESS-ADJUSTMENT",
+        "2000-PROCESS-INQUIRY",
+        "5000-PROCESS-DELETE",
+        "6000-SEND-RESPONSE",
+        "4000-PROCESS-ORDER",
+        "1000-RECEIVE-REQUEST"
+      ],
+      "2000-PROCESS-INQUIRY": [
+        "2300-CHECK-REORDER",
+        "2200-BROWSE-LOW-STOCK",
+        "2100-READ-PRODUCT"
+      ],
+      "2200-BROWSE-LOW-STOCK": [
+        "2210-WRITE-TO-QUEUE"
+      ],
+      "3000-PROCESS-ADJUSTMENT": [
+        "2100-READ-PRODUCT"
+      ],
+      "4000-PROCESS-ORDER": [
+        "4200-CREATE-ORDER",
+        "4300-UPDATE-STOCK",
+        "4100-CALCULATE-PRICING",
+        "2100-READ-PRODUCT"
+      ],
+      "5000-PROCESS-DELETE": [
+        "2100-READ-PRODUCT"
+      ]
+    }
+  },
+  "granular_calls": {
+    "INVCICS": {}
+  },
+  "orphaned_paragraphs": {
+    "INVCICS": []
+  },
+  "orphaned_variables": {
+    "INVCICS": [
+      "DFHCOMMAREA",
+      "INVENTORY-MAP-DATA",
+      "MAP-ACTION",
+      "MAP-MESSAGE",
+      "MAP-PROD-NAME",
+      "MAP-PROD-PRICE",
+      "MAP-PROD-QTY",
+      "ORD-DATE",
+      "ORD-NUMBER",
+      "ORD-STATUS",
+      "ORDER-RECORD",
+      "PRICE-DISCOUNT-PCT",
+      "PRICE-RESULT-CODE",
+      "PRICE-TOTAL",
+      "PROD-CATEGORY",
+      "PROD-CODE",
+      "PROD-LAST-UPDATED",
+      "PROD-NAME",
+      "PROD-QTY-ON-HAND",
+      "PROD-REORDER-LEVEL",
+      "PROD-STATUS",
+      "PROD-SUPPLIER-ID",
+      "PRODUCT-RECORD",
+      "REORDER-MSG",
+      "REORDER-PROD-CODE",
+      "REORDER-QTY",
+      "REORDER-RESULT-CODE",
+      "REORDER-SUPPLIER-ID",
+      "SUPP-ID",
+      "SUPP-LEAD-DAYS",
+      "SUPP-NAME",
+      "SUPP-RATING",
+      "SUPPLIER-RECORD",
+      "WS-ADJUSTED-QTY",
+      "WS-BROWSE-COMPLETE",
+      "WS-CURRENT-DATE",
+      "WS-ERROR-FLAG",
+      "WS-INV-MAP",
+      "WS-INV-MAPSET",
+      "WS-ITEMS-FOUND",
+      "WS-NEXT-TRANSID",
+      "WS-ORDER-FILE",
+      "WS-ORDER-NUMBER",
+      "WS-PRICE-COMMAREA",
+      "WS-PRICING-PGM",
+      "WS-PRODUCT-FILE",
+      "WS-QUEUE-ITEM",
+      "WS-QUEUE-NAME",
+      "WS-REORDER-COMMAREA",
+      "WS-REORDER-PGM",
+      "WS-RESP",
+      "WS-RESP2",
+      "WS-SUPPLIER-FILE"
+    ]
+  },
+  "paragraph_variable_usage": {
+    "INVCICS": {
+      "4100-CALCULATE-PRICING": [
+        "MAP-ORD-QUANTITY",
+        "PRICE-PROD-CODE",
+        "PRICE-QUANTITY",
+        "PRICE-UNIT-COST",
+        "PROD-UNIT-PRICE",
+        "WS-PRODUCT-CODE"
+      ],
+      "4200-CREATE-ORDER": [
+        "MAP-ORD-QUANTITY",
+        "MAP-PROD-CODE",
+        "ORD-CUSTOMER-ID",
+        "ORD-PROD-CODE",
+        "ORD-QUANTITY",
+        "ORD-TOTAL-AMOUNT",
+        "ORD-UNIT-PRICE",
+        "PROD-UNIT-PRICE",
+        "WS-PRODUCT-CODE",
+        "WS-TOTAL-COST"
+      ],
+      "6000-SEND-RESPONSE": [
+        "MAP-PROD-CODE",
+        "WS-PRODUCT-CODE"
+      ]
+    }
+  },
+  "stub_functions": {},
+  "stub_paragraphs": {
+    "INVCICS": []
+  }
+}

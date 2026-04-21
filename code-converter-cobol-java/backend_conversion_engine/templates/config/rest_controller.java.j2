@@ -1,0 +1,44 @@
+package {{ package }};
+
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.beans.factory.annotation.Autowired;
+import {{ service_package }}.{{ service_class }};
+import {{ context_package }}.{{ context_class }};
+
+/**
+ * REST controller for {{ program_name }}
+ * Exposes the service as a REST API endpoint
+ * 
+ * Generated from COBOL program: {{ program_name }}
+ */
+@RestController
+@RequestMapping("/api/{{ program_name | kebab_case }}")
+public class {{ controller_class }} {
+    
+    @Autowired
+    private {{ service_class }} {{ service_variable }};
+    
+    /**
+     * Execute {{ program_name }} service
+     * 
+     * @param ctx Program context with input parameters
+     * @return Program context with results
+     */
+    @PostMapping("/execute")
+    public {{ context_class }} execute(@RequestBody {{ context_class }} ctx) {
+        return {{ service_variable }}.execute(ctx);
+    }
+    
+    /**
+     * Health check endpoint
+     * 
+     * @return Status message
+     */
+    @PostMapping("/health")
+    public String health() {
+        return "{{ program_name }} service is running";
+    }
+}
