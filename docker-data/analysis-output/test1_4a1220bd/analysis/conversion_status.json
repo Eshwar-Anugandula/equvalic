@@ -1,0 +1,533 @@
+{
+  "success": true,
+  "project_id": "",
+  "generated_at": "2026-04-22T08:40:10.282883",
+  "input_counts": {
+    "cobol": 2,
+    "cobol_batch": 2,
+    "cobol_cics": 0,
+    "copybooks": 0,
+    "jcl": 0,
+    "total": 2
+  },
+  "output_counts": {
+    "successful": 1,
+    "partial": 1,
+    "failed": 0,
+    "total": 2,
+    "breakdown": {
+      "cobol_batch": {
+        "successful": 1,
+        "partial": 1,
+        "failed": 0
+      },
+      "cobol_cics": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "jcl": {
+        "successful": 0,
+        "partial": 0,
+        "failed": 0
+      },
+      "copybooks": {
+        "count": 0,
+        "note": "included_as_dependencies"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "DATECALC.cbl",
+      "relative_path": "test1/DATECALC.cbl",
+      "type": "cobol",
+      "status": "success",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        }
+      ],
+      "issue": null
+    },
+    {
+      "name": "DATEDAYS.cbl",
+      "relative_path": "test1/DATEDAYS.cbl",
+      "type": "cobol",
+      "status": "partial",
+      "stages": [
+        {
+          "name": "Discovery",
+          "status": "success"
+        },
+        {
+          "name": "Preprocess",
+          "status": "success"
+        },
+        {
+          "name": "Parse",
+          "status": "success"
+        },
+        {
+          "name": "IR Generation",
+          "status": "success"
+        },
+        {
+          "name": "SQL Extraction",
+          "status": "skipped"
+        },
+        {
+          "name": "Summarization",
+          "status": "success"
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "20 error(s), 0 healing attempt(s)",
+          "errors": []
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "20 error(s), 0 healing attempt(s)",
+          "errors": []
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "20 error(s), 0 healing attempt(s)",
+          "errors": []
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "20 error(s), 0 healing attempt(s)",
+          "errors": []
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        },
+        {
+          "name": "Code Generation (Gate A)",
+          "status": "success"
+        },
+        {
+          "name": "Service Generation (Gate B)",
+          "status": "success"
+        },
+        {
+          "name": "Type Consistency (Gate C)",
+          "status": "success"
+        },
+        {
+          "name": "Compilation (Gate D)",
+          "status": "failed",
+          "detail": "20 error(s), 0 healing attempt(s)",
+          "errors": []
+        },
+        {
+          "name": "Semantic Equivalence",
+          "status": "success",
+          "detail": "91% IR coverage (10/11)",
+          "missing": [
+            "MAIN-LOGIC: CALL"
+          ]
+        }
+      ],
+      "issue": "Compilation: 20 error(s) \u2014 open row for details",
+      "diagnostics": {
+        "gate_failed": "Compilation (Gate D)",
+        "compilation_errors": [
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+            "line": 36,
+            "column": 33,
+            "message": "incompatible types: com.company.cobolconversion.shared.dto.DatedaysProgramContext cannot be converted to com.company.cobolconversion.shared.dto.DatecalcProgramContext",
+            "cobol_paragraph": null,
+            "explanation": "Type mismatch: The method returns one type but the caller expects another. Check the COBOL data type mapping."
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 72,
+            "column": 31,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 79,
+            "column": 31,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 79,
+            "column": 60,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 81,
+            "column": 31,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 81,
+            "column": 83,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 83,
+            "column": 31,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 83,
+            "column": 81,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 89,
+            "column": 31,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 89,
+            "column": 59,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 91,
+            "column": 31,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 91,
+            "column": 82,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 93,
+            "column": 31,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 93,
+            "column": 80,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 97,
+            "column": 54,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 97,
+            "column": 85,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 100,
+            "column": 16,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java",
+            "line": 100,
+            "column": 51,
+            "message": "cannot find symbol",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": null,
+            "line": null,
+            "column": null,
+            "message": "Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project DATEDAYS-module: Compilation failure: Compilation failure:",
+            "cobol_paragraph": null,
+            "explanation": ""
+          },
+          {
+            "java_file": "DATEDAYS-module/src/main/java/com/company/cobolconversion/main/DatedaysRunner.java",
+            "line": 36,
+            "column": 33,
+            "message": "incompatible types: com.company.cobolconversion.shared.dto.DatedaysProgramContext cannot be converted to com.company.cobolconversion.shared.dto.DatecalcProgramContext",
+            "cobol_paragraph": null,
+            "explanation": "Type mismatch: The method returns one type but the caller expects another. Check the COBOL data type mapping."
+          }
+        ],
+        "compilation_errors_truncated": true,
+        "semantic_gaps": {
+          "overall_coverage_pct": 90.9090909090909,
+          "missing_operations": [
+            "MAIN-LOGIC: CALL"
+          ],
+          "warning_count": 0
+        },
+        "healing_telemetry": {
+          "iterations_used": 1,
+          "initial_error_count": 0,
+          "final_error_count": 0,
+          "oscillation_detected": false,
+          "error_families": {},
+          "manual_review_methods": []
+        },
+        "paragraph_breakdown": [
+          {
+            "paragraph_name": "MAIN-LOGIC",
+            "coverage_pct": 90.9090909090909,
+            "matched": 10,
+            "total": 11,
+            "missing_operations": [
+              "CALL"
+            ],
+            "is_valid": true
+          }
+        ],
+        "paragraph_breakdown_truncated": false,
+        "test_summary": {
+          "tests_run": 0,
+          "failures": 0,
+          "errors": 0,
+          "maven_output_snippet": "\u001b[0m[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] cobol-conversion                                                   [pom]\n[INFO] shared-module                                                      [jar]\n[INFO] DATECALC-module                                                    [jar]\n[INFO] DATEDAYS-module                                                    [jar]\n[INFO] \n[INFO] ------------<"
+        },
+        "quality_score": 27,
+        "retry_history": [
+          {
+            "timestamp": "2026-04-22T08:32:16.691030Z",
+            "action": "initial",
+            "strategy": "",
+            "status": "NOT_STARTED"
+          },
+          {
+            "timestamp": "2026-04-22T08:36:46.081325+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-22T08:40:09.261851+00:00",
+            "action": "wave_plan_consumer",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-22T08:45:31.703117+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "IN_FLIGHT"
+          },
+          {
+            "timestamp": "2026-04-22T08:49:48.523206+00:00",
+            "action": "retry",
+            "strategy": "",
+            "status": "FAILED"
+          },
+          {
+            "timestamp": "2026-04-22T08:49:48.603312+00:00",
+            "action": "retry",
+            "strategy": "full_pipeline",
+            "status": "FAILED"
+          }
+        ],
+        "retry_count": 3
+      }
+    }
+  ],
+  "conversion_health_card": {
+    "overall_status": "needs_review",
+    "gates": [
+      {
+        "gate": "IR Validation",
+        "status": "pass",
+        "detail": "2 program(s)"
+      },
+      {
+        "gate": "Code Generation",
+        "status": "pass",
+        "detail": "0 POM error(s), 0 auto-fix(es)",
+        "items": []
+      },
+      {
+        "gate": "LLM Service Generation",
+        "status": "pass",
+        "detail": "6 LLM call(s), 0 stub(s)"
+      },
+      {
+        "gate": "Type Consistency",
+        "status": "skip",
+        "detail": "0 fix(es)"
+      },
+      {
+        "gate": "Compilation + Healing",
+        "status": "pass",
+        "detail": "compile OK"
+      },
+      {
+        "gate": "Semantic Equivalence",
+        "status": "pass",
+        "detail": "91% IR coverage"
+      },
+      {
+        "gate": "Testing",
+        "status": "fail",
+        "detail": "3 test(s)"
+      },
+      {
+        "gate": "Architecture Lint",
+        "status": "pass",
+        "detail": "0 violation(s)",
+        "items": []
+      }
+    ],
+    "summary": {
+      "programs_converted": 1,
+      "compile_success": true,
+      "semantic_coverage_pct": 90.9,
+      "tests_passed": false,
+      "total_llm_calls": 6,
+      "total_stubs": 0
+    }
+  }
+}

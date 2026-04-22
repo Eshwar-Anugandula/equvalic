@@ -77,9 +77,12 @@ def derive_scan_base_packages(
             if mod in ("shared-module", "util-module", "main-module"):
                 add(pkg)
 
-    # Ensure conventional roots exist when manifest used different group_id
+    # Ensure canonical generated roots exist when the manifest still carries
+    # legacy shared packages such as ``com.company.shared.model``.
     add(f"{group_id}.util.service")
     add(f"{group_id}.shared")
+    add(f"{group_id}.shared.model")
+    add(f"{group_id}.shared.repository")
     # Shared-module Spring beans (e.g. CICS helpers) and legacy ``.services`` package
     add(f"{group_id}.shared.service")
     add(f"{group_id}.services")
@@ -116,12 +119,15 @@ def derive_jpa_scan_packages(
         elif ctype == "REPOSITORY":
             repo[pkg] = None
 
+    # Always include the canonical generated shared-module JPA roots. The
+    # manifest can legitimately contain ``com.company.shared.model`` for
+    # copybook/DTO classes, while generated JPA entities live under
+    # ``{group_id}.shared.model`` and repositories under
+    # ``{group_id}.shared.repository``.
+    entity.setdefault(f"{group_id}.shared.model", None)
+    repo.setdefault(f"{group_id}.shared.repository", None)
+
     entity_list = list(entity.keys())
     repo_list = list(repo.keys())
-
-    if not entity_list:
-        entity_list = [f"{group_id}.shared.model"]
-    if not repo_list:
-        repo_list = [f"{group_id}.shared.repository"]
 
     return entity_list, repo_list

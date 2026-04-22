@@ -1,0 +1,1028 @@
+{
+  "project_id": "test3",
+  "nodes": [
+    {
+      "id": "ORDSTRUC",
+      "type": "copybook",
+      "field_count": 8,
+      "checksum": "sha256:ff26eee47ab4e8d5",
+      "consumers": [
+        "ORDVAL"
+      ],
+      "java_binding": {
+        "module": "shared-module",
+        "package": "com.company.shared.model",
+        "entities": [
+          "OrderStructure"
+        ],
+        "visibility": "public",
+        "generation_policy": "SINGLE_OWNER"
+      }
+    },
+    {
+      "id": "INVSTRUC",
+      "type": "copybook",
+      "field_count": 7,
+      "checksum": "sha256:42f2ae1370f179dc",
+      "consumers": [
+        "ORDVAL"
+      ],
+      "java_binding": {
+        "module": "shared-module",
+        "package": "com.company.shared.model",
+        "entities": [
+          "InventoryStructure"
+        ],
+        "visibility": "public",
+        "generation_policy": "SINGLE_OWNER"
+      }
+    },
+    {
+      "id": "SQLCODES",
+      "type": "copybook",
+      "field_count": 5,
+      "checksum": "sha256:ee52053edb24f3f4",
+      "consumers": [
+        "ORDINV"
+      ],
+      "java_binding": {
+        "module": "shared-module",
+        "package": "com.company.shared.model",
+        "entities": [
+          "SqlReturnCodes"
+        ],
+        "visibility": "public",
+        "generation_policy": "SINGLE_OWNER"
+      }
+    },
+    {
+      "id": "ORDVAL",
+      "type": "program",
+      "ir_path": "/workspace/Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java/output/test3_93729934/analysis/analysis/batch_ORDVAL/ir/IR.json",
+      "classification": {
+        "execution_environment": [
+          "Batch"
+        ],
+        "data_access": [
+          "DB2"
+        ],
+        "functional_role": "Main Programs",
+        "programming_model": "Structured COBOL",
+        "hybrid": [
+          "Batch-DB2"
+        ]
+      }
+    },
+    {
+      "id": "ORDINV",
+      "type": "program",
+      "ir_path": "/workspace/Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java/output/test3_93729934/analysis/analysis/batch_ORDINV/ir/IR.json",
+      "classification": {
+        "execution_environment": [
+          "Batch"
+        ],
+        "data_access": [
+          "DB2"
+        ],
+        "functional_role": "Main Programs",
+        "programming_model": "Structured COBOL",
+        "hybrid": [
+          "Batch-DB2"
+        ]
+      }
+    },
+    {
+      "id": "EXECUTE",
+      "type": "jcl",
+      "job_name": "EXECUTE",
+      "programs_orchestrated": [
+        "IKJEFT01",
+        "IKJEFT01",
+        "ORDVAL",
+        "ORDINV"
+      ],
+      "program_count": 4,
+      "dataset_count": 7,
+      "step_count": 4
+    }
+  ],
+  "edges": [
+    {
+      "from": "EXECUTE",
+      "to": "IKJEFT01",
+      "type": "ORCHESTRATES",
+      "step": "STEP010",
+      "order": 1,
+      "label": "executes (STEP010)"
+    },
+    {
+      "from": "EXECUTE",
+      "to": "IKJEFT01",
+      "type": "ORCHESTRATES",
+      "step": "STEP010",
+      "order": 1,
+      "label": "executes (STEP010)"
+    },
+    {
+      "from": "EXECUTE",
+      "to": "ORDVAL",
+      "type": "ORCHESTRATES",
+      "step": "STEP010",
+      "order": 3,
+      "label": "executes (STEP010)"
+    },
+    {
+      "from": "EXECUTE",
+      "to": "ORDINV",
+      "type": "ORCHESTRATES",
+      "step": "STEP020",
+      "order": 4,
+      "label": "executes (STEP020)"
+    },
+    {
+      "from": "ORDVAL",
+      "to": "ORDSTRUC",
+      "type": "USES_COPYBOOK"
+    },
+    {
+      "from": "ORDVAL",
+      "to": "INVSTRUC",
+      "type": "USES_COPYBOOK"
+    },
+    {
+      "from": "ORDINV",
+      "to": "SQLCODES",
+      "type": "USES_COPYBOOK"
+    },
+    {
+      "from": "ORDVAL",
+      "to": "CUSTOMER",
+      "type": "DB2_TABLE"
+    },
+    {
+      "from": "ORDINV",
+      "to": "ORDER_STATUS",
+      "type": "DB2_TABLE"
+    },
+    {
+      "from": "ORDINV",
+      "to": "INVENTORY",
+      "type": "DB2_TABLE"
+    },
+    {
+      "from": "ORDINV",
+      "to": "ORDVAL",
+      "type": "SHARES_FILE",
+      "file": "VALID-ORDER-FILE"
+    },
+    {
+      "from": "ORDVAL",
+      "to": "ORDINV",
+      "type": "DATA_FLOW_VIA_FILE",
+      "file": "VALID-ORDER-FILE"
+    }
+  ],
+  "conversion_order": [
+    "INVSTRUC",
+    "ORDSTRUC",
+    "SQLCODES",
+    "ORDVAL",
+    "ORDINV"
+  ],
+  "circular_dependencies": [],
+  "semantic_validation": {
+    "validation_passed": true,
+    "copybook_consistency": {
+      "status": "PASS",
+      "copybooks_validated": 3,
+      "fields_validated": 20
+    },
+    "call_linkage_matching": {
+      "status": "PASS",
+      "calls_validated": 0,
+      "calls_matched": 0,
+      "details": []
+    },
+    "errors": [],
+    "warnings": [],
+    "infos": []
+  },
+  "copybook_registry": {
+    "ORDSTRUC": {
+      "signature": "ORDER-STRUCTURE.FILLER-2:X ( 143 )|ORDER-STRUCTURE.OS-CURRENCY:X ( 3 )|ORDER-STRUCTURE.OS-CUSTOMER-ID:X ( 10 )|ORDER-STRUCTURE.OS-ORDER-AMOUNT:9 ( 7 ) V99|ORDER-STRUCTURE.OS-ORDER-DATE:X ( 10 )|ORDER-STRUCTURE.OS-ORDER-ID:X ( 10 )|ORDER-STRUCTURE.OS-PRODUCT-ID:X ( 10 )|ORDER-STRUCTURE.OS-QUANTITY:9 ( 5 )",
+      "checksum": "sha256:ff26eee47ab4e8d5",
+      "field_count": 8,
+      "consumers": [
+        "ORDVAL"
+      ],
+      "records": [
+        {
+          "name": "ORDER-STRUCTURE",
+          "level": 1,
+          "fields": [
+            {
+              "name": "OS-ORDER-ID",
+              "java_name": "osOrderId",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 10 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 10 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "OS-CUSTOMER-ID",
+              "java_name": "osCustomerId",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 10 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 10 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "OS-PRODUCT-ID",
+              "java_name": "osProductId",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 10 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 10 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "OS-QUANTITY",
+              "java_name": "osQuantity",
+              "type": "BigDecimal",
+              "cobol_type": "INTEGER",
+              "pic": "9 ( 5 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "9 ( 5 )",
+                  "signed": false,
+                  "integer_digits": 5,
+                  "decimal_digits": 0,
+                  "total_digits": 5,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 5,
+                "domain_type": "BigDecimal",
+                "dao_type": "BigDecimal",
+                "type_mapping_rule": "custom_count_fields",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseDisplayNumeric",
+                "formatting_method": "DataSerializationUtils.formatDisplayNumeric",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "OS-ORDER-DATE",
+              "java_name": "osOrderDate",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 10 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 10 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "OS-ORDER-AMOUNT",
+              "java_name": "osOrderAmount",
+              "type": "BigDecimal",
+              "cobol_type": "DECIMAL",
+              "pic": "9 ( 7 ) V99",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "9 ( 7 ) V99",
+                  "signed": false,
+                  "integer_digits": 7,
+                  "decimal_digits": 2,
+                  "total_digits": 9,
+                  "has_decimal": true
+                },
+                "is_comp3": false,
+                "decimal_scale": 2,
+                "is_signed": false,
+                "total_digits": 9,
+                "domain_type": "BigDecimal",
+                "dao_type": "BigDecimal",
+                "type_mapping_rule": "custom_amount_fields",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseDisplayNumeric",
+                "formatting_method": "DataSerializationUtils.formatDisplayNumeric",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "OS-CURRENCY",
+              "java_name": "osCurrency",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 3 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 3 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "FILLER-2",
+              "java_name": "filler2",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 143 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "ORDER-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 143 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            }
+          ],
+          "metadata": {
+            "section": "WORKING-STORAGE"
+          }
+        }
+      ]
+    },
+    "INVSTRUC": {
+      "signature": "INVENTORY-STRUCTURE.FILLER-3:X ( 108 )|INVENTORY-STRUCTURE.INV-AVAILABLE-QTY:9 ( 7 )|INVENTORY-STRUCTURE.INV-PRODUCT-ID:X ( 10 )|INVENTORY-STRUCTURE.INV-PRODUCT-NAME:X ( 50 )|INVENTORY-STRUCTURE.INV-REORDER-LEVEL:9 ( 5 )|INVENTORY-STRUCTURE.INV-RESERVED-QTY:9 ( 7 )|INVENTORY-STRUCTURE.INV-UNIT-PRICE:9 ( 7 ) V99",
+      "checksum": "sha256:42f2ae1370f179dc",
+      "field_count": 7,
+      "consumers": [
+        "ORDVAL"
+      ],
+      "records": [
+        {
+          "name": "INVENTORY-STRUCTURE",
+          "level": 1,
+          "fields": [
+            {
+              "name": "INV-PRODUCT-ID",
+              "java_name": "invProductId",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 10 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "INVENTORY-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 10 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "INV-PRODUCT-NAME",
+              "java_name": "invProductName",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 50 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "INVENTORY-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 50 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "INV-AVAILABLE-QTY",
+              "java_name": "invAvailableQty",
+              "type": "BigDecimal",
+              "cobol_type": "INTEGER",
+              "pic": "9 ( 7 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "INVENTORY-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "9 ( 7 )",
+                  "signed": false,
+                  "integer_digits": 7,
+                  "decimal_digits": 0,
+                  "total_digits": 7,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 7,
+                "domain_type": "BigDecimal",
+                "dao_type": "BigDecimal",
+                "type_mapping_rule": "custom_count_fields",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseDisplayNumeric",
+                "formatting_method": "DataSerializationUtils.formatDisplayNumeric",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "INV-RESERVED-QTY",
+              "java_name": "invReservedQty",
+              "type": "BigDecimal",
+              "cobol_type": "INTEGER",
+              "pic": "9 ( 7 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "INVENTORY-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "9 ( 7 )",
+                  "signed": false,
+                  "integer_digits": 7,
+                  "decimal_digits": 0,
+                  "total_digits": 7,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 7,
+                "domain_type": "BigDecimal",
+                "dao_type": "BigDecimal",
+                "type_mapping_rule": "custom_count_fields",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseDisplayNumeric",
+                "formatting_method": "DataSerializationUtils.formatDisplayNumeric",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "INV-REORDER-LEVEL",
+              "java_name": "invReorderLevel",
+              "type": "BigDecimal",
+              "cobol_type": "INTEGER",
+              "pic": "9 ( 5 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "INVENTORY-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "9 ( 5 )",
+                  "signed": false,
+                  "integer_digits": 5,
+                  "decimal_digits": 0,
+                  "total_digits": 5,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 5,
+                "domain_type": "BigDecimal",
+                "dao_type": "BigDecimal",
+                "type_mapping_rule": "numeric_small_integer",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseDisplayNumeric",
+                "formatting_method": "DataSerializationUtils.formatDisplayNumeric",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "INV-UNIT-PRICE",
+              "java_name": "invUnitPrice",
+              "type": "BigDecimal",
+              "cobol_type": "DECIMAL",
+              "pic": "9 ( 7 ) V99",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "INVENTORY-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "9 ( 7 ) V99",
+                  "signed": false,
+                  "integer_digits": 7,
+                  "decimal_digits": 2,
+                  "total_digits": 9,
+                  "has_decimal": true
+                },
+                "is_comp3": false,
+                "decimal_scale": 2,
+                "is_signed": false,
+                "total_digits": 9,
+                "domain_type": "BigDecimal",
+                "dao_type": "BigDecimal",
+                "type_mapping_rule": "custom_amount_fields",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseDisplayNumeric",
+                "formatting_method": "DataSerializationUtils.formatDisplayNumeric",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "FILLER-3",
+              "java_name": "filler3",
+              "type": "String",
+              "cobol_type": "STRING",
+              "pic": "X ( 108 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "INVENTORY-STRUCTURE",
+              "metadata": {
+                "pic_details": {
+                  "original": "X ( 108 )",
+                  "signed": false,
+                  "integer_digits": 0,
+                  "decimal_digits": 0,
+                  "total_digits": 0,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": false,
+                "total_digits": 0,
+                "domain_type": "String",
+                "dao_type": "String",
+                "type_mapping_rule": "display_explicit",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.ebcdicToAscii",
+                "formatting_method": "DataSerializationUtils.asciiToEbcdic",
+                "requires_imports": []
+              }
+            }
+          ],
+          "metadata": {
+            "section": "WORKING-STORAGE"
+          }
+        }
+      ]
+    },
+    "SQLCODES": {
+      "signature": "SQL-RETURN-CODES.SQL-DEADLOCK:S9 ( 4 )|SQL-RETURN-CODES.SQL-DUPLICATE:S9 ( 4 )|SQL-RETURN-CODES.SQL-NOT-FOUND:S9 ( 4 )|SQL-RETURN-CODES.SQL-SUCCESS:S9 ( 4 )|SQL-RETURN-CODES.SQL-TIMEOUT:S9 ( 4 )",
+      "checksum": "sha256:ee52053edb24f3f4",
+      "field_count": 5,
+      "consumers": [
+        "ORDINV"
+      ],
+      "records": [
+        {
+          "name": "SQL-RETURN-CODES",
+          "level": 1,
+          "fields": [
+            {
+              "name": "SQL-SUCCESS",
+              "java_name": "sqlSuccess",
+              "type": "Integer",
+              "cobol_type": "INTEGER",
+              "pic": "S9 ( 4 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "SQL-RETURN-CODES",
+              "metadata": {
+                "pic_details": {
+                  "original": "S9 ( 4 )",
+                  "signed": true,
+                  "integer_digits": 4,
+                  "decimal_digits": 0,
+                  "total_digits": 4,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": true,
+                "total_digits": 4,
+                "domain_type": "Integer",
+                "dao_type": "Integer",
+                "type_mapping_rule": "comp_binary_small",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseBinaryInteger",
+                "formatting_method": "DataSerializationUtils.formatBinaryInteger",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "SQL-NOT-FOUND",
+              "java_name": "sqlNotFound",
+              "type": "Integer",
+              "cobol_type": "INTEGER",
+              "pic": "S9 ( 4 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "SQL-RETURN-CODES",
+              "metadata": {
+                "pic_details": {
+                  "original": "S9 ( 4 )",
+                  "signed": true,
+                  "integer_digits": 4,
+                  "decimal_digits": 0,
+                  "total_digits": 4,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": true,
+                "total_digits": 4,
+                "domain_type": "Integer",
+                "dao_type": "Integer",
+                "type_mapping_rule": "comp_binary_small",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseBinaryInteger",
+                "formatting_method": "DataSerializationUtils.formatBinaryInteger",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "SQL-DUPLICATE",
+              "java_name": "sqlDuplicate",
+              "type": "Integer",
+              "cobol_type": "INTEGER",
+              "pic": "S9 ( 4 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "SQL-RETURN-CODES",
+              "metadata": {
+                "pic_details": {
+                  "original": "S9 ( 4 )",
+                  "signed": true,
+                  "integer_digits": 4,
+                  "decimal_digits": 0,
+                  "total_digits": 4,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": true,
+                "total_digits": 4,
+                "domain_type": "Integer",
+                "dao_type": "Integer",
+                "type_mapping_rule": "comp_binary_small",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseBinaryInteger",
+                "formatting_method": "DataSerializationUtils.formatBinaryInteger",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "SQL-DEADLOCK",
+              "java_name": "sqlDeadlock",
+              "type": "Integer",
+              "cobol_type": "INTEGER",
+              "pic": "S9 ( 4 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "SQL-RETURN-CODES",
+              "metadata": {
+                "pic_details": {
+                  "original": "S9 ( 4 )",
+                  "signed": true,
+                  "integer_digits": 4,
+                  "decimal_digits": 0,
+                  "total_digits": 4,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": true,
+                "total_digits": 4,
+                "domain_type": "Integer",
+                "dao_type": "Integer",
+                "type_mapping_rule": "comp_binary_small",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseBinaryInteger",
+                "formatting_method": "DataSerializationUtils.formatBinaryInteger",
+                "requires_imports": []
+              }
+            },
+            {
+              "name": "SQL-TIMEOUT",
+              "java_name": "sqlTimeout",
+              "type": "Integer",
+              "cobol_type": "INTEGER",
+              "pic": "S9 ( 4 )",
+              "level": 5,
+              "required": false,
+              "max_length": null,
+              "precision": null,
+              "scale": null,
+              "parent_field": "SQL-RETURN-CODES",
+              "metadata": {
+                "pic_details": {
+                  "original": "S9 ( 4 )",
+                  "signed": true,
+                  "integer_digits": 4,
+                  "decimal_digits": 0,
+                  "total_digits": 4,
+                  "has_decimal": false
+                },
+                "is_comp3": false,
+                "decimal_scale": 0,
+                "is_signed": true,
+                "total_digits": 4,
+                "domain_type": "Integer",
+                "dao_type": "Integer",
+                "type_mapping_rule": "comp_binary_small",
+                "dao_to_domain_conversion": "",
+                "domain_to_dao_conversion": "{value}",
+                "parsing_method": "DataSerializationUtils.parseBinaryInteger",
+                "formatting_method": "DataSerializationUtils.formatBinaryInteger",
+                "requires_imports": []
+              }
+            }
+          ],
+          "metadata": {
+            "section": "WORKING-STORAGE"
+          }
+        }
+      ]
+    }
+  },
+  "copybook_semantics": {
+    "ORDSTRUC": {
+      "ORDER-STRUCTURE": {
+        "ORDVAL": "READ+WRITE"
+      }
+    },
+    "INVSTRUC": {
+      "INVENTORY-STRUCTURE": {
+        "ORDVAL": "READ+WRITE"
+      }
+    },
+    "SQLCODES": {
+      "SQL-RETURN-CODES": {
+        "ORDINV": "READ+WRITE"
+      }
+    }
+  },
+  "call_contract_bindings": {},
+  "negative_validation": {
+    "status": "PASS",
+    "violations": [],
+    "warnings": [],
+    "programs_validated": 0
+  },
+  "copybook_versioning": {
+    "ORDSTRUC": {
+      "checksum": "sha256:ff26eee47ab4e8d5",
+      "policy": "STRICT",
+      "on_mismatch": "FAIL_BUILD"
+    },
+    "INVSTRUC": {
+      "checksum": "sha256:42f2ae1370f179dc",
+      "policy": "STRICT",
+      "on_mismatch": "FAIL_BUILD"
+    },
+    "SQLCODES": {
+      "checksum": "sha256:ee52053edb24f3f4",
+      "policy": "STRICT",
+      "on_mismatch": "FAIL_BUILD"
+    }
+  },
+  "failed_programs": [],
+  "project_summary": {
+    "execution_environment_types": [
+      "Batch"
+    ],
+    "data_access_types": [
+      "DB2"
+    ],
+    "functional_role_types": [
+      "Main Programs"
+    ],
+    "programming_model_types": [
+      "Structured COBOL"
+    ],
+    "hybrid_types": [
+      "Batch-DB2"
+    ]
+  }
+}

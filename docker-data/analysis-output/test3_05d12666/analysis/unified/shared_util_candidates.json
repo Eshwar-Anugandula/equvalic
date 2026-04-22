@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "stage": "6.9",
+    "generated_at": "2026-04-22T10:40:30.651442+00:00",
+    "min_programs": 2,
+    "description": "Cross-program duplicate procedure logic (statement-tree fingerprint). Promote to manifest / util-module manually or via future codegen.",
+    "project_name": "test3",
+    "ir_files_scanned": 2,
+    "fingerprints_seen": 18
+  },
+  "candidates": []
+}

@@ -137,6 +137,8 @@ class CompatibilityFixers:
             fixes.extend(f)
             content, f = self._fix_current_date_hallucination(content, java_file)
             fixes.extend(f)
+            content, f = self._fix_integer_of_date_hallucination(content, java_file)
+            fixes.extend(f)
             content, f = self._fix_hallucinated_getters(content, java_file)
             fixes.extend(f)
             content, f = self._fix_unnecessary_tostring_conversion(content, java_file)
@@ -315,6 +317,88 @@ class CompatibilityFixers:
             logger.info(f"[COMPAT] Fixed {fix_count} date getter hallucination(s) in {java_file.name}")
 
         return content, fixes
+
+    @staticmethod
+    def _find_matching_paren_in_text(text: str, open_idx: int) -> int:
+        depth = 0
+        i = open_idx
+        in_str = False
+        while i < len(text):
+            c = text[i]
+            if in_str:
+                if c == '\\':
+                    i += 2
+                    continue
+                if c == '"':
+                    in_str = False
+            elif c == '"':
+                in_str = True
+            elif c == '(':
+                depth += 1
+            elif c == ')':
+                depth -= 1
+                if depth == 0:
+                    return i
+            i += 1
+        return -1
+
+    @staticmethod
+    def _build_integer_of_date_expression(date_expr: str) -> str:
+        expr = (date_expr or "").strip() or "0"
+        normalized = (
+            'String.format("%08d", '
+            f'Long.parseLong(String.valueOf({expr}).trim()))'
+        )
+        return (
+            "((int) (java.time.LocalDate.parse("
+            f"{normalized}, "
+            "java.time.format.DateTimeFormatter.BASIC_ISO_DATE"
+            ").toEpochDay() + 134775L))"
+        )
+
+    def _fix_integer_of_date_hallucination(self, content: str, java_file: Path) -> Tuple[str, List[Dict[str, Any]]]:
+        """Fix hallucinated ``CobolFunction.integerOfDate(...)`` helper calls."""
+        fixes: List[Dict[str, Any]] = []
+        needle = "CobolFunction.integerOfDate("
+        if needle not in content:
+            return content, fixes
+
+        fixed_parts: List[str] = []
+        cursor = 0
+        replacements = 0
+
+        while True:
+            start = content.find(needle, cursor)
+            if start < 0:
+                fixed_parts.append(content[cursor:])
+                break
+
+            fixed_parts.append(content[cursor:start])
+            open_paren = start + len("CobolFunction.integerOfDate")
+            close_paren = self._find_matching_paren_in_text(content, open_paren)
+            if close_paren < 0:
+                fixed_parts.append(content[start:])
+                break
+
+            date_expr = content[open_paren + 1:close_paren]
+            fixed_parts.append(self._build_integer_of_date_expression(date_expr))
+            cursor = close_paren + 1
+            replacements += 1
+
+        fixed = "".join(fixed_parts)
+        if replacements:
+            fixes.append({
+                "type": "integer_of_date_fix",
+                "description": (
+                    f"Replaced {replacements} hallucinated "
+                    "CobolFunction.integerOfDate() call(s)"
+                ),
+                "file": str(java_file),
+            })
+            logger.info(
+                f"[COMPAT] Fixed {replacements} integerOfDate helper hallucination(s) in {java_file.name}"
+            )
+        return fixed, fixes
 
 
     def _fix_static_domain_calls(self, content: str, java_file: Path) -> Tuple[str, List[Dict[str, Any]]]:

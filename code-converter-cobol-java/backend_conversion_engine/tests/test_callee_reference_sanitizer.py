@@ -74,3 +74,24 @@ def test_replaces_flat_missing_injected_service_stub_with_delegation():
     assert "Missing injected service for BALANCE-QUERY" not in out
     assert "balqueryService.execute(calleeCtx)" in out
     assert "ctx.getWsInputAccount()" in out
+
+
+def test_preserves_own_service_context_when_callee_context_is_similar():
+    bad = """
+    import com.company.cobolconversion.shared.dto.DatedaysProgramContext;
+    import org.springframework.beans.factory.annotation.Autowired;
+
+    public class DatedaysService {
+        @Autowired
+        private DatecalcService datecalcService;
+
+        public DatedaysProgramContext execute(DatedaysProgramContext ctx) {
+            return ctx;
+        }
+    }
+    """
+    ir = {"metadata": {"called_programs": ["DATECALC"]}}
+    out = sanitize_java_for_ir_callees(bad, ir, NamingUtils())
+    assert "DatedaysProgramContext" in out
+    assert "DatecalcProgramContext execute" not in out
+    assert "DatecalcProgramContext ctx" not in out

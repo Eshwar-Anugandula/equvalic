@@ -101,6 +101,24 @@ def _create_conversion_report(
     )
 
 
+def _create_testing_report(conv_output_dir: Path, output: str, success: bool = False) -> None:
+    """Create a minimal testing_report.json with Maven output."""
+    report = {
+        "test_result": {
+            "success": success,
+            "return_code": 1 if not success else 0,
+            "output": output,
+            "tests_run": 1,
+            "failures": 0 if success else 1,
+            "errors": 0 if success else 1,
+        }
+    }
+    conv_output_dir.mkdir(parents=True, exist_ok=True)
+    (conv_output_dir / "testing_report.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8"
+    )
+
+
 def _create_pointer_file(
     project_dir: Path, conv_output_dir: Path, project_id: str = "test"
 ) -> None:
@@ -217,3 +235,42 @@ def test_enrichment_preserved_after_cache_expiry(tmp_path_factory, prog_name: st
         "BUG CONFIRMED: output_counts['partial'] is 0 after cache expiry despite "
         f"compilation failure. output_counts = {output_counts}"
     )
+
+
+def test_enrichment_marks_success_row_partial_when_diagnostics_show_compile_errors(tmp_path):
+    """
+    If Gate D/Gate E diagnostics still contain compilation errors, the row
+    status must not remain "success" even when compilation_status drifted to PASS.
+    """
+    project_dir = tmp_path / "project"
+    project_dir.mkdir()
+    conv_output_dir = tmp_path / "conversion_output"
+    prog_name = "DATEDAYS"
+
+    batch_dir = project_dir / "analysis" / "analysis" / f"batch_{prog_name}"
+    _create_analysis_artifacts(batch_dir)
+    _create_source_file(project_dir / "sources", prog_name)
+    _create_pointer_file(project_dir, conv_output_dir, project_id="test")
+
+    # Simulate stale aggregated report: PASS with no structured errors.
+    _create_conversion_report(conv_output_dir, prog_name, "PASS", error_count=0)
+
+    # But Gate E / Maven output still contains real Java compile errors.
+    _create_testing_report(
+        conv_output_dir,
+        "\n".join([
+            "[ERROR] /workspace/DATEDAYS-module/src/main/java/com/company/util/service/DatedaysService.java:[65,29] cannot find symbol",
+            "[ERROR]   symbol:   variable CobolFunction",
+            "[ERROR]   location: class com.company.util.service.DatedaysService",
+        ]),
+        success=False,
+    )
+
+    service = ConversionStatusService()
+    service.get_conversion_status("test", project_dir, save_to_disk=True)
+    enriched = service.enrich_with_conversion_health_card(project_dir, conv_output_dir)
+
+    file_entry = next(f for f in enriched["files"] if f["name"] == "DATEDAYS.cbl")
+    assert file_entry["status"] == "partial"
+    assert "Compilation:" in (file_entry.get("issue") or "")
+    assert len((file_entry.get("diagnostics") or {}).get("compilation_errors") or []) > 0

@@ -1,0 +1,72 @@
+services:
+  conversion-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile.conversion
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Prefer local Maven (now installed in the image) over Docker-in-Docker
+      - GATE_D_MAVEN_PREFERENCE=local
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - maven-cache:/root/.m2:rw
+      # Shared output: analysis engine writes here, conversion engine reads
+      - ./docker-data/analysis-output:/workspace/Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java/output:rw
+      # Conversion engine's own output
+      - ./code-converter-cobol-java/backend_conversion_engine/output:/workspace/code-converter-cobol-java/backend_conversion_engine/output:rw
+      - ./platform_config.json:/workspace/platform_config.json:ro
+      - ./project_registry.json:/workspace/project_registry.json:rw
+    networks:
+      - c2j-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  analysis-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile.analysis
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CONVERSION_ENGINE_BASE_URL=http://conversion-engine:8001
+      - CONVERSION_ENGINE_AUTO_START=false
+      - ANALYSIS_ENGINE_BIND_HOST=0.0.0.0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Analysis engine output — same volume mounted in conversion-engine
+      - ./docker-data/analysis-output:/workspace/Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java/output:rw
+      # Conversion engine output — analysis engine needs read access
+      - ./code-converter-cobol-java/backend_conversion_engine/output:/workspace/code-converter-cobol-java/backend_conversion_engine/output:ro
+      - ./platform_config.json:/workspace/platform_config.json:ro
+      - ./project_registry.json:/workspace/project_registry.json:rw
+      # Live-reload frontend: bind mount so JS changes apply without rebuild
+      - ./Code_converter_analysis/c2j_analysis_engine/Frontend2:/workspace/Code_converter_analysis/c2j_analysis_engine/Frontend2:ro
+    depends_on:
+      conversion-engine:
+        condition: service_healthy
+    networks:
+      - c2j-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  maven-cache:
+
+networks:
+  c2j-network:
+    driver: bridge

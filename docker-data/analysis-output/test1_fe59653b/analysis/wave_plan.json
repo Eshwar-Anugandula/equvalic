@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "project_id": "fe59653b-fa56-4046-bc1a-16e6a2d6f572",
+    "generated_at": "2026-04-22T09:04:43.715880Z",
+    "algorithm_version": "1.0",
+    "total_programs": 2,
+    "convertible_cobol_program_count": 2,
+    "reference_node_count": 0,
+    "total_waves": 2,
+    "operational_grouping_enabled": false,
+    "operational_group_count": 0,
+    "config": {
+      "testing_ratio": 0.4,
+      "cost_per_1k_input_tokens": 0.03,
+      "cost_per_1k_output_tokens": 0.06,
+      "tokens_per_loc": 4
+    }
+  },
+  "waves": [
+    {
+      "wave_id": "wave_1",
+      "wave_index": 0,
+      "label": "Wave 1: Automated Programs",
+      "status": "PENDING",
+      "convertible": true,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "DATECALC",
+          "equivalic_score": 21.0,
+          "tshirt_size": "AUTOMATED",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "LOW",
+          "estimated_effort_weeks": 0.0,
+          "dependency_layer": 0,
+          "dependencies": [],
+          "dependents": [
+            "DATEDAYS"
+          ],
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir",
+          "status": "CONVERTED",
+          "updated_at": "2026-04-22T09:07:27.775412+00:00",
+          "sequence": 2,
+          "error_message": null,
+          "module_install_ok": true,
+          "module_install_reason": "installed_to_local_m2"
+        }
+      ],
+      "metrics": {
+        "program_count": 1,
+        "total_loc": 0,
+        "total_effort_weeks": 0.0,
+        "testing_effort_weeks": 0.0,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 21.0,
+        "requires_architect_review": false,
+        "automation_level": "100%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "DATECALC"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [
+            {
+              "from": "DATEDAYS",
+              "to": "DATECALC"
+            }
+          ],
+          "outgoing_to_other_waves": []
+        }
+      }
+    },
+    {
+      "wave_id": "wave_2",
+      "wave_index": 1,
+      "label": "Wave 2: Standard Programs",
+      "status": "PENDING",
+      "convertible": true,
+      "start_date": null,
+      "end_date": null,
+      "actual_cost": 0,
+      "programs": [
+        {
+          "name": "DATEDAYS",
+          "equivalic_score": 40.4,
+          "tshirt_size": "STANDARD",
+          "loc": 0,
+          "execution_env": "BATCH",
+          "node_kind": "COBOL_PROGRAM",
+          "conversion_risk": "MEDIUM",
+          "estimated_effort_weeks": 0.0,
+          "dependency_layer": 1,
+          "dependencies": [
+            "DATECALC"
+          ],
+          "dependents": [],
+          "requires_ir": true,
+          "conversion_mode": "cobol_ir",
+          "status": "CONVERTED",
+          "updated_at": "2026-04-22T09:10:37.285406+00:00",
+          "sequence": 4,
+          "error_message": null,
+          "module_install_ok": true,
+          "module_install_reason": "installed_to_local_m2"
+        }
+      ],
+      "metrics": {
+        "program_count": 1,
+        "total_loc": 0,
+        "total_effort_weeks": 0.0,
+        "testing_effort_weeks": 0.0,
+        "llm_cost_estimate": 0.0,
+        "aggregate_risk_score": 40.4,
+        "requires_architect_review": false,
+        "automation_level": "0%"
+      },
+      "delivery_preview": {
+        "jcl_bundles": [],
+        "cics_bundles": [],
+        "dependency_graph": {
+          "nodes": [
+            "DATEDAYS"
+          ],
+          "edges": [],
+          "incoming_from_other_waves": [],
+          "outgoing_to_other_waves": [
+            {
+              "from": "DATEDAYS",
+              "to": "DATECALC"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "operational_groups": {
+    "source": null,
+    "groups": []
+  },
+  "program_context_links": {
+    "program_to_groups": {
+      "DATECALC": [],
+      "DATEDAYS": []
+    },
+    "group_to_programs": {}
+  },
+  "strangler_fig_bridges": [],
+  "conversion_statuses": {
+    "DATECALC": {
+      "status": "CONVERTED",
+      "updated_at": "2026-04-22T09:07:27.775412+00:00",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-22T09:04:43.691610Z",
+          "action": "initial"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-22T09:04:55.452855+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "CONVERTED",
+          "timestamp": "2026-04-22T09:07:27.775412+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ],
+      "module_install_ok": true,
+      "module_install_reason": "installed_to_local_m2"
+    },
+    "DATEDAYS": {
+      "status": "CONVERTED",
+      "updated_at": "2026-04-22T09:10:37.285406+00:00",
+      "blocked_reason": null,
+      "history": [
+        {
+          "status": "NOT_STARTED",
+          "timestamp": "2026-04-22T09:04:43.691619Z",
+          "action": "initial"
+        },
+        {
+          "status": "IN_FLIGHT",
+          "timestamp": "2026-04-22T09:07:55.473369+00:00",
+          "action": "wave_plan_consumer"
+        },
+        {
+          "status": "CONVERTED",
+          "timestamp": "2026-04-22T09:10:37.285406+00:00",
+          "action": "wave_plan_consumer"
+        }
+      ],
+      "module_install_ok": true,
+      "module_install_reason": "installed_to_local_m2"
+    }
+  },
+  "edit_history": [],
+  "dashboard_snapshot": {
+    "programs_converted_pct": 0,
+    "loc_converted_pct": 0,
+    "cost_to_date": 0,
+    "projected_total_cost": 0.0,
+    "projected_completion_date": null,
+    "current_wave": null,
+    "weekly_snapshots": []
+  }
+}

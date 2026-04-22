@@ -275,6 +275,56 @@ function showCodeOptimization() {
 
 function showWikiSetup() {
     showPage('wiki-setup-page');
+    // Populate the existing-project dropdown with analyzed projects
+    loadExistingProjectDropdown();
+}
+
+async function loadExistingProjectDropdown() {
+    const dropdown = document.getElementById('existing-project-dropdown');
+    if (!dropdown) return;
+
+    // Keep the placeholder, clear old options
+    dropdown.innerHTML = '<option value="">— Select a project —</option>';
+
+    try {
+        const api = getApiClient();
+        const allProjects = await api.request('/projects');
+
+        // Filter client-side: keep projects that have been analyzed or converted
+        const analyzedStatuses = new Set([
+            'ANALYSIS_COMPLETED', 'CONVERSION_COMPLETED', 'CONVERSION_IN_PROGRESS',
+            'CONVERSION_FAILED', 'batch_converted'
+        ]);
+        const projects = (allProjects || []).filter(p =>
+            analyzedStatuses.has(p.status) || p.has_analysis
+        );
+
+        if (!projects || projects.length === 0) {
+            dropdown.innerHTML = '<option value="">No analyzed projects found</option>';
+            return;
+        }
+
+        for (const p of projects) {
+            const rawName = p.name || 'Unnamed';
+            // Strip trailing _hexsuffix (e.g. test3_0bd3afdc → test3)
+            const name = rawName.replace(/_[0-9a-fA-F]{6,12}$/, '');
+            const programs = p.program_count || p.programs_count || '?';
+            const opt = document.createElement('option');
+            opt.value = p.project_id;
+            opt.textContent = name + ' (' + programs + ' programs)';
+            dropdown.appendChild(opt);
+        }
+    } catch (err) {
+        console.error('Failed to load projects for dropdown:', err);
+        dropdown.innerHTML = '<option value="">Failed to load projects</option>';
+    }
+}
+
+function onExistingProjectSelected(projectId) {
+    if (!projectId) return;
+    // Navigate to project-dna page; it will load artifacts from the backend
+    window.location.href = '/static/project-dna.html?project='
+        + encodeURIComponent(projectId);
 }
 
 function showSingleFileAnalysis() {
@@ -2954,6 +3004,8 @@ window.showWikiSetup = showWikiSetup;
 window.showSingleFileAnalysis = showSingleFileAnalysis;
 window.showSingleFileUpload = showSingleFileUpload;
 window.showFolderUpload = showFolderUpload;
+window.loadExistingProjectDropdown = loadExistingProjectDropdown;
+window.onExistingProjectSelected = onExistingProjectSelected;
 window.showAnalyticsDash = showAnalyticsDash;
 window.showArchitectureMap = showArchitectureMap;
 window.showFileDetail = showFileDetail;

@@ -115,7 +115,7 @@ class FastJavacCompiler:
                 result = subprocess.run(
                     args, cwd=mvn_root,
                     capture_output=True, text=True,
-                    timeout=120, shell=True,
+                    timeout=120,
                 )
 
             if result.returncode != 0:
@@ -208,7 +208,7 @@ class FastJavacCompiler:
             result = subprocess.run(
                 args, cwd=project_path,
                 capture_output=True, text=True,
-                timeout=timeout, shell=True,
+                timeout=timeout,
             )
 
             elapsed = time.time() - start

@@ -67,17 +67,42 @@ class TestingOrchestrator:
         stem_to_program: Dict[str, str],
     ) -> List[str]:
         created = []
+        seen_identities = set()
 
         for service_path in service_files:
+            service_identity = self._service_identity(project_dir, service_path)
+            if service_identity in seen_identities:
+                logger.info(
+                    "[Gate E] Skipping duplicate service identity during test generation: %s",
+                    service_identity,
+                )
+                continue
             prog = stem_to_program.get(service_path.stem)
             ps = program_summaries.get(prog) if prog else None
             test_path = self._create_test_for_service(project_dir, service_path, ps)
             if test_path:
+                seen_identities.add(service_identity)
                 created.append(str(test_path))
 
         if not created:
             logger.info("[Gate E] No service tests were generated (no service files found)")
         return created
+
+    def _service_identity(self, project_dir: Path, service_path: Path) -> str:
+        """Return a stable package/class identity for duplicate suppression."""
+        try:
+            service_code = service_path.read_text(encoding="utf-8")
+        except OSError:
+            try:
+                return str(service_path.relative_to(project_dir)).replace("\\", "/")
+            except ValueError:
+                return str(service_path)
+
+        package_match = re.search(r"^package\s+([\w\.]+);", service_code, re.MULTILINE)
+        package = package_match.group(1) if package_match else ""
+        class_match = re.search(r"public\s+class\s+(\w+)", service_code)
+        class_name = class_match.group(1) if class_match else service_path.stem
+        return f"{package}.{class_name}" if package else class_name
 
     def _create_test_for_service(
         self,

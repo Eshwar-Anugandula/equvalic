@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Any, Optional
 
@@ -24,6 +25,25 @@ class PlatformConfig:
     def __init__(self, data: dict):
         self._data = data
 
+    @staticmethod
+    def _env_var_name(key_path: str) -> str:
+        if key_path.startswith("conversion_engine."):
+            suffix = key_path[len("conversion_engine.") :].replace(".", "_").upper()
+            return f"CONVERSION_ENGINE_{suffix}"
+        return f"CONVERSION_{key_path.replace('.', '_').upper()}"
+
+    @staticmethod
+    def _convert_env_value(value: str) -> Any:
+        lowered = value.lower()
+        if lowered in {"true", "false"}:
+            return lowered == "true"
+        try:
+            if "." in value:
+                return float(value)
+            return int(value)
+        except ValueError:
+            return value
+
     @classmethod
     def load(cls, config_path: Optional[Path] = None) -> "PlatformConfig":
         path = config_path or (Path(__file__).parent.parent / "platform_config.json")
@@ -35,6 +55,10 @@ class PlatformConfig:
         return cls(data)
 
     def get(self, key_path: str, default: Any = None) -> Any:
+        env_var = self._env_var_name(key_path)
+        if env_var in os.environ:
+            return self._convert_env_value(os.environ[env_var])
+
         keys = key_path.split(".")
         val = self._data
         for k in keys:

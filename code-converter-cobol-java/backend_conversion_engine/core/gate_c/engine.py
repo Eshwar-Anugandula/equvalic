@@ -173,6 +173,7 @@ class AutomaticTypeConsistencyEngine:
         *,
         max_fix_iterations: Optional[int] = None,
         maven_preference: Optional[str] = None,
+        llm_governor_persistence_file: Optional[str] = None,
     ):
         self.enhanced_registry = enhanced_registry
         self.fixes_applied: List[Dict[str, Any]] = []
@@ -239,7 +240,10 @@ class AutomaticTypeConsistencyEngine:
             self.llm_governor = GateDLLMGovernor(
                 max_iterations=self.max_fix_iterations,
                 max_llm_attempts_per_error=2,
-                persistence_file="gate_d_llm_usage_data.json",
+                persistence_file=(
+                    llm_governor_persistence_file
+                    or "gate_d_llm_usage_data.json"
+                ),
             ) if GateDLLMGovernor else None
         except Exception:
             self.llm_governor = None

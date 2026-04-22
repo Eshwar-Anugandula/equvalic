@@ -1743,6 +1743,59 @@ class PostCompilationHealingModule:
             logger.error(f"Failed Long->Integer healing at line {line_num}: {e}")
         return None
 
+    def _heal_primitive_long_to_integer(self, file_path: Path, line_num: int) -> Optional[HealingAction]:
+        """Heal primitive long -> Integer mismatches by narrowing and boxing."""
+        try:
+            lines = file_path.read_text(encoding="utf-8").splitlines()
+            if line_num < 1 or line_num > len(lines):
+                return None
+
+            original_line = lines[line_num - 1]
+            line = original_line
+
+            if "Integer.valueOf((int)" in line:
+                return None
+
+            # Pattern 1: Integer x = longExpr;
+            line = re.sub(
+                r'(\bInteger\s+\w+\s*=\s*)([^;]+);',
+                r'\1Integer.valueOf((int) (\2));',
+                line,
+            )
+
+            # Pattern 2: setter / single-arg method call where Integer is expected.
+            if line == original_line:
+                line = re.sub(
+                    r'((?:\w+\.)*set\w+\()\s*([^;]+?)\s*(\)\s*;)',
+                    r'\1Integer.valueOf((int) (\2))\3',
+                    line,
+                    count=1,
+                )
+
+            if line != original_line:
+                lines[line_num - 1] = line
+                safe_write_text(file_path, "\n".join(lines))
+                return HealingAction(
+                    action_type="fix_primitive_long_to_integer",
+                    file_path=str(file_path),
+                    line_number=line_num,
+                    description="Converted primitive long expression to Integer-compatible form",
+                    success=True,
+                )
+        except Exception as e:
+            logger.error(f"Failed primitive long->Integer healing at line {line_num}: {e}")
+        return None
+
+    @staticmethod
+    def _is_long_to_integer_mismatch(message: str) -> bool:
+        return bool(
+            re.search(
+                r'(?:\blong\b|\bLong\b|java\.lang\.Long)\s+cannot\s+be\s+converted\s+to\s+(?:java\.lang\.)?Integer\b',
+                message,
+                re.IGNORECASE,
+            )
+        )
+
     def _find_method_start(self, lines: List[str], target_line: int) -> Optional[int]:
         """Find the start of the method containing the target line."""
         method_pattern = r'^\s*(public|private|protected)\s+\w+\s+\w+\s*\('
@@ -2651,8 +2704,10 @@ public class {class_name} {{
         if "Optional" in message and "cannot be converted to" in message:
             return self._heal_optional_unwrap(error, file_path, line_num)
 
-        # Long cannot be converted to Integer — needs .intValue()
-        if "Long cannot be converted to" in message and "Integer" in message:
+        # long/Long cannot be converted to Integer — narrow and box as needed
+        if self._is_long_to_integer_mismatch(message):
+            if re.search(r'\blong\b', message) and not re.search(r'\bLong\b|java\.lang\.Long', message):
+                return self._heal_primitive_long_to_integer(file_path, line_num)
             return self._heal_long_to_integer(file_path, line_num)
 
         return None
@@ -4527,7 +4582,9 @@ public class {class_name} {{
         if "Optional" in message and "cannot be converted to" in message:
             return self._heal_optional_unwrap(error, file_path, error.get("line", 0))
 
-        if "Long cannot be converted to" in message and "Integer" in message:
+        if self._is_long_to_integer_mismatch(message):
+            if re.search(r'\blong\b', message) and not re.search(r'\bLong\b|java\.lang\.Long', message):
+                return self._heal_primitive_long_to_integer(file_path, error.get("line", 0))
             return self._heal_long_to_integer(file_path, error.get("line", 0))
 
         if re.search(r"void cannot be converted to", message, re.IGNORECASE):

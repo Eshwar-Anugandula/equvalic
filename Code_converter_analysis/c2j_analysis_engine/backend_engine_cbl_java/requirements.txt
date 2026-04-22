@@ -1,15 +1,17 @@
 # C2J Analysis Engine deps. Run: pip install -r this_file from project root.
-jinja2>=3.1.2
-pyyaml>=6.0
-openai>=1.0.0
-pathlib>=1.0.1
-jsonschema>=4.17.0
-fastapi>=0.110.0
-uvicorn>=0.23.0
-python-multipart>=0.0.6
-python-dotenv>=1.0.0
-antlr4-python3-runtime==4.13.1
-langchain-core>=0.2.0
-langchain-openai>=0.1.0
+jinja2==3.1.6
+pyyaml==6.0.3
+openai==2.7.1
+pathlib==1.0.1
+jsonschema==4.25.1
+fastapi==0.121.0
+uvicorn==0.38.0
+python-multipart==0.0.20
+python-dotenv==1.2.1
+antlr4-python3-runtime==4.13.2
+langchain-core==1.1.1
+langchain-openai==1.0.2
+httpx==0.28.1
+colorama==0.4.6
 -e ./shared
 -e ../../../ir-schema

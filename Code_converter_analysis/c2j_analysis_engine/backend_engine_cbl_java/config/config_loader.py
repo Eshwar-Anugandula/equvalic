@@ -142,6 +142,10 @@ class ConfigLoader:
                 elif var_path.startswith('SECURITY_AWS_'):
                     key_name = var_path.replace('SECURITY_AWS_', '').lower()
                     config.setdefault('security', {}).setdefault('aws', {})[key_name] = self._convert_env_value(value)
+                # CONVERSION_ENGINE_* -> conversion_engine.*
+                elif var_path.startswith('ENGINE_'):
+                    key_name = var_path.replace('ENGINE_', '', 1).lower()
+                    config.setdefault('conversion_engine', {})[key_name] = self._convert_env_value(value)
                 else:
                     # Generic parsing for other variables
                     parts = var_path.split('_')

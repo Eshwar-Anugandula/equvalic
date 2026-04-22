@@ -20,3 +20,13 @@ venv/
 env/
 ENV/
 
+# Environment secrets
+.env
+
+# Output directories (mounted as Docker volumes at runtime)
+output/
+logs/
+
+# OS files
+.DS_Store
+

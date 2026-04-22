@@ -100,6 +100,61 @@ cobol_conversion_tasks = {}
 cobol_pipeline_tasks = {}
 
 
+def _ensure_project_in_db(project_id: str) -> None:
+    """Ensure *project_id* is present in ``projects_db``.
+
+    The ``GET /projects`` endpoint populates ``projects_db`` via disk scan,
+    but standalone pages (project-dna, risk-assessment, conversion-status)
+    may be loaded directly without hitting that endpoint first.  This helper
+    performs the same scan-and-merge so the project is available.
+
+    Raises ``HTTPException(404)`` if the project cannot be found after scanning.
+    """
+    from api.routers.projects import projects_db_lock
+
+    if project_id in projects_db:
+        return
+
+    logger.info(
+        f"Project {project_id} not in projects_db, "
+        f"running disk scan fallback..."
+    )
+    try:
+        existing = scan_existing_projects(force_refresh=True)
+        with projects_db_lock:
+            for pid, pdata in existing.items():
+                if pid not in projects_db:
+                    projects_db[pid] = pdata
+    except Exception as exc:
+        logger.warning(f"Disk scan fallback failed: {exc}", exc_info=True)
+
+    # Also check the persistent registry (project_registry.json at workspace root).
+    if project_id not in projects_db:
+        try:
+            import json as _json
+            registry_path = Path(__file__).parent.parent.parent.parent.parent / "project_registry.json"
+            if registry_path.is_file():
+                reg_data = _json.loads(registry_path.read_text(encoding="utf-8"))
+                reg = reg_data.get(project_id)
+                if reg and reg.get("project_dir"):
+                    projects_db[project_id] = {
+                        "project_id": project_id,
+                        "name": reg.get("name", ""),
+                        "project_dir": reg["project_dir"],
+                        "status": reg.get("status", "created"),
+                        "description": reg.get("description", ""),
+                        "created_at": reg.get("created_at", datetime.now()),
+                        "has_analysis": reg.get(
+                            "analysis", {}
+                        ).get("has_wave_plan", False),
+                    }
+        except Exception:
+            pass
+
+    if project_id not in projects_db:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+
 def find_latest_ast_file(project_dir: Path, project_name: str) -> Optional[Path]:
     """
     Find the most recent AST file for a project.
@@ -1049,8 +1104,7 @@ async def get_conversion_status(project_id: str):
     """Get conversion status for dashboard"""
     from services.conversion_status_service import ConversionStatusService
     
-    if project_id not in projects_db:
-        raise HTTPException(status_code=404, detail="Project not found")
+    _ensure_project_in_db(project_id)
     
     project = projects_db[project_id]
     project_dir = Path(project["project_dir"])
@@ -1192,8 +1246,7 @@ async def get_project_dna(project_id: str):
     """Get Project DNA dashboard data (executive summary)"""
     from services.project_dna_service import ProjectDnaService
     
-    if project_id not in projects_db:
-        raise HTTPException(status_code=404, detail="Project not found")
+    _ensure_project_in_db(project_id)
     
     project = projects_db[project_id]
     project_dir = Path(project["project_dir"])
@@ -1214,8 +1267,7 @@ async def get_risk_assessment(project_id: str):
     """Get Risk Assessment dashboard data."""
     from services.risk_assessment_service import RiskAssessmentService
 
-    if project_id not in projects_db:
-        raise HTTPException(status_code=404, detail="Project not found")
+    _ensure_project_in_db(project_id)
 
     project = projects_db[project_id]
     project_dir = Path(project["project_dir"])
@@ -1242,8 +1294,7 @@ async def get_validation_framework(project_id: str):
     from core.equivalic_validation_framework import EquivicValidationFramework
     from services.risk_assessment_service import RiskAssessmentService
 
-    if project_id not in projects_db:
-        raise HTTPException(status_code=404, detail="Project not found")
+    _ensure_project_in_db(project_id)
 
     project = projects_db[project_id]
     project_dir = Path(project["project_dir"])
@@ -2194,8 +2245,7 @@ async def get_analysis_statistics(project_id: str):
 @router.get("/{project_id}/wiki/dashboard")
 async def get_wiki_dashboard(project_id: str):
     """Get Code Wiki dashboard data - executive summary and asset breakdown"""
-    if project_id not in projects_db:
-        raise HTTPException(status_code=404, detail="Project not found")
+    _ensure_project_in_db(project_id)
     
     project = projects_db[project_id]
     project_dir = Path(project["project_dir"])

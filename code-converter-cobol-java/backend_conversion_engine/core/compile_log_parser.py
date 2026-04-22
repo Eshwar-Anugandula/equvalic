@@ -24,6 +24,8 @@ from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
+_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
 # ── Maven format: [ERROR] /path/File.java:[line,col] message ──
 _MAVEN_ERROR_RE = re.compile(r"\[ERROR\]\s+(.+?):\[(\d+),(\d+)\]\s+(.+)")
 _MAVEN_SYMBOL_RE = re.compile(r"\[ERROR\]\s+symbol:\s+(.+)")
@@ -97,6 +99,13 @@ def _normalize_maven_path(path: str) -> str:
     return normalize_maven_report_path(path)
 
 
+def strip_ansi_escape_sequences(text: str) -> str:
+    """Remove ANSI color/control sequences from Maven/javac output."""
+    if not text:
+        return text
+    return _ANSI_ESCAPE_RE.sub("", text)
+
+
 # ─────────────────────────────────────────────────────────────────────
 # ErrorFamily classification (inlined to avoid circular imports)
 # ─────────────────────────────────────────────────────────────────────
@@ -165,6 +174,8 @@ def parse_compile_errors_from_log(
     """
     if not log_output or not log_output.strip():
         return []
+
+    log_output = strip_ansi_escape_sequences(log_output)
 
     errors: List[Dict[str, Any]] = []
     all_lines = log_output.splitlines()

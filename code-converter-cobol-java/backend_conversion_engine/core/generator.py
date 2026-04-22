@@ -336,6 +336,14 @@ class ConversionEngine:
             prog_module = f"{consolidated_program_name}-module"
             module_mapping = {'util-module': prog_module, 'main-module': prog_module}
         self.writer = FileWriter(output_dir, module_mapping=module_mapping)
+        self._state_dir = Path(self.writer.output_dir) / ".state"
+        safe_mkdir(self._state_dir)
+        self._gate_d_governor_persistence_file = str(
+            self._state_dir / "gate_d_llm_governor_data.json"
+        )
+        self._gate_d_usage_persistence_file = str(
+            self._state_dir / "gate_d_llm_usage_data.json"
+        )
         self.validator = SemanticValidator()
         
         type_consistency_cfg = self.config.get('generation', {}).get('type_consistency', {})
@@ -481,8 +489,7 @@ class ConversionEngine:
         logger.info(f"✅ Loaded {len(self.ir_files)} programs")
 
         self._gate_d_feedback_prompt = load_gate_d_feedback_prompt(
-            self.artifacts_dir,
-            self.writer.output_dir,
+            output_dir=self.writer.output_dir,
         )
         if self._gate_d_feedback_prompt:
             logger.info(
@@ -520,6 +527,8 @@ class ConversionEngine:
                 llm_client=self.llm,
                 config=self.config,
                 ir_data=first_ir_data,
+                llm_governor_persistence_file=self._gate_d_governor_persistence_file,
+                gate_c_llm_governor_persistence_file=self._gate_d_usage_persistence_file,
             )
             logger.info("✅ Gate D full pipeline initialized (Phase 0 EVR)")
 
@@ -1027,6 +1036,9 @@ class ConversionEngine:
             out["maven_compile_ok"] = self._maven_compile_ok
         if self._compilation_report is not None:
             out["compilation_report"] = self._compilation_report
+        if self.testing_report is not None:
+            out["testing_report"] = self.testing_report
+            out["test_result"] = self.testing_report.get("test_result")
         return out
 
     def generate_blueprints(self):
@@ -1417,6 +1429,25 @@ class ConversionEngine:
             module='shared-module'
         )
         self._register_gate_a_utility_class("BusinessException")
+
+        # STOP RUN / EXEC CICS RETURN is modelled as an unchecked control-flow
+        # exception so generated services can terminate program execution
+        # without introducing checked-exception noise into method signatures.
+        stop_run_exception = self.exception_gen.generate_specific_exception(
+            {
+                'name': 'CobolStopRunException',
+                'parent': 'RuntimeException',
+                'description': 'Signals COBOL STOP RUN / EXEC CICS RETURN control flow',
+            },
+            package,
+        )
+        self.writer.write_java_class(
+            package,
+            'CobolStopRunException',
+            stop_run_exception,
+            module='shared-module'
+        )
+        self._register_gate_a_utility_class("CobolStopRunException")
         
         # Specific exceptions
         exceptions = self.exception_gen.extract_exceptions_from_manifest(self.manifest)
@@ -3682,7 +3713,11 @@ class ConversionEngine:
                 "running ensure_compilation_success"
             )
             gc_opts = resolve_gate_c_engine_options(self.config)
-            engine = AutomaticTypeConsistencyEngine(enhanced_registry=None, **gc_opts)
+            engine = AutomaticTypeConsistencyEngine(
+                enhanced_registry=None,
+                llm_governor_persistence_file=self._gate_d_usage_persistence_file,
+                **gc_opts,
+            )
             gc_cfg = self.config.get("generation", {}).get("gate_c", {})
             gc_result = engine.ensure_compilation_success(
                 str(self.writer.output_dir),
@@ -4635,14 +4670,17 @@ class ConversionEngine:
     def _validate_pom_deps_resolvable(self) -> None:
         """Fail-fast guard: check that all POM dependencies are resolvable.
 
-        Runs ``mvn dependency:resolve`` scoped to the current program module.
-        If it fails (e.g. a sibling module JAR is missing from ``~/.m2``),
-        logs a clear error identifying the missing artifacts.  This prevents
-        Gate D from entering a 35-error oscillation loop where every symbol
-        from the missing module looks like a code defect.
+        Resolves the correct Maven reactor root first, then runs
+        ``mvn dependency:resolve`` scoped to the current program module.
+        If this check is launched from a child module directory, Maven will
+        try to resolve sibling modules from ``~/.m2`` and produce misleading
+        "Could not find artifact" errors even when the generated reactor is
+        well-formed.  Running from the aggregator root with ``-pl ... -am``
+        avoids that false negative and still catches genuine missing deps.
         """
         import subprocess as _sp
         from core.docker_maven import check_maven_available, resolve_maven_command
+        from core.maven_reactor_utils import resolve_maven_reactor_invocation
 
         mode, available = check_maven_available()
         if not available:
@@ -4653,14 +4691,20 @@ class ConversionEngine:
             return
 
         prog_module = f"{self.consolidated_program_name}-module"
-        cmd = [mvn_exe, "dependency:resolve",
-               "-pl", prog_module, "-am",
-               "-q", "--no-transfer-progress"]
+        module_path = self.writer.output_dir / prog_module
+        reactor_cwd, reactor_args = resolve_maven_reactor_invocation(module_path)
+        cmd = [
+            mvn_exe,
+            *reactor_args,
+            "dependency:resolve",
+            "-q",
+            "--no-transfer-progress",
+        ]
 
         try:
             result = _sp.run(
                 cmd,
-                cwd=str(self.writer.output_dir),
+                cwd=str(reactor_cwd),
                 capture_output=True,
                 text=True,
                 timeout=120,
@@ -5172,17 +5216,22 @@ class ConversionEngine:
             existing_errors = prog_report.get("errors") or []
             existing_count = prog_report.get("compilation_errors", 0) or 0
             comp_status = prog_report.get("compilation_status", "UNKNOWN")
+            updated = False
 
-            # Only sync if the existing data is empty/stale and Gate D has data
-            if comp_status == "FAIL" and existing_count == 0 and final_count > 0:
-                prog_report["compilation_errors"] = final_count
-                if not existing_errors and final_errors:
+            # Gate D is authoritative for the final compile state.
+            if comp_status == "FAIL" and final_count > 0:
+                if existing_count != final_count:
+                    prog_report["compilation_errors"] = final_count
+                    updated = True
+                if final_errors and existing_errors != final_errors:
                     prog_report["errors"] = final_errors
-                logger.info(
-                    "[conversion_report] Synced Gate D errors to compilation_report.programs.%s: "
-                    "compilation_errors=%d, errors_len=%d",
-                    prog_name, final_count, len(prog_report.get("errors", [])),
-                )
+                    updated = True
+                if updated:
+                    logger.info(
+                        "[conversion_report] Synced Gate D errors to compilation_report.programs.%s: "
+                        "compilation_errors=%d, errors_len=%d",
+                        prog_name, prog_report.get("compilation_errors", 0), len(prog_report.get("errors", [])),
+                    )
 
     def _write_conversion_report(self) -> None:
         """Emit ``conversion_report.json`` at repo root (Phase A)."""
@@ -5390,25 +5439,25 @@ class ConversionEngine:
                 by_key[p] = p
 
         extra = 0
-        out_root = self.writer.output_dir
-        for path in out_root.rglob("*Service.java"):
-            if "src" not in path.parts or "main" not in path.parts or "java" not in path.parts:
-                continue
-            try:
-                rel = path.relative_to(out_root)
-            except ValueError:
-                continue
-            if "src/main/java" not in rel.as_posix():
-                continue
-            if valid_stems and path.stem not in valid_stems:
-                continue
-            try:
-                key = path.resolve()
-            except OSError:
-                key = path
-            if key not in by_key:
-                extra += 1
-            by_key[key] = path
+        for root in self._gate_e_service_scan_roots(base):
+            for path in root.rglob("*Service.java"):
+                if "src" not in path.parts or "main" not in path.parts or "java" not in path.parts:
+                    continue
+                try:
+                    rel = path.relative_to(self.writer.output_dir)
+                except ValueError:
+                    continue
+                if "src/main/java" not in rel.as_posix():
+                    continue
+                if valid_stems and path.stem not in valid_stems:
+                    continue
+                try:
+                    key = path.resolve()
+                except OSError:
+                    key = path
+                if key not in by_key:
+                    extra += 1
+                by_key[key] = path
 
         if extra:
             logger.info(
@@ -5417,6 +5466,47 @@ class ConversionEngine:
             )
 
         return sorted(by_key.values(), key=lambda x: str(x).lower())
+
+    def _gate_e_service_scan_roots(self, base: List[Path]) -> List[Path]:
+        """Limit Gate E disk scans to module roots that belong to this conversion scope."""
+        roots: List[Path] = []
+        seen: set = set()
+
+        def _add(root: Optional[Path]) -> None:
+            if root is None or not root.exists():
+                return
+            try:
+                key = root.resolve()
+            except OSError:
+                key = root
+            if key in seen:
+                return
+            seen.add(key)
+            roots.append(root)
+
+        for path in base:
+            current = Path(path)
+            while current != current.parent:
+                if current.name == "src":
+                    _add(current.parent)
+                    break
+                current = current.parent
+
+        if roots:
+            return roots
+
+        out_root = Path(self.writer.output_dir)
+        if hasattr(self, "ir_files") and self.ir_files:
+            for prog_name in self.ir_files:
+                _add(out_root / f"{prog_name}-module")
+
+        consolidated = getattr(self, "consolidated_program_name", None)
+        if consolidated:
+            _add(out_root / f"{consolidated}-module")
+
+        if roots:
+            return roots
+        return [out_root]
 
     def _collect_reviewer_metrics(self) -> Dict[str, Any]:
         """Safely obtain reviewer agent metrics only when an event loop is running.

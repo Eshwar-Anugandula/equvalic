@@ -1,0 +1,43 @@
+# Dockerfile.analysis
+FROM python:3.11-slim
+
+WORKDIR /workspace
+
+# 1. Install system dependencies
+#    - build-essential: C compiler required by tree-sitter native extensions
+#    - Docker CLI: installed from official static binary for DinD via socket mount
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/* \
+    && ARCH="$(uname -m)" \
+    && curl -fsSL "https://download.docker.com/linux/static/stable/${ARCH}/docker-27.5.1.tgz" \
+       | tar xz --strip-components=1 -C /usr/local/bin docker/docker
+
+# 2. Copy shared libraries first (changes less often → cached layer)
+COPY shared/ /workspace/shared/
+COPY ir-schema/ /workspace/ir-schema/
+
+# 3. Copy requirements and install dependencies
+COPY Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java/requirements.txt \
+     /workspace/requirements.txt
+RUN sed '/^-e /d' /workspace/requirements.txt > /workspace/requirements-docker.txt \
+    && pip install --no-cache-dir -r /workspace/requirements-docker.txt \
+    && pip install --no-cache-dir /workspace/shared /workspace/ir-schema
+
+# 4. Copy application code (changes most often → last layer)
+COPY Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java/ \
+     /workspace/Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java/
+COPY Code_converter_analysis/c2j_analysis_engine/Frontend2/ \
+     /workspace/Code_converter_analysis/c2j_analysis_engine/Frontend2/
+
+# 5. Copy platform config as default (overridden by bind mount at runtime)
+COPY platform_config.json /workspace/platform_config.json
+
+EXPOSE 8000
+
+WORKDIR /workspace/Code_converter_analysis/c2j_analysis_engine/backend_engine_cbl_java
+
+ENV PYTHONUNBUFFERED=1
+
+CMD ["python", "main.py"]

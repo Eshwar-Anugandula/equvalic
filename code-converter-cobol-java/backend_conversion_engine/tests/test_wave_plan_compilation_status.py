@@ -90,3 +90,25 @@ def test_record_module_install_status_updates_flat_and_nested_entries(tmp_path):
     assert flat["module_install_reason"] == "maven_executable_not_found"
     assert nested["module_install_ok"] is False
     assert nested["module_install_reason"] == "maven_executable_not_found"
+
+
+def test_get_summary_failure_reason_detects_compile_failure():
+    reason = WavePlanConsumer._get_summary_failure_reason(
+        "PROGA",
+        {
+            "maven_compile_ok": False,
+            "compilation_report": {},
+        },
+    )
+    assert reason == "Gate D Maven compile failed for PROGA"
+
+
+def test_get_summary_failure_reason_detects_test_failure():
+    reason = WavePlanConsumer._get_summary_failure_reason(
+        "PROGA",
+        {
+            "maven_compile_ok": True,
+            "test_result": {"success": False, "return_code": 1},
+        },
+    )
+    assert reason == "Gate E tests failed for PROGA (return_code=1)"

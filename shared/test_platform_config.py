@@ -1,6 +1,7 @@
 """Unit tests for shared/platform_config.py"""
 import json
 import logging
+import os
 import pytest
 from pathlib import Path
 from shared.platform_config import PlatformConfig, DEFAULTS
@@ -97,3 +98,13 @@ class TestPlatformConfigGet:
         # If an intermediate value is not a dict, should fall back to defaults
         config = PlatformConfig({"conversion_engine": "not_a_dict"})
         assert config.get("conversion_engine.port") == 8001
+
+    def test_get_prefers_conversion_engine_env_override(self, monkeypatch):
+        monkeypatch.setenv("CONVERSION_ENGINE_BASE_URL", "http://conversion-engine:8001")
+        config = PlatformConfig({"conversion_engine": {"base_url": "http://localhost:8001"}})
+        assert config.get("conversion_engine.base_url") == "http://conversion-engine:8001"
+
+    def test_get_converts_boolean_env_override(self, monkeypatch):
+        monkeypatch.setenv("CONVERSION_ENGINE_AUTO_START", "false")
+        config = PlatformConfig({"conversion_engine": {"auto_start": True}})
+        assert config.get("conversion_engine.auto_start") is False

@@ -1483,6 +1483,21 @@ class SymbolResolutionChecker:
         if issue is not None:
             issues.append(issue)
 
+    _LITERAL_QUALIFIER_NODE_TYPES: FrozenSet[str] = frozenset({
+        "string_literal",
+        "string_fragment",
+        "character_literal",
+        "decimal_integer_literal",
+        "hex_integer_literal",
+        "octal_integer_literal",
+        "binary_integer_literal",
+        "decimal_floating_point_literal",
+        "hex_floating_point_literal",
+        "true",
+        "false",
+        "null_literal",
+    })
+
     def _extract_qualifier(self, obj_node) -> str:
         """Extract the leftmost qualifier from a potentially chained expression.
 
@@ -1490,6 +1505,8 @@ class SymbolResolutionChecker:
         For `a.method()`, the object node is `a` — we want `a`.
         For `method().chain()`, the object is a method_invocation — skip.
         """
+        if obj_node.type in self._LITERAL_QUALIFIER_NODE_TYPES:
+            return ""
         if obj_node.type == "identifier":
             return self._node_text(obj_node)
         if obj_node.type == "field_access":

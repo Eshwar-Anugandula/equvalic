@@ -1,0 +1,46 @@
+# Dockerfile.conversion
+FROM python:3.11-slim-bookworm
+
+WORKDIR /workspace
+
+# 1. Install system dependencies
+#    - Docker CLI: installed from official static binary for DinD
+#    - build-essential: C compiler required by tree-sitter native extensions
+#    - OpenJDK 17 + Maven: local Maven compilation so Gate D validation works
+#      without needing to pull the Maven Docker image at runtime
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    build-essential \
+    openjdk-17-jdk \
+    maven \
+    && rm -rf /var/lib/apt/lists/* \
+    && ARCH="$(uname -m)" \
+    && curl -fsSL "https://download.docker.com/linux/static/stable/${ARCH}/docker-27.5.1.tgz" \
+       | tar xz --strip-components=1 -C /usr/local/bin docker/docker
+
+# 2. Copy shared libraries
+COPY shared/ /workspace/shared/
+COPY ir-schema/ /workspace/ir-schema/
+
+# 3. Copy requirements and install
+COPY code-converter-cobol-java/backend_conversion_engine/requirements.txt /workspace/requirements.txt
+RUN sed '/^-e /d' /workspace/requirements.txt > /workspace/requirements-docker.txt \
+    && pip install --no-cache-dir -r /workspace/requirements-docker.txt \
+    && pip install --no-cache-dir /workspace/shared /workspace/ir-schema
+
+# 4. Copy application code
+COPY code-converter-cobol-java/backend_conversion_engine/ \
+     /workspace/code-converter-cobol-java/backend_conversion_engine/
+COPY code-converter-cobol-java/frontend/ \
+     /workspace/code-converter-cobol-java/frontend/
+
+# 5. Copy platform config
+COPY platform_config.json /workspace/platform_config.json
+
+EXPOSE 8001
+
+WORKDIR /workspace/code-converter-cobol-java/backend_conversion_engine
+
+ENV PYTHONUNBUFFERED=1
+
+CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8001"]

@@ -83,7 +83,9 @@ class GateDIntegration:
                  blueprint=None, templates=None,
                  sse_callback: Optional[Callable[[str, dict], None]] = None,
                  config: Optional[Dict[str, Any]] = None,
-                 ir_data: Optional[Dict[str, Any]] = None):
+                 ir_data: Optional[Dict[str, Any]] = None,
+                 llm_governor_persistence_file: Optional[str] = None,
+                 gate_c_llm_governor_persistence_file: Optional[str] = None):
         """
         Initialize Gate D Integration
         
@@ -114,6 +116,8 @@ class GateDIntegration:
         self.sse_callback = sse_callback
         self.config = config or {}
         self.ir_data = ir_data or {}
+        self.llm_governor_persistence_file = llm_governor_persistence_file
+        self.gate_c_llm_governor_persistence_file = gate_c_llm_governor_persistence_file
         
         # Derived catalogs built lazily from blueprint
         self._method_signature_catalog: Optional[Dict[str, List[Dict]]] = None
@@ -210,6 +214,7 @@ class GateDIntegration:
         self.llm_governor = GateDLLMGovernor(
             max_iterations=_b["max_iterations"],
             max_llm_attempts_per_error=_b["max_llm_attempts_per_error"],
+            persistence_file=self.llm_governor_persistence_file,
         )
 
         # 2. Field Discovery (Healing "Undeclared Intent")
@@ -234,6 +239,7 @@ class GateDIntegration:
         _gc_opts = resolve_gate_c_engine_options(self.config)
         self.type_consistency_engine = AutomaticTypeConsistencyEngine(
             enhanced_registry=self.enhanced_registry,
+            llm_governor_persistence_file=self.gate_c_llm_governor_persistence_file,
             **_gc_opts,
         )
 

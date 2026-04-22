@@ -553,10 +553,11 @@ def compile_project(
         write_compilation_errors_json(mvn_root, parsed)
     except Exception as exc:
         logger.debug("Could not write compilation_errors.json: %s", exc)
+        parsed = []
 
     return {
         "success": ok,
-        "errors": [],
+        "errors": parsed if not ok else [],
         "stdout": result.stdout or "",
         "stderr": result.stderr or "",
         "raw_log": full_log,

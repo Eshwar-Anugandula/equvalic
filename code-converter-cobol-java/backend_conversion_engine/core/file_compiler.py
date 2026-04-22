@@ -89,7 +89,6 @@ class FileCompiler:
                 text=True,
                 timeout=max(30, 5 * len(files)),
                 check=False,
-                shell=True,
             )
             output = ((result.stdout or "") + "\n" + (result.stderr or "")).strip()
             if log_path is not None:

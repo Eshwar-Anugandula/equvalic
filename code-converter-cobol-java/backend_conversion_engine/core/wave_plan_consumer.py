@@ -566,8 +566,6 @@ class WavePlanConsumer:
         for name, art_dir in program_artifacts.items():
             result = _convert_one(name, art_dir)
             if result['status'] == 'converted':
-                converted += 1
-                converted_names.append(result['name'])
                 mc = (result.get('summary') or {}).get('maven_compile_ok')
                 if mc is not None:
                     mvn_ok_flags.append(bool(mc))
@@ -582,8 +580,24 @@ class WavePlanConsumer:
                 if result.get('summary') is not None:
                     result['summary']['module_install_ok'] = install_ok
                     result['summary']['module_install_reason'] = install_reason
+                if not install_ok:
+                    failure_reason = (
+                        f"Module install failed for {result['name']}: {install_reason}"
+                    )
+                    self._update_status(result['name'], 'FAILED', failure_reason)
+                    result['status'] = 'failed'
+                    result['error'] = failure_reason
+                    mvn_ok_flags.append(False)
+                    failed += 1
+                    logger.error(f"[WaveRunner] {result['name']} failed: {failure_reason}")
+                    continue
+                converted += 1
+                converted_names.append(result['name'])
                 logger.info(f"✅ {result['name']} converted")
             else:
+                mc = (result.get('summary') or {}).get('maven_compile_ok')
+                if mc is False:
+                    mvn_ok_flags.append(False)
                 failed += 1
                 logger.error(f"❌ {result['name']} failed: {result.get('error', '')[:200]}")
 
@@ -728,6 +742,36 @@ class WavePlanConsumer:
             'wave_results': results,
         }
 
+    @staticmethod
+    def _get_summary_failure_reason(
+        program_name: str,
+        summary: Optional[Dict[str, Any]],
+    ) -> Optional[str]:
+        """Return a failure reason for advisory pipeline failures surfaced in the summary."""
+        if not summary:
+            return None
+
+        if summary.get('maven_compile_ok') is False:
+            return f"Gate D Maven compile failed for {program_name}"
+
+        compilation_report = summary.get('compilation_report') or {}
+        phase2 = compilation_report.get('phase2') or {}
+        if phase2.get('enabled') and phase2.get('success') is False:
+            return f"Repository-level compilation failed for {program_name}"
+
+        per_program = (compilation_report.get('programs') or {}).get(program_name) or {}
+        if per_program.get('compilation_status') == 'FAIL':
+            return f"Compilation report failed for {program_name}"
+
+        test_result = summary.get('test_result') or {}
+        if test_result.get('success') is False:
+            return (
+                f"Gate E tests failed for {program_name} "
+                f"(return_code={test_result.get('return_code')})"
+            )
+
+        return None
+
     def _convert_program_with_retry(
         self,
         program_name: str,
@@ -782,8 +826,18 @@ class WavePlanConsumer:
                     program_name=program_name,
                     consolidated_architecture=consolidated_architecture,
                 )
-                self._update_status(program_name, 'CONVERTED')
                 self._merge_compilation_status(program_name, summary.get("compilation_report"))
+                failure_reason = self._get_summary_failure_reason(program_name, summary)
+                if failure_reason:
+                    self._update_status(program_name, 'FAILED', failure_reason)
+                    return {
+                        'name': program_name,
+                        'status': 'failed',
+                        'error': failure_reason,
+                        'summary': summary,
+                    }
+
+                self._update_status(program_name, 'CONVERTED')
                 return {'name': program_name, 'status': 'converted', 'summary': summary}
             except Exception as e:
                 last_error = e

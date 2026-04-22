@@ -117,17 +117,24 @@ def save_gate_d_feedback(output_dir: Path, payload: Dict[str, Any]) -> Optional[
 
 
 def load_gate_d_feedback_prompt(
-    artifacts_dir: Path,
     output_dir: Optional[Path] = None,
+    *,
+    artifacts_dir: Optional[Path] = None,
+    include_artifacts_dir: bool = False,
 ) -> str:
     """
     Load feedback JSON and return ``prompt_text`` for Gate B.
 
-    Prefers ``artifacts_dir/gate_d_feedback.json``, then ``output_dir`` file.
+    By default this is scoped to the current conversion run via ``output_dir``.
+    Older behavior allowed loading from ``artifacts_dir`` as well, which can
+    leak prompt feedback from a previous run into a fresh conversion.  Opt into
+    that legacy fallback only by setting ``include_artifacts_dir=True``.
     """
-    candidates: List[Path] = [artifacts_dir / GATE_D_FEEDBACK_FILENAME]
+    candidates: List[Path] = []
     if output_dir is not None:
         candidates.append(output_dir / GATE_D_FEEDBACK_FILENAME)
+    if include_artifacts_dir and artifacts_dir is not None:
+        candidates.append(artifacts_dir / GATE_D_FEEDBACK_FILENAME)
     for path in candidates:
         if not path.is_file():
             continue

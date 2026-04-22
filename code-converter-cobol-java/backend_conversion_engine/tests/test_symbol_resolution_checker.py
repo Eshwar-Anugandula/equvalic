@@ -397,6 +397,34 @@ class TestAstWalkerMethodReference:
         assert "String" not in symbols
 
 
+class TestAstWalkerLiteralMethodQualifier:
+    """Method calls on literal receivers should not surface as symbols."""
+
+    def test_string_literal_equals_not_flagged(self):
+        checker = _make_checker()
+        issues = checker.check('if ("N".equals(ctx.getWsRequestType())) { return; }\n')
+        symbols = [i.symbol for i in issues]
+        assert '"N"' not in symbols
+
+    def test_multiple_string_literals_not_flagged(self):
+        checker = _make_checker()
+        code = (
+            'if ("DISCONTINUED".equals(status) || "AVAILABLE".equals(status)) {\n'
+            "    return;\n"
+            "}\n"
+        )
+        issues = checker.check(code)
+        symbols = [i.symbol for i in issues]
+        assert '"DISCONTINUED"' not in symbols
+        assert '"AVAILABLE"' not in symbols
+
+    def test_numeric_literal_method_qualifier_not_flagged(self):
+        checker = _make_checker()
+        issues = checker.check("boolean zero = Integer.valueOf(0).equals(0);\n")
+        symbols = [i.symbol for i in issues]
+        assert "0" not in symbols
+
+
 class TestAstWalkerCastInstanceof:
     """R4.1: Cast and instanceof type resolution — known types not flagged."""
 

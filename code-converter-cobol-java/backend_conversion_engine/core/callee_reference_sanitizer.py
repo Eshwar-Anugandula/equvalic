@@ -34,14 +34,34 @@ def _called_program_names(ir_data: Dict[str, Any]) -> List[str]:
     return out
 
 
-def _fix_program_context_typos(java: str, expected: Set[str]) -> str:
+def _owning_service_program_contexts(java: str) -> Set[str]:
+    """ProgramContext types that belong to the service currently being sanitized.
+
+    The callee sanitizer runs on a whole service file, not just a CALL snippet.
+    If we globally rewrite every near-match to a known callee context, we can
+    accidentally mutate the owning service's own ``FooProgramContext`` into the
+    callee's ``BarProgramContext`` when the names are similar (for example
+    ``DatedaysProgramContext`` -> ``DatecalcProgramContext``).
+    """
+    protected: Set[str] = set()
+    for m in re.finditer(r"\bpublic\s+class\s+([A-Z][A-Za-z0-9]*)Service\b", java):
+        protected.add(f"{m.group(1)}ProgramContext")
+    return protected
+
+
+def _fix_program_context_typos(
+    java: str,
+    expected: Set[str],
+    protected: Optional[Set[str]] = None,
+) -> str:
     if not expected:
         return java
     exp_list = sorted(expected)
+    protected = set(protected or ())
 
     def repl(m: re.Match[str]) -> str:
         word = m.group(1)
-        if word in expected:
+        if word in expected or word in protected:
             return m.group(0)
         matches = difflib.get_close_matches(word, exp_list, n=1, cutoff=0.82)
         if matches:
@@ -160,7 +180,9 @@ def sanitize_java_for_ir_callees(
         expected_types.add(svc)
         expected_vars.add(naming.to_camel_case(svc))
 
-    java = _fix_program_context_typos(java, expected_ctx)
+    protected_ctx = _owning_service_program_contexts(java)
+
+    java = _fix_program_context_typos(java, expected_ctx, protected_ctx)
     java = _fix_service_identifier_typos(java, expected_vars, expected_types)
     java = _fix_callee_ctx_local_variable_typos(java, callee_pascals, naming)
     java = _fix_callee_ctx_ws_input_to_ls_account(java, callee_pascals)

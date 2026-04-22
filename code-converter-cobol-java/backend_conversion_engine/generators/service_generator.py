@@ -1610,6 +1610,11 @@ class ServiceGenerator:
         # Fix abbreviated method names - LLM often shortens method names
         # Map common abbreviations to full names based on variable mapping
         method_code = self._fix_abbreviated_method_names(method_code, variable_mapping)
+
+        # Fix hallucinated COBOL date helper calls. The LLM sometimes emits
+        # CobolFunction.integerOfDate(...) even though no such runtime helper
+        # exists in the generated project.
+        method_code = self._fix_integer_of_date_hallucination(method_code)
         
         # Fix type mismatches - LLM often uses wrong types (Integer vs Long, etc.)
         method_code = self._fix_type_mismatches(method_code, variable_mapping)
@@ -1647,6 +1652,10 @@ class ServiceGenerator:
         
         # Coerce local variable declarations (int x = bigDecimalExpr, etc.)
         method_code = self._fix_local_var_decl_coercion(method_code, variable_mapping)
+
+        # Coerce ProgramContext setter arguments after local declarations are
+        # normalized so setter calls can reuse inferred local-variable types.
+        method_code = self._fix_program_context_setter_type_coercion(method_code, variable_mapping)
         
         # Fix wrong-overload repository method calls (findById(String) -> findByXxx)
         method_code = self._fix_repository_method_calls(method_code, variable_mapping)
@@ -1669,6 +1678,82 @@ class ServiceGenerator:
         self._warn_if_unbalanced_java_delimiters(method_code)
         
         return method_code
+
+    @staticmethod
+    def _find_matching_paren_in_text(text: str, open_idx: int) -> int:
+        """Return the closing ``)`` index for the ``(`` at ``open_idx``."""
+        depth = 0
+        i = open_idx
+        in_str = False
+        while i < len(text):
+            c = text[i]
+            if in_str:
+                if c == '\\':
+                    i += 2
+                    continue
+                if c == '"':
+                    in_str = False
+            elif c == '"':
+                in_str = True
+            elif c == '(':
+                depth += 1
+            elif c == ')':
+                depth -= 1
+                if depth == 0:
+                    return i
+            i += 1
+        return -1
+
+    @staticmethod
+    def _build_integer_of_date_expression(date_expr: str) -> str:
+        """Build a deterministic Java replacement for COBOL INTEGER-OF-DATE."""
+        expr = (date_expr or "").strip() or "0"
+        normalized = (
+            'String.format("%08d", '
+            f'Long.parseLong(String.valueOf({expr}).trim()))'
+        )
+        return (
+            "((int) (java.time.LocalDate.parse("
+            f"{normalized}, "
+            "java.time.format.DateTimeFormatter.BASIC_ISO_DATE"
+            ").toEpochDay() + 134775L))"
+        )
+
+    def _fix_integer_of_date_hallucination(self, method_code: str) -> str:
+        """Rewrite hallucinated ``CobolFunction.integerOfDate(...)`` calls."""
+        if not method_code or "CobolFunction.integerOfDate(" not in method_code:
+            return method_code
+
+        needle = "CobolFunction.integerOfDate("
+        fixed_parts: List[str] = []
+        cursor = 0
+        replacements = 0
+
+        while True:
+            start = method_code.find(needle, cursor)
+            if start < 0:
+                fixed_parts.append(method_code[cursor:])
+                break
+
+            fixed_parts.append(method_code[cursor:start])
+            open_paren = start + len("CobolFunction.integerOfDate")
+            close_paren = self._find_matching_paren_in_text(method_code, open_paren)
+            if close_paren < 0:
+                fixed_parts.append(method_code[start:])
+                break
+
+            date_expr = method_code[open_paren + 1:close_paren]
+            fixed_parts.append(self._build_integer_of_date_expression(date_expr))
+            cursor = close_paren + 1
+            replacements += 1
+
+        fixed = "".join(fixed_parts)
+        if replacements:
+            logger.info(
+                "[PostProcess] Replaced %d hallucinated CobolFunction.integerOfDate() call(s)",
+                replacements,
+            )
+        return fixed
     
     # ------------------------------------------------------------------
     # CICS RESP type mismatch fixer
@@ -2712,12 +2797,7 @@ class ServiceGenerator:
     def _fix_local_var_decl_coercion(
         self, method_code: str, variable_mapping: dict = None,
     ) -> str:
-        """Coerce RHS of primitive/String local variable declarations when type drift.
-
-        Pattern: ``[final] <primitive> <name> = <expr>;``
-        If the RHS expression type (inferred) doesn't match the declared type,
-        wrap the RHS with the appropriate conversion.
-        """
+        """Coerce RHS of local variable declarations when type drift."""
         if not method_code:
             return method_code
 
@@ -2800,7 +2880,7 @@ class ServiceGenerator:
         fixes_applied: list = []
 
         decl_re = re.compile(
-            r'(\b(?:final\s+)?(int|long|String)\s+\w+\s*=\s*)'
+            r'(\b(?:final\s+)?((?:java\.math\.)?BigDecimal|Integer|Long|int|long|String)\s+\w+\s*=\s*)'
             r'(.+?)'
             r'(\s*;)',
             re.DOTALL,
@@ -2808,22 +2888,31 @@ class ServiceGenerator:
 
         def _coerce_to_primitive(expr: str, target: str) -> str:
             src = _infer_type(expr)
-            if src == {'int': 'Integer', 'long': 'Long', 'String': 'String'}.get(target, target):
+            target_simple = self._normalize_java_type(target)
+            target_box = {'int': 'Integer', 'long': 'Long'}.get(target, target_simple)
+            if src == target_box:
                 return expr
-            if target == 'int':
+            if target in ('int', 'Integer'):
                 if src == 'BigDecimal':
                     return f'({expr} == null ? 0 : ({expr}).intValue())'
                 if src == 'Long':
-                    return f'((int)({expr}))'
+                    return f'({expr} == null ? 0 : ({expr}).intValue())'
                 if src == 'String':
                     return f'Integer.parseInt({expr})'
-            if target == 'long':
+            if target in ('long', 'Long'):
                 if src == 'BigDecimal':
                     return f'({expr} == null ? 0L : ({expr}).longValue())'
                 if src == 'Integer':
-                    return f'((long)({expr}))'
+                    return f'({expr} == null ? 0L : ({expr}).longValue())'
                 if src == 'String':
                     return f'Long.parseLong({expr})'
+            if target_simple == 'BigDecimal':
+                if src == 'Integer':
+                    return f'java.math.BigDecimal.valueOf(({expr}).longValue())'
+                if src == 'Long':
+                    return f'java.math.BigDecimal.valueOf(({expr}).longValue())'
+                if src == 'String':
+                    return f'new java.math.BigDecimal({expr})'
             if target == 'String':
                 if src in ('Integer', 'Long', 'BigDecimal'):
                     return f'String.valueOf({expr})'
@@ -2845,7 +2934,7 @@ class ServiceGenerator:
                     return f'{prefix}{cond} ? {then_c} : {else_c}{end}'
 
             src = _infer_type(rhs)
-            target_box = {'int': 'Integer', 'long': 'Long', 'String': 'String'}[target_type]
+            target_box = {'int': 'Integer', 'long': 'Long'}.get(target_type, self._normalize_java_type(target_type))
             if src and src != target_box:
                 coerced = _coerce_to_primitive(rhs, target_type)
                 if coerced != rhs:
@@ -2864,6 +2953,202 @@ class ServiceGenerator:
             )
 
         return method_code
+
+    def _fix_program_context_setter_type_coercion(
+        self, method_code: str, variable_mapping: dict = None,
+    ) -> str:
+        """Coerce ctx.setXxx(...) arguments to the declared ProgramContext type."""
+        if not method_code:
+            return method_code
+
+        import re
+
+        setter_types: dict = {}
+        getter_types: dict = {}
+        for _cobol, vi in (variable_mapping or {}).items():
+            if not isinstance(vi, dict):
+                continue
+            jn = vi.get('java_name', '')
+            jt = self._normalize_java_type(vi.get('type', 'String'))
+            if not jn:
+                continue
+            pascal = jn[0].upper() + jn[1:]
+            getter_types[f'get{pascal}'] = jt
+            setter_types[f'set{pascal}'] = jt
+
+        if not setter_types:
+            return method_code
+
+        local_var_types: dict = {}
+        for m in re.finditer(
+            r'\b(?:final\s+)?((?:java\.math\.)?BigDecimal|Integer|Long|int|long|String)\s+(\w+)\s*=',
+            method_code,
+        ):
+            local_var_types[m.group(2)] = self._normalize_java_type(m.group(1))
+
+        def _infer_expr_type(expr: str):
+            expr = expr.strip()
+            if re.match(r'^-?\d+$', expr):
+                return 'Integer'
+            if re.match(r'^-?\d+[lL]$', expr):
+                return 'Long'
+            if expr.startswith('"'):
+                return 'String'
+            if expr == 'null':
+                return None
+            if expr in local_var_types:
+                return local_var_types[expr]
+            m = re.match(r'^ctx\.(get\w+)\(\)\s*$', expr)
+            if m and m.group(1) in getter_types:
+                return getter_types[m.group(1)]
+            if 'BigDecimal' in expr:
+                return 'BigDecimal'
+            return None
+
+        def _coerce(expr: str, target_type: str) -> str:
+            expr_s = expr.strip()
+            source = _infer_expr_type(expr_s)
+            if source == target_type:
+                return expr
+            key = f'{source}->{target_type}' if source else None
+            wrappers = {
+                'Integer->String': f'String.valueOf({expr_s})',
+                'Integer->BigDecimal': f'java.math.BigDecimal.valueOf(({expr_s}).longValue())',
+                'Integer->Long': f'Long.valueOf({expr_s})',
+                'Long->String': f'String.valueOf({expr_s})',
+                'Long->BigDecimal': f'java.math.BigDecimal.valueOf(({expr_s}).longValue())',
+                'Long->Integer': f'({expr_s}).intValue()',
+                'String->Integer': f'Integer.valueOf({expr_s})',
+                'String->Long': f'Long.valueOf({expr_s})',
+                'String->BigDecimal': f'new java.math.BigDecimal({expr_s})',
+                'BigDecimal->Integer': f'({expr_s}).intValue()',
+                'BigDecimal->Long': f'({expr_s}).longValue()',
+                'BigDecimal->String': f'String.valueOf({expr_s})',
+            }
+            wrapper = wrappers.get(key) if key else None
+            if wrapper:
+                return wrapper
+            return expr
+
+        def _find_matching_paren(text: str, open_idx: int) -> int:
+            depth = 0
+            i = open_idx
+            in_str = False
+            while i < len(text):
+                c = text[i]
+                if in_str:
+                    if c == '\\':
+                        i += 2
+                        continue
+                    if c == '"':
+                        in_str = False
+                elif c == '"':
+                    in_str = True
+                elif c == '(':
+                    depth += 1
+                elif c == ')':
+                    depth -= 1
+                    if depth == 0:
+                        return i
+                i += 1
+            return -1
+
+        def _split_top_ternary(arg: str):
+            depth = 0
+            q_pos = -1
+            in_str = False
+            for i, c in enumerate(arg):
+                if in_str:
+                    if c == '"':
+                        in_str = False
+                    continue
+                if c == '"':
+                    in_str = True
+                elif c in ('(', '['):
+                    depth += 1
+                elif c in (')', ']'):
+                    depth -= 1
+                elif c == '?' and depth == 0:
+                    q_pos = i
+                    break
+            if q_pos < 0:
+                return None
+            depth = 0
+            q_depth = 0
+            c_pos = -1
+            in_str = False
+            for i in range(q_pos + 1, len(arg)):
+                c = arg[i]
+                if in_str:
+                    if c == '"':
+                        in_str = False
+                    continue
+                if c == '"':
+                    in_str = True
+                elif c in ('(', '['):
+                    depth += 1
+                elif c in (')', ']'):
+                    depth -= 1
+                elif c == '?' and depth == 0:
+                    q_depth += 1
+                elif c == ':' and depth == 0:
+                    if q_depth == 0:
+                        c_pos = i
+                        break
+                    q_depth -= 1
+            if c_pos < 0:
+                return None
+            return (arg[:q_pos].strip(), arg[q_pos + 1:c_pos].strip(), arg[c_pos + 1:].strip())
+
+        fixes_applied: list = []
+        setter_re = re.compile(r'\bctx\.(set[A-Z]\w*)\s*\(')
+        parts: list = []
+        last_end = 0
+
+        for m in setter_re.finditer(method_code):
+            setter_name = m.group(1)
+            target_type = setter_types.get(setter_name)
+            if not target_type:
+                continue
+            open_paren = m.end() - 1
+            close_paren = _find_matching_paren(method_code, open_paren)
+            if close_paren < 0:
+                continue
+            arg_expr = method_code[open_paren + 1:close_paren]
+
+            new_arg = None
+            tern = _split_top_ternary(arg_expr)
+            if tern is not None:
+                cond, then_b, else_b = tern
+                then_c = _coerce(then_b, target_type)
+                else_c = _coerce(else_b, target_type)
+                if then_c != then_b or else_c != else_b:
+                    new_arg = f'{cond} ? {then_c} : {else_c}'
+                    fixes_applied.append(f'ctx.{setter_name}(ternary->{target_type})')
+            else:
+                src_type = _infer_expr_type(arg_expr)
+                if src_type and src_type != target_type:
+                    coerced = _coerce(arg_expr, target_type)
+                    if coerced != arg_expr:
+                        new_arg = coerced
+                        fixes_applied.append(f'ctx.{setter_name}({src_type}->{target_type})')
+
+            if new_arg is not None:
+                parts.append(method_code[last_end:open_paren + 1])
+                parts.append(new_arg)
+                last_end = close_paren
+
+        parts.append(method_code[last_end:])
+        result = ''.join(parts)
+
+        if fixes_applied:
+            logger.info(
+                "[ProgramContextSetterCoercion] Applied %d coercion(s): %s",
+                len(fixes_applied),
+                '; '.join(fixes_applied[:5]) + (' ...' if len(fixes_applied) > 5 else ''),
+            )
+
+        return result
 
     def _fix_repository_method_calls(
         self, method_code: str, variable_mapping: dict = None,

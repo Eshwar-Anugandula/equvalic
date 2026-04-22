@@ -839,6 +839,13 @@ class ConversionStatusService:
             # Add conversion stages after analysis stages
             conv_stages = []
 
+            # Diagnostics can surface late-arriving compilation errors from
+            # Gate D artifacts or Maven output even when the aggregated
+            # compilation summary still says PASS/UNKNOWN.
+            diag = self._build_diagnostics(stem, report, sem_report, test_report, wave_plan_data)
+            diag_comp_errors = (diag or {}).get("compilation_errors") or []
+            healing_telemetry = (diag or {}).get("healing_telemetry") or {}
+
             # Gate A (code generation)
             conv_stages.append({"name": "Code Generation (Gate A)", "status": "success"})
 
@@ -861,9 +868,21 @@ class ConversionStatusService:
             # Gate D (compilation)
             comp = comp_programs.get(stem) or {}
             comp_status = comp.get("compilation_status", "UNKNOWN")
-            if comp_status == "PASS":
+            diag_error_count = len(diag_comp_errors)
+            telemetry_error_count = max(
+                int(healing_telemetry.get("final_error_count") or 0),
+                int(healing_telemetry.get("initial_error_count") or 0),
+            )
+            effective_error_count = (
+                comp.get("compilation_errors", 0)
+                or len(comp.get("errors") or [])
+                or diag_error_count
+                or telemetry_error_count
+            )
+            effective_compilation_failed = comp_status == "FAIL" or effective_error_count > 0
+            if comp_status == "PASS" and not effective_compilation_failed:
                 conv_stages.append({"name": "Compilation (Gate D)", "status": "success"})
-            elif comp_status == "FAIL":
+            elif effective_compilation_failed:
                 errors = comp.get("errors") or []
                 error_msgs = []
                 for err in errors[:3]:
@@ -874,7 +893,7 @@ class ConversionStatusService:
                 # Use len(errors) as authoritative count; the
                 # ``compilation_errors`` counter can be stale when Gate D
                 # writes the summary before the final recompile.
-                error_count = comp.get("compilation_errors", 0) or len(errors)
+                error_count = effective_error_count
                 conv_stages.append({
                     "name": "Compilation (Gate D)",
                     "status": "failed",
@@ -901,7 +920,6 @@ class ConversionStatusService:
             file_entry.setdefault("stages", []).extend(conv_stages)
 
             # ── Diagnostic enrichment ────────────────────────────────
-            diag = self._build_diagnostics(stem, report, sem_report, test_report, wave_plan_data)
             if diag is not None:
                 file_entry["diagnostics"] = diag
 
@@ -910,9 +928,9 @@ class ConversionStatusService:
             if outcome.get("stop_ship"):
                 file_entry["status"] = "failed"
                 file_entry["issue"] = f"Conversion stop-ship: {outcome.get('stop_ship_reason', '')}"
-            elif comp_status == "FAIL":
+            elif effective_compilation_failed:
                 file_entry["status"] = "partial"
-                file_entry["issue"] = "Compilation failed after healing"
+                file_entry["issue"] = f"Compilation: {effective_error_count} error(s) — open row for details"
             elif stub_count > 0:
                 file_entry["status"] = "partial"
                 file_entry["issue"] = f"{stub_count} service method(s) stubbed"
@@ -1410,7 +1428,11 @@ class ConversionStatusService:
 
         # Determine gate_e output for Maven error parsing
         gate_e = report.get("gate_e") or {}
-        gate_e_output = (gate_e.get("test_result") or {}).get("output") or ""
+        gate_e_output = (
+            (gate_e.get("test_result") or {}).get("output")
+            or (test_report.get("test_result") or {}).get("output")
+            or ""
+        )
 
         # Compilation errors
         comp_result = self._parse_compilation_errors(comp_programs, stem, gate_e_output, report=report)
@@ -1433,7 +1455,7 @@ class ConversionStatusService:
         test_success = test_result_obj.get("success")
 
         gate_failed = None
-        if comp_status == "FAIL":
+        if comp_status == "FAIL" or comp_result["compilation_errors"]:
             gate_failed = "Compilation (Gate D)"
         elif comp_status == "PASS" and test_success is False:
             gate_failed = "Testing (Gate E)"
@@ -1470,7 +1492,10 @@ class ConversionStatusService:
         prog_dash = dashboard.get(stem) or {}
         stub_count = (prog_dash.get("gate_b") or {}).get("stub_count", 0)
         diagnostics["quality_score"] = self._compute_quality_score(
-            comp_status, sem_cov, stub_count, test_success
+            "FAIL" if comp_result["compilation_errors"] else comp_status,
+            sem_cov,
+            stub_count,
+            test_success,
         )
 
         # §1.5 / §2.10 — Retry history and count from wave plan

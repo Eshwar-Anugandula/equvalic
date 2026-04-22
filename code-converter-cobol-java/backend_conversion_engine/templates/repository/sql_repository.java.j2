@@ -3,13 +3,16 @@ package {{ package }};
 import {{ entity_package }}.{{ entity_class }};
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-{% set ns = namespace(has_query=false, returns_list=false) %}
+{% set ns = namespace(has_query=false, returns_list=false, returns_optional=false) %}
 {% for m in custom_methods %}
 {% if m.query %}
 {% set ns.has_query = true %}
 {% endif %}
 {% if 'List' in m.return_type %}
 {% set ns.returns_list = true %}
+{% endif %}
+{% if 'Optional<' in m.return_type %}
+{% set ns.returns_optional = true %}
 {% endif %}
 {% endfor %}
 {% if ns.has_query %}
@@ -18,6 +21,9 @@ import org.springframework.data.repository.query.Param;
 {% endif %}
 {% if ns.returns_list %}
 import java.util.List;
+{% endif %}
+{% if ns.returns_optional %}
+import java.util.Optional;
 {% endif %}
 
 /**

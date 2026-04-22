@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 """
 Reviewer Agent Integration Module (Gate B.2)
 
@@ -45,6 +47,14 @@ try:
 except ImportError as e:
     print(f"[WARN] Reviewer Agent not available: {e}")
     REVIEWER_AGENT_AVAILABLE = False
+    ReviewerAgent = Any
+    MethodValidationRequest = Any
+    ValidationResult = Any
+    JavaCodeGeneratorInterface = Any
+    IntentValidator = Any
+    CompilationValidator = Any
+    RegistryValidator = Any
+    ImportManager = Any
 
 
 def _build_java_code_generator_adapter():

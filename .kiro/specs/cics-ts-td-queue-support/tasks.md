@@ -219,7 +219,7 @@ Extend the COBOL-to-Java code converter pipeline to handle CICS Temporary Storag
     - Verify generated Java compiles without errors
     - _Requirements: 14.1, 14.2, 14.3_
 
-- [ ] 10. Final checkpoint — Ensure all tests pass
+- [x] 10. Final checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

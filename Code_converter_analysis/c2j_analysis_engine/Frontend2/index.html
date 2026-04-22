@@ -417,6 +417,19 @@
                             </svg>
                         </div>
                     </div>
+
+                    <!-- Existing Analyzed Project (dropdown) -->
+                    <div class="upload-option-card existing-project-selector"
+                         id="existing-project-card">
+                        <div class="upload-icon">📊</div>
+                        <h3>Existing Project</h3>
+                        <p>Open an already analyzed project.</p>
+                        <select id="existing-project-dropdown"
+                                class="existing-project-dropdown"
+                                onchange="onExistingProjectSelected(this.value)">
+                            <option value="">— Select a project —</option>
+                        </select>
+                    </div>
                 </div>
             </section>
         </div>

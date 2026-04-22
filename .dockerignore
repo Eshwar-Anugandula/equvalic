@@ -1,0 +1,40 @@
+# Version control
+.git
+.gitignore
+
+# IDE and editor files
+.idea
+.vscode
+.cursor
+.claude
+.kiro
+*.swp
+*.swo
+
+# Python artifacts
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.venv
+venv
+
+# Test artifacts
+.hypothesis
+.pytest_cache
+
+# OS files
+.DS_Store
+
+# Node modules
+node_modules
+
+# Output directories (mounted as volumes at runtime)
+output/
+
+# Log files (generated at runtime)
+logs/
+
+# Documentation and analysis files not needed in images
+*.md
+!README.md

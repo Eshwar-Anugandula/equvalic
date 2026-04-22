@@ -700,6 +700,32 @@
         transform: translateX(4px);
     }
 
+    /* Existing project dropdown inside the card */
+    .existing-project-selector {
+        cursor: default;
+    }
+    .existing-project-selector:hover {
+        transform: translateY(-4px);
+    }
+    .existing-project-dropdown {
+        width: 100%;
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+        font-family: inherit;
+        border: 2px solid var(--color-border);
+        border-radius: var(--border-radius-md, 8px);
+        background: var(--color-white);
+        color: var(--color-text-primary);
+        cursor: pointer;
+        transition: border-color 0.2s;
+        appearance: auto;
+    }
+    .existing-project-dropdown:hover,
+    .existing-project-dropdown:focus {
+        border-color: var(--color-accent);
+        outline: none;
+    }
+
     /* Upload Area */
     .upload-section {
         max-width: 700px;
